@@ -1,0 +1,421 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Cargo Bike Challenge — Specialist City Worksheets and Mentor Guide</title><style>@page{size:A4;margin:15mm}body{font:10.5pt/1.45 Arial,sans-serif;color:#17252b;max-width:860px;margin:30px auto;padding:0 20px}h1{font-size:22pt;color:#124c59;line-height:1.15}h2{font-size:14pt;color:#124c59;margin-top:22px}h3{font-size:11pt;color:#124c59}table{border-collapse:collapse;width:100%;font-size:9.3pt;margin:10px 0 16px}th,td{border:1px solid #cad6d9;padding:6px;vertical-align:top}th{background:#e8f0f0}p,li{orphans:2;widows:2}hr{border:0;border-top:1px solid #ddd}section{padding-bottom:18px}.city,.guide{break-before:page}section:first-child{break-before:auto}code{font-size:9pt} @media print{body{margin:0;max-width:none;padding:0}h2,h3{break-after:avoid}table{break-inside:avoid}a{color:inherit;text-decoration:none}}</style><body><section class="city"><h1>Can You Deliver? — International Expansion</h1>
+<p><strong>Specialist city challenge | 35–40 minutes | Levelling Up: Engineering</strong></p>
+<p>Your delivery startup has expanded. Your engineering team is responsible for <strong>one city only</strong>. Other teams have different contracts. Your task is to recommend a bike that suits <em>your</em> city's needs — not to find the same bike as everyone else.</p>
+<p><strong>Our process:</strong> Predict → calculate → experiment → compare → recommend. The simulator is the test facility: it runs the route and supplies results. Use this sheet for calculations and decisions. <strong>Do not try to test every combination.</strong> A useful investigation might involve three or four carefully chosen configurations.</p>
+<p><strong>Available design choices</strong> (refer to the simulator or component catalogue for detailed specifications):</p>
+<table>
+<thead>
+<tr>
+  <th>Component</th>
+  <th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Chassis</td>
+  <td>Compact (28 kg payload capacity); Utility (48 kg); Large (75 kg)</td>
+</tr>
+<tr>
+  <td>Drive</td>
+  <td>Economy (140 W); Balanced (200 W); Hill-focused (250 W), modelled wheel-output limits</td>
+</tr>
+<tr>
+  <td>Battery</td>
+  <td>300, 450, 600, 800 Wh; <strong>85% usable</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The simulation uses fictional routes and plausible teaching specifications, not measured data for those cities. Distances, speeds, prices and energy readings in the exercise are model outputs, not guaranteed real-world performance.</p>
+<h2>Sheffield — The Hills</h2>
+<p>Your company has won a new contract serving neighbourhoods with steep streets. Your bike must carry <strong>26 kg of parcels</strong> on a <strong>13 km route</strong> containing a <strong>2 km climb at 9.5% gradient</strong>. Delivery deadline: <strong>76 minutes</strong>. Maximum purchase budget: <strong>£3,400</strong>.</p>
+<p><strong>Your engineering question:</strong> What is a sensible compromise between hill-climbing ability, journey time, energy consumption and purchase cost?</p>
+<h2>1. Think before you test (5 minutes)</h2>
+<p>Choose an initial design. What will be the hardest part of the route? Which component matters most, and why?</p>
+<p>Initial chassis __________ drive __________ battery __________</p>
+<p>Prediction: ______________________________________________________________________________________</p>
+<h2>2. Predict the hill performance (10–12 minutes)</h2>
+<p>Use a <strong>Compact chassis (34 kg)</strong>, <strong>300 Wh battery (2.6 kg)</strong>, <strong>75 kg rider</strong>, and <strong>26 kg starting payload</strong> as a simple comparison case.</p>
+<p><strong>A. Total starting mass</strong> = 34 + 2.6 + 75 + 26 = __________ kg.</p>
+<p><strong>B. Gravitational force on the steep hill:</strong></p>
+<p>(F_{\mathrm{hill}}\approx mgG), where (g=9.81,\mathrm{m/s^2}) and (G=0.095).</p>
+<p>(F_{\mathrm{hill}}\approx) __________ N.</p>
+<p><strong>C. Power to climb at 10 km/h:</strong> Convert (10,\mathrm{km/h}) to m/s by dividing by 3.6, then use (P=Fv).</p>
+<p>Speed = __________ m/s; climbing power = __________ W.</p>
+<p><strong>Discuss:</strong> The rider contributes about <strong>95 W</strong> in the model. The drive options have approximate maximum modelled wheel powers of <strong>140, 200 and 250 W</strong> (subject to torque and speed). What does your estimate suggest? Which resistances are missing from your calculation? The load also becomes lighter as parcels are delivered.</p>
+<h2>3. Experiment (5 minutes)</h2>
+<p>Run <strong>Sheffield</strong> with your first chosen bike. Record journey time, slowest-section speed, energy and cost. Does it meet the 76-minute deadline? Compare your estimate with the observed climbing speed. Your estimate considered gravity alone, so some discrepancy is expected.</p>
+<h2>4. Investigate and improve (10–12 minutes)</h2>
+<p>Change <strong>one component at a time</strong> where possible. Predict the effect on at least two measures before experimenting; use the results to test that reasoning. Aim for <strong>two or three informative experiments</strong>, rather than exhausting the catalogue.</p>
+<table>
+<thead>
+<tr>
+  <th>Test / configuration</th>
+  <th>Prediction: what will change, and why?</th>
+  <th style="text-align:right">Price (£)</th>
+  <th style="text-align:right">Time (min)</th>
+  <th style="text-align:right">Energy (Wh)</th>
+  <th style="text-align:right">Battery reserve (Wh)</th>
+  <th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td></td>
+</tr>
+<tr>
+  <td>3 (optional)</td>
+  <td></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td></td>
+</tr>
+</tbody>
+</table>
+<p>Think carefully: if two designs both complete the route, does the faster one justify its higher purchase price? Would extra battery capacity give a useful reserve, or just add mass and cost?</p>
+<h2>5. Your team's recommendation (5 minutes)</h2>
+<p><strong>Our recommended bike:</strong> chassis __________ drive __________ battery __________</p>
+<ul>
+<li>Our most important evidence (two numerical results): ______________________________________________</li>
+<li>A compromise we are accepting: _________________________________________________________________</li>
+<li>Another viable design and why we did not choose it: ________________________________________________</li>
+</ul>
+<p><strong>Prepare a 60–90-second handover</strong> for the whole-company discussion:</p>
+<ol>
+<li>What's distinctive about your city?</li>
+<li>What did your experiment teach you?</li>
+<li>What does a bike operating in your city absolutely need?</li>
+</ol>
+<p><strong>Important:</strong> Don't design for the other cities yet. Your team is the specialist for this route.</p>
+</section><section class="city"><h1>Can You Deliver? — International Expansion</h1>
+<p><strong>Specialist city challenge | 35–40 minutes | Levelling Up: Engineering</strong></p>
+<p>Your delivery startup has expanded. Your engineering team is responsible for <strong>one city only</strong>. Other teams have different contracts. Your task is to recommend a bike that suits <em>your</em> city's needs — not to find the same bike as everyone else.</p>
+<p><strong>Our process:</strong> Predict → calculate → experiment → compare → recommend. The simulator is the test facility: it runs the route and supplies results. Use this sheet for calculations and decisions. <strong>Do not try to test every combination.</strong> A useful investigation might involve three or four carefully chosen configurations.</p>
+<p><strong>Available design choices</strong> (refer to the simulator or component catalogue for detailed specifications):</p>
+<table>
+<thead>
+<tr>
+  <th>Component</th>
+  <th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Chassis</td>
+  <td>Compact (28 kg payload capacity); Utility (48 kg); Large (75 kg)</td>
+</tr>
+<tr>
+  <td>Drive</td>
+  <td>Economy (140 W); Balanced (200 W); Hill-focused (250 W), modelled wheel-output limits</td>
+</tr>
+<tr>
+  <td>Battery</td>
+  <td>300, 450, 600, 800 Wh; <strong>85% usable</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The simulation uses fictional routes and plausible teaching specifications, not measured data for those cities. Distances, speeds, prices and energy readings in the exercise are model outputs, not guaranteed real-world performance.</p>
+<h2>Melbourne — The Distance</h2>
+<p>The company has expanded to a widely spread delivery area. A delivery circuit covers <strong>74 km</strong>, with <strong>24 kg of parcels</strong> at the start. There are numerous stops but only modest gradients. Delivery deadline: <strong>255 minutes</strong>. Maximum bike budget: <strong>£3,400</strong>.</p>
+<p><strong>Your engineering question:</strong> How much battery is enough — and is a bigger battery always better?</p>
+<h2>1. Think before you test (5 minutes)</h2>
+<p>Choose an initial design and explain which factors you expect to affect range. Is motor performance or energy capacity likely to matter most?</p>
+<p>Initial chassis __________ drive __________ battery __________</p>
+<p>Prediction: ______________________________________________________________________________________</p>
+<h2>2. Estimate the battery requirement (10–12 minutes)</h2>
+<p>Start with a provisional energy-consumption estimate of <strong>5.5 Wh/km</strong>. (This is a <em>planning assumption</em>, not the simulator's answer.)</p>
+<p><strong>A. Journey energy:</strong> (E=\text{distance}\times\text{energy per km}).</p>
+<p>Estimated energy = 74 × 5.5 = __________ Wh.</p>
+<p><strong>B. Usable battery energy:</strong> The model assumes <strong>85%</strong> of nominal battery capacity is usable.</p>
+<table>
+<thead>
+<tr>
+  <th>Battery</th>
+  <th style="text-align:right">Nominal energy (Wh)</th>
+  <th style="text-align:right">Estimated usable energy (Wh)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>300 Wh</td>
+  <td style="text-align:right">300</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>450 Wh</td>
+  <td style="text-align:right">450</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>600 Wh</td>
+  <td style="text-align:right">600</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>800 Wh</td>
+  <td style="text-align:right">800</td>
+  <td style="text-align:right"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>C. Reserve:</strong> For a candidate battery, estimated reserve = usable battery energy − estimated route energy = __________ Wh.</p>
+<p><strong>Discuss:</strong> Which battery would you tentatively recommend? What if real consumption is higher than your estimate? How much reserve is appropriate? A larger battery also adds mass and cost.</p>
+<h2>3. Experiment (5 minutes)</h2>
+<p>Run <strong>Melbourne</strong>. Record actual modelled energy demand, reserve, travel time and cost. Compare the observed Wh/km (total Wh ÷ 74 km) with your original assumption. What has your simplified estimate missed?</p>
+<h2>4. Investigate and improve (10–12 minutes)</h2>
+<p>Change <strong>one component at a time</strong> where possible. Predict the effect on at least two measures before experimenting; use the results to test that reasoning. Aim for <strong>two or three informative experiments</strong>, rather than exhausting the catalogue.</p>
+<table>
+<thead>
+<tr>
+  <th>Test / configuration</th>
+  <th>Prediction: what will change, and why?</th>
+  <th style="text-align:right">Price (£)</th>
+  <th style="text-align:right">Time (min)</th>
+  <th style="text-align:right">Energy (Wh)</th>
+  <th style="text-align:right">Battery reserve (Wh)</th>
+  <th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td></td>
+</tr>
+<tr>
+  <td>3 (optional)</td>
+  <td></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td></td>
+</tr>
+</tbody>
+</table>
+<p>Think carefully: if two designs both complete the route, does the faster one justify its higher purchase price? Would extra battery capacity give a useful reserve, or just add mass and cost?</p>
+<h2>5. Your team's recommendation (5 minutes)</h2>
+<p><strong>Our recommended bike:</strong> chassis __________ drive __________ battery __________</p>
+<ul>
+<li>Our most important evidence (two numerical results): ______________________________________________</li>
+<li>A compromise we are accepting: _________________________________________________________________</li>
+<li>Another viable design and why we did not choose it: ________________________________________________</li>
+</ul>
+<p><strong>Prepare a 60–90-second handover</strong> for the whole-company discussion:</p>
+<ol>
+<li>What's distinctive about your city?</li>
+<li>What did your experiment teach you?</li>
+<li>What does a bike operating in your city absolutely need?</li>
+</ol>
+<p><strong>Important:</strong> Don't design for the other cities yet. Your team is the specialist for this route.</p>
+</section><section class="city"><h1>Can You Deliver? — International Expansion</h1>
+<p><strong>Specialist city challenge | 35–40 minutes | Levelling Up: Engineering</strong></p>
+<p>Your delivery startup has expanded. Your engineering team is responsible for <strong>one city only</strong>. Other teams have different contracts. Your task is to recommend a bike that suits <em>your</em> city's needs — not to find the same bike as everyone else.</p>
+<p><strong>Our process:</strong> Predict → calculate → experiment → compare → recommend. The simulator is the test facility: it runs the route and supplies results. Use this sheet for calculations and decisions. <strong>Do not try to test every combination.</strong> A useful investigation might involve three or four carefully chosen configurations.</p>
+<p><strong>Available design choices</strong> (refer to the simulator or component catalogue for detailed specifications):</p>
+<table>
+<thead>
+<tr>
+  <th>Component</th>
+  <th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Chassis</td>
+  <td>Compact (28 kg payload capacity); Utility (48 kg); Large (75 kg)</td>
+</tr>
+<tr>
+  <td>Drive</td>
+  <td>Economy (140 W); Balanced (200 W); Hill-focused (250 W), modelled wheel-output limits</td>
+</tr>
+<tr>
+  <td>Battery</td>
+  <td>300, 450, 600, 800 Wh; <strong>85% usable</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The simulation uses fictional routes and plausible teaching specifications, not measured data for those cities. Distances, speeds, prices and energy readings in the exercise are model outputs, not guaranteed real-world performance.</p>
+<h2>London — The Deliveries</h2>
+<p>The company has entered a busy urban market. Your bike must transport <strong>42 kg of parcels</strong> around a <strong>16 km delivery circuit</strong>, with <strong>83 starts/stops</strong> and frequent parcel handovers. Delivery deadline: <strong>78 minutes</strong>. Maximum purchase budget: <strong>£3,400</strong>.</p>
+<p><strong>Your engineering question:</strong> Which combination carries the load, completes deliveries promptly and avoids paying for performance you don't need?</p>
+<h2>1. Think before you test (5 minutes)</h2>
+<p>Before choosing a drive or battery, check <strong>payload capacity</strong>. Which chassis can carry 42 kg? What disadvantages might a larger chassis create?</p>
+<p>Initial chassis __________ drive __________ battery __________</p>
+<p>Prediction: ______________________________________________________________________________________</p>
+<h2>2. Investigate stop–start energy (10–12 minutes)</h2>
+<p>For a <strong>Utility chassis (47 kg)</strong>, <strong>300 Wh battery (2.6 kg)</strong>, <strong>75 kg rider</strong> and <strong>42 kg starting cargo</strong>:</p>
+<p><strong>A. Total starting mass</strong> = 47 + 2.6 + 75 + 42 = __________ kg.</p>
+<p><strong>B. Energy needed for one acceleration</strong> from rest to <strong>20 km/h</strong>, ignoring resistances:</p>
+<p>(E_k=\frac12 mv^2), with speed in m/s (20 ÷ 3.6 = __________ m/s).</p>
+<p>(E_k=) __________ joules. Convert to Wh: divide by <strong>3,600</strong> = __________ Wh.</p>
+<p><strong>C. Repeated starts:</strong> As a simple upper-load illustration, multiply that <em>single-start</em> energy by <strong>83</strong>: __________ Wh of mechanical kinetic energy. For an illustrative motor efficiency of <strong>80%</strong>, divide by 0.8 to obtain an <strong>electrical-equivalent estimate</strong>: __________ Wh.</p>
+<p><strong>Important model limitations:</strong> This is NOT a prediction of total battery demand. The real route includes varying payloads, different speeds, rider contribution, resistive forces, and a mix of driving and stopping. Rider energy is not drawn from the battery. Use the calculation to understand why repeated starts and mass matter, then compare with the simulator's actual energy result.</p>
+<p><strong>Discuss:</strong> Why can a heavier bike take longer or use more energy even on a mostly flat route? What can a higher-torque drive change, and what can it not change?</p>
+<h2>3. Experiment (5 minutes)</h2>
+<p>Run <strong>London</strong> with your proposed configuration. Record time, energy, cost and the checks for payload capacity and deadline. Would upgrading the motor justify a small time saving? Would installing a huge battery help on this particular route?</p>
+<h2>4. Investigate and improve (10–12 minutes)</h2>
+<p>Change <strong>one component at a time</strong> where possible. Predict the effect on at least two measures before experimenting; use the results to test that reasoning. Aim for <strong>two or three informative experiments</strong>, rather than exhausting the catalogue.</p>
+<table>
+<thead>
+<tr>
+  <th>Test / configuration</th>
+  <th>Prediction: what will change, and why?</th>
+  <th style="text-align:right">Price (£)</th>
+  <th style="text-align:right">Time (min)</th>
+  <th style="text-align:right">Energy (Wh)</th>
+  <th style="text-align:right">Battery reserve (Wh)</th>
+  <th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td></td>
+</tr>
+<tr>
+  <td>3 (optional)</td>
+  <td></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td></td>
+</tr>
+</tbody>
+</table>
+<p>Think carefully: if two designs both complete the route, does the faster one justify its higher purchase price? Would extra battery capacity give a useful reserve, or just add mass and cost?</p>
+<h2>5. Your team's recommendation (5 minutes)</h2>
+<p><strong>Our recommended bike:</strong> chassis __________ drive __________ battery __________</p>
+<ul>
+<li>Our most important evidence (two numerical results): ______________________________________________</li>
+<li>A compromise we are accepting: _________________________________________________________________</li>
+<li>Another viable design and why we did not choose it: ________________________________________________</li>
+</ul>
+<p><strong>Prepare a 60–90-second handover</strong> for the whole-company discussion:</p>
+<ol>
+<li>What's distinctive about your city?</li>
+<li>What did your experiment teach you?</li>
+<li>What does a bike operating in your city absolutely need?</li>
+</ol>
+<p><strong>Important:</strong> Don't design for the other cities yet. Your team is the specialist for this route.</p>
+</section><section class="guide"><h1>International Expansion — Undergraduate Facilitator Guide</h1>
+<p><strong>Specialist routes A, B, C | 35–40 minutes | Draft 1</strong></p>
+<h2>Purpose and delivery</h2>
+<p>Each team gets <strong>one route</strong> after completing Route 0. Give groups comparable time and the same component catalogue / simulator; they use <strong>their own worksheet</strong> for predictions, calculations and experiment notes. The final cross-city decision is <strong>not revealed until after</strong> the specialist recommendations.</p>
+<p>Students should identify plausible configurations, make a useful estimate, run a few purposeful experiments, compare several viable designs and defend a recommendation. <strong>The simulator is experimental apparatus, not an automated tutor or optimizer.</strong> The paper result tables replace the simulator where needed; they do not replace the reasoning on the worksheets.</p>
+<p>All city routes are illustrative and do not claim to reproduce measured roads or local delivery fleets.</p>
+<h2>Approximate timing (40 minutes maximum)</h2>
+<table>
+<thead>
+<tr>
+  <th>Time</th>
+  <th>What happens</th>
+  <th>What mentor does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0–5</td>
+  <td>Reveal city/client brief; teams identify essential requirements</td>
+  <td>Ask what success means and which trade-offs may arise</td>
+</tr>
+<tr>
+  <td>5–17</td>
+  <td>Students estimate one key performance requirement</td>
+  <td>Support equations and units; encourage predictions, not rote arithmetic</td>
+</tr>
+<tr>
+  <td>17–23</td>
+  <td>First experiment and discrepancy discussion</td>
+  <td>Ask students what the observed data reveals and what the first calculation omitted</td>
+</tr>
+<tr>
+  <td>23–35</td>
+  <td>Change components strategically; compare 2–3 designs</td>
+  <td>Insist on a verbal prediction before each experiment, without imposing a software gate</td>
+</tr>
+<tr>
+  <td>35–40</td>
+  <td>Write recommendation and 60–90 s handover</td>
+  <td>Invite evidence-based justification; prepare for whole-company discussion</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Flexible pacing:</strong> A group that struggles can use a partially worked example and complete one focused comparison; a confident group can investigate a third configuration or a stronger reserve/cost argument. Avoid pushing a group through all 36 configurations.</p>
+<h2>Engineering worked examples and useful anchors</h2>
+<h3>Sheffield — Force, power and climb</h3>
+<p>Initial compact / 300 Wh starting mass: 34 + 2.6 + 75 + 26 = <strong>137.6 kg</strong>. Using 9.5% as decimal 0.095, (F_{hill}\approx137.6\times9.81\times0.095=128.2) N. At 10 km/h = 2.778 m/s, climbing-only mechanical power is <strong>~356 W</strong>. This is not a motor rating requirement; rider contribution, rolling resistance, drag, torque limits, and parcel deliveries affect actual attainable speed.</p>
+<p><strong>Model results, compact / 300 Wh:</strong> Economy <strong>£1,810, 67.5 min, 194 Wh, slowest 6.2 km/h</strong>; Balanced <strong>£1,990, 60.6 min, 207 Wh, 7.7 km/h</strong>; Hill-focused <strong>£2,240, 57.4 min, 181 Wh, 9.0 km/h</strong>. All meet the deadline, but the extra investment buys different speed/energy performance. Do not present one as the correct answer.</p>
+<h3>Melbourne — Energy, reserve and range</h3>
+<p>Planning estimate: 74 km × 5.5 Wh/km = <strong>407 Wh</strong>. 85%-usable batteries yield <strong>255, 382.5, 510, 680 Wh</strong> for 300, 450, 600, 800 Wh nominal respectively. A 450 Wh nominal battery <em>appears marginal/inadequate under the planning estimate</em>; 600 Wh leaves <strong>103 Wh</strong> provisional reserve.</p>
+<p><strong>Model results:</strong> Compact / Economy / 600 Wh <strong>£2,055, 209.1 min, 395 Wh, ~115 Wh reserve</strong>; Compact / Balanced / 450 Wh <strong>£2,100, 208.2 min, 374 Wh, ~8 Wh reserve</strong>; Compact / Hill-focused / 450 Wh <strong>£2,350, 207.7 min, 360 Wh, ~22 Wh reserve</strong>. A 450 Wh option can technically complete the simulated route but gives slim reserve. This is good discussion: <strong>passing once vs robust operation</strong>. The planning assumption is deliberately approximate; show why models/measurements matter.</p>
+<h3>London — Payload and repeated acceleration</h3>
+<p>Compact payload limit <strong>28 kg</strong>, so it cannot carry 42 kg. Utility <strong>48 kg</strong> and Large <strong>75 kg</strong> can. Utility / 300 Wh mass: 47 + 2.6 + 75 + 42 = <strong>166.6 kg</strong>. At 20 km/h = 5.556 m/s, (\frac12 mv^2=2571) J = <strong>0.714 Wh</strong> mechanical. Multiplying by 83 yields <strong>~59.3 Wh</strong>; at 80% efficiency gives <strong>~74.4 Wh electrical-equivalent</strong>, <em>not a simulated battery figure</em> (because rider power contributes, payload decreases, speeds vary, etc.). Note that the 83 stops are a modelled route characteristic and not literally 83 full 0-to-20 km/h motor-only accelerations.</p>
+<p><strong>Model results:</strong> Utility / Balanced / 300 Wh <strong>£2,360, 75.8 min, 183 Wh</strong>; Utility / Hill-focused / 300 Wh <strong>£2,610, 74.5 min, 162 Wh</strong>. For a larger bike, additional chassis mass can slow acceleration and increase energy use; not all Large combinations meet the deadline. A larger battery can add expense without useful benefit. The 28-second per parcel service time in the model also helps explain why faster motor power yields limited total time savings.</p>
+<h2>The near-peer mentoring moments — share <em>your</em> perspective</h2>
+<p>Mentors are not expected to ask Year 12 students whether they have studied engineering at university. Instead, every mentor prepares <strong>two real, short personal examples</strong> in advance, linked to the work students are doing. For example:</p>
+<ul>
+<li><strong>At the calculation stage:</strong> Share a genuine moment when maths or physics became useful for a practical design decision in your course, including how you learned it.</li>
+<li><strong>After the first unexpected experimental result:</strong> Share a time when lab tests, simulation or prototyping changed an initial assumption; explain what you did next.</li>
+<li><strong>During design comparison:</strong> Share a team project in which more than one design could work, but a compromise was needed.</li>
+<li><strong>At the end:</strong> Briefly describe the type of mechanical engineering project you enjoy, and another area of engineering where similar thinking applies.</li>
+</ul>
+<p>An example can take <strong>30–60 seconds</strong>, be authentic and informal, and should happen <em>during</em> the activity — not as an extra lecture. Don't invent stories; invite a mentor who lacks a directly matching experience to talk about a broader project or to say how they've seen others approach the problem.</p>
+<h2>Common facilitation cautions</h2>
+<ul>
+<li><strong>Don't imply all 36 options are viable</strong> for each city. Payload, time, battery and budget each matter.</li>
+<li><strong>Don't make one number into the whole objective.</strong> Consider purchase cost, travel time, energy reserve and suitability for the customer.</li>
+<li><strong>Don't equate power with torque</strong>, or motor output with the sum of all climbing losses. Approximate calculations are deliberately simpler than the simulator.</li>
+<li><strong>Don't make students calculate the physics that the simulator is supposed to experiment with in every segment.</strong> Two connected quantities in one guided example suffice; the rest is interpretation.</li>
+<li><strong>Don't reveal the final common-fleet decision early.</strong> The students should optimise locally before discovering the broader system problem.</li>
+<li><strong>Paper mode:</strong> Use the same city brief and worksheet. A facilitator looks up a selected bike in the existing performance table; results should be revealed as experiments are requested, not distributed all at once.</li>
+</ul>
+<h2>Handover to the next activity</h2>
+<p>Each team reports: (1) the key requirement, (2) a recommended configuration and two performance figures, (3) one compromise. Only after those reports, reveal that the company wants a <strong>single specification for the three cities</strong>. The main facilitator then operates the simulator, takes suggestions from each team, tests a common design across all three routes, and introduces simplified company-wide purchasing/maintenance savings. The saving is an explicit scenario assumption and should be chosen deliberately, not presented as a modelled or verified commercial fact.</p>
+<h2>What to learn from a pilot</h2>
+<p>Track: time spent understanding each brief; whether the calculations change choices; whether participants form and test a prediction; whether two or more defensible designs arise; whether London feels as rich as Sheffield/Melbourne; and whether the 60–90 s handover is realistic. Adjust pacing and prompts before introducing additional variables.</p>
+</section></body></html>

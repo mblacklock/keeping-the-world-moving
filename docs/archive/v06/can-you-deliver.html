@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#34284c">
+  <title>Can You Deliver? · Sheffield experiment</title>
+  <style>:root{font-family:Inter,"Segoe UI",sans-serif;color:#34284c;background:#f5f2ec;font-synthesis:none;--ink:#34284c;--muted:#736d7b;--lime:#d9f274;--line:#e3ddd9;--purple:#795ba8}
+*{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{border:1px solid #cfc7d5;border-radius:8px;background:#fffefa;color:var(--ink);padding:11px 16px}button{cursor:pointer;font-size:13px;font-weight:650}button:hover:not(:disabled){background:#eee8f6;border-color:var(--purple)}button:disabled{opacity:.42;cursor:default}:focus-visible{outline:3px solid #7b54b2;outline-offset:4px}button.primary{background:var(--ink);color:#fffefa;border-color:var(--ink);min-width:164px;display:flex;align-items:center;justify-content:space-between;gap:22px}button.primary:hover{background:#503968}select{padding:8px 26px 8px 10px}a{color:inherit}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1440px)/2));background:#fffefa}.brand{display:flex;align-items:center;gap:13px;text-decoration:none;font-size:14px;font-weight:850;letter-spacing:1px}.brand-mark{width:35px;height:35px;display:grid;place-items:center;border-radius:50%;background:var(--lime);font-size:26px;font-weight:500}.edition{border-left:1px solid var(--line);padding-left:18px;margin-left:9px;font-size:10px;color:var(--muted);letter-spacing:1.5px;font-weight:600}.prototype,.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:750}.prototype{color:var(--muted)}main{max-width:1440px;margin:auto;padding:0 24px}.intro{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:40px 0 30px}.eyebrow{color:var(--purple);margin:0 0 12px}h1{font-size:clamp(30px,3.6vw,52px);letter-spacing:-2px;line-height:1.1;margin:0 0 12px;font-weight:800}h1 em{font-style:normal;color:var(--purple)}.intro p:last-child{margin:0;font-size:14px;color:var(--muted)}.route-brief{display:flex;gap:26px}.route-brief>span{font-size:11px;color:var(--muted)}.route-brief strong{display:block;font-size:28px;font-weight:700;letter-spacing:-1px;color:var(--ink);margin-bottom:6px}.route-brief small{font-size:14px;font-weight:550;letter-spacing:0}.workspace{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start}.panel{background:#fffefa;border:1px solid var(--line);border-radius:14px;overflow:hidden}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 24px}.panel-heading .eyebrow{margin:0}.tag{border-radius:20px;background:#f0ecf5;font-size:10px;padding:5px 9px;white-space:nowrap;color:#665179}.build-panel .panel-heading{padding:19px 20px}.build-panel .tag{font-size:9px}.bike-preview{margin:0 18px 16px;background:#f3eff8;border-radius:10px;padding:13px 10px 12px;text-align:center}.bike-preview svg{height:106px;display:block;margin:0 auto}.bike-preview>span{display:block;font-size:11px;color:#665179;margin-top:2px}fieldset{border:0;padding:0;margin:0 18px 15px;min-width:0}legend{font-size:12px;font-weight:750;padding:0;margin-bottom:8px}.options{display:grid;gap:5px}.option{display:flex;align-items:center;gap:9px;border:1px solid #e8e2e9;border-radius:8px;padding:9px 10px;cursor:pointer;transition:background .12s,border-color .12s}.option:has(input:checked){border-color:var(--purple);background:#f2edf9;box-shadow:inset 0 0 0 .5px var(--purple)}.option:hover{background:#f6f2f9}.option input{accent-color:var(--purple);margin:0;width:14px;height:14px;flex-shrink:0}.option span{flex:1}.option strong{font-size:12px;display:block;font-weight:650}.option small{font-size:10px;color:var(--muted);display:block;margin-top:3px}.option b{font-size:11px;font-weight:600}.price-row{margin:18px 18px 0;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:end;gap:10px}.price-row>div>span{font-size:11px;color:var(--muted);display:block}.price-row strong{font-size:27px;display:block;margin-top:3px;letter-spacing:-1px}.price-row>span{font-size:10px;color:#52672a;padding-bottom:5px}.price-row .warning{color:#a04429}.build-summary{padding:12px 18px 18px;font-size:10px;color:var(--muted);line-height:1.5}h2{font-size:19px;letter-spacing:-.4px;margin:8px 0 0}.live-state{font-size:9px;letter-spacing:1px;border:1px solid var(--line);border-radius:20px;padding:7px 10px;white-space:nowrap}.live-state:before{content:'';display:inline-block;width:6px;height:6px;background:#795ba8;border-radius:50%;margin-right:6px}.scene{overflow:hidden;border-block:1px solid var(--line);background:#f5f1e8}.scene svg{display:block;width:100%;height:auto}.scene-caption{display:flex;justify-content:space-between;gap:12px;font-size:9px;color:var(--muted);padding:10px 22px}.scene-caption span:last-child{white-space:nowrap;font-weight:700;font-size:8px;letter-spacing:1px}.stop-marker.visited circle{fill:#8aa140}.status-bar{display:flex;gap:12px;padding:18px 24px;min-height:84px;align-items:center;background:#f6f3fa;border-block:1px solid #ece5f0}.status-bar>span{background:var(--lime);color:var(--ink);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;flex-shrink:0;font-size:20px}.status-bar strong{font-size:13px;font-weight:700;display:block}.status-bar div>span{font-size:11px;color:#6a6273;display:block;line-height:1.5;margin-top:4px}.instruments{display:grid;grid-template-columns:repeat(4,1fr);padding:25px 10px 23px}.instruments>div{padding:0 18px;border-right:1px solid var(--line)}.instruments>div:last-child{border:0}.instruments>div>span{display:block;color:var(--muted);font-size:10px;margin-bottom:8px}.instruments strong{font-size:29px;letter-spacing:-1px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}.instruments small{font-size:11px;margin-left:5px;font-weight:500;letter-spacing:0;color:var(--muted)}.battery-track{height:4px;background:#e6e3dc;border-radius:4px;margin-top:8px;overflow:hidden}.battery-track i{display:block;height:100%;background:#839945;width:100%}.battery-track i.low{background:#b65e36}.playback{display:flex;gap:8px;padding:0 24px 22px;align-items:center}.rate{display:flex;align-items:center;gap:9px;margin-left:auto;font-size:10px;color:var(--muted)}.journey-progress{padding:19px 24px 22px;border-top:1px solid var(--line)}.journey-progress>div{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:8px}progress{width:100%;height:5px;border:none;background:#eae5ef;display:block;border-radius:4px;overflow:hidden}progress::-webkit-progress-bar{background:#eae5ef}progress::-webkit-progress-value{background:var(--purple)}progress::-moz-progress-bar{background:var(--purple)}.results{margin-top:22px}.results>.panel-heading{border-bottom:1px solid var(--line)}.empty{margin:0;padding:35px 24px;color:var(--muted);font-size:13px}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px 24px 12px}.result-card{border:1px solid var(--line);border-radius:10px;padding:19px}.result-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.result-title .eyebrow{margin:0;font-size:9px}.result-title .tag{font-size:9px}.result-card h3{font-size:17px;margin:16px 0 5px}.result-spec{font-size:12px;color:var(--muted);margin:0}.result-numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:23px}.result-numbers strong{display:block;font-size:24px;font-weight:650;letter-spacing:-.8px;white-space:nowrap}.result-numbers small{font-size:10px;margin-left:3px;color:var(--muted);font-weight:450;letter-spacing:0}.result-numbers span{font-size:9px;color:var(--muted);display:block;margin-top:5px;line-height:1.5}.observation{font-size:11px;line-height:1.6;border-top:1px solid var(--line);padding-top:13px;margin:17px 0 0}.compare-prompt{border:1px dashed #d5c9df;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;color:#756884}.compare-prompt>span{font-size:30px}.compare-prompt h3{font-size:16px;margin:8px 0}.compare-prompt p{font-size:12px;max-width:230px;line-height:1.6;margin:0}.results-foot{font-size:10px;color:var(--muted);padding:0 24px;margin:5px 0 20px}footer{padding:26px 0;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:9px}footer span:first-child{letter-spacing:1.5px;font-weight:750}
+@media(min-width:1500px){.scene svg{max-height:410px}.workspace{grid-template-columns:340px minmax(0,1fr)}}
+@media(max-width:1100px){.route-brief{gap:17px}.route-brief strong{font-size:23px}.workspace{grid-template-columns:285px minmax(0,1fr);gap:14px}.panel-heading{padding:18px}.instruments>div{padding:0 10px}.instruments strong{font-size:24px}.playback{padding:0 18px 18px;flex-wrap:wrap}.rate{margin-left:0}.scene-caption{padding-inline:16px}.result-numbers{grid-template-columns:repeat(2,1fr);row-gap:16px}}
+@media(max-width:800px){.edition{display:none}.intro{align-items:start;flex-direction:column;padding:27px 0 23px;gap:24px}.route-brief{width:100%;justify-content:space-between;gap:12px}.workspace{grid-template-columns:1fr}.build-panel{display:grid;grid-template-columns:1fr 1fr}.build-panel>.panel-heading{grid-column:1/-1}.bike-preview{margin-bottom:0}.build-panel #components{grid-column:2;grid-row:2/5}.build-panel .price-row,.build-summary{grid-column:1}.price-row{align-items:start;flex-direction:column;margin-top:12px}.build-summary{align-self:start}.scene svg{min-height:235px}.comparison{grid-template-columns:1fr}.result-numbers{grid-template-columns:repeat(4,1fr)}.experiment .panel-heading{align-items:center}.panel-heading h2{font-size:17px}.live-state{font-size:8px}.results .panel-heading button{padding:9px;font-size:11px}}
+@media(max-width:480px){main{padding:0 12px}.topbar{padding:0 14px;height:64px}.brand{font-size:11px;gap:8px}.prototype{font-size:8px}.route-brief strong{font-size:23px}.route-brief>span{font-size:9px}.build-panel{display:block}.bike-preview svg{height:90px}.build-panel #components{display:block}.battery.options{grid-template-columns:1fr 1fr}.battery .option{padding:8px 6px;gap:5px}.battery .option b{font-size:10px}.battery .option small{font-size:8px}.price-row{flex-direction:row;align-items:end}.instruments{padding:20px 4px}.instruments>div{padding:0 8px}.instruments>div>span{font-size:9px}.instruments strong{font-size:22px}.instruments small{display:block;margin-left:0;font-size:9px}.scene-caption span:last-child{display:none}.status-bar{padding:15px}.live-state{max-width:108px;white-space:normal;line-height:1.5;text-align:center}.playback{gap:7px;padding:0 14px 18px}.playback button{padding:10px 12px}.playback button.primary{min-width:142px}.rate{margin-top:5px}.journey-progress{padding:16px}.result-numbers{grid-template-columns:1fr 1fr}.comparison{padding:16px}.results .panel-heading{padding:18px 16px}.results .panel-heading h2{max-width:190px}.result-title{flex-wrap:wrap}.journey-progress>div{font-size:9px}footer{flex-direction:column;line-height:1.6}}
+.route-views{display:grid;grid-template-columns:1fr 1fr}.route-views>section{min-width:0}.route-views>section+section{border-left:1px solid var(--line)}.view-label{padding:16px 18px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#736080;font-size:9px;font-weight:700;letter-spacing:1px}.view-label strong{font-size:18px;color:var(--ink);letter-spacing:0;font-variant-numeric:tabular-nums}.route-views svg{min-height:0!important;max-height:none!important}.route-views p{font-size:9px;color:var(--muted);padding:0 16px 14px;margin:0;line-height:1.4}.terrain-view .view-label{min-height:38px}.route-view .view-label{min-height:38px}
+@media(max-width:1100px) and (min-width:801px){.route-views{grid-template-columns:1fr}.route-views>section+section{border-left:0;border-top:1px solid var(--line)}.route-views svg{max-height:255px!important}}
+@media(max-width:560px){.route-views{grid-template-columns:1fr}.route-views>section+section{border-left:0;border-top:1px solid var(--line)}.route-views svg{max-height:260px!important}}
+.elevation-profile{border-top:1px solid var(--line);background:#fffefa}.elevation-profile .view-label{min-height:0;padding-top:13px;font-size:8px}.route-views .elevation-profile svg{height:auto;max-height:155px!important;display:block;width:100%}.elevation-profile .view-label span:last-child{font-size:7px;letter-spacing:.6px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+.journey-progress>div{gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">↗</span> CAN YOU DELIVER?<span class="edition">THE CARGO BIKE EXPERIMENT</span></a><span class="prototype">PROTOTYPE 01</span></header>
+  <main id="main">
+    <section class="intro"><div><p class="eyebrow">DELIVERY LAB / SHEFFIELD</p><h1>Small bike. <em>Big hills.</em></h1><p>Build your cargo bike. Send it out. See what changes.</p></div><div class="route-brief"><span><strong>13 <small>km</small></strong>per trip</span><span><strong>9.5<small>%</small></strong>steepest hill</span><span><strong>68 <small>kg</small></strong>delivery job</span><span><strong>240 <small>min</small></strong>time target</span></div></section>
+    <div class="workspace">
+      <aside class="build-panel panel" aria-label="Bike configuration"><div class="panel-heading"><span class="eyebrow">01 / YOUR BUILD</span><span class="tag">36 combinations</span></div><div id="bike-preview" class="bike-preview" aria-hidden="true"></div><div id="components"></div><div class="price-row"><div><span>Purchase price</span><strong id="price"></strong></div><span id="budget-note"></span></div><div class="build-summary" id="build-summary"></div></aside>
+      <section class="experiment panel" aria-label="Sheffield route experiment"><div class="panel-heading"><div><span class="eyebrow">02 / ON THE ROAD</span><h2>Sheffield, with two climbs.</h2></div><span class="live-state" id="live-state">READY TO ROLL</span></div>
+        <div class="scene" id="scene"></div>
+        <div class="scene-caption"><span id="trip-plan">Sheffield delivery job</span><span>DEPOT → DELIVERIES → DEPOT</span></div>
+        <div class="status-bar"><span id="status-icon" aria-hidden="true">↗</span><div><strong id="status" role="status">Your bike is ready.</strong><span id="status-detail">Launch the route to see how it handles the hills.</span></div></div>
+        <div class="instruments" aria-label="Live measurements"><div><span>Speed</span><strong><span id="speed">0.0</span><small>km/h</small></strong></div><div><span>Motor at wheel</span><strong><span id="power">0</span><small>W</small></strong></div><div><span>Job time</span><strong><span id="time">00:00</span></strong></div><div class="battery-instrument"><span>Usable battery</span><strong><span id="battery">100</span><small>%</small></strong><div class="battery-track"><i id="battery-fill"></i></div></div></div>
+        <div class="playback"><button id="run" class="primary">Run delivery <span aria-hidden="true">→</span></button><button id="pause" disabled>Pause</button><button id="replay" disabled>Replay</button><label class="rate">Playback<select id="rate"><option value="30">30×</option><option value="60">60×</option><option value="120" selected>120×</option><option value="240">240×</option><option value="480">480×</option></select></label></div>
+        <div class="journey-progress"><div><span id="distance">0.00 km travelled</span><span id="trip">Trip 1</span><span id="delivered">0 / 68 kg delivered</span><span id="gradient">Gradient +1.0%</span><span id="speed-cap">Speed cap 22 km/h</span><span id="cargo">0 kg aboard</span></div><progress id="progress" value="0" max="13" aria-label="Route distance travelled"></progress></div>
+      </section>
+    </div>
+    <section class="results panel" aria-labelledby="results-heading"><div class="panel-heading"><div><span class="eyebrow">03 / THE EVIDENCE</span><h2 id="results-heading">Every build tells a different story.</h2></div><button id="export" disabled>Export results ↓</button></div><div id="results"><p class="empty">Your completed runs will appear here. Change one component, run again and compare.</p></div></section>
+    <footer><span>LEVELLING UP: ENGINEERING</span><span>Delivery model v0.6 / physics v0.3 · illustrative performance, not vehicle certification</span></footer>
+  </main>
+  <script type="module">
+// src\data\scenario.js
+// Separate operating policy from the assistance cutoff, even where values coincide.
+const SPEED_POLICY={maxKmh:25,assistCutoffKmh:25};
+const CHASSIS={compact:{name:'Compact',kg:34,capacity:28,cost:1250,cda:.62},utility:{name:'Utility',kg:47,capacity:48,cost:1620,cda:.74},large:{name:'Large',kg:66,capacity:75,cost:2100,cda:.93}};
+const DRIVES={economy:{name:'Economy',power:140,torque:43,cost:330,eff:.76},balanced:{name:'Balanced',power:200,torque:65,cost:510,eff:.79},hill:{name:'Hill-focused',power:250,torque:90,cost:760,eff:.82}};
+const BATTERIES={300:{wh:300,kg:2.6,cost:230},450:{wh:450,kg:3.6,cost:340},600:{wh:600,kg:4.7,cost:475},800:{wh:800,kg:6.1,cost:640}};
+// Each route is fictional; cities provide contexts, not measured road profiles.
+const ROUTES={
+ zero:{name:'0 · Startup',city:'Startup',payload:16,deadline:38,budget:3200,segments:[{km:2,grade:0,stops:3,limit:21,drop:4},{km:1,grade:.035,stops:2,limit:19,drop:4},{km:3,grade:0,stops:5,limit:21,drop:8}]},
+ a:{version:'0.5-controlled-speed',name:'A · Sheffield',city:'Sheffield',payload:26,deadline:76,budget:3400,segments:[{km:3,grade:.01,stops:3,limit:22,drop:4},{km:2.0,grade:.095,stops:2,limit:22,drop:5},{km:2,grade:-.06,stops:3,limit:25,drop:5},{km:1.5,grade:.05,stops:2,limit:21,drop:3},{km:1.5,grade:-.05,stops:3,limit:25,drop:4},{km:1,grade:-.02,stops:3,limit:21,drop:5},{km:2,grade:-.04,stops:0,limit:25,drop:0}]},
+ b:{name:'B · Melbourne',city:'Melbourne',payload:24,deadline:255,budget:3400,segments:[{km:18,grade:0,stops:8,limit:23,drop:6},{km:20,grade:.004,stops:10,limit:23,drop:6},{km:18,grade:-.003,stops:8,limit:23,drop:6},{km:18,grade:0,stops:8,limit:23,drop:6}]},
+ c:{name:'C · London',city:'London',payload:42,deadline:78,budget:3400,segments:[{km:4,grade:0,stops:19,limit:21,drop:10},{km:4,grade:.012,stops:22,limit:21,drop:12},{km:4,grade:0,stops:23,limit:20,drop:10},{km:4,grade:-.006,stops:19,limit:21,drop:10}]}
+};
+
+
+
+
+
+// src\data\jobs.js
+
+// Fixed one-way circuits, fixed delivery order, no hidden route optimizer.
+const JOBS={
+ a:{version:'0.6-delivery-job',city:'Sheffield',deadline:240,budget:3400,segments:ROUTES.a.segments.map(({km,grade,limit,stops})=>({km,grade,limit,stops})),loads:[4,5,3,4,6,5,3,4,5,4,3,5,4,4,5,4]},
+ b:{version:'0.6-delivery-job',city:'Melbourne',deadline:360,budget:3400,segments:[{km:6,grade:0,limit:23,stops:5},{km:6,grade:.004,limit:23,stops:5},{km:6,grade:-.004,limit:25,stops:5},{km:6,grade:0,limit:23,stops:5}],loads:[4,3,3,4,3,4,3,3,4,3,4,3,3,4,3,4,3,3,4,3]},
+ c:{version:'0.6-delivery-job',city:'London',deadline:180,budget:3400,segments:[{km:2,grade:0,limit:21,stops:8},{km:2,grade:.012,limit:21,stops:8},{km:2,grade:0,limit:20,stops:8},{km:2,grade:-.012,limit:21,stops:8}],loads:Array.from({length:32},(_,i)=>i%8===7?3:2)}
+};
+const JOB_TIMING={loadSetupSeconds:120,loadSecondsPerKg:2,deliverySetupSeconds:28,unloadSecondsPerKg:4,auxWatts:6};
+
+// src\model\physics.js
+
+const G=9.81,RHO=1.225,CRR=.009,WHEEL=.34,RIDER_MASS=75,RIDER_WATTS=95,AUX=6,STOP_DELAY=3,DELIVERY_SEC=28;
+function config(chassis,drive,battery){return {price:CHASSIS[chassis].cost+DRIVES[drive].cost+BATTERIES[battery].cost,baseMass:CHASSIS[chassis].kg+BATTERIES[battery].kg+RIDER_MASS};}
+function resistance(m,grade,cda,v){return m*G*(grade+CRR)+.5*RHO*cda*v*v;}
+function motorWheelWatts(d,v){return v>=SPEED_POLICY.assistCutoffKmh/3.6?0:Math.min(d.power,d.torque/WHEEL*Math.max(v,0));}
+function sustainableSpeed(m,grade,cda,d,limit){let lo=.2,hi=Math.min(limit,SPEED_POLICY.maxKmh)/3.6;for(let i=0;i<65;i++){const v=(lo+hi)/2;const need=resistance(m,grade,cda,v)*v; if(need>RIDER_WATTS+motorWheelWatts(d,v))hi=v;else lo=v;}return (lo+hi)/2;}
+function accelerate(m,grade,cda,d,target){let v=0,t=0,dist=0,wh=0,dt=.15;for(let j=0;j<800&&v<target;j++){const effective=Math.max(.9,v);const riderForce=RIDER_WATTS/effective;const motorForce=v>=SPEED_POLICY.assistCutoffKmh/3.6?0:Math.min(d.torque/WHEEL,d.power/effective);const force=Math.max(0,riderForce+motorForce-resistance(m,grade,cda,v));let acc=force/m;const vnext=Math.min(target,v+acc*dt);const actualDt=acc>0?(vnext-v)/acc:dt;const vmid=(v+vnext)/2;dist+=vmid*actualDt;t+=actualDt;wh+=(motorWheelWatts(d,vmid)*actualDt/3600)/d.eff;v=vnext;if(acc<1e-5)break;}
+return {extraSeconds:Math.max(0,t-dist/target)+STOP_DELAY,wh};}
+function simulate(route,chassis,drive,battery){const r=ROUTES[route],c=CHASSIS[chassis],d=DRIVES[drive],b=BATTERIES[battery],cfg=config(chassis,drive,battery);let cargo=r.payload,seconds=0,wh=0,slowest=100,segments=[];
+for(const s of r.segments){const m=cfg.baseMass+cargo,v=sustainableSpeed(m,s.grade,c.cda,d,s.limit),travelSecs=s.km*1000/v;
+const powerNeed=Math.max(0,resistance(m,s.grade,c.cda,v)*v-RIDER_WATTS);const motor=Math.min(motorWheelWatts(d,v),powerNeed);
+const accel=accelerate(m,s.grade,c.cda,d,v);
+const segmentWh=motor/d.eff*travelSecs/3600 + AUX*travelSecs/3600 + s.stops*accel.wh;
+const segmentSeconds=travelSecs+s.stops*accel.extraSeconds+s.drop*DELIVERY_SEC;
+seconds+=segmentSeconds;wh+=segmentWh;slowest=Math.min(slowest,v*3.6);
+segments.push({km:s.km,gradient:s.grade,stops:s.stops,payload:cargo,speed:v*3.6,energy:segmentWh,minutes:segmentSeconds/60});cargo-=s.drop;
+}
+const usable=b.wh*.85;const checks={payload:r.payload<=c.capacity,battery:wh<=usable,deadline:seconds/60<=r.deadline,budget:cfg.price<=r.budget};
+return {route,chassis,drive,battery,price:cfg.price,massFull:cfg.baseMass+r.payload,minutes:seconds/60,energyWh:wh,usableWh:usable,reserveWh:usable-wh,slowestKmh:slowest,checks,viable:Object.values(checks).every(Boolean),segments};}
+function allResults(){const out=[];for(const route of Object.keys(ROUTES))for(const chassis of Object.keys(CHASSIS))for(const drive of Object.keys(DRIVES))for(const battery of Object.keys(BATTERIES))out.push(simulate(route,chassis,drive,battery));return out;}
+
+
+
+// src\model\delivery.js
+
+
+
+function deliveryStops(route='a'){
+ const job=JOBS[route];if(!job)throw new RangeError('Unknown delivery job');
+ let offset=0,id=0;
+ const stops=job.segments.flatMap((s,segment)=>{const entries=Array.from({length:s.stops},(_,i)=>({id:id++,km:offset+s.km*(i+1)/s.stops,segment}));offset+=s.km;return entries;}).map(s=>({...s,kg:job.loads[s.id]}));
+ if(stops.length!==job.loads.length||stops.some(s=>!Number.isFinite(s.kg)||s.kg<=0))throw new RangeError('Invalid job deliveries');
+ return stops;
+}
+function planDeliveries(route,chassis){
+ if(!Object.hasOwn(CHASSIS,chassis))throw new RangeError('Unknown chassis');
+ const capacity=CHASSIS[chassis].capacity,trips=[];let trip={loadKg:0,stops:[]};
+ for(const stop of deliveryStops(route)){
+  if(stop.kg>capacity)throw new RangeError('An individual delivery exceeds chassis capacity');
+  if(trip.loadKg+stop.kg>capacity){trips.push(trip);trip={loadKg:0,stops:[]};}
+  trip.loadKg+=stop.kg;trip.stops.push(stop);
+ }
+ if(trip.stops.length)trips.push(trip);return trips;
+}
+function simulateDeliveryJob(route,chassis,drive,battery){
+ if(!Object.hasOwn(JOBS,route)||!Object.hasOwn(CHASSIS,chassis)||!Object.hasOwn(DRIVES,drive)||!Object.hasOwn(BATTERIES,battery))throw new RangeError('Unknown experiment configuration');
+ const job=JOBS[route],trips=planDeliveries(route,chassis),stops=deliveryStops(route),c=CHASSIS[chassis],d=DRIVES[drive],b=BATTERIES[battery],cfg=config(chassis,drive,battery);
+ const events=[],segments=[],completed=[];let seconds=0,energy=0,distance=0,deliveredKg=0,slowest=Infinity;
+ const circuitKm=job.segments.reduce((n,s)=>n+s.km,0);
+ function append(e){events.push({...e,start:seconds,energy,distance,deliveredKg,completedStopIds:[...completed]});seconds+=e.duration;energy+=e.wh;distance+=e.km||0;}
+ for(const [tripIndex,trip] of trips.entries()){
+  const tripNo=tripIndex+1,assigned=new Map(trip.stops.map(s=>[s.id,s]));
+  const loadingSeconds=JOB_TIMING.loadSetupSeconds+trip.loadKg*JOB_TIMING.loadSecondsPerKg;
+  append({kind:'loading',trip:tripNo,routeKm:0,payload:0,loadKg:trip.loadKg,segment:0,duration:loadingSeconds,wh:JOB_TIMING.auxWatts*loadingSeconds/3600});
+  let payload=trip.loadKg,offset=0,fromRest=true;
+  for(const [segment,s] of job.segments.entries()){
+   const targets=stops.filter(stop=>stop.segment===segment&&assigned.has(stop.id));let position=offset;const end=offset+s.km;
+   for(const target of [...targets,{km:end,id:null}]){
+    const km=target.km-position;
+    if(km>1e-9){
+     const mass=cfg.baseMass+payload,v=sustainableSpeed(mass,s.grade,c.cda,d,s.limit),acceleration=fromRest?accelerate(mass,s.grade,c.cda,d,v):{extraSeconds:3,wh:0};
+     const overhead=Math.max(0,acceleration.extraSeconds-3),duration=km*1000/v+overhead;
+     const motorW=Math.min(motorWheelWatts(d,v),Math.max(0,resistance(mass,s.grade,c.cda,v)*v-95));
+     const wh=motorW/d.eff*(km*1000/v)/3600+acceleration.wh+JOB_TIMING.auxWatts*duration/3600;
+     append({kind:'moving',trip:tripNo,routeKm:position,payload,segment,km,duration,wh,ramp:2*overhead,speed:v*3.6,motorW,gradient:s.grade,capKmh:Math.min(s.limit,SPEED_POLICY.maxKmh)});
+     segments.push({trip:tripNo,km,gradient:s.grade,payload,speed:v*3.6,energy:wh,minutes:duration/60});slowest=Math.min(slowest,v*3.6);fromRest=false;
+    }
+    position=target.km;
+    if(target.id!==null){
+     const duration=3+JOB_TIMING.deliverySetupSeconds+target.kg*JOB_TIMING.unloadSecondsPerKg;
+     append({kind:'delivery',trip:tripNo,routeKm:position,payload,segment,stopId:target.id,dropKg:target.kg,duration,wh:JOB_TIMING.auxWatts*duration/3600});
+     payload-=target.kg;deliveredKg+=target.kg;completed.push(target.id);fromRest=true;
+    }
+   }
+   offset=end;
+  }
+  if(Math.abs(payload)>1e-8)throw new Error('Trip returned with undelivered cargo');
+ }
+ const usable=b.wh*.85,jobKg=stops.reduce((n,s)=>n+s.kg,0),checks={payload:trips.every(t=>t.loadKg<=c.capacity),battery:energy<=usable,deadline:seconds/60<=job.deadline,budget:cfg.price<=job.budget};
+ return {route,chassis,drive,battery,routeVersion:job.version,price:cfg.price,massFull:cfg.baseMass+Math.max(...trips.map(t=>t.loadKg)),minutes:seconds/60,energyWh:energy,usableWh:usable,reserveWh:usable-energy,slowestKmh:slowest,checks,viable:Object.values(checks).every(Boolean),segments,events,trips,tripCount:trips.length,distanceKm:distance,circuitKm,jobKg,stopCount:stops.length,deadline:job.deadline,budget:job.budget};
+}
+function allDeliveryResults(){const out=[];for(const route of Object.keys(JOBS))for(const chassis of Object.keys(CHASSIS))for(const drive of Object.keys(DRIVES))for(const battery of Object.keys(BATTERIES))out.push(simulateDeliveryJob(route,chassis,drive,battery));return out;}
+
+// src\model\playback.js
+
+
+function runExperiment(chassis,drive,battery,route='a'){
+ const result=simulateDeliveryJob(route,chassis,drive,battery),events=result.events;
+ const exp={result,events,duration:result.minutes*60,distance:result.distanceKm,route};
+ const exhausted=events.find(e=>e.wh>0&&e.energy+e.wh>result.usableWh);
+ exp.end=exhausted?exhausted.start+exhausted.duration*(result.usableWh-exhausted.energy)/exhausted.wh:exp.duration;
+ return exp;
+}
+function sampleExperiment(exp,elapsed){
+ const t=Math.max(0,Math.min(elapsed,exp.end)),done=t>=exp.end;
+ const e=exp.events.find(event=>t<event.start+event.duration)||exp.events.at(-1);
+ const fraction=Math.min(1,Math.max(0,(t-e.start)/e.duration)),x=fraction*e.duration;
+ let progress=fraction,speed=0,payload=e.payload,deliveredKg=e.deliveredKg;
+ if(e.kind==='moving'){
+  const ramp=Math.min(e.ramp,e.duration*.9);
+  progress=(x<ramp?x*x/(2*ramp):x-ramp/2)/(e.duration-ramp/2);
+  speed=e.speed*(ramp>0?Math.min(1,x/ramp):1);
+ }else if(e.kind==='loading')payload=e.loadKg*fraction;
+ else if(e.kind==='delivery'){payload-=e.dropKg*fraction;deliveredKg+=e.dropKg*fraction;}
+ const depleted=done&&!exp.result.checks.battery,complete=done&&!depleted;
+ return {seconds:t,distance:e.distance+(e.km||0)*progress,routeDistance:e.routeKm+(e.km||0)*progress,
+  energy:depleted?exp.result.usableWh:Math.min(exp.result.usableWh,e.energy+fraction*e.wh),battery:depleted?0:Math.max(0,1-(e.energy+fraction*e.wh)/exp.result.usableWh),
+  speed:done?0:speed,motorW:done||e.kind!=='moving'?0:e.motorW*Math.min(1,speed/e.speed),
+  gradient:JOBS[exp.route].segments[e.segment].grade,segment:e.segment,trip:e.trip,payload:complete?0:payload,
+  deliveredKg:complete?exp.result.jobKg:deliveredKg,
+  completedStopIds:complete?exp.result.trips.flatMap(trip=>trip.stops.map(stop=>stop.id)):e.completedStopIds,
+  kind:depleted?'depleted':complete?'complete':e.kind,done};
+}
+
+// src\ui\route.js
+
+const profile = JOBS.a.segments;
+const profileElevations=[0];
+for(const segment of profile)profileElevations.push(profileElevations.at(-1)+segment.km*1000*segment.grade);
+const profileMax=Math.max(1,...profileElevations);
+function elevationPoint(km) {
+  let elevation=0,remaining=Math.max(0,Math.min(13,km));
+  for(const s of profile){const length=Math.min(remaining,s.km);elevation+=length*1000*s.grade;remaining-=length;if(remaining<=0)break;}
+  return {x:28+Math.max(0,Math.min(13,km))/13*484,y:114-elevation/profileMax*76,elevation};
+}
+function elevationMarkup() {
+  let km=0;
+  const points=[elevationPoint(0),...profile.map(s=>{km+=s.km;return elevationPoint(km);})];
+  const line=points.map(p=>`${p.x},${p.y}`).join(' ');
+  return `<div class="elevation-profile"><div class="view-label"><span>ROUTE PROFILE</span><span>HEIGHT ABOVE DEPOT</span></div><svg viewBox="0 0 540 150" role="img" aria-label="Elevation profile with two hills and a moving dot showing current route position"><path d="M28 114H512M28 76H512M28 38H512" stroke="#e3ddd9" stroke-dasharray="3 5"/><polygon points="28,114 ${line} 512,114" fill="#e1e5ce"/><polyline points="${line}" stroke="#795ba8" stroke-width="3" fill="none" stroke-linejoin="round"/><g fill="#736080" font-family="system-ui" font-size="10"><text x="5" y="117">0 m</text><text x="5" y="30">${profileMax} m</text><text x="28" y="139">0 km · depot</text><text x="444" y="139">13 km · depot</text><text x="${points[2].x-16}" y="${points[2].y-12}">9.5%</text><text x="${points[4].x-10}" y="${points[4].y-12}">5%</text></g><circle id="profile-position" cx="28" cy="114" r="6" fill="#d9f274" stroke="#34284c" stroke-width="2"/></svg></div>`;
+}
+const planVertices = [{x:85,y:245},{x:70,y:110},{x:215,y:50},{x:340,y:75},{x:460,y:115},{x:470,y:205},{x:390,y:245},{x:85,y:245}];
+function planPoint(km) {
+  let remaining=Math.max(0,Math.min(13,km));
+  for(const [i,s] of profile.entries()) {
+    if(remaining<=s.km || i===profile.length-1) {
+      const f=Math.min(1,remaining/s.km),a=planVertices[i],b=planVertices[i+1];
+      return {x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,angle:Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI};
+    }
+    remaining-=s.km;
+  }
+}
+function bikeMarkup(chassis='compact', id='preview') {
+  const length = {compact:0,utility:12,large:27}[chassis];
+  return `<g class="bike-drawing" stroke="#34284c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g class="wheel" data-wheel="${id}"><circle cx="-30" cy="-9" r="16" fill="#fff9ec"/><path d="M-46-9h32m-16-16v32" stroke-width="1.5"/></g>
+    <g class="wheel" data-wheel="${id}"><circle cx="${41+length}" cy="-9" r="16" fill="#fff9ec"/><path d="M${25+length}-9h32m-16-16v32" stroke-width="1.5"/></g>
+    <path d="M-30-9l14-29 16 29h${41+length}L${29+length}-45H8M-16-38H3M-4-9l-9-25" fill="none"/><path d="M${29+length}-45l-4-9h-9" fill="none"/>
+    <g class="cargo-box"><rect x="${9}" y="-46" width="${29+length}" height="25" rx="3" fill="#d9f274"/><path d="M${20+length/2}-46v25" stroke-width="1"/></g>
+    <rect x="-7" y="-24" width="11" height="17" rx="3" fill="#c1b2ec"/>
+    <path d="M-12-64l-5 17 22 5M-17-47L-6-29-1-9" fill="none" stroke="#795ba8" stroke-width="7"/><path d="M-10-62L7-50l15 1" fill="none" stroke="#795ba8" stroke-width="6"/><circle cx="-9" cy="-76" r="8" fill="#e5b28b" stroke-width="2"/><path d="M-18-78q7-15 18-1" fill="#d9f274" stroke-width="2"/>
+  </g>`;
+}
+function sceneMarkup() {
+  let offset=0,stop=0;
+  const markers=profile.flatMap(s=>{const out=Array.from({length:s.stops},(_,i)=>{stop++;const at=offset+s.km*(i+1)/s.stops,p=planPoint(at);return `<g class="stop-marker" data-stop-km="${at}" data-stop-id="${stop-1}" transform="translate(${p.x} ${p.y})"><circle r="5" fill="#fffefa" stroke="#795ba8" stroke-width="2"/><title>Delivery stop ${stop}</title></g>`;});offset+=s.km;return out;}).join('');
+  const line=planVertices.map(p=>`${p.x},${p.y}`).join(' ');
+  return `<div class="route-views"><section class="route-view"><div class="view-label"><span>ROUTE OVERVIEW</span><span>13 KM LOOP</span></div><svg viewBox="0 0 540 310" role="img" aria-label="Schematic plan of the fictional Sheffield loop, starting and ending at the depot"><rect width="540" height="310" fill="#f5f1e8"/><g fill="#e7e1e9"><rect x="145" y="130" width="66" height="65" rx="7"/><rect x="245" y="108" width="57" height="40" rx="7"/><rect x="330" y="160" width="50" height="50" rx="7"/><rect x="150" y="211" width="92" height="15" rx="5"/></g><path d="M285 190q-15-35 15-30t20 33t-35-3" fill="#dfe7cb"/><path d="M20 150h43m60-110v25m170 215v20m190-120h30" stroke="#e3ddd9" stroke-width="10"/><polyline points="${line}" fill="none" stroke="#34284c" stroke-width="11" stroke-linejoin="round"/><path d="M70 110L215 50M340 75L460 115" stroke="#9573bf" stroke-width="11"/><polyline points="${line}" fill="none" stroke="#f6edb0" stroke-width="2" stroke-dasharray="5 9"/>${markers}<g fill="#34284c" font-family="system-ui" font-size="11" font-weight="700"><text x="93" y="39">HILL 1 · 9.5% →</text><text x="340" y="60">HILL 2 · 5% →</text><text x="294" y="280">← EMPTY RETURN</text><text x="325" y="226">LAST DROP</text><text x="34" y="281">DEPOT / START + FINISH</text></g><g transform="translate(85 245)"><rect x="-14" y="-13" width="28" height="26" rx="4" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path d="M-8 9V-3H8V9M-17-13L0-25 17-13" fill="none" stroke="#34284c" stroke-width="2"/></g><g id="route-position"><circle r="14" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path id="route-heading" d="M7 0L-5-5-2 0-5 5Z" fill="#34284c"/></g></svg><p>Schematic plan · fictional streets · not to scale</p></section><section class="terrain-view"><div class="view-label"><span>CURRENT TERRAIN</span><strong id="terrain-grade">+1.0%</strong></div><svg viewBox="0 0 540 310" role="img" aria-label="Side view of the bike on its current gradient"><rect width="540" height="310" fill="#f5f1e8"/><circle cx="458" cy="56" r="25" fill="#e6edb7"/><g id="terrain-scenery" fill="#e1dbe8"><path d="M-60 220v-85h35v-20h25v105m95 0v-105h30v105m40 0v-70h55v70m145 0v-100h37v100m40 0v-70h55v70m85 0v-90h32v90"/></g><g id="terrain-road"><path d="M-350 220H890V600H-350Z" fill="#e1e5ce"/><path d="M-350 220H890" stroke="#34284c" stroke-width="11"/><path id="road-dashes" d="M-350 220H890" stroke="#f6edb0" stroke-width="2" stroke-dasharray="6 12"/></g><g id="route-bike"></g><g id="terrain-delivery" visibility="hidden" transform="translate(365 212)"><path d="M0 0v-61" stroke="#795ba8" stroke-width="3"/><rect x="-23" y="-93" width="46" height="32" rx="6" fill="#795ba8"/><path d="M-9-83h18v13H-9Z" fill="#d9f274"/></g></svg><p id="terrain-caption">Following your bike · slope exaggerated for visibility</p>${elevationMarkup()}</section></div>`;
+}
+function drawBike(element, chassis, distance, rotation=0, payload=26, gradient=.01, kind='ready', capacity=26) {
+  const angle=-Math.atan(gradient*4)*180/Math.PI;
+  element.setAttribute('transform',`translate(245 212) rotate(${angle}) scale(1.25)`);
+  if(element.dataset.chassis!==chassis){element.innerHTML=bikeMarkup(chassis,'route');element.dataset.chassis=chassis;}
+  const cargoFraction=Math.max(0,Math.min(1,payload/capacity));
+  element.querySelector('.cargo-box').setAttribute('transform',`translate(0 ${-21*(1-cargoFraction)}) scale(1 ${cargoFraction})`);
+  for(const wheel of element.querySelectorAll('.wheel')) {const c=wheel.querySelector('circle');wheel.setAttribute('transform',`rotate(${rotation} ${c.getAttribute('cx')} -9)`);}
+  const map=planPoint(distance);
+  document.getElementById('route-position').setAttribute('transform',`translate(${map.x} ${map.y})`);
+  document.getElementById('route-heading').setAttribute('transform',`rotate(${map.angle})`);
+  document.getElementById('terrain-road').setAttribute('transform',`rotate(${angle} 245 220)`);
+  document.getElementById('road-dashes').setAttribute('stroke-dashoffset',String(-distance*1800));
+  document.getElementById('terrain-scenery').setAttribute('transform',`translate(${-distance*600%100} 0)`);
+  document.getElementById('terrain-grade').textContent=`${gradient>=0?'+':''}${(gradient*100).toFixed(1)}%`;
+  document.getElementById('terrain-delivery').setAttribute('visibility',kind==='delivery'?'visible':'hidden');
+  document.getElementById('terrain-caption').textContent=kind==='complete'?'Back at the depot · all deliveries made':kind==='loading'?'Loading at the depot · battery charge carries over':kind==='delivery'?'Making a delivery · bike stationary':kind==='depleted'?'Usable battery exhausted · bike stationary':'Following your bike · slope exaggerated for visibility';
+  const heightPoint=elevationPoint(distance);
+  document.getElementById('profile-position').setAttribute('cx',heightPoint.x);
+  document.getElementById('profile-position').setAttribute('cy',heightPoint.y);
+}
+
+
+
+
+
+// src\main.js
+
+
+
+
+
+const $=id=>document.getElementById(id),job=JOBS.a;
+const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n);
+let selection={chassis:'compact',drive:'economy',battery:300},previewExperiment,experiment=null,elapsed=0,playing=false,lastFrame=null,recorded=false,runNumber=0;
+const history=[];
+const groups=[
+ {key:'chassis',title:'Chassis',items:CHASSIS,detail:c=>`${c.kg} kg frame · ${c.capacity} kg capacity`,name:c=>c.name},
+ {key:'drive',title:'Drive',items:DRIVES,detail:d=>`${d.power} W · ${d.torque} Nm`,name:d=>d.name},
+ {key:'battery',title:'Battery',items:BATTERIES,detail:b=>`${b.kg} kg · ${b.wh*.85} Wh usable`,name:b=>`${b.wh} Wh`}
+];
+$('components').innerHTML=groups.map(g=>`<fieldset><legend>${g.title}</legend><div class="options ${g.key}">${Object.entries(g.items).map(([key,item])=>`<label class="option"><input type="radio" name="${g.key}" value="${key}" ${String(selection[g.key])===key?'checked':''}><span><strong>${g.name(item)}</strong><small>${g.detail(item)}</small></span><b>${money(item.cost)}</b></label>`).join('')}</div></fieldset>`).join('');
+$('scene').innerHTML=sceneMarkup();
+function updateBuild(){
+ previewExperiment=runExperiment(selection.chassis,selection.drive,selection.battery);
+ const r=previewExperiment.result,cfg=config(selection.chassis,selection.drive,selection.battery);
+ $('price').textContent=money(cfg.price);
+ $('budget-note').textContent=cfg.price<=job.budget?`${money(job.budget-cfg.price)} under budget`:`${money(cfg.price-job.budget)} over budget`;
+ $('budget-note').className=cfg.price>job.budget?'warning':'';
+ $('build-summary').textContent=`${r.tripCount} depot trip${r.tripCount===1?"":"s"} · ${r.distanceKm.toFixed(0)} km total · loads ${r.trips.map(t=>t.loadKg).join(' / ')} kg (capacity ${CHASSIS[selection.chassis].capacity} kg)`;
+ $('trip-plan').textContent=`68 kg job · ${r.tripCount} trip${r.tripCount===1?'':'s'} · ${r.distanceKm.toFixed(0)} km planned`;
+ $('bike-preview').innerHTML=`<svg viewBox="-85 -95 210 115">${bikeMarkup(selection.chassis)}</svg><span>${CHASSIS[selection.chassis].name} / ${DRIVES[selection.drive].name} / ${selection.battery} Wh</span>`;
+}
+function status(title,detail,state){$('status').textContent=title;$('status-detail').textContent=detail;$('live-state').textContent=state;}
+function render(){
+ const current=experiment||previewExperiment,r=current.result;
+ const sample=experiment?sampleExperiment(experiment,elapsed):{seconds:0,distance:0,routeDistance:0,speed:0,motorW:0,battery:1,gradient:.01,segment:0,trip:1,payload:r.trips[0].loadKg,deliveredKg:0,completedStopIds:[],kind:'ready'};
+ $('speed').textContent=sample.speed.toFixed(1);$('power').textContent=Math.round(sample.motorW);
+ $('time').textContent=`${String(Math.floor(sample.seconds/60)).padStart(2,'0')}:${String(Math.floor(sample.seconds%60)).padStart(2,'0')}`;
+ $('battery').textContent=Math.round(sample.battery*100);$('battery-fill').style.width=`${sample.battery*100}%`;$('battery-fill').className=sample.battery<.15?'low':'';
+ $('distance').textContent=`${sample.distance.toFixed(2)} / ${r.distanceKm.toFixed(0)} km`;$('progress').max=r.distanceKm;$('progress').value=sample.distance;
+ $('trip').textContent=`Trip ${sample.trip} / ${r.tripCount}`;
+ $('delivered').textContent=`${sample.deliveredKg.toFixed(0)} / ${r.jobKg} kg delivered`;
+ $('gradient').textContent=`Gradient ${sample.gradient>=0?'+':''}${(sample.gradient*100).toFixed(1)}%`;
+ $('cargo').textContent=`${sample.payload.toFixed(0)} kg aboard`;
+ const speedCap=Math.min(SPEED_POLICY.maxKmh,job.segments[sample.segment].limit);
+ $('speed-cap').textContent=`Speed cap ${speedCap} km/h`;
+ drawBike($('route-bike'),selection.chassis,sample.routeDistance,sample.distance*1000/2.136*360,sample.payload,sample.gradient,sample.kind,CHASSIS[selection.chassis].capacity);
+ for(const marker of document.querySelectorAll('[data-stop-id]'))marker.classList.toggle('visited',sample.completedStopIds.includes(Number(marker.dataset.stopId)));
+ $('pause').disabled=!experiment||sample.done;$('pause').textContent=playing?'Pause':'Resume';$('replay').disabled=!experiment;
+ if(!experiment)return;
+ if(sample.done){
+  playing=false;
+  if(sample.kind==='depleted')status('Usable battery exhausted.',`${sample.deliveredKg.toFixed(0)} / ${r.jobKg} kg delivered · stopped on trip ${sample.trip} at ${sample.distance.toFixed(2)} km total. Depot visits do not recharge the battery.`,'OUT OF CHARGE');
+  else status('Delivery job complete.',`${r.tripCount} depot trip${r.tripCount===1?"":"s"} · ${r.minutes.toFixed(1)} min · ${r.energyWh.toFixed(0)} Wh used · ${r.reserveWh.toFixed(0)} Wh reserve`,'JOB COMPLETE');
+  if(!recorded){recorded=true;history.unshift({...r,number:++runNumber,finished:sample.kind==='complete',observedMinutes:sample.seconds/60,observedDistanceKm:sample.distance,observedEnergyWh:sample.energy,deliveredKg:sample.deliveredKg,observedTrip:sample.trip});renderResults();}
+ }else if(!playing)status('Experiment paused.',`Trip ${sample.trip} / ${r.tripCount} · ${sample.completedStopIds.length} / ${r.stopCount} deliveries complete.`,'PAUSED');
+ else if(sample.kind==='loading')status(sample.trip===1?'Loading at the depot.':'Back at the depot. Reloading.',`Trip ${sample.trip} / ${r.tripCount} · loading ${r.trips[sample.trip-1].loadKg} kg · battery charge carries over.`,'DEPOT LOADING');
+ else if(sample.kind==='delivery')status('Making a delivery.',`${sample.completedStopIds.length+1} / ${r.stopCount} delivery stops · unloading cargo on trip ${sample.trip}.`,'AT A DELIVERY');
+ else if(sample.payload===0)status('Returning empty to the depot.',`Trip ${sample.trip} / ${r.tripCount} · ${(r.circuitKm-sample.routeDistance).toFixed(2)} km until ${sample.trip<r.tripCount?'reloading':'the job is complete'}.`,'EMPTY RETURN');
+ else if(sample.gradient>.08)status('Climbing the steep stretch.',`${sample.payload.toFixed(0)} kg aboard · ${sample.speed.toFixed(1)} km/h on the 9.5% hill · trip ${sample.trip} / ${r.tripCount}.`,'ON THE CLIMB');
+ else if(sample.gradient>=.04)status('Climbing the second hill.',`${sample.payload.toFixed(0)} kg aboard · ${sample.speed.toFixed(1)} km/h on the 5% hill.`,'SECOND HILL');
+ else if(sample.gradient<0&&sample.speed>=speedCap-.05)status('Controlled descent.',`Holding the ${speedCap} km/h operating cap with braking · motor assistance off.`,'SPEED CAPPED');
+ else status('Out on the delivery route.',`Trip ${sample.trip} / ${r.tripCount} · ${sample.completedStopIds.length} / ${r.stopCount} deliveries complete. Served stops are passed without stopping.`,'ON THE ROAD');
+}
+function start(){experiment=runExperiment(selection.chassis,selection.drive,selection.battery);elapsed=0;recorded=false;playing=true;lastFrame=null;$('run').textContent='Restart job ↗';render();}
+function reset(){playing=false;experiment=null;elapsed=0;recorded=false;$('run').textContent='Run delivery →';updateBuild();render();status('Your delivery plan is ready.',`${previewExperiment.result.tripCount} depot trips to deliver 68 kg. Earlier results are kept below.`,'READY TO ROLL');}
+$('components').addEventListener('change',e=>{selection[e.target.name]=e.target.name==='battery'?Number(e.target.value):e.target.value;reset();});
+$('run').addEventListener('click',start);$('replay').addEventListener('click',start);$('pause').addEventListener('click',()=>{playing=!playing;lastFrame=null;render();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;lastFrame=null;render();}});
+function frame(now){if(playing&&experiment){if(lastFrame!==null)elapsed=Math.min(experiment.end,elapsed+Math.min((now-lastFrame)/1000,.25)*Number($('rate').value));lastFrame=now;render();}else lastFrame=null;requestAnimationFrame(frame);}
+function renderResults(){
+ $('export').disabled=history.length===0;
+ $('results').innerHTML=`<div class="comparison">${history.slice(0,2).map((r,i)=>`<article class="result-card"><div class="result-title"><span class="eyebrow">RUN ${String(r.number).padStart(2,'0')}${i===0?' / LATEST':''}</span><span class="tag">${r.finished?'Job complete':'Battery exhausted'}</span></div><h3>${CHASSIS[r.chassis].name} · ${DRIVES[r.drive].name}</h3><p class="result-spec">${r.battery} Wh · ${money(r.price)} · ${r.tripCount} planned trip${r.tripCount===1?"":"s"} / ${r.distanceKm.toFixed(0)} km</p><div class="result-numbers"><div><strong>${r.observedMinutes.toFixed(1)}<small>min</small></strong><span>${r.finished?'whole job time':'time before stop'}</span></div><div><strong>${r.observedEnergyWh.toFixed(0)}<small>Wh</small></strong><span>energy used</span></div><div><strong>${Math.max(0,r.usableWh-r.observedEnergyWh).toFixed(0)}<small>Wh</small></strong><span>usable reserve</span></div><div><strong>${r.slowestKmh.toFixed(1)}<small>km/h</small></strong><span>${r.finished?"slowest cruising speed":"slowest planned cruise"}</span></div></div><p class="observation">${r.finished?`${r.jobKg} kg delivered in ${r.tripCount} trip${r.tripCount===1?"":"s"}. ${Math.abs(r.deadline-r.minutes).toFixed(1)} min ${r.minutes<=r.deadline?'inside':'beyond'} the job time target.`:`${r.deliveredKg.toFixed(0)} / ${r.jobKg} kg delivered. Stopped on trip ${r.observedTrip} at ${r.observedDistanceKm.toFixed(2)} km. Full-job demand ${r.energyWh.toFixed(0)} Wh.`} ${money(Math.abs(r.budget-r.price))} ${r.price<=r.budget?'below':'above'} budget.</p></article>`).join('')}${history.length===1?'<div class="compare-prompt"><span aria-hidden="true">↔</span><h3>Compare another build</h3><p>Your next result will sit beside this one.</p></div>':''}</div><p class="results-foot">Latest two runs shown · ${history.length} attempt${history.length===1?"":"s"} in CSV · history lasts for this session</p>`;
+}
+$('export').addEventListener('click',()=>{
+ const keys=['number','route','routeVersion','chassis','drive','battery','price','tripCount','distanceKm','jobKg','finished','observedMinutes','observedDistanceKm','observedEnergyWh','deliveredKg','minutes','energyWh','reserveWh','slowestKmh'];
+ const csv=[keys.join(','),...history.map(r=>keys.map(k=>r[k]).join(','))].join('\r\n'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='sheffield-delivery-jobs.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+updateBuild();render();requestAnimationFrame(frame);
+
+
+
+</script>
+</body>
+</html>
+
+
+
+

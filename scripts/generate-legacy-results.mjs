@@ -1,0 +1,12 @@
+import { mkdir, writeFile } from 'node:fs/promises';
+import { allResults } from '../src/model/physics.js';
+const root=new URL('../',import.meta.url), results=allResults();
+const columns=['route','chassis','drive','battery','price','massFull','minutes','energyWh','usableWh','reserveWh','slowestKmh','viable','payloadOK','batteryOK','deadlineOK','budgetOK'];
+const csv=[columns.join(','),...results.map(r=>[r.route,r.chassis,r.drive,r.battery,r.price,r.massFull,r.minutes,r.energyWh,r.usableWh,r.reserveWh,r.slowestKmh,r.viable,r.checks.payload,r.checks.battery,r.checks.deadline,r.checks.budget].map(v=>typeof v==='boolean'?(v?'True':'False'):v).join(','))].join('\n')+'\n';
+await mkdir(new URL('tests/fixtures/',root),{recursive:true});
+await writeFile(new URL('tests/fixtures/all_design_results_v05.csv',root),csv);
+const rows=results.filter(r=>r.route==='a').map(r=>`<tr><td>${r.chassis}</td><td>${r.drive}</td><td>${r.battery}</td><td>£${r.price}</td><td>${r.minutes.toFixed(2)}</td><td>${r.energyWh.toFixed(2)}</td><td>${r.reserveWh.toFixed(2)}</td><td>${r.slowestKmh.toFixed(2)}</td></tr>`).join('\n');
+await writeFile(new URL('docs/sheffield-results-v05.html',root),`<!doctype html><html lang="en"><meta charset="utf-8"><title>Sheffield loop v0.5 — paper results</title><style>body{font:12px system-ui;margin:30px;color:#241d30}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:6px;text-align:left}th{background:#eee}thead{display:table-header-group}tr{break-inside:avoid}@media print{body{margin:0;font-size:10px}th,td{padding:4px}}</style><h1>Sheffield delivery loop · route v0.5</h1><p>Fictional 13 km depot-to-depot route · 26 kg cargo · 16 delivery stops · 2 km empty return · 76 min time target · £3,400 budget. Same physics v0.3 as the simulator; 25 km/h operating ceiling with lower caps where specified; two hills at 9.5% and 5%, returning to depot elevation. Battery reserve is measured against 85% usable capacity. Negative reserve means the complete route exceeds usable charge; journey time and energy then describe full-route demand, not an observed finish.</p><table><thead><tr><th>Chassis</th><th>Drive</th><th>Battery Wh</th><th>Price</th><th>Time min</th><th>Energy Wh</th><th>Reserve Wh</th><th>Slowest cruise km/h</th></tr></thead><tbody>${rows}</tbody></table></html>`);
+console.log('Generated v0.5 CSV (144 designs) and matching printable Sheffield table (36 designs).');
+
+

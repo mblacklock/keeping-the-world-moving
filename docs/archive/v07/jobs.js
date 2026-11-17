@@ -1,0 +1,32 @@
+// Three delivery districts share a depot access road. A visit serves a complete
+// district; district order A/B/C is fixed across builds, not optimized per bike.
+export const JOB_TIMING={loadSetupSeconds:120,loadSecondsPerKg:2,deliverySetupSeconds:28,unloadSecondsPerKg:4,auxWatts:6};
+function district(id,name,outKm,backKm,grade,loads,limit=25){
+ const split=Math.ceil(loads.length/2);
+ return {id,name,loads,edges:[
+  {id:`${id}-out`,from:'junction',to:`${id}-peak`,km:outKm,grade,limit:grade>.04?22:21,loads:loads.slice(0,split)},
+  {id:`${id}-back`,from:`${id}-peak`,to:'junction',km:backKm,grade:-grade*outKm/backKm,limit,loads:loads.slice(split)}]};
+}
+function city(city,accessKm,accessGrade,deadline,districts){
+ return {version:'0.7-branches',city,deadline,budget:3400,
+  access:{id:'access',from:'depot',to:'junction',km:accessKm,grade:accessGrade,limit:22,loads:[]},districts};
+}
+export const JOBS={
+ a:city('Sheffield',1,.01,240,[
+  district('a','Hill district',2,2,.095,[4,5,4,4,5,4]),
+  district('b','Park district',1.5,2.5,.05,[4,4,4,4,4,4]),
+  district('c','Riverside',1.5,1.5,.01,[4,5,4,5],21)]),
+ b:city('Melbourne',2,0,360,[
+  district('a','West district',4,4,.004,[4,5,4,4,5,4]),
+  district('b','North district',3,3,0,[3,3,3,3,3,3,3,3]),
+  district('c','East district',3,3,0,[3,3,3,3,3,3])]),
+ c:city('London',.5,0,180,[
+  district('a','Market district',1.25,1.25,.012,[2,2,2,2,2,3,2,2,2,2,2,3],21),
+  district('b','Station district',1.25,1.25,0,Array(12).fill(2),21),
+  district('c','Canal district',1,1,0,[2,2,2,3,2,2,2,3],20)])
+};
+export function jobEdges(route='a'){
+ const job=JOBS[route];if(!job)throw new RangeError('Unknown delivery job');
+ return [job.access,...job.districts.flatMap(d=>d.edges),{...job.access,id:'access-back',from:'junction',to:'depot',grade:-job.access.grade}];
+}
+export function baseDistance(route='a'){return jobEdges(route).reduce((n,e)=>n+e.km,0);}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#34284c">
+  <title>Can You Deliver? · Sheffield experiment</title>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">↗</span> CAN YOU DELIVER?<span class="edition">THE CARGO BIKE EXPERIMENT</span></a><span class="prototype">PROTOTYPE 01</span></header>
+  <main id="main">
+    <section class="intro"><div><p class="eyebrow">DELIVERY LAB / SHEFFIELD</p><h1>Small bike. <em>Big hills.</em></h1><p>Build your cargo bike. Send it out. See what changes.</p></div><div class="route-brief"><span><strong>11.5 <small>km</small></strong>all areas, one load</span><span><strong>9.5<small>%</small></strong>steepest hill</span><span><strong>68 <small>kg</small></strong>delivery job</span></div></section>
+    <div class="workspace">
+      <aside class="build-panel panel" aria-label="Bike configuration"><div class="panel-heading"><span class="eyebrow">01 / YOUR BUILD</span><span class="tag">27 combinations</span></div><div id="bike-preview" class="bike-preview" aria-hidden="true"></div><div id="components"></div><div class="price-row"><div><span>Purchase price</span><strong id="price"></strong></div></div><div class="build-summary" id="build-summary"></div></aside>
+      <section class="experiment panel" aria-label="Sheffield route experiment"><div class="panel-heading"><div><span class="eyebrow">02 / ON THE ROAD</span><h2>Three areas. Three hills.</h2></div><span class="live-state" id="live-state">READY TO ROLL</span></div>
+        <div class="scene" id="scene"></div>
+        <div class="scene-caption"><span id="trip-plan">Sheffield delivery job</span><span>DEPOT → DELIVERIES → DEPOT</span></div>
+        <div class="status-bar"><span id="status-icon" aria-hidden="true">↗</span><div><strong id="status" role="status">Your bike is ready.</strong><span id="status-detail">Launch the route to see how it handles the hills.</span></div></div>
+        <div class="instruments" aria-label="Live measurements"><div><span>Speed</span><strong><span id="speed">0.0</span><small>km/h</small></strong></div><div><span>Motor at wheel</span><strong><span id="power">0</span><small>W</small></strong></div><div><span>Job time</span><strong><span id="time">00:00</span></strong></div><div class="battery-instrument"><span>Usable battery</span><strong><span id="battery">100</span><small>%</small></strong><div class="battery-track"><i id="battery-fill"></i></div></div></div>
+        <div class="playback"><button id="run" class="primary">Run delivery <span aria-hidden="true">→</span></button><button id="pause" disabled>Pause</button><button id="replay" disabled>Replay</button><label class="rate">Playback<select id="rate"><option value="30">30×</option><option value="60">60×</option><option value="120" selected>120×</option><option value="240">240×</option><option value="480">480×</option></select></label></div>
+        <div class="journey-progress"><div><span id="distance">0.00 km travelled</span><span id="trip">Trip 1</span><span id="delivered">0 / 68 kg delivered</span><span id="gradient">Gradient +1.0%</span><span id="speed-cap">Speed cap 22 km/h</span><span id="cargo">0 kg aboard</span></div><progress id="progress" value="0" max="13" aria-label="Route distance travelled"></progress></div>
+      </section>
+    </div>
+    <section class="results panel" aria-labelledby="results-heading"><div class="panel-heading"><div><span class="eyebrow">03 / THE EVIDENCE</span><h2 id="results-heading">Every build tells a different story.</h2></div><button id="export" disabled>Export results ↓</button></div><div id="results"><p class="empty">Your completed runs will appear here. Change one component, run again and compare.</p></div></section>
+    <footer><span>LEVELLING UP: ENGINEERING</span><span>Delivery model v0.11 / physics v0.3 · illustrative performance, not vehicle certification</span></footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,32 @@
+# Documentation map
+
+Updated: 17 November 2026.
+
+## Current authoritative context
+
+- [Learning materials](../learning/README.md): Keeping the World Moving student, facilitator and printable resources in the same repository as the simulator.
+- [`STATUS.md`](STATUS.md): implemented progress, owner feedback, validation and immediate next step.
+- [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md): audience, purpose, intended narrative and resource boundaries.
+- [`DECISIONS.md`](DECISIONS.md): settled choices, rejected assumptions and discussion-only ideas.
+- [`MODEL_NOTES.md`](MODEL_NOTES.md): current numerical assumptions, limitations, visual geometry and unresolved climbing question.
+- [`ENGINEERING_REVIEW.md`](ENGINEERING_REVIEW.md): generated numerical audit; only Sheffield is an agreed active task. Other-city sections are provisional model outputs.
+- Root [`TODO.md`](../TODO.md): prioritized work and deferred decisions.
+- Root [`AGENTS.md`](../AGENTS.md): instructions for agents working in this project.
+
+## Current calculated evidence
+
+- [`sheffield-all-combos-v11.md`](sheffield-all-combos-v11.md) / matching CSV: 27 Sheffield configurations.
+- [`all-runs-v11.md`](all-runs-v11.md) / matching CSV: Sheffield plus unreviewed other-city placeholders.
+- [`delivery-job-results-v11.html`](../learning/paper/delivery-job-results-v11.html): printable results from the same model, now located under `learning/paper/`. Other-city tables are provisional.
+
+These are model outputs, not a record of every manually clicked browser attempt. For a battery-exhausted run, full-job time/energy describe a projection; the CSV also provides observed stopping outcomes. Numerical baseline version v0.11 remains current: rounded map paths and hair changes altered presentation, not physics.
+
+## Historical source material
+
+[`archive/handover/`](archive/handover/) contains all 17 original handover files, including provisional student sheets, mentor/facilitator guides, paper fallback files, the original simulator/model and baseline CSV. Its own old instructions, specifications, budgets and deadlines are historical. Start from the current docs above.
+
+[`archive/handover-manifest.csv`](archive/handover-manifest.csv) records the SHA-256 hashes/byte lengths verified during migration. The archived original model/CSV are still used for regression tests. Preserve them.
+
+`archive/v06/`, `archive/v07/`, `archive/v08/` and earlier versioned result/model-note files are previous iterations. They are retained for provenance and comparison, not silently updated to describe today's model. Earlier worksheets require revision before use with the current Sheffield job.
+
+The original root handover folder has been removed; source/build/test dependencies use the preserved archived copy. Current learning resources will be developed under `learning/`, leaving old source drafts intact here.
