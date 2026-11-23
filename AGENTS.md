@@ -9,10 +9,34 @@ Read `README.md`, `docs/STATUS.md`, `docs/DECISIONS.md` and `TODO.md` before sub
 - The published IMechE activity title is **Keeping the World Moving**, within Levelling Up: Engineering. **Can You Deliver?** is the cargo-bike challenge/simulator within it. One repository (`keeping-the-world-moving`) contains both software and learning resources; do not narrow its identity to the simulator alone.
 - Current student resources belong in `learning/student/`, facilitator/session materials in `learning/facilitator/`, printable evidence/fallback resources in `learning/paper/`. Keep project decisions, status and numerical audit in `docs/`. Historical drafts stay in `docs/archive/` until explicitly revised; new folder READMEs are not approved teaching packs.
 - This is a browser-based engineering experiment for Year 12 outreach, particularly girls and non-binary students considering engineering. Preserve creativity, experimentation and accessible interaction.
-- Sheffield is the active, user-reviewed prototype. The user finds it engaging, intuitive and clear. Keep that experience stable while resolving the engineering/maths investigation.
-- The agreed specialist educational focuses are Sheffield: hills/climbing/mass/drive performance; Greater Manchester: spread-out deliveries/distance/range/energy; London: stops/acceleration/delivery efficiency. Greater Manchester replaces the Melbourne concept in the teaching plan. Scenario details remain provisional; do not develop, rebalance or expose them merely because data exists.
+- Sheffield is the active, user-reviewed prototype. The user finds it engaging, intuitive and clear. Keep that experience stable and preserve its unresolved climbing-model questions while prioritising the integrated mid-December delivery draft.
+- The agreed specialist educational focuses are Sheffield: hills/climbing/mass/drive performance; Greater Manchester: cargo capacity/distance/depot trips/efficiency; London: stops/acceleration/delivery efficiency. Greater Manchester replaces the Melbourne concept in the teaching plan. Scenario details remain provisional; do not develop, rebalance or expose them merely because data exists.
 - Existing Melbourne-derived data is historical/provisional, even where earlier edits label it Greater Manchester. Never assume that those values represent Greater Manchester. A narrative update does not authorise a silent data rename, new city model, route, control or worksheet.
 - Treat exploratory educational conversation as discussion. Implement changes when the user asks; do not silently turn proposed city identities or teaching ideas into settled requirements.
+
+## Meeting outcome and delivery priorities
+
+At the IMechE meeting on **23 November 2026**, Ian was happy with the concept and progress. He confirmed that the activity meets the programme's three golden threads: **creativity, sustainability and making the world better**. This is programme feedback, not evidence of learner delivery or validation.
+
+The expected group is approximately **six Year 12 students**. The preferred arrangement is **three pairs**, each assigned a different specialist city, adaptable after trial delivery. Every student encounters Milton Keynes followed by **one assigned specialist city**, not all three. Ian particularly liked the final **one company, one bike** challenge, so retaining multiple specialist cities is important.
+
+Keep meaningful engineering calculations, introducing them through experimentation and design decisions. Avoid foregrounding the terms “maths” and “physics” in student-facing language; lead with questions about a bike's behaviour, design choices and evidence.
+
+Project plan: [Notion project plan](https://app.notion.com/p/421bfb2f7762815ebbd4eef6da98057a).
+
+The first draft is required by **mid-December 2026**, ready to deliver rather than merely ready for conceptual review. The exact delivery date remains to be confirmed. Required outputs are:
+
+- A complete two-hour presentation.
+- Teachers' notes with timings, instructions, expected outcomes and near-peer mentoring prompts.
+- A working interactive simulator covering Milton Keynes and the three required specialist scenarios.
+- Supporting student activities and a practical fallback that allow the session to continue without the interactive simulator.
+- A functional final shared-fleet challenge: teams bring city evidence, compare a common specification and justify the compromise.
+
+Prioritise a complete, integrated learning experience over excessive refinement of individual simulation features. Readiness requires an end-to-end rehearsal of instructions, resources, transitions and the final challenge; this is a planned check, not a claim that the session is already tested or validated.
+
+- Treat Milton Keynes, Greater Manchester and London as planned scenarios, not implemented features. Agree their numerical briefs before development; preserve the current Sheffield prototype.
+- Do not let optional feature polish or an open-ended model audit displace the complete delivery draft. Keep uncertain model claims explicit and avoid unsupported teaching conclusions.
+- This meeting update is documentation-only: no simulator, model, route, component, test or generated-result changes, and no creation of slides or worksheets in this task. Later implementation work must be explicitly requested.
 
 ## Simulator boundaries
 
@@ -29,7 +53,7 @@ Read `README.md`, `docs/STATUS.md`, `docs/DECISIONS.md` and `TODO.md` before sub
 - Current Sheffield: 68 kg, district loads 26/24/18 kg, 250 m depot access each way, hills ordered 6% / 9.5% / 4%. Each district is served once; reloads repeat only depot access. Charge carries across depot visits.
 - Keep the route marker, stops, terrain, profile and instruments synchronized to the same experiment. Rounded plan paths, marker positions and headings must share their geometry.
 - Prefer changes to existing SVG/CSS for this visual system. Preserve the helmet and current longer-haired cyclist unless requested otherwise.
-- The unresolved next task is a climbing-model audit: whether a drive can start/climb at all is not answered by a power calculation without a speed. Check torque, gearing interpretation, rider effort and low-speed assumptions before introducing a stall rule or worksheet claim.
+- The unresolved climbing-model audit remains an engineering workstream alongside integrated session delivery: whether a drive can start/climb at all is not answered by a power calculation without a speed. Check torque, gearing interpretation, rider effort and low-speed assumptions before introducing a stall rule or worksheet claim.
 - Do not tune hidden bonuses, arbitrary minimum speeds or failure counts to manufacture a preferred design. Surface model oddities and explain corrections, with before/after evidence.
 
 ## Build and verification
@@ -44,7 +68,7 @@ Read `README.md`, `docs/STATUS.md`, `docs/DECISIONS.md` and `TODO.md` before sub
 
 ## Teaching and later narrative
 
-The agreed sequence is Milton Keynes startup/Route 0, one assigned expansion city per group (Sheffield, Greater Manchester or London), a facilitator-led common-bike decision, then reflection and careers. Develop confidence, creativity, experimentation and meaningful decisions through accessible maths and physics.
+The agreed sequence is Milton Keynes startup/Route 0, one assigned expansion city per group (Sheffield, Greater Manchester or London), a facilitator-led common-bike decision, then reflection, sustainability and engineering careers. Expect about six Year 12 students in three pairs, adaptable after trial delivery. All experience Milton Keynes and one specialist city each. Develop confidence and meaningful decisions through experiments and useful engineering calculations; avoid leading student-facing copy with “maths” or “physics”.
 
 Milton Keynes is the proposed introductory setting, inspired by its cycle-friendly environment and Redway network. Aim for a short, forgiving fictional delivery round: intuitive choices, observation, improvement and observable trade-offs, with most reasonable designs succeeding. Its route, load, stops and physics are not agreed; do not claim to reproduce real streets or treat desired success as a validated result.
 

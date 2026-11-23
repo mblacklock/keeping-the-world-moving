@@ -4,9 +4,33 @@ Updated: 23 November 2026.
 
 ## Position
 
-The overall IMechE activity is **Keeping the World Moving**. Its **Can You Deliver?** challenge, simulator and learning documents are maintained in one repository. `learning/` now separates student, facilitator and printable resources; current student sheets and facilitator guides still await the agreed maths investigation. Historical drafts remain archived.
+The overall IMechE activity is **Keeping the World Moving**. Its **Can You Deliver?** challenge, simulator and learning documents are maintained in one repository. `learning/` now separates student, facilitator and printable resources; current student activities, teachers' notes, presentation and practical fallback remain to be completed as an integrated delivery pack. Historical drafts remain archived.
 
-The Sheffield visual experiment is implemented and has been used by the project owner, who described it as engaging, intuitive and clear. That is owner feedback, not evidence from a Year 12 pilot. The wider educational sequence is now agreed as direction, with scenario details still provisional. The next engineering priority remains the Sheffield climbing/maths investigation.
+The Sheffield visual experiment is implemented and has been used by the project owner, who described it as engaging, intuitive and clear. That is owner feedback, not evidence from a Year 12 pilot. The wider educational sequence is now agreed as direction, with scenario details still provisional. The delivery priority is now a complete two-hour draft by mid-December, with the unresolved Sheffield climbing-model investigation retained as a specific engineering workstream.
+
+## Meeting outcome — 23 November 2026
+
+At the IMechE meeting on **23 November 2026**, Ian was happy with the concept and progress. He confirmed that the activity meets the programme's three golden threads: **creativity, sustainability and making the world better**. This is programme feedback, not evidence of learner delivery or validation.
+
+The expected group is approximately **six Year 12 students**. The preferred arrangement is **three pairs**, each assigned a different specialist city, adaptable after trial delivery. Every student encounters Milton Keynes followed by **one assigned specialist city**, not all three. Ian particularly liked the final **one company, one bike** challenge, so retaining multiple specialist cities is important.
+
+Keep meaningful engineering calculations, introducing them through experimentation and design decisions. Avoid foregrounding the terms “maths” and “physics” in student-facing language; lead with questions about a bike's behaviour, design choices and evidence.
+
+Project plan: [Notion project plan](https://app.notion.com/p/421bfb2f7762815ebbd4eef6da98057a).
+
+## Mid-December delivery requirement — outstanding
+
+The first draft is required by **mid-December 2026**, ready to deliver rather than merely ready for conceptual review. The exact delivery date remains to be confirmed. Required outputs are:
+
+- A complete two-hour presentation.
+- Teachers' notes with timings, instructions, expected outcomes and near-peer mentoring prompts.
+- A working interactive simulator covering Milton Keynes and the three required specialist scenarios.
+- Supporting student activities and a practical fallback that allow the session to continue without the interactive simulator.
+- A functional final shared-fleet challenge: teams bring city evidence, compare a common specification and justify the compromise.
+
+Prioritise a complete, integrated learning experience over excessive refinement of individual simulation features. Readiness requires an end-to-end rehearsal of instructions, resources, transitions and the final challenge; this is a planned check, not a claim that the session is already tested or validated.
+
+All five deliverables remain incomplete as an integrated package. Sheffield is the current working visual prototype. Milton Keynes, Greater Manchester and London are planned scenarios; the shared-fleet finale is agreed in concept but not yet functional.
 
 ## Implemented prototype
 
@@ -40,7 +64,7 @@ Low mass should win in Sheffield. Compact is cheaper, quicker and lower-energy t
 
 The owner has used earlier Sheffield iterations; model checks and browser checks cover later changes. There are currently 18 automated checks, including 81 provisional specialist-city combinations, legacy 144-case numerical regressions, graph continuity, payload/energy accounting, battery exhaustion and rounded-map geometry. This establishes implementation consistency, not complete physical validation.
 
-## Next decision: useful maths
+## Open engineering question: Sheffield climbing
 
 The user's original intention was to calculate whether the drive can move the bike uphill at all. We have not settled this investigation. The earlier proposed 8 km/h climbing requirement was rejected as arbitrary. Do not treat it as an agreed requirement.
 
@@ -48,10 +72,12 @@ The current model allows all three drives to climb; weaker drives travel more sl
 
 ## Agreed educational direction
 
-1. **Milton Keynes — Startup launch (Route 0).** The proposed introductory setting draws on Milton Keynes' cycle-friendly environment and Redway network. Students choose components intuitively, run a short, relatively forgiving fictional delivery round, observe performance and improve their bike. Most reasonable designs should succeed while revealing trade-offs. Exact route, load, stops and physics are not specified; a future route will be illustrative, not a reproduction of actual streets.
-2. **Expansion — Three specialist cities.** Each group investigates one assigned city: Sheffield (hills, climbing, mass and drive performance); Greater Manchester (geographically spread deliveries, longer distances, range and energy consumption); or London (busy urban deliveries, frequent stops, acceleration and delivery efficiency).
-3. **One company, one bike.** Groups share evidence and help the facilitator select a common specification across the three expansion cities. Genuine engineering compromises should emerge. Standardisation benefits are a possible later discussion, not an implemented economic calculation.
-4. **Reflection and careers.** Undergraduate mentors share authentic experiences and examples showing the breadth of mechanical engineering.
+1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. Exact scenario details remain to be agreed.
+2. **Sheffield — hills and climbing.** Investigate mass and drive performance using the existing reviewed visual prototype, preserving its outstanding engineering-model questions.
+3. **Greater Manchester — cargo capacity, distance, depot trips and efficiency.** A planned specialist investigation; existing Melbourne-derived values are provisional and do not establish a Greater Manchester model.
+4. **London — stop-start deliveries and acceleration.** A planned specialist investigation; existing numerical data is provisional.
+5. **One company, one bike.** Teams share evidence and agree on a compromise specification across the three specialist cities, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
+6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
 
 ## Provisional details and implementation boundary
 

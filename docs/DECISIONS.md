@@ -10,10 +10,32 @@ Updated: 23 November 2026. Historical plans are preserved in `archive/`; this fi
 - Keep `src/`, `tests/`, `scripts/`, `index.html` and simulator output/build names in place. Project/engineering notes remain in `docs/`; old handover resources remain in `docs/archive/`.
 - The active printable result file is in `learning/paper/`, generated from the same model as the simulator. Historical result files remain historical.
 
+## IMechE meeting decisions — 23 November 2026
+
+At the IMechE meeting on **23 November 2026**, Ian was happy with the concept and progress. He confirmed that the activity meets the programme's three golden threads: **creativity, sustainability and making the world better**. This is programme feedback, not evidence of learner delivery or validation.
+
+The expected group is approximately **six Year 12 students**. The preferred arrangement is **three pairs**, each assigned a different specialist city, adaptable after trial delivery. Every student encounters Milton Keynes followed by **one assigned specialist city**, not all three. Ian particularly liked the final **one company, one bike** challenge, so retaining multiple specialist cities is important.
+
+Keep meaningful engineering calculations, introducing them through experimentation and design decisions. Avoid foregrounding the terms “maths” and “physics” in student-facing language; lead with questions about a bike's behaviour, design choices and evidence.
+
+Project plan: [Notion project plan](https://app.notion.com/p/421bfb2f7762815ebbd4eef6da98057a).
+
+The first draft is required by **mid-December 2026**, ready to deliver rather than merely ready for conceptual review. The exact delivery date remains to be confirmed. Required outputs are:
+
+- A complete two-hour presentation.
+- Teachers' notes with timings, instructions, expected outcomes and near-peer mentoring prompts.
+- A working interactive simulator covering Milton Keynes and the three required specialist scenarios.
+- Supporting student activities and a practical fallback that allow the session to continue without the interactive simulator.
+- A functional final shared-fleet challenge: teams bring city evidence, compare a common specification and justify the compromise.
+
+Prioritise a complete, integrated learning experience over excessive refinement of individual simulation features. Readiness requires an end-to-end rehearsal of instructions, resources, transitions and the final challenge; this is a planned check, not a claim that the session is already tested or validated.
+
+The earlier Sheffield-first sequencing is superseded as the overall delivery priority. Its climbing-model audit remains necessary for any claim about starting or stalling, but the other delivery workstreams should progress alongside it. This decision does not approve numerical specifications for the planned cities or alter the existing simulator.
+
 ## Educational and product boundaries
 
 - The simulator is experimental apparatus. Written reasoning, maths, predictions and recommendations belong in separate resources. Experiments remain freely runnable.
-- Preserve the current Sheffield interaction: the owner has tried it and finds it engaging, intuitive and clear. Prioritize engineering/maths coherence next, not additional controls or visual features.
+- Preserve the current Sheffield interaction: the owner has tried it and finds it engaging, intuitive and clear. Prioritise a complete, integrated delivery draft over individual feature refinement, while keeping Sheffield's unresolved engineering assumptions explicit.
 - No automatic recommended build, grading, compulsory calculations, artificial minimum-speed rule or hidden performance bonus.
 - Multiple successful designs and some informative failures are useful. There is no target completion percentage to tune towards. Discovering that the smallest battery is insufficient is a valid engineering result.
 - Sheffield should favour lower mass. Compact winning locally is acceptable; do not invent a benefit for a larger chassis just to make every choice equally attractive.
@@ -42,7 +64,7 @@ Updated: 23 November 2026. Historical plans are preserved in `archive/`; this fi
 - Modular development source; build static hosted files and standalone single HTML from the same source. The initially discussed Vite dependency was unnecessary; small Node scripts currently handle serving/building without installation.
 - Hosting/distribution remain undecided. Do not publish merely because a deploy tool is available. Current delivery is local prototype plus generated distribution files.
 
-## Maths: unresolved, with rejected assumptions recorded
+## Sheffield climbing: unresolved, with rejected assumptions recorded
 
 - The user originally expected a calculation about whether the drive can move uphill at all. That remains the question to resolve, rather than silently substituting an arbitrary chosen climbing speed.
 - The proposed 8 km/h requirement was not justified and was rejected. It must not appear as a settled activity requirement.
@@ -54,10 +76,12 @@ Updated: 23 November 2026. Historical plans are preserved in `archive/`; this fi
 
 Agreed educational direction, recorded 23 November 2026:
 
-1. **Milton Keynes — Startup launch (Route 0).** The proposed introductory setting draws on Milton Keynes' cycle-friendly environment and Redway network. Students choose components intuitively, run a short, relatively forgiving fictional delivery round, observe performance and improve their bike. Most reasonable designs should succeed while revealing trade-offs. Exact route, load, stops and physics are not specified; a future route will be illustrative, not a reproduction of actual streets.
-2. **Expansion — Three specialist cities.** Each group investigates one assigned city: Sheffield (hills, climbing, mass and drive performance); Greater Manchester (geographically spread deliveries, longer distances, range and energy consumption); or London (busy urban deliveries, frequent stops, acceleration and delivery efficiency).
-3. **One company, one bike.** Groups share evidence and help the facilitator select a common specification across the three expansion cities. Genuine engineering compromises should emerge. Standardisation benefits are a possible later discussion, not an implemented economic calculation.
-4. **Reflection and careers.** Undergraduate mentors share authentic experiences and examples showing the breadth of mechanical engineering.
+1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. Exact scenario details remain to be agreed.
+2. **Sheffield — hills and climbing.** Investigate mass and drive performance using the existing reviewed visual prototype, preserving its outstanding engineering-model questions.
+3. **Greater Manchester — cargo capacity, distance, depot trips and efficiency.** A planned specialist investigation; existing Melbourne-derived values are provisional and do not establish a Greater Manchester model.
+4. **London — stop-start deliveries and acceleration.** A planned specialist investigation; existing numerical data is provisional.
+5. **One company, one bike.** Teams share evidence and agree on a compromise specification across the three specialist cities, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
+6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
 
 - Greater Manchester is the proposed replacement for the earlier Melbourne concept. Its educational focus is agreed; its numerical scenario is not. An earlier name-only edit changed labels in source/results. Those Melbourne-derived values remain historical/provisional and do not establish a Greater Manchester model. Preserve them during this documentation update.
 - The London focus is agreed; its existing numerical values and client assumptions remain provisional. Milton Keynes has no agreed route, load, stops or physics. The desired forgiving introduction and observable trade-offs are design goals, not tested outcomes or a target completion percentage to force through tuning.

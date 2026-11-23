@@ -1,41 +1,36 @@
 # TODO
 
-Updated: 23 November 2026. Read `docs/STATUS.md` and `docs/DECISIONS.md` for context. Keep the owner-approved Sheffield interface stable.
+Updated: 23 November 2026 after the IMechE meeting. Read [status](docs/STATUS.md), [decisions](docs/DECISIONS.md) and the [Notion project plan](https://app.notion.com/p/421bfb2f7762815ebbd4eef6da98057a).
 
-## Next: Sheffield engineering and maths
+## Priority: a delivery-ready first draft by mid-December 2026
 
-- [ ] Audit the climbing calculation and low-speed behaviour: resistance, available wheel force/torque, interpretation of motor torque/gearing, 95 W rider assumption and acceleration approximation.
-- [ ] Determine whether the current model can meaningfully distinguish starting/climbing capability from climbing slowly. Document limitations and examples before changing physics.
-- [ ] Agree the investigation question with the user. Their original question was whether the drive can move the bike uphill at all. No arbitrary 8 km/h requirement, deadline or fixed budget is agreed.
-- [ ] Choose one short, useful calculation on the steepest hill using the selected bike and actual cargo aboard. Connect it to a prediction, observable result and design decision.
-- [ ] Draft the Sheffield student activity in `learning/student/`, after the question/model are settled. Avoid repetitive calculations or software gates.
-- [ ] Draft matching support in `learning/facilitator/`: assumptions, interpreting differences between estimates and simulations, and prompts for genuine near-peer mentor experiences.
+The milestone is a complete two-hour learning experience, not a conceptual review or a polished Sheffield-only demo. Confirm the exact delivery date. Expect approximately six Year 12 students, preferably three pairs; all do Milton Keynes followed by one assigned specialist city. Adapt pairing after trial delivery. Retain all three specialist cities for the common-bike challenge.
 
-## Validate the learning experience
+- [ ] Agree a two-hour running order, stage timings, pair assignments, transitions and expected outcomes. Connect the programme's creativity, sustainability and making-the-world-better threads throughout.
+- [ ] Complete the two-hour presentation, including accessible startup, parallel specialist work, evidence sharing, common-bike decision and reflection/sustainability/careers.
+- [ ] Complete teachers' notes: timings, setup, instructions, expected outcomes, support for each pair, practical fallback and authentic near-peer mentoring prompts. Avoid fabricated mentor experiences.
+- [ ] Agree the remaining scenario briefs before implementation: Milton Keynes (short, forgiving fictional startup); Greater Manchester (cargo capacity, distance, depot trips and efficiency); London (stop-start deliveries and acceleration). Decide route/load/stops and visible trade-offs. Melbourne-derived placeholders do not specify Greater Manchester.
+- [ ] Deliver working interactive simulator coverage for the agreed introductory and specialist scenarios. Preserve Sheffield's current prototype and avoid unnecessary new controls or feature polish. These additional scenarios are planned, not implemented.
+- [ ] Complete supporting student activities and a practical fallback for the startup, assigned specialist work and finale. Introduce meaningful calculations through experiments and design decisions; avoid foregrounding “maths” and “physics” in student-facing language.
+- [ ] Make **one company, one bike** functional: teams record/share city evidence, compare a common specification across all three specialist cities, identify sacrifices and agree a justified compromise with facilitator support. No predetermined universal winner or implemented standardisation economics.
+- [ ] Rehearse the integrated two-hour draft, including instructions, simulator transitions, pair support, evidence handover, final challenge and fallback. Address delivery blockers before optional refinement; adapt timing/grouping after trial delivery. Record actual checks without claiming learner validation prematurely.
 
-- [ ] Trial the calculation and investigation with a colleague and then intended learners. Check whether maths explains or improves a design decision, rather than merely filling a worksheet.
-- [ ] Check that learners understand why the bike reloads, slows on hills and consumes charge, and can connect lower mass to the results.
-- [ ] Review teaching duration only after a pilot; the full two-hour session is not validated.
-- [ ] Develop the paper fallback in `learning/paper/` from the same model once physics/teaching assumptions stabilize. Original handover worksheets are historical drafts.
-- [ ] Optional later investigation: district order. Large carries a shared load, Compact reloads independently, and Utility can change load grouping. Isolate those effects before adding controls.
+## Preserve Sheffield and resolve consequential engineering questions
 
-## Other cities — discuss before implementation
+- [ ] Audit resistance, available wheel force/torque, gearing, the 95 W rider assumption and low-speed/acceleration behaviour before making start/stall claims. The original question is whether a drive can move uphill at all; a power calculation alone requires a speed.
+- [ ] Agree a concise, useful calculation linked to an observable design choice. Document model limits; do not invent an 8 km/h requirement, forced Economy failure, budget or deadline.
+- [ ] Progress the teaching pack and other scenario decisions alongside this audit. Preserve Sheffield's reviewed interface, routes, components and numerical assumptions unless a separate change is explicitly agreed.
 
-- [ ] Specify the Milton Keynes Route 0 introduction: a short fictional job, load, stops and terrain; decide what reasonable designs should achieve and which trade-offs should be observable. Use Redways as inspiration, without mapping actual streets or assuming a numerical specification.
-- [ ] Specify Greater Manchester's spread-out delivery job: distance, load distribution, depot returns and service pattern; agree how a range/energy calculation informs a choice. Review Melbourne-derived placeholders independently rather than adopting their values or labels as a Manchester model.
-- [ ] Specify London's busy delivery job: stop frequency, load/service pattern and observable acceleration/efficiency trade-offs; check whether the model can support the intended investigation before choosing numerical requirements.
-- [ ] After local tasks are agreed, compare common bike candidates and identify genuine sacrifices from evidence. Decide how groups share findings and whether a qualitative standardisation discussion adds value; no economic calculation is currently agreed.
-- [ ] Agree provisional stage timings and authentic mentor reflection/careers prompts, then pilot the sequence. Do not describe the complete two-hour session as implemented or validated.
+## Delivery checks and deferred refinement
 
-## Distribution and later technical work
-
-- [ ] Choose distribution with the delivery institutions: hosted static link, standalone HTML, or both. Hosting is currently undecided and unpublished.
-- [ ] Check direct double-click/offline standalone operation on an institution-managed machine. Automated browser tools blocked `file://` verification; the bundled file has been checked over localhost and for embedded dependencies.
-- [ ] Complete broader device, browser, keyboard, contrast and reduced-motion checks before release.
-- [ ] Agree a release/version naming scheme before external distribution. Git is initialized on `main` with the keeping-the-world-moving remote; hosting and a release workflow remain undecided.
-- [ ] Archive obsolete result snapshots only when their provenance is clear; preserve reproducible numerical references.
+- [ ] Confirm classroom device/browser and offline/fallback operation, keyboard access, contrast and reduced-motion support needed for trial delivery.
+- [ ] Agree the simplest distribution route with the institutions (static hosting, standalone HTML or both); hosting remains undecided and unpublished.
+- [ ] After a trial, review timing, pair assignments, learner understanding and whether calculations inform decisions. The complete two-hour session is not yet implemented, tested or validated.
+- [ ] Defer district-order controls, extra simulator features, elaborate fleet economics and archive/release housekeeping until the integrated draft is deliverable. Standardisation benefits may be a later qualitative discussion.
 
 ## Completed foundation
+
+- [x] Recorded Ian's positive programme feedback, the three golden threads, preferred three-pair delivery and the mid-December delivery-ready requirement (23 November 2026).
 
 - [x] Named the existing Sheffield branches Hillsborough, Peak District and Meadowhall; retained fictional routes and all numerical assumptions (23 November 2026).
 
