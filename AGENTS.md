@@ -10,7 +10,8 @@ Read `README.md`, `docs/STATUS.md`, `docs/DECISIONS.md` and `TODO.md` before sub
 - Current student resources belong in `learning/student/`, facilitator/session materials in `learning/facilitator/`, printable evidence/fallback resources in `learning/paper/`. Keep project decisions, status and numerical audit in `docs/`. Historical drafts stay in `docs/archive/` until explicitly revised; new folder READMEs are not approved teaching packs.
 - This is a browser-based engineering experiment for Year 12 outreach, particularly girls and non-binary students considering engineering. Preserve creativity, experimentation and accessible interaction.
 - Sheffield is the active, user-reviewed prototype. The user finds it engaging, intuitive and clear. Keep that experience stable while resolving the engineering/maths investigation.
-- Melbourne and London have provisional numerical data only. Their educational tasks, identities and specifications have not been reviewed or agreed. Do not develop, rebalance or expose them merely because their data exists.
+- The agreed specialist educational focuses are Sheffield: hills/climbing/mass/drive performance; Greater Manchester: spread-out deliveries/distance/range/energy; London: stops/acceleration/delivery efficiency. Greater Manchester replaces the Melbourne concept in the teaching plan. Scenario details remain provisional; do not develop, rebalance or expose them merely because data exists.
+- Existing Melbourne-derived data is historical/provisional, even where earlier edits label it Greater Manchester. Never assume that those values represent Greater Manchester. A narrative update does not authorise a silent data rename, new city model, route, control or worksheet.
 - Treat exploratory educational conversation as discussion. Implement changes when the user asks; do not silently turn proposed city identities or teaching ideas into settled requirements.
 
 ## Simulator boundaries
@@ -43,7 +44,13 @@ Read `README.md`, `docs/STATUS.md`, `docs/DECISIONS.md` and `TODO.md` before sub
 
 ## Teaching and later narrative
 
-The intended story is startup/Route 0, groups assigned one specialist city each, then a facilitator-led shared-fleet decision. The final standardization twist is not announced before specialist investigations. City preferences should emerge from believable demands, with overlapping component benefits and a real shared-fleet compromise; avoid assigning one city one mechanically predetermined winning component. Fleet economics and standardization savings remain unsettled. Near-peer mentors share genuine personal experiences; do not invent anecdotes or ask pupils to recount university experience.
+The agreed sequence is Milton Keynes startup/Route 0, one assigned expansion city per group (Sheffield, Greater Manchester or London), a facilitator-led common-bike decision, then reflection and careers. Develop confidence, creativity, experimentation and meaningful decisions through accessible maths and physics.
+
+Milton Keynes is the proposed introductory setting, inspired by its cycle-friendly environment and Redway network. Aim for a short, forgiving fictional delivery round: intuitive choices, observation, improvement and observable trade-offs, with most reasonable designs succeeding. Its route, load, stops and physics are not agreed; do not claim to reproduce real streets or treat desired success as a validated result.
+
+The final shared-bike twist is not announced before specialist investigations. City preferences should emerge from believable demands and engineering evidence, with overlapping component benefits and a real compromise; avoid assigning one predetermined winning component to each city. Standardisation benefits are a possible later discussion, not an implemented economic calculation. Near-peer mentors share authentic personal experiences showing mechanical engineering's breadth; do not invent anecdotes or ask pupils to recount university experience.
+
+Distinguish agreed teaching direction, provisional scenario specifications and implemented features. Sheffield remains the working visual prototype, with the climbing/maths audit outstanding. The complete approximately two-hour session is not implemented, tested or validated. Documentation/planning work must not change simulator code, numerical data, generated results, routes, regression fixtures or tests, or create worksheets or controls.
 
 ## Historical material
 

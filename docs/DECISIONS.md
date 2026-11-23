@@ -1,6 +1,6 @@
 # Current decisions
 
-Updated: 17 November 2026. Historical plans are preserved in `archive/`; this file describes the current agreed direction.
+Updated: 23 November 2026. Historical plans are preserved in `archive/`; this file describes the current agreed direction.
 
 ## Title and repository organization
 
@@ -50,11 +50,19 @@ Updated: 17 November 2026. Historical plans are preserved in `archive/`; this fi
 
 ## Later cities and common fleet
 
-- The user explicitly clarified that the other cities are still being discussed. Their existing numerical data, generated tables and provisional client assumptions are placeholders, not agreed tasks.
-- Distinct priorities are desirable; one city per winning component is too simplistic. Sheffield can reward both lightness and climbing capability. Other cities may reward efficiency, load capacity or repeated acceleration for different reasons.
-- Develop believable local tasks and inspect outcomes before choosing specialist profiles or claiming that one shared bike is a true compromise.
-- Groups investigate one assigned city each. The eventual shared-fleet decision is facilitator-led, with no premature disclosure of the twist.
-- The financial value of standardization is unsettled. Use only an explicitly agreed, simplified assumption later; avoid hidden economic bonuses or an elaborate logistics system.
+Agreed educational direction, recorded 23 November 2026:
+
+1. **Milton Keynes — Startup launch (Route 0).** The proposed introductory setting draws on Milton Keynes' cycle-friendly environment and Redway network. Students choose components intuitively, run a short, relatively forgiving fictional delivery round, observe performance and improve their bike. Most reasonable designs should succeed while revealing trade-offs. Exact route, load, stops and physics are not specified; a future route will be illustrative, not a reproduction of actual streets.
+2. **Expansion — Three specialist cities.** Each group investigates one assigned city: Sheffield (hills, climbing, mass and drive performance); Greater Manchester (geographically spread deliveries, longer distances, range and energy consumption); or London (busy urban deliveries, frequent stops, acceleration and delivery efficiency).
+3. **One company, one bike.** Groups share evidence and help the facilitator select a common specification across the three expansion cities. Genuine engineering compromises should emerge. Standardisation benefits are a possible later discussion, not an implemented economic calculation.
+4. **Reflection and careers.** Undergraduate mentors share authentic experiences and examples showing the breadth of mechanical engineering.
+
+- Greater Manchester is the proposed replacement for the earlier Melbourne concept. Its educational focus is agreed; its numerical scenario is not. An earlier name-only edit changed labels in source/results. Those Melbourne-derived values remain historical/provisional and do not establish a Greater Manchester model. Preserve them during this documentation update.
+- The London focus is agreed; its existing numerical values and client assumptions remain provisional. Milton Keynes has no agreed route, load, stops or physics. The desired forgiving introduction and observable trade-offs are design goals, not tested outcomes or a target completion percentage to force through tuning.
+- Before city development, agree the job, component trade-offs, meaningful maths and observable evidence. Do not silently rename/reuse old numerical data as a new geographical scenario, expose new routes, add controls or draft worksheets on the strength of the narrative alone.
+- Different local priorities should create a real shared-bike compromise, with overlapping component benefits. No predetermined city winners, common-fleet winner or standardisation calculation is agreed.
+- Groups investigate one assigned expansion city each. The common-bike decision is facilitator-led, with no premature disclosure of the twist. Reflection uses authentic undergraduate experiences, without invented anecdotes.
+- The whole approximately two-hour session is not implemented, tested or validated. Sheffield's reviewed prototype and unresolved climbing investigation remain the current development baseline.
 
 ## Archive policy
 

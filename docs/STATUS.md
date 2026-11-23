@@ -1,14 +1,14 @@
 # Current progress
 
-Updated: 17 November 2026.
+Updated: 23 November 2026.
 
 ## Position
 
 The overall IMechE activity is **Keeping the World Moving**. Its **Can You Deliver?** challenge, simulator and learning documents are maintained in one repository. `learning/` now separates student, facilitator and printable resources; current student sheets and facilitator guides still await the agreed maths investigation. Historical drafts remain archived.
 
-The Sheffield visual experiment is implemented and has been used by the project owner, who described it as engaging, intuitive and clear. That is owner feedback, not evidence from a Year 12 pilot. The next priority is the engineering/maths investigation, not further interface features or the other cities.
+The Sheffield visual experiment is implemented and has been used by the project owner, who described it as engaging, intuitive and clear. That is owner feedback, not evidence from a Year 12 pilot. The wider educational sequence is now agreed as direction, with scenario details still provisional. The next engineering priority remains the Sheffield climbing/maths investigation.
 
-## Implemented and agreed
+## Implemented prototype
 
 - Modular, browser-only HTML/CSS/JavaScript/SVG application, without a backend or runtime network dependencies.
 - Hosted static and standalone single-HTML builds from the same source. No hosting has been selected or published.
@@ -44,11 +44,18 @@ The user's original intention was to calculate whether the drive can move the bi
 
 The current model allows all three drives to climb; weaker drives travel more slowly. A start/stall capability question needs a defensible force/torque, gearing and rider-effort model. Power also requires a specified speed. Audit these assumptions before designing a worksheet that claims the calculation determines whether the bike moves. One calculation on the steepest hill may be appropriate; repeated prescribed calculations are not the goal.
 
-## Other cities and fleet story
+## Agreed educational direction
 
-Only Sheffield is actively developed and reviewed. Melbourne/London values in code and generated tables are provisional placeholders. The user explicitly asked to discuss their educational identities before implementing them.
+1. **Milton Keynes — Startup launch (Route 0).** The proposed introductory setting draws on Milton Keynes' cycle-friendly environment and Redway network. Students choose components intuitively, run a short, relatively forgiving fictional delivery round, observe performance and improve their bike. Most reasonable designs should succeed while revealing trade-offs. Exact route, load, stops and physics are not specified; a future route will be illustrative, not a reproduction of actual streets.
+2. **Expansion — Three specialist cities.** Each group investigates one assigned city: Sheffield (hills, climbing, mass and drive performance); Greater Manchester (geographically spread deliveries, longer distances, range and energy consumption); or London (busy urban deliveries, frequent stops, acceleration and delivery efficiency).
+3. **One company, one bike.** Groups share evidence and help the facilitator select a common specification across the three expansion cities. Genuine engineering compromises should emerge. Standardisation benefits are a possible later discussion, not an implemented economic calculation.
+4. **Reflection and careers.** Undergraduate mentors share authentic experiences and examples showing the breadth of mechanical engineering.
 
-Possible directions, not specifications: Melbourne may emphasize substantial loads, range, avoiding depot returns and efficiency; London may emphasize frequent starts, acceleration and capacity-versus-mass. Different local priorities should yield a true shared-bike compromise. They need not each own one exclusive winning component. No common-fleet winner or financial benefit has been established.
+## Provisional details and implementation boundary
+
+The proposed introductory setting is Milton Keynes; Greater Manchester replaces the Melbourne concept in the teaching plan. These settings and educational priorities do not specify new routes or numerical models. Existing Melbourne-derived data remains historical/provisional, including values already labelled Greater Manchester by an earlier name-only edit. It is not an agreed model of Greater Manchester. London's existing values are also provisional.
+
+Sheffield remains the current working visual prototype. Its interface, routes, physics and outstanding climbing/maths question are preserved. No Milton Keynes or new Greater Manchester scenario, revised London route, worksheet or additional control has been implemented by this documentation update. Standardisation benefits remain a discussion possibility. The complete approximately two-hour session is not implemented, tested or validated.
 
 ## Handover migration
 

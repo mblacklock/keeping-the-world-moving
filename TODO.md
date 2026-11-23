@@ -1,6 +1,6 @@
 # TODO
 
-Updated: 17 November 2026. Read `docs/STATUS.md` and `docs/DECISIONS.md` for context. Keep the owner-approved Sheffield interface stable.
+Updated: 23 November 2026. Read `docs/STATUS.md` and `docs/DECISIONS.md` for context. Keep the owner-approved Sheffield interface stable.
 
 ## Next: Sheffield engineering and maths
 
@@ -21,22 +21,23 @@ Updated: 17 November 2026. Read `docs/STATUS.md` and `docs/DECISIONS.md` for con
 
 ## Other cities — discuss before implementation
 
-- [ ] Develop Melbourne's believable job and priorities with the user; evaluate load carrying, long-distance energy/range, depot returns and drive efficiency. Existing numerical values are placeholders.
-- [ ] Develop London's believable job and priorities with the user; evaluate frequent starts/stops, acceleration, carrying capacity and mass. Verify that any Performance-drive advantage is physically and visibly meaningful.
-- [ ] Check that the city specialists have different reasons for their recommendations, with overlapping preferences, rather than one predetermined winning component per city.
-- [ ] Compare candidate shared specifications only after all three local tasks are agreed. Show real sacrifices; do not select or recommend a universal winner in advance.
-- [ ] Agree whether/how to introduce a simple, explicitly illustrative standardization benefit in the facilitator-led finale. No elaborate fleet economics simulator.
-- [ ] Revisit Route 0 and the overall teaching sequence after the specialist investigations are coherent.
+- [ ] Specify the Milton Keynes Route 0 introduction: a short fictional job, load, stops and terrain; decide what reasonable designs should achieve and which trade-offs should be observable. Use Redways as inspiration, without mapping actual streets or assuming a numerical specification.
+- [ ] Specify Greater Manchester's spread-out delivery job: distance, load distribution, depot returns and service pattern; agree how a range/energy calculation informs a choice. Review Melbourne-derived placeholders independently rather than adopting their values or labels as a Manchester model.
+- [ ] Specify London's busy delivery job: stop frequency, load/service pattern and observable acceleration/efficiency trade-offs; check whether the model can support the intended investigation before choosing numerical requirements.
+- [ ] After local tasks are agreed, compare common bike candidates and identify genuine sacrifices from evidence. Decide how groups share findings and whether a qualitative standardisation discussion adds value; no economic calculation is currently agreed.
+- [ ] Agree provisional stage timings and authentic mentor reflection/careers prompts, then pilot the sequence. Do not describe the complete two-hour session as implemented or validated.
 
 ## Distribution and later technical work
 
 - [ ] Choose distribution with the delivery institutions: hosted static link, standalone HTML, or both. Hosting is currently undecided and unpublished.
 - [ ] Check direct double-click/offline standalone operation on an institution-managed machine. Automated browser tools blocked `file://` verification; the bundled file has been checked over localhost and for embedded dependencies.
 - [ ] Complete broader device, browser, keyboard, contrast and reduced-motion checks before release.
-- [ ] Consider version control and a release/version naming scheme before external distribution. No release/version-control workflow has been established in this chat.
+- [ ] Agree a release/version naming scheme before external distribution. Git is initialized on `main` with the keeping-the-world-moving remote; hosting and a release workflow remain undecided.
 - [ ] Archive obsolete result snapshots only when their provenance is clear; preserve reproducible numerical references.
 
 ## Completed foundation
+
+- [x] Recorded the agreed Milton Keynes startup → specialist cities → common bike → reflection/careers narrative (23 November 2026). Greater Manchester replaces the Melbourne teaching concept; inherited numerical data remains provisional regardless of its label.
 
 - [x] Sheffield visual prototype, owner reviewed as engaging/intuitive/clear.
 - [x] Three branched districts, 250 m depot access, 68 kg job and actual reloading/unloading.

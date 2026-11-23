@@ -1,10 +1,21 @@
 # Keeping the World Moving
 
-Updated: 17 November 2026. Project root: `C:\Backup Drive\Documents\django-apps\levelling_up`.
+Updated: 23 November 2026. Project root: `C:\Backup Drive\Documents\django-apps\levelling_up`.
 
 **Keeping the World Moving** is the published IMechE activity within Levelling Up: Engineering. This repository brings together its simulator, student resources, facilitator guidance, paper fallback and development documentation. Repository name: `keeping-the-world-moving`.
 
-**Can You Deliver? — The Electric Cargo Bike Challenge** is the working challenge and simulator within the overall activity. Sheffield is the active prototype. The project owner has used it and finds it engaging, intuitive and clear. The next priority is a defensible engineering/maths investigation; the other cities are still at the discussion stage.
+**Can You Deliver? — The Electric Cargo Bike Challenge** is the working challenge and simulator within the overall activity. Sheffield is the active prototype. The project owner has used it and finds it engaging, intuitive and clear. The next priority is a defensible engineering/maths investigation. The wider educational narrative is agreed; new scenario details and implementation remain pending.
+
+## Agreed educational direction
+
+The purpose is to develop engineering confidence, creativity, experimentation and meaningful decision-making using accessible maths and physics.
+
+1. **Milton Keynes — Startup launch (Route 0).** The proposed introductory setting draws on Milton Keynes' cycle-friendly environment and Redway network. Students choose components intuitively, run a short, relatively forgiving fictional delivery round, observe performance and improve their bike. Most reasonable designs should succeed while revealing trade-offs. Exact route, load, stops and physics are not specified; a future route will be illustrative, not a reproduction of actual streets.
+2. **Expansion — Three specialist cities.** Each group investigates one assigned city: Sheffield (hills, climbing, mass and drive performance); Greater Manchester (geographically spread deliveries, longer distances, range and energy consumption); or London (busy urban deliveries, frequent stops, acceleration and delivery efficiency).
+3. **One company, one bike.** Groups share evidence and help the facilitator select a common specification across the three expansion cities. Genuine engineering compromises should emerge. Standardisation benefits are a possible later discussion, not an implemented economic calculation.
+4. **Reflection and careers.** Undergraduate mentors share authentic experiences and examples showing the breadth of mechanical engineering.
+
+Sheffield is the current working visual prototype. Milton Keynes is proposed as the introductory setting, and Greater Manchester replaces the earlier Melbourne concept in the teaching plan. Neither has a newly agreed numerical scenario. Existing Melbourne-derived data, even where an earlier edit labels it Greater Manchester, is historical/provisional and does not represent an agreed Greater Manchester model. London also needs scenario design. The complete approximately two-hour session is not implemented, tested or validated.
 
 ## Start here
 
@@ -98,7 +109,7 @@ node scripts/export-run-table.mjs
 node scripts/run-sheffield-combos.mjs
 ```
 
-These update matching numerical/paper outputs and reports. Printable evidence is written to [learning/paper/delivery-job-results-v11.html](learning/paper/delivery-job-results-v11.html); numerical fixtures and technical reports stay in `tests/fixtures/` and `docs/`. Review a numerical change before accepting a regenerated baseline. Current physical results are v0.11; later presentation changes do not change the baseline. The [engineering review](docs/ENGINEERING_REVIEW.md) and [Sheffield combinations](docs/sheffield-all-combos-v11.md) provide evidence. Melbourne/London outputs are provisional, not agreed educational specifications.
+These update matching numerical/paper outputs and reports. Printable evidence is written to [learning/paper/delivery-job-results-v11.html](learning/paper/delivery-job-results-v11.html); numerical fixtures and technical reports stay in `tests/fixtures/` and `docs/`. Review a numerical change before accepting a regenerated baseline. Current physical results are v0.11; later presentation changes do not change the baseline. The [engineering review](docs/ENGINEERING_REVIEW.md) and [Sheffield combinations](docs/sheffield-all-combos-v11.md) provide evidence. Non-Sheffield outputs are provisional numerical evidence only. The second-city data is inherited from the Melbourne concept; a Greater Manchester label does not establish geographical or educational validity.
 
 ## Handover folder
 
