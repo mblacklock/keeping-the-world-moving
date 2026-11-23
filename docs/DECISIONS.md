@@ -22,6 +22,8 @@ Updated: 23 November 2026. Historical plans are preserved in `archive/`; this fi
 
 ## Current Sheffield configuration
 
+- District names A/B/C are Hillsborough, Peak District and Meadowhall (23 November 2026). These are labels for the existing fictional branches, not actual street routes; geometry, loads and gradients are unchanged.
+
 - Fixed 68 kg job, 16 delivery stops, three district loads 26 / 24 / 18 kg.
 - Shared junction and 250 m depot access each way. Each district is served once. Reloads repeat the access road, not a compulsory whole-city circuit.
 - Baseline order: medium / big / small, climbs 6% / 9.5% / 4%. Return roads close each local loop at junction elevation.

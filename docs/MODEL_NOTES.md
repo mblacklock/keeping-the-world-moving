@@ -4,7 +4,7 @@ Updated: 17 November 2026. Numerical baseline: v0.11. Presentation refinements s
 
 ## Scope and authority
 
-Sheffield is the owner-reviewed visual experiment. The owner finds it engaging, intuitive and clear. The numerical engine also contains provisional Melbourne/London jobs, but their educational tasks have not been reviewed or agreed. Do not interpret their generated outcomes as settled design requirements.
+Sheffield is the owner-reviewed visual experiment. The owner finds it engaging, intuitive and clear. The numerical engine also contains provisional Greater Manchester/London jobs, but their educational tasks have not been reviewed or agreed. Do not interpret their generated outcomes as settled design requirements.
 
 The next task is to audit the climbing assumptions and settle the useful maths investigation. That audit has not yet been completed. Numerical regressions establish consistency with a model, not proof of its physical validity.
 
@@ -40,13 +40,13 @@ The shared access road is 250 m each way at ±1%, joining a junction 2.5 m above
 
 | District | Outbound climb | Return road | Summit above depot |
 |---|---|---|---:|
-| A: Hill district (medium) | 2 km at 6% | 2 km at −6% | 122.5 m |
-| B: Park district (big) | 1.5 km at 9.5% | 2.5 km at −5.7% | 145 m |
-| C: Riverside (small) | 1.5 km at 4% | 1.5 km at −4% | 62.5 m |
+| A: Hillsborough (medium) | 2 km at 6% | 2 km at −6% | 122.5 m |
+| B: Peak District (big) | 1.5 km at 9.5% | 2.5 km at −5.7% | 145 m |
+| C: Meadowhall (small) | 1.5 km at 4% | 1.5 km at −4% | 62.5 m |
 
 Every district is served once; only access travel repeats for reloading. Total distances are Compact 12.5 km, Utility 12 km and Large 11.5 km. Every outing returns empty to depot elevation. Cargo changes at each served stop.
 
-The unexposed provisional jobs are Melbourne (2 km access, 8/6/6 km districts, 20 stops) and London (0.5 km access, 2.5/2.5/2 km districts, 32 stops), also with 68 kg. Their former deadline/budget assumptions remain provisional; Sheffield has neither imposed constraint.
+The unexposed provisional jobs are Greater Manchester (2 km access, 8/6/6 km districts, 20 stops) and London (0.5 km access, 2.5/2.5/2 km districts, 32 stops), also with 68 kg. Their former deadline/budget assumptions remain provisional; Sheffield has neither imposed constraint.
 
 ## Timing and energy
 

@@ -20,10 +20,10 @@ function city(city,accessKm,accessGrade,deadline,districts,budget=3400){
 }
 export const JOBS={
  a:city('Sheffield',.25,.01,null,[
-  district('a','Hill district',2,2,.06,[4,5,4,4,5,4]),
-  district('b','Park district',1.5,2.5,.095,[4,4,4,4,4,4]),
-  district('c','Riverside',1.5,1.5,.04,[4,5,4,5],21)],null),
- b:city('Melbourne',2,0,120,[
+  district('a','Hillsborough',2,2,.06,[4,5,4,4,5,4]),
+  district('b','Peak District',1.5,2.5,.095,[4,4,4,4,4,4]),
+  district('c','Meadowhall',1.5,1.5,.04,[4,5,4,5],21)],null),
+ b:city('Greater Manchester',2,0,120,[
   district('a','West district',4,4,.004,[4,5,4,4,5,4]),
   district('b','North district',3,3,0,[3,3,3,3,3,3,3,3]),
   district('c','East district',3,3,0,[3,3,3,3,3,3])]),

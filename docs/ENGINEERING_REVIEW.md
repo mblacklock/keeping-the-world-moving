@@ -1,6 +1,6 @@
 # Engineering choices review · v0.11
 
-> Status: Sheffield is the active, owner-reviewed prototype. Melbourne/London sections are provisional numerical placeholders, not agreed educational tasks. The next priority is the climbing-model/maths audit; see [STATUS.md](STATUS.md), [DECISIONS.md](DECISIONS.md) and [TODO.md](../TODO.md).
+> Status: Sheffield is the active, owner-reviewed prototype. Greater Manchester/London sections are provisional numerical placeholders, not agreed educational tasks. The next priority is the climbing-model/maths audit; see [STATUS.md](STATUS.md), [DECISIONS.md](DECISIONS.md) and [TODO.md](../TODO.md).
 
 Scope: all 81 current specialist-job configurations (27 per city), compared with the v0.7 catalogue. District loads/order, chassis, drives, rider power, speed policy and service timings are unchanged. Sheffield now has a 250 m access road and three climbs ordered medium (6%), big (9.5%), small (4%). Sheffield has no fixed budget or deadline; purchase price and time are discussion evidence. The original battery catalogue and historical numerical scenarios remain separate and unchanged.
 
@@ -8,7 +8,7 @@ Scope: all 81 current specialist-job configurations (27 per city), compared with
 
 - Replace 300/450/600/800 Wh active job batteries with 150/250/400 Wh: fewer redundant options, lower setup burden, clear capacity/reserve/cost consequences.
 - Illustrative pack specifications: 150 Wh / 1.6 kg / £145; 250 Wh / 2.3 kg / £205; 400 Wh / 3.3 kg / £305. These broadly follow the former mass/cost scale, not product specifications or quotations. Usable capacity remains 85%: 127.5, 212.5 and 340 Wh.
-- Sheffield has no imposed delivery deadline or purchase budget. Purchase price, job time and climbing speed are measurements for students to weigh against price and reserve. A facilitator can introduce a client budget or deadline later in discussion. Melbourne's 120 min and London's 75 min assumptions remain in the unexposed model pending their separate review.
+- Sheffield has no imposed delivery deadline or purchase budget. Purchase price, job time and climbing speed are measurements for students to weigh against price and reserve. A facilitator can introduce a client budget or deadline later in discussion. Greater Manchester's 120 min and London's 75 min assumptions remain in the unexposed model pending their separate review.
 - Keep chassis and drive choices. In Sheffield, lighter Compact saves cost/energy and climbs faster; Utility balances additional depot travel with carried mass; Large has fewer outings but its greater load can outweigh that benefit uphill. In the flatter jobs, larger capacity saves more job time.
 - Stronger drives buy climbing speed and time at a higher purchase price. Sheffield's stronger drive can increase full-job electrical energy because less journey time is supplied by the rider. No drive is given a hidden bonus.
 - Reserve remains a reported quantity; there is no arbitrary extra reserve pass threshold, degradation penalty, random traffic or forced recommended build.
@@ -33,7 +33,7 @@ Like-for-like examples: Balanced drive, 250 Wh battery.
 | utility | £2335 | 2 | 12.0 km | 69.4 min | 176.5 Wh | 36.0 Wh | 6.2 km/h |
 | large | £2815 | 1 | 11.5 km | 73.0 min | 203.7 Wh | 8.8 Wh | 5.6 km/h |
 
-## Melbourne
+## Greater Manchester
 
 Illustrative job target: **120 min**. Full-job projected times span 84.3–110.4 min. There are 22 complete, within-budget builds out of 27; 9 are not dominated on purchase cost, time, energy and total distance considered together. This is an internal audit, not an automatic build recommendation.
 
@@ -75,7 +75,7 @@ Like-for-like examples: Balanced drive, 250 Wh battery.
 
 ## Interpretation and remaining limits
 
-Sheffield's 150 Wh pack cannot finish any current build. That is a visible failed experiment, not a hidden gate: its charge runs out on the route. The same pack is usable for some Melbourne/London builds. The 250 Wh pack completes eight of nine Sheffield builds; Large/Performance needs more usable energy, and Large/Balanced has only 8.8 Wh left. The 400 Wh pack enables that faster large build and buys substantial reserve for others. Its extra mass and price remain visible. No pack is unnecessary across the entire set of specialist jobs.
+Sheffield's 150 Wh pack cannot finish any current build. That is a visible failed experiment, not a hidden gate: its charge runs out on the route. The same pack is usable for some Greater Manchester/London builds. The 250 Wh pack completes eight of nine Sheffield builds; Large/Performance needs more usable energy, and Large/Balanced has only 8.8 Wh left. The 400 Wh pack enables that faster large build and buys substantial reserve for others. Its extra mass and price remain visible. No pack is unnecessary across the entire set of specialist jobs.
 
 The default is Compact/Economy/250 Wh so a first run is runnable; it is not scored or presented as a recommended specification. The interface, branches and experimental flow are unchanged. Configuration count falls from 36 to 27 per city.
 

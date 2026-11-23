@@ -38,7 +38,7 @@ Compact: 3 outings / 12.5 km; Utility: 2 outings / 12.0 km; Large: 1 outing / 11
 | Large / Performance | 250 | £3,065 | 67.5 | 217.9 | -5.4 | 6.5 | No |
 | Large / Performance | 400 | £3,165 | 67.7 | 218.7 | 121.3 | 6.5 | Yes |
 
-**Melbourne — 120-minute target**
+**Greater Manchester — 120-minute target**
 
 Compact: 3 outings / 32.0 km; Utility: 2 outings / 28.0 km; Large: 1 outing / 24.0 km.
 

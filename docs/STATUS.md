@@ -10,6 +10,8 @@ The Sheffield visual experiment is implemented and has been used by the project 
 
 ## Implemented prototype
 
+- Sheffield district labels are Hillsborough (A), Peak District (B) and Meadowhall (C); the fictional route geometry and numerical model are unchanged.
+
 - Modular, browser-only HTML/CSS/JavaScript/SVG application, without a backend or runtime network dependencies.
 - Hosted static and standalone single-HTML builds from the same source. No hosting has been selected or published.
 - Component selection, changing chassis appearance, longer-haired helmeted rider, run/pause/resume/replay and accelerated playback to 480×.

@@ -37,6 +37,8 @@ Updated: 23 November 2026. Read `docs/STATUS.md` and `docs/DECISIONS.md` for con
 
 ## Completed foundation
 
+- [x] Named the existing Sheffield branches Hillsborough, Peak District and Meadowhall; retained fictional routes and all numerical assumptions (23 November 2026).
+
 - [x] Recorded the agreed Milton Keynes startup → specialist cities → common bike → reflection/careers narrative (23 November 2026). Greater Manchester replaces the Melbourne teaching concept; inherited numerical data remains provisional regardless of its label.
 
 - [x] Sheffield visual prototype, owner reviewed as engaging/intuitive/clear.
