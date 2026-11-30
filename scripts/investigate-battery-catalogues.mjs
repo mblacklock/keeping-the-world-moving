@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
-import { JOBS, JOB_BATTERIES } from '../src/data/jobs.js';
+import { JOBS } from '../src/data/jobs.js';
 import { CHASSIS, DRIVES } from '../src/data/scenario.js';
 import { simulateDeliveryJob } from '../src/model/delivery.js';
+import {previousCatalogue, withBatteryCatalogue} from './experiments/battery-catalogue.mjs';
 
 const catalogues = {
  Current: [150, 250, 400],
@@ -12,9 +13,9 @@ const catalogues = {
 const capacities = [...new Set(Object.values(catalogues).flat())].sort((a, b) => a-b);
 
 function specification(wh) {
- if (Object.hasOwn(JOB_BATTERIES, wh)) return JOB_BATTERIES[wh];
- const low = JOB_BATTERIES[wh < 250 ? 150 : 250];
- const high = JOB_BATTERIES[wh < 250 ? 250 : 400];
+ if (Object.hasOwn(previousCatalogue, wh)) return previousCatalogue[wh];
+ const low = previousCatalogue[wh < 250 ? 150 : 250];
+ const high = previousCatalogue[wh < 250 ? 250 : 400];
  const interpolate = key => low[key] + (high[key] - low[key]) * (wh - low.wh) / (high.wh - low.wh);
  return {wh, kg: Math.round(interpolate('kg')*10)/10, cost: Math.round(interpolate('cost')/5)*5};
 }
@@ -22,22 +23,17 @@ function specification(wh) {
 const packs = capacities.map(specification);
 const routes = ['mk', 'a'];
 const results = new Map();
-for (const pack of packs) {
- const isTrial = !Object.hasOwn(JOB_BATTERIES, pack.wh);
- // The temporary entry is process-local. Each build uses the production solver.
- if (isTrial) JOB_BATTERIES[pack.wh] = pack;
- try {
-  for (const route of routes) for (const chassis of Object.keys(CHASSIS)) for (const drive of Object.keys(DRIVES)) {
-   const run = simulateDeliveryJob(route, chassis, drive, pack.wh);
-   assert.equal(run.usableWh, pack.wh*.85);
-   const key = `${route}:${pack.wh}`;
-   if (!results.has(key)) results.set(key, []);
-   results.get(key).push(run);
+withBatteryCatalogue(Object.fromEntries(packs.map(pack=>[pack.wh,pack])),()=>{
+ for (const pack of packs) for (const route of routes) {
+  const runs = [];
+  for (const chassis of Object.keys(CHASSIS)) for (const drive of Object.keys(DRIVES)) {
+   const run = simulateDeliveryJob(route,chassis,drive,pack.wh);
+   assert.equal(run.usableWh,pack.wh*.85);
+   runs.push(run);
   }
- } finally {
-  if (isTrial) delete JOB_BATTERIES[pack.wh];
+  results.set(`${route}:${pack.wh}`,runs);
  }
-}
+});
 
 const objectives = ['price', 'minutes', 'energyWh'];
 const dominates = (a,b) => objectives.every(key => a[key] <= b[key]) && objectives.some(key => a[key] < b[key]);

@@ -11,8 +11,8 @@ import {formatJobClock,formatJobDuration} from '../src/ui/duration.js';
 const close=(actual,expected,label)=>assert.ok(Math.abs(actual-expected)<1e-8,
  `${label??'metric'}: ${actual} vs ${expected}`);
 
-test('all 27 production Milton Keynes builds match the v0.14 numerical reference',()=>{
- const [header,...rows]=readFileSync(new URL('../docs/experiments/milton-keynes-route-0-results.csv',import.meta.url),'utf8')
+test('all 27 production Milton Keynes builds match the v0.16 numerical reference',()=>{
+ const [header,...rows]=readFileSync(new URL('../docs/experiments/milton-keynes-route-0-results-v16.csv',import.meta.url),'utf8')
   .trim().split(/\r?\n/).map(row=>row.split(','));
  const reference=rows.map(row=>Object.fromEntries(header.map((key,i)=>[key,row[i]])));
  const results=allDeliveryResults(['mk']);
@@ -38,7 +38,7 @@ test('all 27 production Milton Keynes builds match the v0.14 numerical reference
 
 test('the approved cities have working maps and Milton Keynes playback closes the loop',()=>{
  assert.deepEqual(Object.keys(PLAYABLE_CITIES),['mk','a']);
- const exp=runExperiment('compact','economy',150,'mk');
+ const exp=runExperiment('compact','economy',125,'mk');
  const start=sampleExperiment(exp,0),finish=sampleExperiment(exp,exp.end);
  const origin=planPoint(start.edgeId,start.edgeFraction),end=planPoint(finish.edgeId,finish.edgeFraction);
  close(origin.x,end.x);close(origin.y,end.y);close(origin.angle,end.angle);
@@ -73,7 +73,7 @@ test('job durations round full-precision seconds and carry into the next minute'
  assert.equal(formatJobDuration(0),'0 min 0 sec');
  assert.equal(formatJobClock(1259.5,false),'20:59');
  assert.equal(formatJobClock(1259.5,true),'21:00');
- const experiment=runExperiment('compact','economy',250,'mk');
+ const experiment=runExperiment('compact','economy',200,'mk');
  const finish=sampleExperiment(experiment,experiment.end);
  assert.equal(formatJobClock(finish.seconds,finish.done),formatJobClock(Math.round(finish.seconds),false));
 });

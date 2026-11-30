@@ -42,7 +42,7 @@ Baseline v0.13 uses 80% for every drive. The [108-build comparison](experiments/
 
 ## Implemented Milton Keynes and city selection
 
-Milton Keynes is the default. The 5 km loop rises at 2% on leg 3, descends at −2% on leg 4 and serves six 4 kg deliveries in one outing, with seven equal travelling legs including return. It uses the common 25 km/h ceiling, with no budget or deadline. All 27 builds finish and the production configurations match the [v0.14 numerical reference](experiments/milton-keynes-route-0.md) within numerical tolerance. The 81 specialist configurations and the Milton Keynes outputs were regenerated following the [v0.14 acceleration correction](experiments/acceleration-v14.md).
+Milton Keynes is the default. The 5 km loop rises at 2% on leg 3, descends at −2% on leg 4 and serves six 4 kg deliveries in one outing, with seven equal travelling legs including return. It uses the common 25 km/h ceiling, with no budget or deadline. All 27 builds finish and the production configurations match the [v0.16 numerical reference](experiments/milton-keynes-route-0-v16.md) within numerical tolerance. The 81 specialist configurations and the Milton Keynes outputs were regenerated following the [v0.14 acceleration correction](experiments/acceleration-v14.md).
 
 City switching carries the bike specification, resets active playback and shows only the selected city's comparison history and CSV. Chrome verified both the hosted build and the offline standalone file, including reset after depletion, downloaded city-specific CSV files and a 390 px viewport. The revised standalone also passed terrain and duration checks. Completed and depleted run cards show full-precision times rounded to seconds. The shared-fleet finale and additional city interfaces remain pending.
 
@@ -57,14 +57,16 @@ Both cities share a desktop dashboard with three aligned panels that fill the sp
 - Sheffield serves 40 kg at eight stops on the rolling Hillsborough and Peak District loops. The flat depot access is 200 m each way. The loops gain 229.25 m together, including an uninterrupted 1.35 km climb at 9.5% with 10 kg aboard.
 - Compact uses two outings (10.3 km). Utility and Large use one (9.9 km). Only depot access repeats for reloading.
 - Cargo unloads at individual stops. Depot loading takes time; cumulative battery charge, time, distance and deliveries carry across outings.
-- Economy / Balanced / Performance drives, 150 / 250 / 400 Wh batteries, three chassis: 27 Sheffield builds. Internal `hill` drive ID remains stable.
+- Economy / Balanced / Performance drives, 125 / 200 / 350 Wh batteries, three chassis: 27 Sheffield builds. Internal `hill` drive ID remains stable.
 - Purchase price and time are measurements. Sheffield has no imposed budget/deadline or corresponding verdicts. No automatic recommendation or grading.
 - Live speed, estimated mechanical wheel power, time, gradient, cargo and usable charge; completed attempts compare in pairs and export to CSV. Actual outcomes are distinguished from full-job projections if charge is exhausted.
 - Matching calculated paper result tables and repeatable result-generation scripts.
 
 ## Current evidence
 
-Current [v0.15 Sheffield results](sheffield-all-combos-v15.md) use v0.14 acceleration physics. Twenty-six finish. Large / Performance exhausts the 150 Wh pack. Compact climbs faster and uses less energy than Utility at matched components. Utility with Performance is the quickest overall because it completes the job in one outing.
+Catalogue B (125 / 200 / 350 Wh) is approved and implemented. Usable charge remains 85%. The interface starts with the 200 Wh pack. Use this baseline when designing Greater Manchester and London. The [catalogue investigation](experiments/battery-catalogue-investigation.md) compares the alternatives.
+
+Current [v0.16 Sheffield results](sheffield-all-combos-v16.md) use v0.14 acceleration physics. Twenty-two finish, matching the battery catalogue investigation. The 125 Wh pack finishes four of nine builds. The 200 and 350 Wh packs each finish nine of nine. Compact climbs faster and uses less energy than Utility at matched components. Utility with Performance is the quickest overall because it completes the job in one outing.
 
 The [corrected mixed versus rolling comparison](experiments/sheffield-rolling-route.md) includes the steady climbing example. The approved educational investigation uses force and power to predict speed. Starting from rest on a steep hill, rider effort at very low speed and gearing remain model limitations.
 

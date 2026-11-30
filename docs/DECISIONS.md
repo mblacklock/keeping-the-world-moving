@@ -52,7 +52,7 @@ The earlier Sheffield-first sequencing is superseded as the overall delivery pri
 - Districts are kept together and assigned A/B/C in order. Compact uses three loads, Utility two, Large one. This is a transparent simplification, not globally optimized logistics.
 - Actual cargo decreases at individual stops; loading/service time and auxiliary energy are included. Depot visits do not recharge or swap batteries.
 - Economy / Balanced / **Performance** drive names. The existing `hill` identifier is internal compatibility data, not the display name.
-- Active job batteries: 150 / 250 / 400 Wh with 85% usable capacity. Default Compact/Economy/250 Wh starts a runnable experiment without being labelled a recommendation.
+- The original delivery-job catalogue used 150 / 250 / 400 Wh with 85% usable capacity. Catalogue B supersedes it in v0.16.
 - A 25 km/h company operating ceiling, with lower road caps, is a scenario assumption distinct from the assistance cutoff. Descents assume controlled braking; no regenerative braking.
 
 ## Visual and technical choices
@@ -121,3 +121,7 @@ The v0.14 model shares one travelling-leg calculation across delivery jobs and p
 ### Adopt the rolling 40 kg Sheffield route (30 November 2026)
 
 Use Hillsborough and Peak District as two rolling delivery loops. The 1.35 km, 9.5% section is long enough to compare steady climbing speeds while carrying 10 kg. Sheffield’s teaching question concerns steady speed. Use the [v0.15 scenario evidence](experiments/sheffield-rolling-route.md) and retain the [former job](archive/sheffield-68kg-job.json) as a historical reference.
+
+### Adopt shared battery catalogue B (30 November 2026)
+
+Use 125 Wh (1.4 kg, £130), 200 Wh (2.0 kg, £175) and 350 Wh (3.0 kg, £270), with 85% usable capacity. The 200 Wh pack is preselected for the first experiment. The [catalogue investigation](experiments/battery-catalogue-investigation.md) shows why the smallest pack comfortably covers Milton Keynes and why chassis and drive matter at that capacity in Sheffield. This is the agreed battery baseline for Greater Manchester and London development.

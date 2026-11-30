@@ -7,7 +7,7 @@ import { PLAYABLE_CITIES } from './ui/cities.js';
 import { formatJobClock, formatJobDuration } from './ui/duration.js';
 const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n);
-let selection={chassis:'compact',drive:'economy',battery:250},previewExperiment,experiment=null,elapsed=0,playing=false,lastFrame=null,recorded=false;
+let selection={chassis:'compact',drive:'economy',battery:200},previewExperiment,experiment=null,elapsed=0,playing=false,lastFrame=null,recorded=false;
 let route=Object.keys(PLAYABLE_CITIES)[0];
 const cityHistory=Object.fromEntries(Object.keys(PLAYABLE_CITIES).map(id=>[id,[]]));
 const groups=[

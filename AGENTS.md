@@ -49,6 +49,8 @@ Prioritise a complete, integrated learning experience over excessive refinement 
 
 ## Engineering and visuals
 
+- Development baseline for Greater Manchester and London is the approved shared catalogue: 125 Wh (1.4 kg, £130), 200 Wh (2.0 kg, £175) and 350 Wh (3.0 kg, £270). Usable capacity remains 85%.
+
 - Preserve the separation between data, physics, delivery planning, playback, SVG presentation and teaching resources. Keep editable source modular; generate distribution files from it.
 - Current Sheffield: 40 kg across two rolling 20 kg districts with four stops each. Flat 200 m depot access each way. Compact needs two outings; Utility and Large need one. Charge carries across depot visits. The 1.35 km, 9.5% teaching climb carries 10 kg throughout.
 - Keep the route marker, stops, terrain, profile and instruments synchronized to the same experiment. Rounded plan paths, marker positions and headings must share their geometry.

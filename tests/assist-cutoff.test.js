@@ -58,7 +58,7 @@ test('road limits, rider-only cruise, coasting and braking balance wheel power',
 });
 
 test('cruising playback shows the same mechanical power charged to the battery',()=>{
- const exp=runExperiment('compact','economy',400,'a');
+ const exp=runExperiment('compact','economy',350,'a');
  const leg=exp.events.find(e=>e.kind==='moving'&&e.km>0&&e.motorW>0&&e.motion.accelerationSeconds>0&&e.cruiseSeconds>1);
  const speed=leg.speed/3.6;
  const movingMass=exp.result.massFull-exp.result.trips.reduce((max,t)=>Math.max(max,t.loadKg),0)+leg.payload;

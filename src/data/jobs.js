@@ -3,9 +3,9 @@ export const JOB_TIMING={loadSetupSeconds:120,loadSecondsPerKg:2,deliverySetupSe
 // Illustrative packs for these delivery jobs, separate from archived components.
 // Mass/cost keep the original catalogue's approximate scaling, not market quotes.
 export const JOB_BATTERIES={
- 150:{wh:150,kg:1.6,cost:145},
- 250:{wh:250,kg:2.3,cost:205},
- 400:{wh:400,kg:3.3,cost:305}
+ 125:{wh:125,kg:1.4,cost:130},
+ 200:{wh:200,kg:2.0,cost:175},
+ 350:{wh:350,kg:3.0,cost:270}
 };
 function district(id,name,outKm,backKm,grade,loads,limit=25){
  const split=Math.ceil(loads.length/2);

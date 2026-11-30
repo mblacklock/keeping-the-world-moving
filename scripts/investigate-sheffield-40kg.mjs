@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {writeFile} from 'node:fs/promises';
 import {JOBS} from '../src/data/jobs.js';
+import {previousCatalogue, withBatteryCatalogue} from './experiments/battery-catalogue.mjs';
 import {CHASSIS, DRIVES} from '../src/data/scenario.js';
 import {allDeliveryResults} from '../src/model/delivery.js';
 import {runExperiment, sampleExperiment} from '../src/model/playback.js';
@@ -76,7 +77,7 @@ function investigate({id,grades,job=experimentalJob(grades)}){
 }
 
 const compared=[...scenarios,{id:'revised',job:JOBS.a}];
-const rows=compared.flatMap(investigate);
+const rows=withBatteryCatalogue(previousCatalogue,()=>compared.flatMap(investigate));
 const columns=Object.keys(rows[0]);
 await writeFile(new URL('../docs/experiments/sheffield-40kg-corrected-results.csv',import.meta.url),
  [columns.join(','),...rows.map(row=>columns.map(key=>row[key]).join(','))].join('\n')+'\n');

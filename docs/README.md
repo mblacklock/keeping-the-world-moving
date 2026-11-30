@@ -15,13 +15,15 @@ Updated: 17 November 2026.
 
 ## Current calculated evidence
 
-- [`sheffield-all-combos-v15.md`](sheffield-all-combos-v15.md) / matching CSV: 27 Sheffield configurations.
-- [`all-runs-v15.md`](all-runs-v15.md) / matching CSV: Sheffield plus unreviewed other-city placeholders.
-- [`delivery-job-results-v15.html`](../learning/paper/delivery-job-results-v15.html): printable results from the same model, now located under `learning/paper/`. Other-city tables are provisional.
+- [`sheffield-all-combos-v16.md`](sheffield-all-combos-v16.md) / matching CSV: 27 Sheffield configurations.
+- [`all-runs-v16.md`](all-runs-v16.md) / matching CSV: Sheffield plus unreviewed other-city placeholders.
+- [`delivery-job-results-v16.html`](../learning/paper/delivery-job-results-v16.html): printable results for both playable cities and the two provisional jobs, under `learning/paper/`.
 
-These are model outputs, not a record of every manually clicked browser attempt. For a battery-exhausted run, full-job time/energy describe a projection; the CSV also provides observed stopping outcomes. The v0.15 evidence uses v0.14 physics for the revised Sheffield route. The [before/after review](experiments/drive-efficiency-v13.md) links the retained v0.12 evidence.
+These are model outputs, not a record of every manually clicked browser attempt. For a battery-exhausted run, full-job time/energy describe a projection; the CSV also provides observed stopping outcomes. The v0.16 evidence applies the approved battery catalogue using v0.14 physics. The [Milton Keynes reference](experiments/milton-keynes-route-0-v16.md) covers its 27 builds. The [before/after review](experiments/drive-efficiency-v13.md) links the retained v0.12 evidence.
 
 ## Historical source material
+
+The previous catalogue, [job battery specifications](archive/job-batteries-v15.json), [Sheffield v0.15 results](sheffield-all-combos-v15.csv) and [Milton Keynes results](experiments/milton-keynes-route-0-results.csv) are retained with their earlier printable snapshots.
 
 The [previous 68 kg Sheffield scenario](archive/sheffield-68kg-job.json) is retained with its [v0.14 results](sheffield-all-combos-v14.csv). The [rolling route comparison](experiments/sheffield-rolling-route.md) links the earlier mixed-route evidence.
 

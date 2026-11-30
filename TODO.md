@@ -9,7 +9,7 @@ The milestone is a complete two-hour learning experience, not a conceptual revie
 - [ ] Agree a two-hour running order, stage timings, pair assignments, transitions and expected outcomes. Connect the programme's creativity, sustainability and making-the-world-better threads throughout.
 - [ ] Complete the two-hour presentation, including accessible startup, parallel specialist work, evidence sharing, common-bike decision and reflection/sustainability/careers.
 - [ ] Complete teachers' notes: timings, setup, instructions, expected outcomes, support for each pair, practical fallback and authentic near-peer mentoring prompts. Avoid fabricated mentor experiences.
-- [ ] Agree the remaining scenario briefs before implementation: Greater Manchester (cargo capacity, distance, depot trips and efficiency); London (stop-start deliveries and acceleration). Decide route/load/stops and visible trade-offs. Melbourne-derived placeholders do not specify Greater Manchester.
+- [ ] Agree the remaining scenario briefs before implementation: Greater Manchester (cargo capacity, distance, depot trips and efficiency); London (stop-start deliveries and acceleration). Use the approved 125 / 200 / 350 Wh catalogue when deciding route, loads, stops and visible trade-offs. Melbourne-derived placeholders do not specify Greater Manchester.
 - [ ] Deliver working interactive simulator coverage for the agreed introductory and specialist scenarios. Preserve Sheffield's current prototype and avoid unnecessary new controls or feature polish. Milton Keynes and Sheffield are now playable. Greater Manchester and London remain planned.
 - [ ] Complete supporting student activities and a practical fallback for the startup, assigned specialist work and finale. Introduce meaningful calculations through experiments and design decisions; avoid foregrounding “maths” and “physics” in student-facing language.
 - [ ] Make **one company, one bike** functional: teams record/share city evidence, compare a common specification across all three specialist cities, identify sacrifices and agree a justified compromise with facilitator support. No predetermined universal winner or implemented standardisation economics.
@@ -49,7 +49,7 @@ The milestone is a complete two-hour learning experience, not a conceptual revie
 - [x] Medium / big / small hill order: 6% / 9.5% / 4%.
 - [x] Rounded map roads and full-height map; synchronized route/terrain/profile views.
 - [x] Longer-haired helmeted rider in both bike views.
-- [x] Economy / Balanced / Performance; 150 / 250 / 400 Wh; 27 Sheffield combinations.
+- [x] Economy / Balanced / Performance and approved 125 / 200 / 350 Wh batteries. The v0.16 catalogue yields 27 Milton Keynes and 22 Sheffield finishers.
 - [x] Removed Sheffield budget and deadline verdicts; retained price and measured time.
 - [x] All 27 Sheffield builds run; completion and reserve evidence exported.
 - [x] Shared model, playback, comparisons, CSV, paper tables and hosted/standalone build pipeline.
