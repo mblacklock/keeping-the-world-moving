@@ -42,19 +42,11 @@ The production model matches all 27 [reference configurations](experiments/milto
 
 ## Sheffield job and geometry
 
-The fixed job delivers 68 kg at 16 individual stops. District loads are 26 / 24 / 18 kg. Complete districts are assigned in A/B/C order within chassis capacity. Compact takes three loads, Utility takes A then B+C, Large takes A+B+C. No district is split across outings; order/grouping are explicit simplifications, not route optimization.
+The job serves 40 kg at eight 5 kg stops. Hillsborough and Peak District are 4.75 km rolling loops, each serving 20 kg. A flat 200 m access road connects their common junction to the depot. Compact serves one district per outing and covers 10.3 km. Utility and Large serve both in one outing and cover 9.9 km. The route returns to depot elevation after each outing.
 
-The shared access road is 250 m each way at ±1%, joining a junction 2.5 m above the depot. Each district is a separate local road loop:
+Hillsborough adds 46 m and Peak District adds 183.25 m of cumulative ascent. The 1.35 km, 9.5% Peak District leg begins immediately after stop 6 and carries 10 kg until the next leg. The [route comparison and teaching calculation](experiments/sheffield-rolling-route.md) give the inputs and steady power balances. The v0.15 current-job fixtures use v0.14 physics. The [previous 68 kg job](archive/sheffield-68kg-job.json) is archived with its numerical fixtures.
 
-| District | Outbound climb | Return road | Summit above depot |
-|---|---|---|---:|
-| A: Hillsborough (medium) | 2 km at 6% | 2 km at −6% | 122.5 m |
-| B: Peak District (big) | 1.5 km at 9.5% | 2.5 km at −5.7% | 145 m |
-| C: Meadowhall (small) | 1.5 km at 4% | 1.5 km at −4% | 62.5 m |
-
-Every district is served once; only access travel repeats for reloading. Total distances are Compact 12.5 km, Utility 12 km and Large 11.5 km. Every outing returns empty to depot elevation. Cargo changes at each served stop.
-
-The unexposed provisional jobs are Greater Manchester (2 km access, 8/6/6 km districts, 20 stops) and London (0.5 km access, 2.5/2.5/2 km districts, 32 stops), also with 68 kg. Their former deadline/budget assumptions remain provisional; Sheffield has neither imposed constraint.
+The unexposed provisional jobs are Greater Manchester (2 km access, 8/6/6 km districts, 20 stops) and London (0.5 km access, 2.5/2.5/2 km districts, 32 stops), each with 68 kg. Their former deadline/budget assumptions remain provisional; Sheffield has neither imposed constraint.
 
 ## Timing and energy
 

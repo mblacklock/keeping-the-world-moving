@@ -31,7 +31,7 @@ Prioritise a complete, integrated learning experience over excessive refinement 
 ## Intended story
 
 1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. The approved fictional loop is now playable.
-2. **Sheffield — hills and climbing.** Investigate mass and drive performance using the existing reviewed visual prototype, preserving its outstanding engineering-model questions.
+2. **Sheffield — hills and climbing.** Investigate mass and drive performance using the rolling Sheffield route.
 3. **Greater Manchester — cargo capacity, distance, depot trips and efficiency.** A planned specialist investigation; existing Melbourne-derived values are provisional and do not establish a Greater Manchester model.
 4. **London — stop-start deliveries and acceleration.** A planned specialist investigation; existing numerical data is provisional.
 5. **One company, one bike.** Teams share evidence and agree on a compromise specification across the three specialist cities, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
@@ -41,7 +41,7 @@ The educational direction is agreed. Milton Keynes is implemented with the appro
 
 ## Current specialist scope and implementation
 
-Sheffield is the implemented and owner-reviewed visual prototype. It should naturally favour a lightweight bike on hills. Preserve its interface, physics, routes and outstanding climbing/maths investigation. Useful choices include drive cost versus climbing/time and battery size versus completion/reserve; every chassis need not be equally attractive.
+Sheffield is playable. A lighter chassis climbs faster and consumes less on like-for-like builds, while Utility can save time by serving both districts in one outing. Drive capability is the main local consideration.
 
 Greater Manchester replaces Melbourne in the educational plan, with an agreed focus on cargo capacity, distance, depot trips and efficiency. Existing Melbourne-derived numerical data is historical/provisional, including entries already labelled Greater Manchester by an earlier rename. It must not be assumed to model Greater Manchester. London has an agreed focus on stops, acceleration and delivery efficiency, but its numerical data is also provisional. No new city route or worksheet is authorised by this narrative update.
 
@@ -60,7 +60,7 @@ No equations, written-answer fields, compulsory calculations, grading or educati
 
 ## Outstanding Sheffield engineering question
 
-The original intention was for a calculation to establish whether the drive can move the bike uphill at all. The present model allows all drives to climb slowly. Resolve the force/torque, gearing and rider assumptions before deciding how to ask this. A power calculation also requires a speed; the suggested 8 km/h target was not accepted as a requirement.
+The Sheffield calculation uses the sustained 9.5% climb to predict steady climbing speed from force and power. Students can compare that prediction with the simulator at a constant 10 kg payload.
 
 Sheffield has no imposed budget or delivery deadline. Purchase price, time, climbing speed, energy and reserve are evidence. A facilitator can later introduce a client constraint to prompt reconsideration.
 

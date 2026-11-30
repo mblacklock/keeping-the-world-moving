@@ -23,13 +23,11 @@ The milestone is a complete two-hour learning experience, not a conceptual revie
 
 - [x] Add the paired 2% rise and descent to Milton Keynes, regenerate its reference, and show durations rounded to seconds in both cities.
 
-## Preserve Sheffield and resolve consequential engineering questions
+## Sheffield learning activity
 
-- [ ] Review the [40 kg comparison](docs/experiments/sheffield-40kg-investigation.md), especially mixed versus sustained climbs and the sensitivity of acceleration energy to road caps. Decide whether to revise the playable job.
-
-- [ ] Audit resistance, available wheel force/torque, gearing, the 95 W rider assumption and low-speed/acceleration behaviour before making start/stall claims. The original question is whether a drive can move uphill at all; a power calculation alone requires a speed.
-- [ ] Agree a concise, useful calculation linked to an observable design choice. Document model limits; do not invent an 8 km/h requirement, forced Economy failure, budget or deadline.
-- [ ] Progress the teaching pack and other scenario decisions alongside this audit. Preserve Sheffield's reviewed interface, routes, components and numerical assumptions unless a separate change is explicitly agreed.
+- [x] Correct acceleration distance and energy accounting and verify the [v0.14 results across all four jobs](docs/experiments/acceleration-v14.md).
+- [x] Activate the rolling 40 kg Sheffield job and document the [comparison and sustained 9.5% climb](docs/experiments/sheffield-rolling-route.md).
+- [ ] Develop and trial a short force-and-power calculation that predicts steady climbing speed on the 9.5% section and compares against the live instrument. Keep starting torque and gearing outside this activity.
 
 ## Delivery checks and deferred refinement
 
@@ -47,7 +45,7 @@ The milestone is a complete two-hour learning experience, not a conceptual revie
 - [x] Recorded the agreed Milton Keynes startup → specialist cities → common bike → reflection/careers narrative (23 November 2026). Greater Manchester replaces the Melbourne teaching concept; inherited numerical data remains provisional regardless of its label.
 
 - [x] Sheffield visual prototype, owner reviewed as engaging/intuitive/clear.
-- [x] Three branched districts, 250 m depot access, 68 kg job and actual reloading/unloading.
+- [x] Original three-district Sheffield job and reloading/unloading, now archived.
 - [x] Medium / big / small hill order: 6% / 9.5% / 4%.
 - [x] Rounded map roads and full-height map; synchronized route/terrain/profile views.
 - [x] Longer-haired helmeted rider in both bike views.

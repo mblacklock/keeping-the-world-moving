@@ -1,0 +1,133 @@
+{
+  "version": "0.11-hill-order",
+  "city": "Sheffield",
+  "deadline": null,
+  "budget": null,
+  "access": {
+    "id": "access",
+    "from": "depot",
+    "to": "junction",
+    "km": 0.25,
+    "grade": 0.01,
+    "limit": 22,
+    "loads": []
+  },
+  "districts": [
+    {
+      "id": "a",
+      "name": "Hillsborough",
+      "loads": [
+        4,
+        5,
+        4,
+        4,
+        5,
+        4
+      ],
+      "edges": [
+        {
+          "id": "a-out",
+          "from": "junction",
+          "to": "a-peak",
+          "km": 2,
+          "grade": 0.06,
+          "limit": 22,
+          "loads": [
+            4,
+            5,
+            4
+          ]
+        },
+        {
+          "id": "a-back",
+          "from": "a-peak",
+          "to": "junction",
+          "km": 2,
+          "grade": -0.06,
+          "limit": 25,
+          "loads": [
+            4,
+            5,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "name": "Peak District",
+      "loads": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "edges": [
+        {
+          "id": "b-out",
+          "from": "junction",
+          "to": "b-peak",
+          "km": 1.5,
+          "grade": 0.095,
+          "limit": 22,
+          "loads": [
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "id": "b-back",
+          "from": "b-peak",
+          "to": "junction",
+          "km": 2.5,
+          "grade": -0.05700000000000001,
+          "limit": 25,
+          "loads": [
+            4,
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "name": "Meadowhall",
+      "loads": [
+        4,
+        5,
+        4,
+        5
+      ],
+      "edges": [
+        {
+          "id": "c-out",
+          "from": "junction",
+          "to": "c-peak",
+          "km": 1.5,
+          "grade": 0.04,
+          "limit": 21,
+          "loads": [
+            4,
+            5
+          ]
+        },
+        {
+          "id": "c-back",
+          "from": "c-peak",
+          "to": "junction",
+          "km": 1.5,
+          "grade": -0.04,
+          "limit": 21,
+          "loads": [
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}

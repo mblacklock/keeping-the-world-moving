@@ -11,10 +11,10 @@ const close=(a,b,message)=>assert.ok(Math.abs(a-b)<1e-7,message||`${a} != ${b}`)
 test('whole district loads respect capacity, and deliveries are assigned exactly once',()=>{
  for(const route of SPECIALIST_JOB_IDS)for(const chassis of Object.keys(CHASSIS)){
   const trips=planDeliveries(route,chassis),stops=deliveryStops(route),assigned=trips.flatMap(t=>t.stops);
-  assert.equal(trips.length,{compact:3,utility:2,large:1}[chassis]);
-  assert.deepEqual(trips.map(t=>t.loadKg),{compact:[26,24,18],utility:[26,42],large:[68]}[chassis]);
-  assert.equal(trips.reduce((n,t)=>n+t.loadKg,0),68);assert.deepEqual(assigned.map(s=>s.id),stops.map(s=>s.id));
-  assert.deepEqual(trips.flatMap(t=>t.districts),['a','b','c']);
+  const loads=route==='a'?{compact:[20,20],utility:[40],large:[40]}:{compact:[26,24,18],utility:[26,42],large:[68]};
+  assert.deepEqual(trips.map(t=>t.loadKg),loads[chassis]);
+  assert.equal(trips.reduce((n,t)=>n+t.loadKg,0),route==='a'?40:68);assert.deepEqual(assigned.map(s=>s.id),stops.map(s=>s.id));
+  assert.deepEqual(trips.flatMap(t=>t.districts),JOBS[route].districts.map(d=>d.id));
   for(const t of trips)assert.ok(t.loadKg<=CHASSIS[chassis].capacity);
  }
 });
@@ -39,22 +39,23 @@ test('capacity adds only real depot access travel; no delivery district is repea
   for(const district of job.districts)for(const edge of district.edges)close(r.events.filter(e=>e.kind==='moving'&&e.edgeId===edge.id).reduce((n,e)=>n+e.km,0),edge.km);
   close(r.events.filter(e=>e.kind==='moving'&&e.edgeId==='access').reduce((n,e)=>n+e.km,0),job.access.km*r.tripCount);
  }
- assert.deepEqual(['compact','utility','large'].map(c=>simulateDeliveryJob('a',c,'balanced',400).distanceKm),[12.5,12,11.5]);
+ for(const chassis of Object.keys(CHASSIS))close(simulateDeliveryJob('a',chassis,'balanced',400).distanceKm,chassis==='compact'?10.3:9.9);
 });
 test('map endpoints and job elevation profile match the travelled graph',()=>{
  const d=planPoint('access',0),j=planPoint('access',1);
  close(d.x,planPoint('access-back',1).x);close(d.y,planPoint('access-back',1).y);
- for(const id of ['a','b','c']){close(j.x,planPoint(`${id}-out`,0).x);close(j.y,planPoint(`${id}-back`,1).y);close(planPoint(`${id}-out`,1).x,planPoint(`${id}-back`,0).x);}
+ for(const {edges} of JOBS.a.districts){
+  for(const end of [planPoint(edges[0].id,0),planPoint(edges.at(-1).id,1)]){close(j.x,end.x);close(j.y,end.y);}
+ }
  for(const c of Object.keys(CHASSIS)){
   const r=simulateDeliveryJob('a',c,'balanced',400);
   close(elevationPoint(0,r).elevation,0);close(elevationPoint(r.distanceKm,r).elevation,0);
   for(const e of r.events.filter(e=>e.kind==='moving'))close(elevationPoint(e.distance+e.km/2,r).elevation,e.elevationStart+e.km/2*1000*e.gradient);
  }
- const r=simulateDeliveryJob('a','large','balanced',400);close(elevationPoint(2.25,r).elevation,122.5);close(elevationPoint(5.75,r).elevation,145);close(elevationPoint(9.75,r).elevation,62.5);
 });
 test('rounded district turns have continuous headings and the access route reverses exactly',()=>{
- for(const district of ['a','b','c']){
-  const incoming=planPoint(`${district}-out`,1),outgoing=planPoint(`${district}-back`,0);
+ for(const {edges} of JOBS.a.districts)for(let i=1;i<edges.length;i++){
+  const incoming=planPoint(edges[i-1].id,1),outgoing=planPoint(edges[i].id,0);
   close(incoming.x,outgoing.x);close(incoming.y,outgoing.y);close(incoming.angle,outgoing.angle);
  }
  for(let i=0;i<=100;i++){
@@ -66,19 +67,19 @@ test('time, cargo, distance and energy are conserved in all 81 branch jobs',()=>
  for(const r of allDeliveryResults(SPECIALIST_JOB_IDS)){
   const exp=runExperiment(r.chassis,r.drive,r.battery,r.route),moves=exp.events.filter(e=>e.kind==='moving'),deliveries=exp.events.filter(e=>e.kind==='delivery');
   close(exp.events.reduce((n,e)=>n+e.duration,0),r.minutes*60);close(exp.events.reduce((n,e)=>n+e.wh,0),r.energyWh);close(moves.reduce((n,e)=>n+e.km,0),r.distanceKm);
-  assert.equal(deliveries.length,r.stopCount);assert.equal(new Set(deliveries.map(e=>e.stopId)).size,r.stopCount);assert.equal(deliveries.reduce((n,e)=>n+e.dropKg,0),68);
+  assert.equal(deliveries.length,r.stopCount);assert.equal(new Set(deliveries.map(e=>e.stopId)).size,r.stopCount);assert.equal(deliveries.reduce((n,e)=>n+e.dropKg,0),r.jobKg);
   for(const e of moves){assert.ok(e.payload>=0&&e.payload<=CHASSIS[r.chassis].capacity);assert.ok(e.speed<=e.capKmh+1e-8);}
   let distance=-1,energy=-1,delivered=-1;
   for(let t=0;t<=exp.end;t+=19){const s=sampleExperiment(exp,t);assert.ok(s.distance>=distance-1e-8);assert.ok(s.energy>=energy-1e-8);assert.ok(s.deliveredKg>=delivered-1e-8);assert.ok(s.battery>=0&&s.battery<=1);assert.ok(s.edgeFraction>=0&&s.edgeFraction<=1+1e-8);distance=s.distance;energy=s.energy;delivered=s.deliveredKg;}
   const end=sampleExperiment(exp,exp.end);assert.equal(end.done,true);close(r.reserveWh,r.usableWh-r.energyWh);
-  if(r.checks.battery){assert.equal(end.kind,'complete');assert.equal(end.deliveredKg,68);assert.equal(end.completedStopIds.length,r.stopCount);close(end.distance,r.distanceKm);close(end.elevation,0);}
+  if(r.checks.battery){assert.equal(end.kind,'complete');assert.equal(end.deliveredKg,r.jobKg);assert.equal(end.completedStopIds.length,r.stopCount);close(end.distance,r.distanceKm);close(end.elevation,0);}
   else{assert.equal(end.kind,'depleted');assert.equal(end.battery,0);}
  }
 });
 test('depot reload preserves distance, completed stops and battery; cargo changes after delivery',()=>{
  const exp=runExperiment('compact','balanced',400),loading=exp.events.find(e=>e.kind==='loading'&&e.trip===2);
  const before=sampleExperiment(exp,loading.start-.001),after=sampleExperiment(exp,loading.start+.001);
- close(after.distance,4.5);close(after.elevation,0);assert.equal(after.edgeId,'access');assert.equal(after.edgeFraction,0);assert.equal(after.trip,2);assert.equal(after.kind,'loading');
+ close(after.distance,5.15);close(after.elevation,0);assert.equal(after.edgeId,'access');assert.equal(after.edgeFraction,0);assert.equal(after.trip,2);assert.equal(after.kind,'loading');
  assert.ok(after.energy>=before.energy);assert.ok(after.battery<1);assert.deepEqual(after.completedStopIds,before.completedStopIds);
  const delivery=exp.events.find(e=>e.kind==='delivery'),next=exp.events[exp.events.indexOf(delivery)+1];assert.equal(next.payload,delivery.payload-delivery.dropKg);
 });
@@ -87,10 +88,18 @@ test('an insufficient battery stops the job, with no depot recharge',()=>{
  assert.equal(exp.result.checks.battery,false);assert.ok(exp.end<exp.duration);
  const s=sampleExperiment(exp,exp.end);assert.equal(s.kind,'depleted');assert.equal(s.battery,0);assert.equal(s.energy,exp.result.usableWh);assert.ok(s.distance<exp.result.distanceKm);
 });
-test('81 job outputs match the v0.14 baseline',()=>{
- const [header,...rows]=readFileSync(new URL('./fixtures/delivery_job_results_v14.csv',import.meta.url),'utf8').trim().split(/\r?\n/).map(r=>r.split(','));
+test('all current jobs and the archived Sheffield job match their baselines',()=>{
+ const verify=(version,results)=>{
+ const [header,...rows]=readFileSync(new URL(`./fixtures/delivery_job_results_v${version}.csv`,import.meta.url),'utf8').trim().split(/\r?\n/).map(r=>r.split(','));
  const records=rows.map(row=>Object.fromEntries(header.map((k,i)=>[k,row[i]])));assert.equal(records.length,81);
- for(const r of allDeliveryResults(SPECIALIST_JOB_IDS)){const expected=records.find(e=>e.route===r.route&&e.chassis===r.chassis&&e.drive===r.drive&&e.battery===String(r.battery));assert.ok(expected);for(const key of ['price','tripCount','distanceKm','extraAccessKm','jobKg','minutes','energyWh','reserveWh','slowestKmh'])close(r[key],Number(expected[key]),key);}
+ for(const r of results){const expected=records.find(e=>e.route===r.route&&e.chassis===r.chassis&&e.drive===r.drive&&e.battery===String(r.battery));assert.ok(expected);for(const key of ['price','tripCount','distanceKm','extraAccessKm','jobKg','minutes','energyWh','reserveWh','slowestKmh'])close(r[key],Number(expected[key]),key);}
+ };
+ verify(15,allDeliveryResults(SPECIALIST_JOB_IDS));
+ const active=JOBS.a;
+ try{
+  JOBS.a=JSON.parse(readFileSync(new URL('../docs/archive/sheffield-68kg-job.json',import.meta.url),'utf8'));
+  verify(14,allDeliveryResults(SPECIALIST_JOB_IDS));
+ }finally{JOBS.a=active;}
 });
 test('battery choices allow completing designs and observable capacity failures',()=>{
  const results=allDeliveryResults(SPECIALIST_JOB_IDS);
@@ -127,12 +136,12 @@ test('district order changes a shared load, but independent Compact outings have
  const original=JOBS.a.districts;
  const compact=simulateDeliveryJob('a','compact','balanced',250),large=simulateDeliveryJob('a','large','balanced',250);
  try{
-  JOBS.a.districts=[original[0],original[2],original[1]];
+  JOBS.a.districts=[...original].reverse();
   const movedCompact=simulateDeliveryJob('a','compact','balanced',250),movedLarge=simulateDeliveryJob('a','large','balanced',250);
   close(movedCompact.minutes,compact.minutes);close(movedCompact.energyWh,compact.energyWh);
   close(movedLarge.distanceKm,large.distanceKm);
   assert.ok(Math.abs(movedLarge.minutes-large.minutes)>.1);
-  assert.ok(Math.abs(movedLarge.energyWh-large.energyWh)>1);
+  assert.ok(Math.abs(movedLarge.energyWh-large.energyWh)>.1);
   assert.equal(movedLarge.jobKg,large.jobKg);
  }finally{JOBS.a.districts=original;}
 });
@@ -140,3 +149,16 @@ test('district order changes a shared load, but independent Compact outings have
 
 
 
+
+test('Sheffield has a sustained teaching climb at constant payload in every build',()=>{
+ const climbs=JOBS.a.districts.flatMap(d=>d.edges).filter(e=>e.grade>0);
+ close(climbs.reduce((sum,e)=>sum+e.km*1000*e.grade,0),229.25);
+ for(const r of allDeliveryResults(['a'])){
+  const climb=r.segments.filter(e=>e.edgeId==='b-rolling-3');
+  assert.equal(climb.length,1);
+  const [leg]=climb;
+  close(leg.km,1.35);close(leg.gradient,.095);assert.equal(leg.payload,10);
+  assert.ok(leg.motion.cruiseSeconds>450);
+  assert.equal(r.events.filter(e=>e.edgeId===leg.edgeId&&e.kind==='delivery').length,0);
+ }
+});

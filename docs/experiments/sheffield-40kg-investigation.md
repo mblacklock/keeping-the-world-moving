@@ -1,5 +1,7 @@
 # Sheffield delivery job with 40 kg
 
+This report preserves the v0.13 exploration. See the [rolling route review](sheffield-rolling-route.md) for the comparison under corrected acceleration physics.
+
 The mixed 2% / 9.5% route is the strongest starting point if Sheffield should teach drive capability while offering a useful chassis trade-off. The sustained 6% / 9.5% route makes the battery decision more consequential, but Compact dominates Utility on cost, time and energy there. The existing 68 kg Sheffield job remains the playable scenario. These are fictional route trials using shared v0.13 physics.
 
 The [CSV contains all 135 configurations](sheffield-40kg-results.csv). Run `node scripts/investigate-sheffield-40kg.mjs` to reproduce it. Time, climb speed and energy in the tables are projected over the entire job. A negative reserve is a shortfall against usable capacity. The CSV also records observed time, energy and cargo delivered at the stop for builds that exhaust their batteries.

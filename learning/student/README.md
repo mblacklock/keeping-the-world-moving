@@ -2,7 +2,7 @@
 
 This is the home for current student resources for **Keeping the World Moving**, including the **Can You Deliver?** cargo-bike investigation.
 
-Current activities remain to be completed for the mid-December delivery-ready draft. Retain Sheffield's open question about whether a drive can move uphill at all; avoid unsupported start/stall claims and an arbitrary 8 km/h requirement. Introduce useful engineering calculations through experiments and design decisions, without foregrounding “maths” or “physics” in learner-facing language. Keep the experiment freely runnable.
+Current activities remain to be completed for the mid-December delivery-ready draft. The Sheffield activity will use the sustained 9.5% climb to explain and predict steady speed at a constant cargo load. Introduce useful engineering calculations through experiments and design decisions, without foregrounding “maths” or “physics” in learner-facing language. Keep the experiment freely runnable.
 
 ## Delivery planning
 
@@ -15,7 +15,7 @@ Expect about six Year 12 students, preferably three pairs. All encounter Milton 
 3. Share findings in the facilitator-led **one company, one bike** discussion and justify compromises across the three expansion cities.
 4. Reflect on experimentation, sustainability, making the world better and engineering confidence, with authentic undergraduate mentor examples of the breadth of mechanical engineering.
 
-This is the agreed teaching direction, not a worksheet or an implemented/validated session. Greater Manchester replaces the Melbourne concept, but inherited data and the archived Melbourne sheet are historical/provisional, even where model labels have changed. No new city specifications or current student sheets have been approved. Sheffield remains the working visual prototype with its climbing/maths investigation unresolved.
+This is the agreed teaching direction, not a worksheet or an implemented/validated session. Greater Manchester replaces the Melbourne concept, but inherited data and the archived Melbourne sheet are historical/provisional, even where model labels have changed. Milton Keynes and Sheffield are playable. Current student sheets are pending.
 
 ## Historical drafts for reference
 

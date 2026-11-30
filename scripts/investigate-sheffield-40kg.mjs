@@ -32,15 +32,16 @@ function district(id,grades){
  return {id,name:`District ${id.toUpperCase()}`,edges};
 }
 
-function investigate({id,grades}){
- // A Symbol key is visible only to this runner's explicit calls. Existing jobs
- // and their enumeration stay intact. The production delivery engine is reused.
- const route=Symbol(id);
- const job={
+function experimentalJob(grades){
+ return {
   version:'experimental-40kg',city:'Sheffield exploration',deadline:null,budget:null,
   access:{id:'access',from:'depot',to:'junction',km:.2,grade:0,limit:22,loads:[]},
   districts:grades.map((profile,i)=>district(i===0?'a':'b',profile))
  };
+}
+
+function investigate({id,grades,job=experimentalJob(grades)}){
+ const route=Symbol(id);
  JOBS[route]=job;
  try{
   const results=allDeliveryResults([route]);
@@ -62,7 +63,7 @@ function investigate({id,grades}){
     batteryWh:Number(r.battery),priceGBP:r.price,outings:r.tripCount,distanceKm:r.distanceKm,
     finishes:r.checks.battery,projectedJobMinutes:r.minutes,
     projectedCruiseMinutes:r.segments.reduce((sum,e)=>sum+e.cruiseSeconds,0)/60,
-    projectedAccelerationExtraMinutes:r.segments.reduce((sum,e)=>sum+e.duration-e.cruiseSeconds,0)/60,
+    projectedAccelerationMinutes:r.segments.reduce((sum,e)=>sum+e.duration-e.cruiseSeconds,0)/60,
     projectedAccelerationWh:r.segments.reduce((sum,e)=>sum+e.accelerationWh,0),
     projectedClimbMinutes:hills.reduce((sum,e)=>sum+e.minutes,0),
     steepestGradePercent:steepest*100,steepestMinKmh:slowestSteepest.speed,
@@ -74,8 +75,9 @@ function investigate({id,grades}){
  }finally{delete JOBS[route];}
 }
 
-const rows=scenarios.flatMap(investigate);
+const compared=[...scenarios,{id:'revised',job:JOBS.a}];
+const rows=compared.flatMap(investigate);
 const columns=Object.keys(rows[0]);
-await writeFile(new URL('../docs/experiments/sheffield-40kg-results.csv',import.meta.url),
+await writeFile(new URL('../docs/experiments/sheffield-40kg-corrected-results.csv',import.meta.url),
  [columns.join(','),...rows.map(row=>columns.map(key=>row[key]).join(','))].join('\n')+'\n');
-console.log(`Wrote ${rows.length} results across ${scenarios.length} Sheffield variants.`);
+console.log(`Wrote ${rows.length} results across ${compared.length} Sheffield variants.`);

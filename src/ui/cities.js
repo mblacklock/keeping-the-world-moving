@@ -12,6 +12,6 @@ export const PLAYABLE_CITIES={
  a:{
   slug:'sheffield',title:'Big hills. <em>Bigger decisions.</em>',
   description:"Build your cargo bike. Test it on Sheffield's hills. Improve your design.",
-  heading:'Three areas. Three hills.',map:sheffieldMapMarkup
+  heading:'Two districts. Rolling hills.',map:sheffieldMapMarkup
  }
 };

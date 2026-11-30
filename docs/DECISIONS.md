@@ -117,3 +117,7 @@ Original handover resources are preserved under `archive/handover/` and historic
 ### Integrate acceleration over the distance travelled (30 November 2026)
 
 The v0.14 model shares one travelling-leg calculation across delivery jobs and playback. Acceleration consumes part of the leg distance and its mechanical work is integrated over that distance. Cruise covers the remaining distance. See the [baseline comparison](experiments/acceleration-v14.md).
+
+### Adopt the rolling 40 kg Sheffield route (30 November 2026)
+
+Use Hillsborough and Peak District as two rolling delivery loops. The 1.35 km, 9.5% section is long enough to compare steady climbing speeds while carrying 10 kg. Sheffield’s teaching question concerns steady speed. Use the [v0.15 scenario evidence](experiments/sheffield-rolling-route.md) and retain the [former job](archive/sheffield-68kg-job.json) as a historical reference.

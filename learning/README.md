@@ -31,7 +31,7 @@ Prioritise a complete, integrated learning experience over excessive refinement 
 ## Agreed teaching sequence
 
 1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. The approved fictional loop is now playable.
-2. **Sheffield — hills and climbing.** Investigate mass and drive performance using the existing reviewed visual prototype, preserving its outstanding engineering-model questions.
+2. **Sheffield — hills and climbing.** Investigate mass and drive performance using the sustained 9.5% climb.
 3. **Greater Manchester — cargo capacity, distance, depot trips and efficiency.** A planned specialist investigation; existing Melbourne-derived values are provisional and do not establish a Greater Manchester model.
 4. **London — stop-start deliveries and acceleration.** A planned specialist investigation; existing numerical data is provisional.
 5. **One company, one bike.** Teams share evidence and agree on a compromise specification across the three specialist cities, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.

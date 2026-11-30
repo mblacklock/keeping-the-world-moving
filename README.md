@@ -103,11 +103,11 @@ On desktop the dashboard shows the build, playback and two latest results togeth
 
 ## Current Sheffield experience
 
-- A 68 kg delivery job across three districts, with 26/24/18 kg loads and 16 individual stops.
-- Depot access is 250 m each way. The hills are medium / big / small: 6% / 9.5% / 4%.
-- Compact takes three outings and travels 12.5 km; Utility takes two and travels 12 km; Large takes one and travels 11.5 km. Every district is served once. Only access travel repeats for reloading.
+- A fictional 40 kg job across Hillsborough and Peak District. Each loop serves four 5 kg drops.
+- The rolling route gains 229.25 m in total. The sustained 1.35 km climb at 9.5% carries 10 kg throughout.
+- Compact takes two outings and travels 10.3 km. Utility and Large take one outing and travel 9.9 km. Only the flat 200 m depot access repeats for reloading.
 - Cargo unloads at individual deliveries. Loading takes time, and battery charge carries across depot visits.
-- Three chassis, Economy/Balanced/Performance drives and 150/250/400 Wh batteries: 27 builds. Seventeen finish; ten exhaust their usable charge.
+- Three chassis, Economy/Balanced/Performance drives and 150/250/400 Wh batteries: 27 builds. Twenty-six finish. Large / Performance / 150 Wh exhausts its usable charge.
 - Rounded schematic plan map, current terrain/bike and job elevation profile share one playback sample. Stops and marker positions follow the same curved geometry. The helmeted rider has longer hair.
 - Run, pause/resume, replay and accelerate to 480×; compare the latest two attempts and export CSV. Refreshing clears session history; backgrounding the tab pauses playback.
 - Component cost and total purchase price, time, climbing speed, energy and reserve remain visible. No Sheffield budget/deadline verdict, automatic recommended build, grading or calculation gates.
@@ -139,7 +139,7 @@ node scripts/export-run-table.mjs
 node scripts/run-sheffield-combos.mjs
 ```
 
-These update matching numerical/paper outputs and reports. Printable evidence is written to [learning/paper/delivery-job-results-v14.html](learning/paper/delivery-job-results-v14.html); numerical fixtures and technical reports stay in `tests/fixtures/` and `docs/`. Review a numerical change before accepting a regenerated baseline. Current physics uses v0.14. See the [drive efficiency comparison](docs/experiments/drive-efficiency-v13.md) for changes from v0.12. The [engineering review](docs/ENGINEERING_REVIEW.md) and [Sheffield combinations](docs/sheffield-all-combos-v14.md) provide evidence. Non-Sheffield outputs are provisional numerical evidence only. The second-city data is inherited from the Melbourne concept; a Greater Manchester label does not establish geographical or educational validity.
+These update matching numerical/paper outputs and reports. Printable evidence is written to [learning/paper/delivery-job-results-v15.html](learning/paper/delivery-job-results-v15.html); numerical fixtures and technical reports stay in `tests/fixtures/` and `docs/`. Review a numerical change before accepting a regenerated baseline. Current physics uses v0.14. See the [drive efficiency comparison](docs/experiments/drive-efficiency-v13.md) for changes from v0.12. The [engineering review](docs/ENGINEERING_REVIEW.md) and [Sheffield combinations](docs/sheffield-all-combos-v15.md) provide evidence. Greater Manchester and London outputs remain provisional. The [Sheffield route comparison and teaching calculation](docs/experiments/sheffield-rolling-route.md) explain the revised scenario. The second-city data is inherited from the Melbourne concept; a Greater Manchester label does not establish geographical or educational validity.
 
 ## Handover folder
 

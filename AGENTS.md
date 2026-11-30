@@ -50,10 +50,10 @@ Prioritise a complete, integrated learning experience over excessive refinement 
 ## Engineering and visuals
 
 - Preserve the separation between data, physics, delivery planning, playback, SVG presentation and teaching resources. Keep editable source modular; generate distribution files from it.
-- Current Sheffield: 68 kg, district loads 26/24/18 kg, 250 m depot access each way, hills ordered 6% / 9.5% / 4%. Each district is served once; reloads repeat only depot access. Charge carries across depot visits.
+- Current Sheffield: 40 kg across two rolling 20 kg districts with four stops each. Flat 200 m depot access each way. Compact needs two outings; Utility and Large need one. Charge carries across depot visits. The 1.35 km, 9.5% teaching climb carries 10 kg throughout.
 - Keep the route marker, stops, terrain, profile and instruments synchronized to the same experiment. Rounded plan paths, marker positions and headings must share their geometry.
 - Prefer changes to existing SVG/CSS for this visual system. Preserve the helmet and current longer-haired cyclist unless requested otherwise.
-- The unresolved climbing-model audit remains an engineering workstream alongside integrated session delivery: whether a drive can start/climb at all is not answered by a power calculation without a speed. Check torque, gearing interpretation, rider effort and low-speed assumptions before introducing a stall rule or worksheet claim.
+- Sheffield’s teaching calculation should predict steady climbing speed from force and power. Treat starting on a hill, gear choice and low-speed rider effort as separate model limitations.
 - Do not tune hidden bonuses, arbitrary minimum speeds or failure counts to manufacture a preferred design. Surface model oddities and explain corrections, with before/after evidence.
 
 ## Build and verification
@@ -74,7 +74,7 @@ Milton Keynes is the approved introduction. Its fictional loop covers 5 km, six 
 
 The final shared-bike twist is not announced before specialist investigations. City preferences should emerge from believable demands and engineering evidence, with overlapping component benefits and a real compromise; avoid assigning one predetermined winning component to each city. Standardisation benefits are a possible later discussion, not an implemented economic calculation. Near-peer mentors share authentic personal experiences showing mechanical engineering's breadth; do not invent anecdotes or ask pupils to recount university experience.
 
-Distinguish agreed teaching direction, provisional scenario specifications and implemented features. Sheffield remains the working visual prototype, with the climbing/maths audit outstanding. The complete approximately two-hour session is not implemented, tested or validated. Documentation/planning work must not change simulator code, numerical data, generated results, routes, regression fixtures or tests, or create worksheets or controls.
+Distinguish agreed teaching direction, provisional scenario specifications and implemented features. Sheffield remains the working visual prototype, with its steady climbing example documented and lesson materials pending. The complete approximately two-hour session is not implemented, tested or validated. Documentation/planning work must not change simulator code, numerical data, generated results, routes, regression fixtures or tests, or create worksheets or controls.
 
 ## Historical material
 

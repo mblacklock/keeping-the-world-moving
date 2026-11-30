@@ -8,20 +8,22 @@ Updated: 17 November 2026.
 - [`STATUS.md`](STATUS.md): implemented progress, owner feedback, validation and immediate next step.
 - [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md): audience, purpose, intended narrative and resource boundaries.
 - [`DECISIONS.md`](DECISIONS.md): settled choices, rejected assumptions and discussion-only ideas.
-- [`MODEL_NOTES.md`](MODEL_NOTES.md): current numerical assumptions, limitations, visual geometry and unresolved climbing question.
+- [`MODEL_NOTES.md`](MODEL_NOTES.md): current numerical assumptions, limitations, visual geometry and steady climbing calculation.
 - [`ENGINEERING_REVIEW.md`](ENGINEERING_REVIEW.md): generated numerical audit; only Sheffield is an agreed active task. Other-city sections are provisional model outputs.
 - Root [`TODO.md`](../TODO.md): prioritized work and deferred decisions.
 - Root [`AGENTS.md`](../AGENTS.md): instructions for agents working in this project.
 
 ## Current calculated evidence
 
-- [`sheffield-all-combos-v14.md`](sheffield-all-combos-v14.md) / matching CSV: 27 Sheffield configurations.
-- [`all-runs-v14.md`](all-runs-v14.md) / matching CSV: Sheffield plus unreviewed other-city placeholders.
-- [`delivery-job-results-v14.html`](../learning/paper/delivery-job-results-v14.html): printable results from the same model, now located under `learning/paper/`. Other-city tables are provisional.
+- [`sheffield-all-combos-v15.md`](sheffield-all-combos-v15.md) / matching CSV: 27 Sheffield configurations.
+- [`all-runs-v15.md`](all-runs-v15.md) / matching CSV: Sheffield plus unreviewed other-city placeholders.
+- [`delivery-job-results-v15.html`](../learning/paper/delivery-job-results-v15.html): printable results from the same model, now located under `learning/paper/`. Other-city tables are provisional.
 
-These are model outputs, not a record of every manually clicked browser attempt. For a battery-exhausted run, full-job time/energy describe a projection; the CSV also provides observed stopping outcomes. Numerical baseline v0.14 corrects acceleration accounting and retains the common nominal drive efficiency. The [before/after review](experiments/drive-efficiency-v13.md) links the retained v0.12 evidence.
+These are model outputs, not a record of every manually clicked browser attempt. For a battery-exhausted run, full-job time/energy describe a projection; the CSV also provides observed stopping outcomes. The v0.15 evidence uses v0.14 physics for the revised Sheffield route. The [before/after review](experiments/drive-efficiency-v13.md) links the retained v0.12 evidence.
 
 ## Historical source material
+
+The [previous 68 kg Sheffield scenario](archive/sheffield-68kg-job.json) is retained with its [v0.14 results](sheffield-all-combos-v14.csv). The [rolling route comparison](experiments/sheffield-rolling-route.md) links the earlier mixed-route evidence.
 
 [`archive/handover/`](archive/handover/) contains all 17 original handover files, including provisional student sheets, mentor/facilitator guides, paper fallback files, the original simulator/model and baseline CSV. Its own old instructions, specifications, budgets and deadlines are historical. Start from the current docs above.
 

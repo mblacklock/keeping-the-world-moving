@@ -1,15 +1,19 @@
 import { JOBS, jobEdges } from '../data/jobs.js';
 import { deliveryStops } from '../model/delivery.js';
-const junction={x:260,y:285},depot={x:125,y:445};
+const junction={x:270,y:340},depot={x:270,y:455};
 const mapPaths={
- 'access':[depot,{x:165,y:412},{x:210,y:333},junction],
- 'access-back':[junction,{x:210,y:333},{x:165,y:412},depot],
- 'a-out':[junction,{x:210,y:210},{x:125,y:80},{x:80,y:80}],
- 'a-back':[{x:80,y:80},{x:20,y:80},{x:20,y:265},junction],
- 'b-out':[junction,{x:310,y:215},{x:375,y:75},{x:425,y:75}],
- 'b-back':[{x:425,y:75},{x:515,y:75},{x:535,y:260},junction],
- 'c-out':[junction,{x:340,y:305},{x:468,y:335},{x:460,y:430}],
- 'c-back':[{x:460,y:430},{x:452,y:525},{x:285,y:510},junction]
+ access:[depot,{x:280,y:412},{x:280,y:381},junction],
+ 'access-back':[junction,{x:280,y:381},{x:280,y:412},depot]
+};
+const sheffieldLoops={
+ a:[
+  [junction,{x:195,y:300},{x:131,y:91},{x:76,y:91}],
+  [{x:76,y:91},{x:17,y:91},{x:16,y:350},junction]
+ ],
+ b:[
+  [junction,{x:324,y:285},{x:350,y:88},{x:421,y:88}],
+  [{x:421,y:88},{x:523,y:88},{x:542,y:338},junction]
+ ]
 };
 const miltonDepot={x:270,y:424};
 const miltonLoop=[
@@ -18,9 +22,18 @@ const miltonLoop=[
  [{x:270,y:58},{x:385,y:58},{x:464,y:137},{x:464,y:241}],
  [{x:464,y:241},{x:464,y:345},{x:385,y:424},miltonDepot]
 ];
-const mapCurves={...Object.fromEntries(Object.entries(mapPaths).map(([id,path])=>[id,[path]])),'mk-loop':miltonLoop};
-const miltonLegs=jobEdges('mk');
-const miltonLegIndex=Object.fromEntries(miltonLegs.map((edge,i)=>[edge.id,i]));
+const mapCurves={...Object.fromEntries(Object.entries(mapPaths).map(([id,path])=>[id,[path]])),...sheffieldLoops,'mk-loop':miltonLoop};
+const mappedLegs={};
+function mapLegs(loop,edges){
+ const total=edges.reduce((sum,edge)=>sum+edge.km,0);
+ let offset=0;
+ for(const edge of edges){
+  mappedLegs[edge.id]={loop,start:offset/total,length:edge.km/total};
+  offset+=edge.km;
+ }
+}
+for(const district of JOBS.a.districts)mapLegs(district.id,district.edges);
+mapLegs('mk-loop',jobEdges('mk'));
 function mapCurvePoint(id,t){
  const curves=mapCurves[id],scaled=t*curves.length;
  const index=Math.min(Math.floor(scaled),curves.length-1);
@@ -46,9 +59,10 @@ const curveSamples=Object.fromEntries(Object.keys(mapCurves).map(id=>{
 }));
 export function planPoint(edgeId='access',fraction=0){
  fraction=Math.max(0,Math.min(1,fraction));
- if(Object.hasOwn(miltonLegIndex,edgeId)){
-  fraction=(miltonLegIndex[edgeId]+fraction)/miltonLegs.length;
-  edgeId='mk-loop';
+ const leg=mappedLegs[edgeId];
+ if(leg){
+  fraction=Math.min(1,leg.start+leg.length*fraction);
+  edgeId=leg.loop;
  }
  if(!Object.hasOwn(mapCurves,edgeId))throw new RangeError('Unknown map edge');
  const samples=curveSamples[edgeId],target=fraction*samples.at(-1).length;
@@ -83,10 +97,32 @@ export function bikeMarkup(chassis='compact', id='preview') {
 }
 
 export function sheffieldMapMarkup(){
- const job=JOBS.a,climbs=job.districts.map(d=>(d.edges[0].grade*100).toFixed(1)),edges=Object.entries(mapPaths).filter(([id])=>id!=='access-back');
- const roads=edges.map(([id,[a,b,c,d]])=>{const path=`M${a.x} ${a.y}C${b.x} ${b.y} ${c.x} ${c.y} ${d.x} ${d.y}`;return `<g data-map-edge="${id}"><path d="${path}" fill="none" stroke="${id==='access'?'#a295b2':id.endsWith('out')?'#9573bf':'#34284c'}" stroke-width="9" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#f6edb0" stroke-width="1.5" stroke-dasharray="4 8"/></g>`;}).join('');
- const markers=deliveryStops('a').map(stop=>{const edge=job.districts.flatMap(d=>d.edges).find(e=>e.id===stop.edgeId),p=planPoint(stop.edgeId,stop.km/edge.km);return `<g class="stop-marker" data-stop-id="${stop.id}" transform="translate(${p.x} ${p.y})"><circle r="4" fill="#fffefa" stroke="#795ba8" stroke-width="1.5"/><title>Delivery ${stop.id+1}: ${stop.kg} kg</title></g>`;}).join('');
- return `<section class="route-view"><div class="view-label"><span>DELIVERY AREAS</span><span>SHARED DEPOT ACCESS</span></div><svg class="delivery-map" viewBox="0 0 540 520" role="img" aria-label="Fictional three-branch delivery network. A shared access road links the depot to Hillsborough, Peak District and Meadowhall."><rect width="540" height="520" fill="#f5f1e8"/><g fill="#e7e1e9"><rect x="100" y="205" width="65" height="35" rx="7"/><rect x="360" y="185" width="45" height="35" rx="7"/><rect x="340" y="395" width="50" height="25" rx="6"/></g><path d="M260 125q-30 35 0 53t22-33t-22-20" fill="#dfe7cb"/>${roads}${markers}<g fill="#34284c" font-family="system-ui" font-size="17" font-weight="700"><text x="24" y="28">A · HILLSBOROUGH</text><text x="24" y="50">26 kg · ${climbs[0]}% climb</text><text x="514" y="28" text-anchor="end">B · PEAK DISTRICT</text><text x="514" y="50" text-anchor="end">24 kg · ${climbs[1]}% climb</text><text x="315" y="485" text-anchor="end">C · MEADOWHALL</text><text x="315" y="505" text-anchor="end">18 kg · ${climbs[2]}% climb</text><text x="209" y="312">JUNCTION</text><text x="65" y="498">DEPOT</text><text x="92" y="367">${job.access.km*1000} m access</text></g><circle cx="260" cy="285" r="6" fill="#fffefa" stroke="#34284c" stroke-width="2"/><g transform="translate(125 445)"><rect x="-14" y="-13" width="28" height="26" rx="4" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path d="M-8 9V-3H8V9M-17-13L0-25 17-13" fill="none" stroke="#34284c" stroke-width="2"/></g><g id="route-position"><circle r="12" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path id="route-heading" d="M7 0L-5-5-2 0-5 5Z" fill="#34284c"/></g></svg><p>Fictional roads · not to scale · return along the access road to reload</p></section>`;
+ const job=JOBS.a;
+ const roads=['access',...job.districts.map(d=>d.id)].map(id=>{
+  const curves=mapCurves[id],start=curves[0][0];
+  const path=`M${start.x} ${start.y}`+curves.map(([,b,c,d])=>`C${b.x} ${b.y} ${c.x} ${c.y} ${d.x} ${d.y}`).join('');
+  return `<g data-map-edge="${id}"><path d="${path}" fill="none" stroke="${id==='access'?'#a295b2':'#34284c'}" stroke-width="9" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#f6edb0" stroke-width="1.5" stroke-dasharray="4 8"/></g>`;
+ }).join('');
+ const climb=job.districts.flatMap(d=>d.edges).reduce((a,b)=>a.grade>b.grade?a:b);
+ const highlight=Array.from({length:33},(_,i)=>{const p=planPoint(climb.id,i/32);return `${p.x},${p.y}`;}).join(' ');
+ const markers=deliveryStops('a').map(stop=>{
+  const p=planPoint(stop.edgeId,1);
+  return `<g class="stop-marker" data-stop-id="${stop.id}" transform="translate(${p.x} ${p.y})"><circle r="8" fill="#fffefa" stroke="#795ba8" stroke-width="2"/><text y="3" text-anchor="middle" fill="#34284c" font-size="11" font-weight="700">${stop.id+1}</text><title>Delivery ${stop.id+1}: ${stop.kg} kg</title></g>`;
+ }).join('');
+ return `<section class="route-view"><div class="view-label"><span>DELIVERY LOOPS</span><span>8 STOPS</span></div>
+ <svg class="delivery-map" viewBox="0 0 540 510" role="img" aria-label="Fictional Sheffield delivery loops in Hillsborough and Peak District. The purple section marks the sustained 9.5% climb.">
+ <rect width="540" height="510" fill="#f5f1e8"/><path d="M385 240q35-82 70-42t-2 67t-68-25" fill="#dfe7cb"/>
+ <g fill="#e7e1e9"><rect x="68" y="190" width="42" height="34" rx="7"/><rect x="105" y="234" width="45" height="30" rx="7"/><rect x="411" y="120" width="35" height="26" rx="6"/></g>
+ ${roads}<polyline points="${highlight}" fill="none" stroke="#795ba8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+ <polyline points="${highlight}" fill="none" stroke="#f6edb0" stroke-width="1.5" stroke-dasharray="4 8"/>${markers}
+ <g fill="#34284c" font-family="system-ui" font-size="17" font-weight="700">
+ <text x="24" y="30">A · HILLSBOROUGH</text><text x="24" y="53">20 kg · 4 stops</text>
+ <text x="516" y="30" text-anchor="end">B · PEAK DISTRICT</text><text x="516" y="53" text-anchor="end">20 kg · 4 stops</text>
+ <text x="394" y="188" text-anchor="middle" fill="#59417e">${(climb.grade*100).toFixed(1)}% climb</text>
+ <text x="298" y="411">${job.access.km*1000} m access</text><text x="270" y="493" text-anchor="middle">DEPOT</text></g>
+ <circle cx="${junction.x}" cy="${junction.y}" r="6" fill="#fffefa" stroke="#34284c" stroke-width="2"/>
+ <g transform="translate(${depot.x} ${depot.y})"><rect x="-14" y="-13" width="28" height="26" rx="4" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path d="M-8 9V-3H8V9M-17-13L0-25 17-13" fill="none" stroke="#34284c" stroke-width="2"/></g>
+ <g id="route-position"><circle r="12" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path id="route-heading" d="M7 0L-5-5-2 0-5 5Z" fill="#34284c"/></g></svg></section>`;
 }
 
 export function sceneMarkup(mapMarkup){

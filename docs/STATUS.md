@@ -50,14 +50,12 @@ Both cities share a desktop dashboard with three aligned panels that fill the sp
 
 ## Implemented Sheffield prototype
 
-- Sheffield district labels are Hillsborough (A), Peak District (B) and Meadowhall (C); the fictional route geometry and numerical model are unchanged.
-
 - Modular, browser-only HTML/CSS/JavaScript/SVG application, without a backend or runtime network dependencies.
 - Hosted static and standalone single-HTML builds from the same source. No hosting has been selected or published.
 - Component selection, changing chassis appearance, longer-haired helmeted rider, run/pause/resume/replay and accelerated playback to 480×.
 - Rounded schematic delivery map sized for the viewport. Animated marker and delivery stops follow the same curved geometry; current terrain and full-job elevation profile are synchronized.
-- Sheffield has 68 kg at 16 stops in three districts, with 26/24/18 kg district loads. Access is 250 m each way. Hills are medium / big / small: 6%, 9.5%, 4%, with return descents closing each district at the junction.
-- Compact uses three outings (12.5 km), Utility two (12 km), Large one (11.5 km). Every district is served once. Only the depot access road repeats for reloading.
+- Sheffield serves 40 kg at eight stops on the rolling Hillsborough and Peak District loops. The flat depot access is 200 m each way. The loops gain 229.25 m together, including an uninterrupted 1.35 km climb at 9.5% with 10 kg aboard.
+- Compact uses two outings (10.3 km). Utility and Large use one (9.9 km). Only depot access repeats for reloading.
 - Cargo unloads at individual stops. Depot loading takes time; cumulative battery charge, time, distance and deliveries carry across outings.
 - Economy / Balanced / Performance drives, 150 / 250 / 400 Wh batteries, three chassis: 27 Sheffield builds. Internal `hill` drive ID remains stable.
 - Purchase price and time are measurements. Sheffield has no imposed budget/deadline or corresponding verdicts. No automatic recommendation or grading.
@@ -66,34 +64,17 @@ Both cities share a desktop dashboard with three aligned panels that fill the sp
 
 ## Current evidence
 
-All 27 Sheffield builds have been run through the current model. Seventeen finish and ten exhaust their usable battery: all nine 150 Wh builds fail, eight of nine 250 Wh builds finish, all nine 400 Wh builds finish. Finding that a battery is too small is a legitimate result; do not artificially complicate that choice.
+Current [v0.15 Sheffield results](sheffield-all-combos-v15.md) use v0.14 acceleration physics. Twenty-six finish. Large / Performance exhausts the 150 Wh pack. Compact climbs faster and uses less energy than Utility at matched components. Utility with Performance is the quickest overall because it completes the job in one outing.
 
-Current Compact/250 Wh examples:
+The [corrected mixed versus rolling comparison](experiments/sheffield-rolling-route.md) includes the steady climbing example. The approved educational investigation uses force and power to predict speed. Starting from rest on a steep hill, rider effort at very low speed and gearing remain model limitations.
 
-| Drive | Purchase | Job time | Demand | Usable reserve |
-|---|---:|---:|---:|---:|
-| Economy | £1,785 | 75.3 min | 143.4 Wh | 69.1 Wh |
-| Balanced | £1,965 | 68.6 min | 157.2 Wh | 55.3 Wh |
-| Performance | £2,215 | 64.8 min | 174.8 Wh | 37.7 Wh |
+The full automated suite covers the current and archived city results, conservation laws, terrain continuity, the uninterrupted climb and the standalone build. Hosted and offline Chrome checks exercised Sheffield playback, delivery markers, results, CSV exports and city switching. Student activities and trial delivery remain pending.
 
-Low mass should win in Sheffield. Compact is cheaper, quicker and lower-energy than the corresponding Utility/Large combinations in the present job; that is accepted as a meaningful local finding, not a problem requiring artificial chassis bonuses.
-
-The owner has used earlier Sheffield iterations; model checks and browser checks cover later changes. There are currently 25 automated checks, including 27 Milton Keynes and 81 specialist-city configurations, legacy 144-case numerical regressions, graph continuity, payload/energy accounting, battery exhaustion and rounded-map geometry. This establishes implementation consistency, not complete physical validation.
-
-## Sheffield 40 kg exploration
-
-The [40 kg investigation](experiments/sheffield-40kg-investigation.md) covers 135 builds across five fictional routes. The mixed 2% / 9.5% route gives Performance a clear climbing speed advantage and gives Utility a time advantage over Compact with matched Performance drive and battery. The tested steep alternatives make low mass more valuable than saving a depot outing. The shared model and playable Sheffield route are unchanged pending review.
-
-## Open engineering question: Sheffield climbing
-
-The user's original intention was to calculate whether the drive can move the bike uphill at all. We have not settled this investigation. The earlier proposed 8 km/h climbing requirement was rejected as arbitrary. Do not treat it as an agreed requirement.
-
-The current model allows all three drives to climb; weaker drives travel more slowly. A start/stall capability question needs a defensible force/torque, gearing and rider-effort model. Power also requires a specified speed. Audit these assumptions before designing a worksheet that claims the calculation determines whether the bike moves. One calculation on the steepest hill may be appropriate; repeated prescribed calculations are not the goal.
 
 ## Agreed educational direction
 
 1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. The approved route is implemented.
-2. **Sheffield — hills and climbing.** Investigate mass and drive performance using the existing reviewed visual prototype, preserving its outstanding engineering-model questions.
+2. **Sheffield — hills and climbing.** Investigate mass and drive performance using the sustained 9.5% section on the rolling Sheffield route.
 3. **Greater Manchester — cargo capacity, distance, depot trips and efficiency.** A planned specialist investigation; existing Melbourne-derived values are provisional and do not establish a Greater Manchester model.
 4. **London — stop-start deliveries and acceleration.** A planned specialist investigation; existing numerical data is provisional.
 5. **One company, one bike.** Teams share evidence and agree on a compromise specification across the three specialist cities, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
@@ -103,7 +84,7 @@ The current model allows all three drives to climb; weaker drives travel more sl
 
 Milton Keynes is implemented as the introduction. Greater Manchester replaces the Melbourne concept in the teaching plan and still needs an approved route. Existing Melbourne-derived data remains historical/provisional, including values already labelled Greater Manchester by an earlier name-only edit. It is not an agreed model of Greater Manchester. London's existing values are also provisional.
 
-Sheffield remains the current working visual prototype. Its interface, routes, physics and outstanding climbing/maths question are preserved. Greater Manchester and London are unavailable in the student city picker. Standardisation benefits remain a discussion possibility. The complete approximately two-hour session is not implemented, tested or validated.
+Milton Keynes and Sheffield remain the playable cities. Sheffield uses the revised rolling route and the shared corrected physics. Greater Manchester and London are unavailable in the student city picker. Standardisation benefits remain a discussion possibility. The complete approximately two-hour session is not implemented, tested or validated.
 
 ## Handover migration
 
