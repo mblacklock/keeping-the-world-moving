@@ -6,7 +6,7 @@ import {allDeliveryResults,deliveryStops} from '../src/model/delivery.js';
 import {runExperiment,sampleExperiment} from '../src/model/playback.js';
 import {elevationPoint,planPoint,sceneMarkup} from '../src/ui/route.js';
 import {PLAYABLE_CITIES} from '../src/ui/cities.js';
-import {formatJobDuration} from '../src/ui/duration.js';
+import {formatJobClock,formatJobDuration} from '../src/ui/duration.js';
 
 const close=(actual,expected,label)=>assert.ok(Math.abs(actual-expected)<1e-8,
  `${label??'metric'}: ${actual} vs ${expected}`);
@@ -71,4 +71,10 @@ test('job durations round full-precision seconds and carry into the next minute'
  assert.equal(formatJobDuration(1259.49),'20 min 59 sec');
  assert.equal(formatJobDuration(1259.5),'21 min 0 sec');
  assert.equal(formatJobDuration(0),'0 min 0 sec');
+ assert.equal(formatJobClock(1259.5,false),'20:59');
+ assert.equal(formatJobClock(1259.5,true),'21:00');
+ const experiment=runExperiment('compact','economy',250,'mk');
+ const finish=sampleExperiment(experiment,experiment.end);
+ assert.equal(formatJobClock(finish.seconds,finish.done),'20:50');
+ assert.equal(formatJobDuration(finish.seconds),'20 min 50 sec');
 });

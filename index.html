@@ -15,12 +15,19 @@
       <aside class="build-panel panel" aria-label="Bike configuration"><div class="panel-heading"><h2>Your build</h2></div><div class="build-overview"><div id="bike-preview" class="bike-preview" aria-hidden="true"></div><div class="price-row"><span>Purchase price</span><strong id="price"></strong></div></div><div id="components"></div><div class="build-summary" id="build-summary"></div></aside>
       <section class="experiment panel" id="experiment-panel" aria-label="Route experiment"><div class="panel-heading"><div><h2 id="experiment-heading"></h2></div><span class="live-state" id="live-state">READY TO ROLL</span></div>
         <div class="run-toolbar">
-          <div class="instruments" aria-label="Live measurements"><div><span>Speed</span><strong><span id="speed">0.0</span><small>km/h</small></strong></div><div><span>Motor at wheel</span><strong><span id="power">0</span><small>W</small></strong></div><div><span>Job time</span><strong><span id="time">00:00</span></strong></div><div class="battery-instrument"><span>Usable battery</span><strong><span id="battery">100</span><small>%</small></strong><div class="battery-track"><i id="battery-fill"></i></div></div></div>
+          <div class="instruments" aria-label="Live measurements">
+            <div><span>Speed</span><strong><span id="speed">0.0</span><small>km/h</small></strong></div>
+            <div><span>Motor at wheel</span><strong><span id="power">0</span><small>W</small></strong></div>
+            <div><span>Job time</span><strong><span id="time">00:00</span></strong></div>
+            <div class="battery-instrument"><span>Usable battery</span><strong><span id="battery">100</span><small>%</small></strong><div class="battery-track"><i id="battery-fill"></i></div></div>
+            <div class="distance-instrument"><span>Distance travelled</span><strong><span id="distance">0.0</span><small>km</small></strong></div>
+            <div class="delivered-instrument"><span>Cargo delivered</span><strong><span id="delivered">0</span><small>kg</small></strong></div>
+            <div><span>Cargo aboard</span><strong><span id="cargo">0</span><small>kg</small></strong></div>
+          </div>
           <div class="playback"><button id="run" class="primary">Run delivery <span aria-hidden="true">→</span></button><button id="pause" disabled>Pause</button><button id="replay" disabled>Replay</button><label class="rate">Playback<select id="rate"><option value="30">30×</option><option value="60">60×</option><option value="120" selected>120×</option><option value="240">240×</option><option value="480">480×</option></select></label></div>
         </div>
         <div class="scene" id="scene"></div>
         <div class="status-bar"><span id="status-icon" aria-hidden="true">↗</span><div><strong id="status" role="status">Your bike is ready.</strong><span id="status-detail">Run the route to see how your bike performs.</span></div></div>
-        <div class="journey-progress"><div><span id="distance">0.00 km travelled</span><span id="trip">Trip 1</span><span id="delivered">0 kg delivered</span><span id="speed-cap">Speed cap 22 km/h</span><span id="cargo">0 kg aboard</span></div><progress id="progress" value="0" max="13" aria-label="Route distance travelled"></progress></div>
       </section>
       <section class="results panel" aria-labelledby="results-heading"><div class="panel-heading"><div><h2 id="results-heading">Every build tells a different story.</h2></div><button id="export" disabled>Export results ↓</button></div><div id="results"><p class="empty">Your completed runs will appear here. Change one component, run again and compare.</p></div></section>
     </div>

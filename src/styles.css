@@ -139,18 +139,22 @@ legend { font-size: 12px; font-weight: 750; padding: 0; margin-bottom: 3px; }
 .live-state::before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--purple); border-radius: 50%; margin-right: 6px; }
 .run-toolbar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   align-items: center;
   padding: 5px 10px 7px;
   border-top: 1px solid var(--line);
 }
-.instruments { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.instruments {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(126px, 1.5fr) minmax(95px, 1.1fr) minmax(80px, 1fr);
+}
 .instruments>div { min-width: 0; padding: 0 8px; border-right: 1px solid var(--line); }
 .instruments>div:first-child { padding-left: 0; }
 .instruments>div:last-child { border-right: 0; }
 .instruments>div>span { display: block; color: var(--muted); font-size: 11px; margin-bottom: 2px; }
 .instruments strong { font-size: 22px; line-height: 1.05; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.instruments :is(.distance-instrument, .delivered-instrument) strong { font-size: 17px; }
 .instruments small { font-size: 11px; margin-left: 3px; font-weight: 500; color: var(--muted); }
 .battery-track { height: 3px; background: #e6e3dc; border-radius: 4px; margin-top: 4px; overflow: hidden; }
 .battery-track i { display: block; height: 100%; background: #839945; width: 100%; }
@@ -206,12 +210,7 @@ legend { font-size: 12px; font-weight: 750; padding: 0; margin-bottom: 3px; }
 }
 .status-bar strong { font-size: 13px; font-weight: 700; margin-right: 5px; }
 .status-bar div>span { font-size: 12px; color: #665f70; line-height: 1.35; }
-.journey-progress { padding: 6px 10px 8px; border-top: 1px solid var(--line); }
-.journey-progress>div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-progress { width: 100%; height: 5px; border: none; background: #eae5ef; display: block; border-radius: 4px; overflow: hidden; }
-progress::-webkit-progress-bar { background: #eae5ef; }
-progress::-webkit-progress-value { background: var(--purple); }
-progress::-moz-progress-bar { background: var(--purple); }
+.status-bar { border-radius: 0 0 11px 11px; }
 
 .results>.panel-heading { border-bottom: 1px solid var(--line); padding-block: 4px; }
 .empty { margin: 0; padding: 12px; color: var(--muted); font-size: 13px; }
@@ -251,7 +250,6 @@ progress::-moz-progress-bar { background: var(--purple); }
   .route-views { width: 100%; }
   .route-view>.delivery-map, #profile-panel, .elevation-profile, .elevation-profile svg { flex: 1 0 auto; }
   .terrain-view>svg { flex: 2 0 auto; }
-  .run-toolbar { grid-template-columns: minmax(0, 1fr); }
   .comparison { grid-template-columns: minmax(0, 1fr); }
   .result-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
   .result-card { padding: 8px 10px; }
@@ -269,7 +267,9 @@ progress::-moz-progress-bar { background: var(--purple); }
   .elevation-profile svg { height: 72px; }
 }
 @media (max-width: 1100px) {
-  .run-toolbar { grid-template-columns: 1fr; }
+  .instruments { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 8px; }
+  .instruments .battery-instrument { border-right: 0; }
+  .instruments .distance-instrument { grid-column: span 2; padding-left: 0; }
 }
 @media (max-width: 900px) {
   .edition { display: none; }
