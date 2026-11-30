@@ -46,6 +46,8 @@ Milton Keynes is the default. The 5 km loop rises at 2% on leg 3, descends at �
 
 City switching carries the bike specification, resets active playback and shows only the selected city's comparison history and CSV. Chrome verified both the hosted build and the offline standalone file, including reset after depletion, downloaded city-specific CSV files and a 390 px viewport. The revised standalone also passed terrain and duration checks. Completed and depleted run cards show full-precision times rounded to seconds. The shared-fleet finale and additional city interfaces remain pending.
 
+Both cities share a compact dashboard with the build, experiment and two latest results visible together on desktop. Chrome checks covered 1366 × 768, 1920 × 1080, 1280 × 720 and 390 × 844 at 100% zoom in hosted and offline standalone builds. Narrow screens use normal page scrolling.
+
 ## Implemented Sheffield prototype
 
 - Sheffield district labels are Hillsborough (A), Peak District (B) and Meadowhall (C); the fictional route geometry and numerical model are unchanged.
@@ -53,7 +55,7 @@ City switching carries the bike specification, resets active playback and shows 
 - Modular, browser-only HTML/CSS/JavaScript/SVG application, without a backend or runtime network dependencies.
 - Hosted static and standalone single-HTML builds from the same source. No hosting has been selected or published.
 - Component selection, changing chassis appearance, longer-haired helmeted rider, run/pause/resume/replay and accelerated playback to 480×.
-- Rounded, full-height schematic delivery map. Animated marker and delivery stops follow the same curved geometry; current terrain and full-job elevation profile are synchronized.
+- Rounded schematic delivery map sized for the viewport. Animated marker and delivery stops follow the same curved geometry; current terrain and full-job elevation profile are synchronized.
 - Sheffield has 68 kg at 16 stops in three districts, with 26/24/18 kg district loads. Access is 250 m each way. Hills are medium / big / small: 6%, 9.5%, 4%, with return descents closing each district at the junction.
 - Compact uses three outings (12.5 km), Utility two (12 km), Large one (11.5 km). Every district is served once. Only the depot access road repeats for reloading.
 - Cargo unloads at individual stops. Depot loading takes time; cumulative battery charge, time, distance and deliveries carry across outings.

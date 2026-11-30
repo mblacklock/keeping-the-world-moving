@@ -99,6 +99,8 @@ Both outputs come from the same editable source. Do not maintain distribution fi
 - **Milton Keynes** starts the app on a fictional 5 km loop with six 4 kg drops and one outing for every chassis. The seven legs are equal, with a 2% climb on leg 3 and a −2% descent on leg 4. The speed cap is 25 km/h and the job has no budget or deadline. All 27 builds finish and match the revised v0.13 [numerical reference](docs/experiments/milton-keynes-route-0.md).
 - Choose **Sheffield** with the City selector. The chosen bike follows you. Switching stops the run and restores the new job's starting state. Completed attempts and CSV exports belong to their city and last for the browser session.
 
+On desktop the dashboard shows the build, playback and two latest results together. On smaller screens the panels stack and scroll with the page.
+
 ## Current Sheffield experience
 
 - A 68 kg delivery job across three districts, with 26/24/18 kg loads and 16 individual stops.
@@ -106,7 +108,7 @@ Both outputs come from the same editable source. Do not maintain distribution fi
 - Compact takes three outings and travels 12.5 km; Utility takes two and travels 12 km; Large takes one and travels 11.5 km. Every district is served once. Only access travel repeats for reloading.
 - Cargo unloads at individual deliveries. Loading takes time, and battery charge carries across depot visits.
 - Three chassis, Economy/Balanced/Performance drives and 150/250/400 Wh batteries: 27 builds. Seventeen finish; ten exhaust their usable charge.
-- Rounded full-height plan map, current terrain/bike and job elevation profile share one playback sample. Stops and marker positions follow the same curved geometry. The helmeted rider has longer hair.
+- Rounded schematic plan map, current terrain/bike and job elevation profile share one playback sample. Stops and marker positions follow the same curved geometry. The helmeted rider has longer hair.
 - Run, pause/resume, replay and accelerate to 480×; compare the latest two attempts and export CSV. Refreshing clears session history; backgrounding the tab pauses playback.
 - Component cost and total purchase price, time, climbing speed, energy and reserve remain visible. No Sheffield budget/deadline verdict, automatic recommended build, grading or calculation gates.
 
