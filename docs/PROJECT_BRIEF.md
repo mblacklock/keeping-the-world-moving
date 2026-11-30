@@ -1,12 +1,12 @@
 # Keeping the World Moving — project brief
 
-Updated: 23 November 2026. Current progress is in `STATUS.md`; settled decisions are in `DECISIONS.md`.
+Updated: 30 November 2026. Current progress is in `STATUS.md`; settled decisions are in `DECISIONS.md`.
 
 ## Purpose
 
 The published IMechE activity is **Keeping the World Moving**, within Levelling Up: Engineering: an approximately two-hour outreach session for Year 12/A-level students, particularly girls and non-binary students considering engineering. Undergraduate near-peer mentors support small groups in person, online or hybrid. The activity should present engineering as creative, collaborative, socially useful and accessible.
 
-The working challenge within the activity is **Can You Deliver? — The Electric Cargo Bike Challenge**. Learners design a bike, observe its delivery job, interpret what happens, and improve or justify their design. The overall purpose is engineering confidence, creativity, experimentation and meaningful decision-making through experimentation and meaningful design decisions. Keep useful engineering calculations, introducing them through what students observe and need to decide. Avoid foregrounding “maths” and “physics” in student-facing language. Browser operation and a matching printable fallback are requirements; physical fabrication and learner installation are not required. The repository contains both simulator source and [learning materials](../learning/README.md).
+The working challenge within the activity is **Can You Deliver? — The Electric Cargo Bike Challenge**. Learners design a bike, observe its delivery job, interpret what happens, and improve or justify their design. The overall purpose is engineering confidence, creativity, experimentation and meaningful design decisions. Keep useful engineering calculations, introducing them through what students observe and need to decide. Avoid foregrounding “maths” and “physics” in student-facing language. Browser operation and a matching printable fallback are requirements; physical fabrication and learner installation are not required. The repository contains both simulator source and [learning materials](../learning/README.md).
 
 ## Meeting outcome and delivery requirement
 
@@ -31,19 +31,19 @@ Prioritise a complete, integrated learning experience over excessive refinement 
 ## Intended story
 
 1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. The approved fictional loop is now playable.
-2. **Sheffield — hills and climbing.** Investigate mass and drive performance using the rolling Sheffield route.
-3. **Greater Manchester — cargo capacity, distance, depot trips and efficiency.** A planned specialist investigation; existing Melbourne-derived values are provisional and do not establish a Greater Manchester model.
-4. **London — stop-start deliveries and acceleration.** A planned specialist investigation; existing numerical data is provisional.
+2. **Sheffield — drive capability.** Investigate steady climbing speed on the rolling Sheffield route.
+3. **Greater Manchester — chassis capacity.** Explore cargo capacity, distance and repeated depot trips.
+4. **London — battery selection.** Explore battery choice during stop-start deliveries.
 5. **One company, one bike.** Teams share evidence and agree on a compromise specification across the three specialist cities, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
 6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
 
-The educational direction is agreed. Milton Keynes is implemented with the approved 5 km loop, six deliveries and one gentle rise and descent. Greater Manchester and London still require approved numerical scenarios. Do not announce the shared-fleet twist before the specialist investigations. Standardisation benefits may be discussed later, without inventing an economic optimum. The approximately two-hour sequence and timing remain untested and unvalidated.
+Milton Keynes and Sheffield are approved and implemented. Greater Manchester and London still require approved jobs and are unavailable in the student interface. Do not announce the shared-fleet twist before the specialist investigations. Standardisation benefits may be discussed later, without inventing an economic optimum. The approximately two-hour sequence and timing remain untested and unvalidated.
 
 ## Current specialist scope and implementation
 
 Sheffield is playable. A lighter chassis climbs faster and consumes less on like-for-like builds, while Utility can save time by serving both districts in one outing. Drive capability is the main local consideration.
 
-Greater Manchester replaces Melbourne in the educational plan, with an agreed focus on cargo capacity, distance, depot trips and efficiency. Existing Melbourne-derived numerical data is historical/provisional, including entries already labelled Greater Manchester by an earlier rename. It must not be assumed to model Greater Manchester. London has an agreed focus on stops, acceleration and delivery efficiency, but its numerical data is also provisional. No new city route or worksheet is authorised by this narrative update.
+Greater Manchester replaces Melbourne in the teaching plan. Its inherited Melbourne-derived figures and the existing London figures are provisional. Develop both jobs with the settled shared interface, v0.14 physics and v0.16 battery catalogue. See [status](STATUS.md) for the baseline.
 
 The common specification should involve meaningful compromises supported by engineering evidence. Local preferences may overlap; do not predetermine one winning component for each city. This compromise has not yet been demonstrated.
 
@@ -58,9 +58,9 @@ The common specification should involve meaningful compromises supported by engi
 
 No equations, written-answer fields, compulsory calculations, grading or educational script inside the simulator. No automatic recommended build. No stereotyped design cues or fabricated mentor/student feedback.
 
-## Outstanding Sheffield engineering question
+## Approved Sheffield investigation
 
-The Sheffield calculation uses the sustained 9.5% climb to predict steady climbing speed from force and power. Students can compare that prediction with the simulator at a constant 10 kg payload.
+The Sheffield calculation uses the sustained 9.5% climb to predict and explain steady climbing speed from force and power. Students can compare that prediction with the simulator at a constant 10 kg payload.
 
 Sheffield has no imposed budget or delivery deadline. Purchase price, time, climbing speed, energy and reserve are evidence. A facilitator can later introduce a client constraint to prompt reconsideration.
 
@@ -68,7 +68,7 @@ Sheffield has no imposed budget or delivery deadline. Purchase price, time, clim
 
 The project owner has used the prototype and finds it engaging, intuitive and clear. That supports keeping the interface stable. It does not establish student learning, inclusivity outcomes, physical calibration, accessibility across all delivery environments, or the duration/quality of the whole two-hour session.
 
-The next milestone is a complete two-hour draft ready to deliver by mid-December 2026: presentation, teachers' notes, required interactive scenarios, student activities/practical fallback and a functional common-bike finale. Define the planned scenarios and progress these workstreams together while retaining the Sheffield model questions. Rehearse the complete session before claiming delivery readiness. See root `TODO.md`; hosting/release decisions must not displace completing the learning experience.
+The next milestone is a complete two-hour draft ready to deliver by mid-December 2026: presentation, teachers' notes, required interactive scenarios, student activities/practical fallback and a functional common-bike finale. Define the planned scenarios and progress these workstreams together using the approved Sheffield investigation and the settled simulator baseline. Rehearse the complete session before claiming delivery readiness. See root `TODO.md`; hosting/release decisions must not displace completing the learning experience.
 
 ## Provenance
 

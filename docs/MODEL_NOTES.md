@@ -1,12 +1,10 @@
 # Current model and maths notes
 
-Updated: 30 November 2026. Current physics baseline: v0.14. The [drive efficiency comparison](experiments/drive-efficiency-v13.md) records the changes from v0.12. Read `STATUS.md`, `DECISIONS.md` and root `TODO.md` for current work priorities.
+Updated: 30 November 2026. Current numerical baseline v0.16 uses v0.14 physics. See [status](STATUS.md) for delivery progress and [decisions](DECISIONS.md) for the record of approved and superseded approaches.
 
 ## Scope and authority
 
-Sheffield is the owner-reviewed visual experiment. The owner finds it engaging, intuitive and clear. The numerical engine also contains provisional Greater Manchester/London jobs, but their educational tasks have not been reviewed or agreed. Do not interpret their generated outcomes as settled design requirements.
-
-The next task is to audit the climbing assumptions and settle the useful maths investigation. That audit has not yet been completed. Numerical regressions establish consistency with a model, not proof of its physical validity.
+Milton Keynes and Sheffield are the approved, implemented jobs. Subsequent scenario work uses the settled shared interface, physics and components. Greater Manchester and London have agreed teaching focuses and provisional numerical jobs. Their placeholder outcomes are for engineering review.
 
 ## Components
 
@@ -32,7 +30,7 @@ All three drives use 80% nominal motor efficiency for cruising and acceleration.
 | 200 | 2.0 | £175 | 170 |
 | 350 | 3.0 | £270 | 297.5 |
 
-These are illustrative educational specifications, not commercial product data or quotations. Active job batteries live in `src/data/jobs.js`; legacy scenarios retain their original battery catalogue. There are 27 builds per job. Default Compact/Economy/200 Wh gives a runnable first experiment without labelling it a recommendation.
+Catalogue B is approved with 85% usable capacity. These are illustrative educational specifications, not commercial product data or quotations. Active job batteries live in `src/data/jobs.js`; legacy scenarios retain their original battery catalogue. There are 27 builds per job. Default Compact/Economy/200 Wh gives a runnable first experiment without labelling it a recommendation.
 
 ## Milton Keynes job and geometry
 
@@ -44,7 +42,7 @@ The production model matches all 27 [reference configurations](experiments/milto
 
 The job serves 40 kg at eight 5 kg stops. Hillsborough and Peak District are 4.75 km rolling loops, each serving 20 kg. A flat 200 m access road connects their common junction to the depot. Compact serves one district per outing and covers 10.3 km. Utility and Large serve both in one outing and cover 9.9 km. The route returns to depot elevation after each outing.
 
-Hillsborough adds 46 m and Peak District adds 183.25 m of cumulative ascent. The 1.35 km, 9.5% Peak District leg begins immediately after stop 6 and carries 10 kg until the next leg. The [route comparison and teaching calculation](experiments/sheffield-rolling-route.md) give the inputs and steady power balances. The v0.16 current-job fixtures use v0.14 physics. The [previous 68 kg job](archive/sheffield-68kg-job.json) is archived with its numerical fixtures.
+Hillsborough adds 46 m and Peak District adds 183.25 m of cumulative ascent. The 1.35 km, 9.5% Peak District leg begins immediately after stop 6 and carries 10 kg until the next leg. The [v0.15 route comparison](experiments/sheffield-rolling-route.md) uses the previous battery catalogue. The [v0.16 teaching inputs](#current-numerical-evidence) use Catalogue B. The v0.16 current-job fixtures use v0.14 physics. The [previous 68 kg job](archive/sheffield-68kg-job.json) is archived with its numerical fixtures.
 
 The unexposed provisional jobs are Greater Manchester (2 km access, 8/6/6 km districts, 20 stops) and London (0.5 km access, 2.5/2.5/2 km districts, 32 stops), each with 68 kg. Their former deadline/budget assumptions remain provisional; Sheffield has neither imposed constraint.
 
@@ -68,15 +66,13 @@ An abrupt cutoff can leave no steady assisted solution exactly at the boundary. 
 
 Acceleration consumes part of the leg distance. The remaining distance alone is used to calculate cruise time and electrical energy at the steady operating point. The model integrates acceleration in steps up to 0.15 s and clips the last step at the distance boundary. Mechanical motor work is force × distance within each step, divided by drive efficiency for electrical energy. Auxiliary draw applies throughout. Playback samples the same distance, speed, power and work, including the point where usable charge runs out.
 
-## Physics and unresolved climbing question
+## Climbing model and limitations
 
-The equations in `src/model/physics.js` use gravity, rolling resistance and aerodynamic drag. Constants include g=9.81, air density 1.225, rolling coefficient 0.009, wheel radius 0.34 m and rider power 95 W. Available motor wheel power is capped by power and torque. The current torque model directly uses torque/wheel radius; its relation to real gearing/crank or wheel torque needs checking.
+The equations in `src/model/physics.js` use gravity, rolling resistance and aerodynamic drag. Constants include g=9.81, air density 1.225, rolling coefficient 0.009, wheel radius 0.34 m and rider power 95 W. Available motor wheel power is capped by power and torque. The model directly divides torque by wheel radius and omits bike gearing.
 
 Current low-speed approximations include a 0.2 m/s lower bound in the steady-speed solver and a 0.9 m/s effective-speed floor in the acceleration force calculation. The rider is a constant-power source with an approximate low-speed force. When speed reaches 99.5% of the steady target, the remainder is treated as steady travel. This bounds the handover error and avoids spending arbitrary time approaching a force-limited equilibrium. Speed carries forward between edges and is immediately clamped to a lower target if needed. Braking at stops and reductions in speed are idealised, with no braking time or regenerative energy. The [before/after comparison](experiments/acceleration-v14.md) records the baseline changes.
 
-All current drives can climb in this model, at different speeds. This is model behaviour, not proof that every real bike/rider could start and ride every hill. The user originally intended a calculation about whether the drive is sufficient to move uphill at all. Starting capability concerns available force/torque; power also requires a speed. Audit wheel torque/gearing, rider contribution and the low-speed solver before using a start/stall claim in a worksheet or changing the software to create stalls.
-
-The proposed 8 km/h requirement was rejected as arbitrary. There is no prescribed minimum climbing speed, budget or deadline for Sheffield. Maths should help explain or predict something that matters to the design; the investigation question remains open. Keep calculations and guidance outside the freely runnable simulator.
+The approved Sheffield investigation predicts and explains steady speed on the sustained climb by balancing rider and motor power against resisting force multiplied by speed. The three drives reach different equilibrium speeds. Starting and stalling depend on tractive force, rider effort near rest and gearing, which are outside this teaching investigation. The [decision record](DECISIONS.md#sheffield-steady-climbing-and-superseded-approaches) documents the earlier hill-start enquiry and the rejected minimum-speed requirement.
 
 ## Playback and presentation
 
@@ -96,11 +92,13 @@ Under the v0.16 catalogue, 22 of 27 Sheffield builds finish. The 125 Wh pack fin
 
 On the steady teaching climb, this configuration has 121.0 kg total mass including 10 kg of cargo. The model gives 112.77 N of gravitational resistance and 10.68 N of rolling resistance. The rider supplies 95 W and the modelled motors supply 140, 200 or 250 W respectively. Utility climbs more slowly than Compact with the same drive and pack. Utility / Performance finishes sooner because it takes one outing.
 
-A historical v0.11 order experiment compared A/B/C with A/C/B while holding the job and components constant. Compact/Balanced/250 Wh totals remain identical because the districts have separate loads. Large/Balanced/250 Wh changes from 72.98 min / 203.70 Wh to 72.29 min / 200.71 Wh. The effect is real but modest here. Utility may change district grouping too, so it is not a pure hill-order comparison. This is a possible later teaching question; no order control has been added.
+## Historical district-order experiment
+
+A v0.11 order experiment compared A/B/C with A/C/B while holding the job and components constant. Compact/Balanced/250 Wh totals remain identical because the districts have separate loads. Large/Balanced/250 Wh changes from 72.98 min / 203.70 Wh to 72.29 min / 200.71 Wh. The effect is real but modest here. Utility may change district grouping too, so it is not a pure hill-order comparison. The experiment describes the earlier three-district job.
 
 ## Regeneration, checks and historical references
 
-- `node scripts/generate-results.mjs`: current baseline in `tests/fixtures/` and matching printable results in `learning/paper/delivery-job-results-v13.html`.
+- `node scripts/generate-results.mjs`: current baseline in `tests/fixtures/` and matching printable results in `learning/paper/delivery-job-results-v16.html`.
 - `node scripts/review-designs.mjs`: current numerical audit; other-city outputs remain provisional.
 - `node scripts/export-run-table.mjs`: all-job tables, including observed and projected fields in CSV.
 - `node scripts/run-sheffield-combos.mjs`: Sheffield-only 27-build report/CSV.

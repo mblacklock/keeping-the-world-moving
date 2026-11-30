@@ -1,6 +1,6 @@
 # Current decisions
 
-Updated: 23 November 2026. Historical plans are preserved in `archive/`; this file describes the current agreed direction.
+Updated: 30 November 2026. This record distinguishes current decisions from superseded approaches. See [status](STATUS.md) for the implemented baseline and [TODO](../TODO.md) for outstanding work.
 
 ## Title and repository organization
 
@@ -30,30 +30,21 @@ The first draft is required by **mid-December 2026**, ready to deliver rather th
 
 Prioritise a complete, integrated learning experience over excessive refinement of individual simulation features. Readiness requires an end-to-end rehearsal of instructions, resources, transitions and the final challenge; this is a planned check, not a claim that the session is already tested or validated.
 
-The earlier Sheffield-first sequencing is superseded as the overall delivery priority. Its climbing-model audit remains necessary for any claim about starting or stalling, but the other delivery workstreams should progress alongside it. This decision does not approve numerical specifications for the planned cities or alter the existing simulator.
+The earlier Sheffield-first sequencing was superseded by the delivery-ready session milestone.
 
 ## Educational and product boundaries
 
 - The simulator is experimental apparatus. Written reasoning, maths, predictions and recommendations belong in separate resources. Experiments remain freely runnable.
-- Preserve the current Sheffield interaction: the owner has tried it and finds it engaging, intuitive and clear. Prioritise a complete, integrated delivery draft over individual feature refinement, while keeping Sheffield's unresolved engineering assumptions explicit.
+- Reuse the settled v0.16 shared simulator interface and component catalogue, and v0.14 physics, for Greater Manchester and London. The owner previously reviewed the Sheffield interaction as engaging, intuitive and clear.
 - No automatic recommended build, grading, compulsory calculations, artificial minimum-speed rule or hidden performance bonus.
 - Multiple successful designs and some informative failures are useful. There is no target completion percentage to tune towards. Discovering that the smallest battery is insufficient is a valid engineering result.
-- Sheffield should favour lower mass. Compact winning locally is acceptable; do not invent a benefit for a larger chassis just to make every choice equally attractive.
-- Economy may climb slowly and remain a legitimate cheaper choice. A real inability to start/climb must follow defensible physics, not a rule that the cheapest drive must fail.
+- Lower mass helps Sheffield climbing. The educational task foregrounds drive capability and keeps the trade-off between payload capacity, mass, purchase price, journey time and battery reserve.
+- Economy is a legitimate cheaper choice with a lower steady climbing speed.
 - Sheffield has no fixed deadline or purchase budget. Keep measured time, climbing speed and price; remove under/over-budget and inside/beyond-time verdicts. Later client constraints can be introduced in discussion.
 
-## Current Sheffield configuration
+## Historical Sheffield configuration
 
-- District names A/B/C are Hillsborough, Peak District and Meadowhall (23 November 2026). These are labels for the existing fictional branches, not actual street routes; geometry, loads and gradients are unchanged.
-
-- Fixed 68 kg job, 16 delivery stops, three district loads 26 / 24 / 18 kg.
-- Shared junction and 250 m depot access each way. Each district is served once. Reloads repeat the access road, not a compulsory whole-city circuit.
-- Baseline order: medium / big / small, climbs 6% / 9.5% / 4%. Return roads close each local loop at junction elevation.
-- Districts are kept together and assigned A/B/C in order. Compact uses three loads, Utility two, Large one. This is a transparent simplification, not globally optimized logistics.
-- Actual cargo decreases at individual stops; loading/service time and auxiliary energy are included. Depot visits do not recharge or swap batteries.
-- Economy / Balanced / **Performance** drive names. The existing `hill` identifier is internal compatibility data, not the display name.
-- The original delivery-job catalogue used 150 / 250 / 400 Wh with 85% usable capacity. Catalogue B supersedes it in v0.16.
-- A 25 km/h company operating ceiling, with lower road caps, is a scenario assumption distinct from the assistance cutoff. Descents assume controlled braking; no regenerative braking.
+The former 68 kg job had 16 stops in Hillsborough, Peak District and Meadowhall, with 26 / 24 / 18 kg district loads and 250 m depot access each way. The three climbs were 6%, 9.5% and 4% in that order. Compact used three outings, Utility two, and Large one. The rolling 40 kg route superseded this job. The [archived job](archive/sheffield-68kg-job.json) and [v0.14 results](sheffield-all-combos-v14.csv) preserve it.
 
 ## Visual and technical choices
 
@@ -68,43 +59,31 @@ The earlier Sheffield-first sequencing is superseded as the overall delivery pri
 
 Sheffield foregrounds drive capability on climbs, Greater Manchester chassis capacity and repeated journeys, and London battery choice in stop-start operation. Each city should have a clear reason to prefer one component while preserving trade-offs among the others. The [40 kg Sheffield investigation](experiments/sheffield-40kg-investigation.md) evaluates alternatives for review.
 
-## Sheffield climbing: unresolved, with rejected assumptions recorded
+## Sheffield steady climbing and superseded approaches
 
-- The user originally expected a calculation about whether the drive can move uphill at all. That remains the question to resolve, rather than silently substituting an arbitrary chosen climbing speed.
-- The proposed 8 km/h requirement was not justified and was rejected. It must not appear as a settled activity requirement.
-- Force/torque and power/speed address different questions. Audit available wheel force, gearing interpretation, rider effort and low-speed behaviour before claiming the model demonstrates starting/stalling.
-- A concise calculation on the steepest hill may suffice. The purpose is prediction/explanation and an actual design decision, not repetitive arithmetic before every run.
-- District order is a possible later investigation. Compact's separate loads can make total time/energy order-independent; Large's carried load changes as deliveries are made; Utility can also change load grouping. Keep these effects distinct. No order control is currently authorized as a feature.
+- The approved investigation uses force and power to predict and explain steady climbing speed on the sustained 9.5% section with 10 kg aboard. The [current worked inputs](MODEL_NOTES.md#current-numerical-evidence) use Catalogue B.
+- The earlier question asked whether the bike could start on a hill or would stall. Steady climbing superseded that enquiry. Gear choice, available force near rest and rider effort remain model limitations.
+- The proposed 8 km/h minimum was rejected as arbitrary. A forced failure for the Economy drive is outside the approved activity.
+- An earlier district-order experiment explored how shared loads change with sequence. See the [historical findings](MODEL_NOTES.md#historical-district-order-experiment).
 
 ## Later cities and common fleet
 
-Agreed educational direction, recorded 23 November 2026:
+- Greater Manchester replaces Melbourne in the teaching plan. Its agreed focus is chassis capacity. The inherited Melbourne-derived values, including the renamed entries, remain provisional. London foregrounds battery selection. Its existing numerical job and client assumptions are provisional.
+- Keep both cities unavailable to students until their jobs are approved and implemented. The [project brief](PROJECT_BRIEF.md#intended-story) records the session sequence.
+- Groups investigate one assigned expansion city. The facilitator introduces **one company, one bike** after those investigations. Different local priorities should create a real compromise with overlapping benefits and no predetermined winner. Standardisation benefits are a later discussion topic. Reflection uses authentic undergraduate experiences.
+- The fleet challenge, remaining student and facilitator resources, presentation, paper fallback and integrated rehearsal are outstanding.
 
-1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. The approved route is implemented.
-2. **Sheffield — hills and climbing.** Investigate mass and drive performance using the existing reviewed visual prototype, preserving its outstanding engineering-model questions.
-3. **Greater Manchester — cargo capacity, distance, depot trips and efficiency.** A planned specialist investigation; existing Melbourne-derived values are provisional and do not establish a Greater Manchester model.
-4. **London — stop-start deliveries and acceleration.** A planned specialist investigation; existing numerical data is provisional.
-5. **One company, one bike.** Teams share evidence and agree on a compromise specification across the three specialist cities, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
-6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
-
-- Greater Manchester is the proposed replacement for the earlier Melbourne concept. Its educational focus is agreed; its numerical scenario is not. An earlier name-only edit changed labels in source/results. Those Melbourne-derived values remain historical/provisional and do not establish a Greater Manchester model. Preserve them during this documentation update.
-- The London focus is agreed; its existing numerical values and client assumptions remain provisional. The desired forgiving introduction and observable trade-offs are design goals, not tested outcomes or a target completion percentage to force through tuning.
-- Before city development, agree the job, component trade-offs, meaningful maths and observable evidence. Do not silently rename/reuse old numerical data as a new geographical scenario, expose new routes, add controls or draft worksheets on the strength of the narrative alone.
-- Different local priorities should create a real shared-bike compromise, with overlapping component benefits. No predetermined city winners, common-fleet winner or standardisation calculation is agreed.
-- Groups investigate one assigned expansion city each. The common-bike decision is facilitator-led, with no premature disclosure of the twist. Reflection uses authentic undergraduate experiences, without invented anecdotes.
-- The whole approximately two-hour session is not implemented, tested or validated. Sheffield's reviewed prototype and unresolved climbing investigation remain the current development baseline.
-
-## Route 0 numerical investigation
+## Historical Route 0 numerical investigation
 
 On 30 November 2026 the proposed Milton Keynes 5 km / 24 kg / six-stop job was investigated numerically on develop, before implementation. See [Milton Keynes Route 0 investigation](experiments/milton-keynes-route-0.md). The initial run exposed an assist-cutoff power-accounting defect affecting 24 builds. The shared v0.12 solver now balances these operating points. The [comparison](experiments/assist-cutoff-v12.md) records the effect across all jobs. v0.11 evidence remains available for comparison.
 
 ## Common nominal drive efficiency
 
-Economy, Balanced and Performance use 80% nominal efficiency in v0.13. A higher power rating does not inherently make a motor more efficient. Holding efficiency constant helps students isolate power and torque in their design comparisons. The other component values are as specified for v0.12. See the [before/after investigation](experiments/drive-efficiency-v13.md) for the effects on all four scenarios.
+Economy, Balanced and Performance adopted 80% nominal efficiency in v0.13 and retain it in the current baseline. A higher power rating does not inherently make a motor more efficient. Holding efficiency constant helps students isolate power and torque in their design comparisons. The other component values are as specified for v0.12. See the [before/after investigation](experiments/drive-efficiency-v13.md) for the effects on all four scenarios.
 
 ## Approved Milton Keynes and city selection
 
-Milton Keynes uses v0.13 physics on a fictional 5 km loop, seven equal travelling legs, six 4 kg stops, one outing for every chassis, a 25 km/h ceiling, shared components and service timing, and no budget or deadline. The shared engine models a delivery group with a depot-to-depot loop and optional access roads. The route 1.1 refinement adds a 2% climb on leg 3 and a −2% descent on leg 4. Both legs have equal length, so the route returns to depot elevation. Sheffield retains its existing branches and access road.
+Milton Keynes was initially implemented with v0.13 physics and now uses the shared v0.14 physics. Its fictional 5 km loop has seven equal travelling legs, six 4 kg stops, one outing for every chassis and a 25 km/h ceiling. It uses the shared components and service timing and has no budget or deadline. The shared engine models a delivery group with a depot-to-depot loop and optional access roads. The route 1.1 refinement adds a 2% climb on leg 3 and a −2% descent on leg 4. Both legs have equal length, so the route returns to depot elevation.
 
 The student city list explicitly enables Milton Keynes (default) and Sheffield. Switching retains the selected components, resets the active run and scopes comparisons and CSV exports to the selected city. Provisional city data remains available for engineering analysis. Greater Manchester, London and the shared-fleet finale require separate implementation.
 
@@ -120,7 +99,7 @@ The v0.14 model shares one travelling-leg calculation across delivery jobs and p
 
 ### Adopt the rolling 40 kg Sheffield route (30 November 2026)
 
-Use Hillsborough and Peak District as two rolling delivery loops. The 1.35 km, 9.5% section is long enough to compare steady climbing speeds while carrying 10 kg. Sheffield’s teaching question concerns steady speed. Use the [v0.15 scenario evidence](experiments/sheffield-rolling-route.md) and retain the [former job](archive/sheffield-68kg-job.json) as a historical reference.
+Use Hillsborough and Peak District as two rolling delivery loops. The 1.35 km, 9.5% section is long enough to compare steady climbing speeds while carrying 10 kg. Sheffield’s teaching question concerns steady speed. The [v0.15 scenario comparison](experiments/sheffield-rolling-route.md) preserves the original rolling-route analysis. The [v0.16 results](sheffield-all-combos-v16.md) apply the approved battery catalogue.
 
 ### Adopt shared battery catalogue B (30 November 2026)
 

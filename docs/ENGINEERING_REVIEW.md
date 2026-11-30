@@ -1,15 +1,15 @@
 # Engineering choices review · v0.16
 
-> Status: Sheffield is the active, owner-reviewed prototype. Greater Manchester/London sections are provisional numerical placeholders, not agreed educational tasks. See the [v0.13 drive efficiency comparison](experiments/drive-efficiency-v13.md) and [STATUS.md](STATUS.md), [DECISIONS.md](DECISIONS.md) and [TODO.md](../TODO.md).
+> Reviewed 30 November 2026. Sheffield is approved and implemented. Milton Keynes has a [separate v0.16 reference](experiments/milton-keynes-route-0-v16.md). Greater Manchester (chassis capacity) and London (battery selection) have agreed educational focuses. Their figures below are provisional and both cities are unavailable in the student interface. See [current status](STATUS.md).
 
 Scope: all 81 current specialist-job configurations (27 per city), using v0.14 physics with 80% nominal efficiency for every drive. Sheffield’s rolling 40 kg route includes a sustained 9.5% climb. Sheffield has no fixed budget or deadline; purchase price and time are discussion evidence. The original battery catalogue and historical numerical scenarios remain separate and unchanged.
 
-## Decisions
+## Reading the results
 
 - The approved shared catalogue gives the short job ample reserve on the smallest pack and makes Sheffield’s reserve and completion depend on chassis and drive.
 - Illustrative pack specifications: 125 Wh / 1.4 kg / £130, 200 Wh / 2.0 kg / £175, and 350 Wh / 3.0 kg / £270. These broadly follow the former mass/cost scale, not product specifications or quotations. Usable capacity remains 85%: 106.25, 170 and 297.5 Wh.
 - Sheffield has no imposed delivery deadline or purchase budget. Purchase price, job time and climbing speed are measurements for students to weigh against price and reserve. A facilitator can introduce a client budget or deadline later in discussion. Greater Manchester's 120 min and London's 75 min assumptions remain in the unexposed model pending their separate review.
-- Keep chassis and drive choices. In Sheffield, lighter Compact saves cost/energy and climbs faster; Utility balances additional depot travel with carried mass; Large has fewer outings but its greater load can outweigh that benefit uphill. In the flatter jobs, larger capacity saves more job time.
+- Keep chassis and drive choices. In Sheffield, lighter Compact saves cost/energy and climbs faster; Utility and Large each save one depot outing. Their higher mass reduces steady climbing speed. In the provisional flatter jobs, larger capacity saves job time.
 - Stronger drives buy climbing speed and time at a higher purchase price. Sheffield's stronger drive can increase full-job electrical energy because less journey time is supplied by the rider. No drive is given a hidden bonus.
 - Reserve remains a reported quantity; there is no arbitrary extra reserve pass threshold, degradation penalty, random traffic or forced recommended build.
 
@@ -33,7 +33,7 @@ Like-for-like examples: Balanced drive, 200 Wh battery.
 | utility | £2305 | 1 | 9.9 km | 46.4 min | 109.3 Wh | 60.7 Wh | 7.7 km/h |
 | large | £2785 | 1 | 9.9 km | 49.4 min | 124.5 Wh | 45.5 Wh | 6.7 km/h |
 
-## Greater Manchester
+## Greater Manchester — provisional
 
 Illustrative job target: **120 min**. Full-job projected times span 84.4–110.5 min. There are 12 complete, within-budget builds out of 27; 9 are not dominated on purchase cost, time, energy and total distance considered together. This is an internal audit, not an automatic build recommendation.
 
@@ -53,7 +53,7 @@ Like-for-like examples: Balanced drive, 200 Wh battery.
 | utility | £2305 | 2 | 28.0 km | 97.3 min | 176.3 Wh | -6.3 Wh | 21.0 km/h |
 | large | £2785 | 1 | 24.0 km | 85.0 min | 220.8 Wh | -50.8 Wh | 21.0 km/h |
 
-## London
+## London — provisional
 
 Illustrative job target: **75 min**. Full-job projected times span 50.7–60.3 min. There are 27 complete, within-budget builds out of 27; 9 are not dominated on purchase cost, time, energy and total distance considered together. This is an internal audit, not an automatic build recommendation.
 
@@ -83,4 +83,4 @@ Acceptable journey time is a discussion point for Sheffield. Battery reserve doe
 
 A company-wide financial optimum is still undefined: the current model reports purchase price, job time, energy, distance and reserve, but does not assign operating costs or standardization savings. The later fleet discussion should weigh those priorities explicitly, rather than treating every completed bike as equally good or selecting the cheapest by default.
 
-Regenerate with node scripts/review-designs.mjs. Matching raw outputs and paper tables are produced together by node scripts/generate-results.mjs.
+The numerical tables come from `node scripts/review-designs.mjs`. Matching specialist-job fixtures and printable results are produced by `node scripts/generate-results.mjs`.

@@ -1,6 +1,6 @@
 # Documentation map
 
-Updated: 17 November 2026.
+Updated: 30 November 2026.
 
 ## Current authoritative context
 
@@ -9,7 +9,7 @@ Updated: 17 November 2026.
 - [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md): audience, purpose, intended narrative and resource boundaries.
 - [`DECISIONS.md`](DECISIONS.md): settled choices, rejected assumptions and discussion-only ideas.
 - [`MODEL_NOTES.md`](MODEL_NOTES.md): current numerical assumptions, limitations, visual geometry and steady climbing calculation.
-- [`ENGINEERING_REVIEW.md`](ENGINEERING_REVIEW.md): generated numerical audit; only Sheffield is an agreed active task. Other-city sections are provisional model outputs.
+- [`ENGINEERING_REVIEW.md`](ENGINEERING_REVIEW.md): generated numerical audit; Sheffield is approved, with a separate reference for approved Milton Keynes. Greater Manchester and London sections are provisional model outputs.
 - Root [`TODO.md`](../TODO.md): prioritized work and deferred decisions.
 - Root [`AGENTS.md`](../AGENTS.md): instructions for agents working in this project.
 
