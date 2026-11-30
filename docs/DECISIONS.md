@@ -94,6 +94,10 @@ Agreed educational direction, recorded 23 November 2026:
 
 On 30 November 2026 the proposed Milton Keynes 5 km / 24 kg / six-stop job was investigated numerically on develop; it is not an approved scenario or an implemented interface. See [Milton Keynes Route 0 investigation](experiments/milton-keynes-route-0.md). The initial run exposed an assist-cutoff power-accounting defect affecting 24 builds. The shared v0.12 solver now balances these operating points. The [comparison](experiments/assist-cutoff-v12.md) records the effect across all jobs. v0.11 evidence remains available for comparison.
 
+## Common nominal drive efficiency
+
+Economy, Balanced and Performance use 80% nominal efficiency in v0.13. A higher power rating does not inherently make a motor more efficient. Holding efficiency constant helps students isolate power and torque in their design comparisons. The other component values are as specified for v0.12. See the [before/after investigation](experiments/drive-efficiency-v13.md) for the effects on all four scenarios.
+
 ## Archive policy
 
 Original handover resources are preserved under `archive/handover/` and historical prototypes/results under their version labels. They are not current instructions. Root `AGENTS.md` and the current brief/status/decisions/model notes govern future work. Numerical changes must be explicit and regenerate matching baselines and paper tables.

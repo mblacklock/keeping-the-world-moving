@@ -36,6 +36,10 @@ All five deliverables remain incomplete as an integrated package. Sheffield is t
 
 The [Milton Keynes investigation](experiments/milton-keynes-route-0.md) exercises the shared v0.12 solver without registering a new city. All 27 builds complete. The [cutoff comparison](experiments/assist-cutoff-v12.md) records Sheffield and London’s stable results and eight fewer provisional Greater Manchester finishers. Route 0 remains exploratory and requires review before interface work.
 
+## Common drive efficiency
+
+Baseline v0.13 uses 80% for every drive. The [108-build comparison](experiments/drive-efficiency-v13.md) records one additional finisher in provisional Greater Manchester. Milton Keynes, Sheffield and London retain their completion counts.
+
 ## Implemented prototype
 
 - Sheffield district labels are Hillsborough (A), Peak District (B) and Meadowhall (C); the fictional route geometry and numerical model are unchanged.
@@ -60,9 +64,9 @@ Current Compact/250 Wh examples:
 
 | Drive | Purchase | Job time | Demand | Usable reserve |
 |---|---:|---:|---:|---:|
-| Economy | £1,785 | 75.3 min | 150.6 Wh | 61.9 Wh |
-| Balanced | £1,965 | 68.6 min | 159.1 Wh | 53.4 Wh |
-| Performance | £2,215 | 64.8 min | 170.7 Wh | 41.8 Wh |
+| Economy | £1,785 | 75.3 min | 143.4 Wh | 69.1 Wh |
+| Balanced | £1,965 | 68.6 min | 157.2 Wh | 55.3 Wh |
+| Performance | £2,215 | 64.8 min | 174.8 Wh | 37.7 Wh |
 
 Low mass should win in Sheffield. Compact is cheaper, quicker and lower-energy than the corresponding Utility/Large combinations in the present job; that is accepted as a meaningful local finding, not a problem requiring artificial chassis bonuses.
 

@@ -1,6 +1,6 @@
 # Current model and maths notes
 
-Updated: 17 November 2026. Current numerical baseline: v0.12. The [cutoff comparison](experiments/assist-cutoff-v12.md) records the changes from v0.11. Read `STATUS.md`, `DECISIONS.md` and root `TODO.md` for current work priorities.
+Updated: 17 November 2026. Current numerical baseline: v0.13. The [drive efficiency comparison](experiments/drive-efficiency-v13.md) records the changes from v0.12. Read `STATUS.md`, `DECISIONS.md` and root `TODO.md` for current work priorities.
 
 ## Scope and authority
 
@@ -18,9 +18,11 @@ The next task is to audit the climbing assumptions and settle the useful maths i
 
 | Drive | Modelled wheel power W | Modelled torque Nm | Cost | Efficiency |
 |---|---:|---:|---:|---:|
-| Economy | 140 | 43 | £330 | 0.76 |
-| Balanced | 200 | 65 | £510 | 0.79 |
-| Performance | 250 | 90 | £760 | 0.82 |
+| Economy | 140 | 43 | £330 | 0.80 |
+| Balanced | 200 | 65 | £510 | 0.80 |
+| Performance | 250 | 90 | £760 | 0.80 |
+
+All three drives use 80% nominal motor efficiency for cruising and acceleration. Holding efficiency constant isolates the effects of power and torque in design comparisons. A higher power rating does not imply greater efficiency. The common value is an illustrative model assumption.
 
 `hill` remains the internal identifier for Performance. Its display name is Performance throughout the current interface and human-readable tables.
 
@@ -90,17 +92,17 @@ All 27 Sheffield combinations have been simulated: 17 finish and 10 exhaust char
 
 | Compact with 250 Wh | Price | Job time | Demand | Reserve |
 |---|---:|---:|---:|---:|
-| Economy | £1,785 | 75.3 min | 150.6 Wh | 61.9 Wh |
-| Balanced | £1,965 | 68.6 min | 159.1 Wh | 53.4 Wh |
-| Performance | £2,215 | 64.8 min | 170.7 Wh | 41.8 Wh |
+| Economy | £1,785 | 75.3 min | 143.4 Wh | 69.1 Wh |
+| Balanced | £1,965 | 68.6 min | 157.2 Wh | 55.3 Wh |
+| Performance | £2,215 | 64.8 min | 174.8 Wh | 37.7 Wh |
 
 With the same components, Compact is cheaper, quicker and lower-energy than Utility/Large in current Sheffield. Larger chassis travel less distance and reload less, but low mass is an agreed local advantage. Performance buys stronger climbing and shorter time at increased price/energy demand. No automatic optimum is declared.
 
-An order experiment compared A/B/C with A/C/B while holding the job and components constant. Compact/Balanced/250 Wh totals remain identical because the districts have separate loads. Large/Balanced/250 Wh changes from 72.98 min / 203.70 Wh to 72.29 min / 200.71 Wh. The effect is real but modest here. Utility may change district grouping too, so it is not a pure hill-order comparison. This is a possible later teaching question; no order control has been added.
+A historical v0.11 order experiment compared A/B/C with A/C/B while holding the job and components constant. Compact/Balanced/250 Wh totals remain identical because the districts have separate loads. Large/Balanced/250 Wh changes from 72.98 min / 203.70 Wh to 72.29 min / 200.71 Wh. The effect is real but modest here. Utility may change district grouping too, so it is not a pure hill-order comparison. This is a possible later teaching question; no order control has been added.
 
 ## Regeneration, checks and historical references
 
-- `node scripts/generate-results.mjs`: current baseline in `tests/fixtures/` and matching printable results in `learning/paper/delivery-job-results-v12.html`.
+- `node scripts/generate-results.mjs`: current baseline in `tests/fixtures/` and matching printable results in `learning/paper/delivery-job-results-v13.html`.
 - `node scripts/review-designs.mjs`: current numerical audit; other-city outputs remain provisional.
 - `node scripts/export-run-table.mjs`: all-job tables, including observed and projected fields in CSV.
 - `node scripts/run-sheffield-combos.mjs`: Sheffield-only 27-build report/CSV.

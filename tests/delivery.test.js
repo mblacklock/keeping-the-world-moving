@@ -87,8 +87,8 @@ test('an insufficient battery stops the job, with no depot recharge',()=>{
  assert.equal(exp.result.checks.battery,false);assert.ok(exp.end<exp.duration);
  const s=sampleExperiment(exp,exp.end);assert.equal(s.kind,'depleted');assert.equal(s.battery,0);assert.equal(s.energy,exp.result.usableWh);assert.ok(s.distance<exp.result.distanceKm);
 });
-test('81 job outputs match the v0.12 baseline',()=>{
- const [header,...rows]=readFileSync(new URL('./fixtures/delivery_job_results_v12.csv',import.meta.url),'utf8').trim().split(/\r?\n/).map(r=>r.split(','));
+test('81 job outputs match the v0.13 baseline',()=>{
+ const [header,...rows]=readFileSync(new URL('./fixtures/delivery_job_results_v13.csv',import.meta.url),'utf8').trim().split(/\r?\n/).map(r=>r.split(','));
  const records=rows.map(row=>Object.fromEntries(header.map((k,i)=>[k,row[i]])));assert.equal(records.length,81);
  for(const r of allDeliveryResults()){const expected=records.find(e=>e.route===r.route&&e.chassis===r.chassis&&e.drive===r.drive&&e.battery===String(r.battery));assert.ok(expected);for(const key of ['price','tripCount','distanceKm','extraAccessKm','jobKg','minutes','energyWh','reserveWh','slowestKmh'])close(r[key],Number(expected[key]),key);}
 });

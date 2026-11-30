@@ -19,11 +19,11 @@ const shortfallExample=example.legs[0];
 const comparisons=compact.map(r=>`| ${DRIVES[r.drive].name} | £${r.price} | ${f(r.totalMinutes,3)} | ${f(r.energyWh,3)} |`).join('\n');
 const report=`# Milton Keynes — Route 0 numerical investigation
 
-Exploratory, not approved. Recomputed with physics v0.12. Version: ${PROPOSAL.version}. No interface, city selection or active route registration has been added. This is not a teaching pack or a claim about actual Milton Keynes streets.
+Exploratory, not approved. Recomputed with physics v0.13. Version: ${PROPOSAL.version}. No interface, city selection or active route registration has been added. This is not a teaching pack or a claim about actual Milton Keynes streets.
 
 ## Reproduce and assumptions
 
-Run \`node scripts/investigate-milton-keynes.mjs\` from the repository root. Model: [isolated experiment](../../scripts/experiments/milton-keynes-model.mjs). [Full-precision CSV](milton-keynes-route-0-results.csv). Use unrounded values for comparisons. The [original CSV](milton-keynes-route-0-before-cutoff.csv) preserves outputs before the cutoff correction. See the [cross-city comparison](assist-cutoff-v12.md).
+Run \`node scripts/investigate-milton-keynes.mjs\` from the repository root. Model: [isolated experiment](../../scripts/experiments/milton-keynes-model.mjs). [Full-precision CSV](milton-keynes-route-0-results.csv). Use unrounded values for comparisons. The [original CSV](milton-keynes-route-0-before-cutoff.csv) preserves outputs before the cutoff correction. See the [efficiency comparison](drive-efficiency-v13.md) and the [v0.12 results](milton-keynes-route-0-v12.csv).
 
 - Proposed job: 5 km including return, 24 kg, six 4 kg drops, one outing for every chassis, no budget/deadline. All capacities exceed 24 kg.
 - Explicit interpretation of unspecified terrain/stop positions: entirely flat (0%), seven equal 5/7 km legs, deliveries after legs 1–6 and an empty final leg to the depot. A simple loop, no access-road or district detours. These are exploratory assumptions, not agreed route details.
@@ -35,7 +35,7 @@ Run \`node scripts/investigate-milton-keynes.mjs\` from the repository root. Mod
 
 ## All 27 configurations
 
-All ${results.filter(r=>r.completed).length}/27 finish in physics v0.12. Total time: ${ranges('totalMinutes')} min; moving speed: ${ranges('averageMovingKmh')} km/h; reported demand: ${ranges('energyWh')} Wh; reported usable reserve: ${ranges('remainingPercent')}%.
+All ${results.filter(r=>r.completed).length}/27 finish in physics v0.13. Total time: ${ranges('totalMinutes')} min; moving speed: ${ranges('averageMovingKmh')} km/h; reported demand: ${ranges('energyWh')} Wh; reported usable reserve: ${ranges('remainingPercent')}%.
 
 | Chassis | Drive | Battery Wh | Price £ | Complete | Job min | Moving min | Moving km/h | Used Wh | Reserve Wh | Reserve % |
 |---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
@@ -51,7 +51,7 @@ For Compact/150 Wh, the actual drive comparison is:
 |---|---:|---:|---:|
 ${comparisons}
 
-Economy → Performance saves ${f((compact[0].totalMinutes-compact[2].totalMinutes)*60)} s for £${compact[2].price-compact[0].price} extra. Stronger drives have a measurable modelled time advantage, but it is modest over 5 km with six stops; discuss whether it matters rather than labelling it worthwhile automatically. Service/loading account for a fixed 7.50 min for every build. At the same cruise speed, all drives supply the same mechanical demand for a given mass and drag. Modelled differences in battery use then reflect drive efficiency and the acceleration estimate. Rider energy is not counted as battery energy or monetised.
+Economy → Performance saves ${f((compact[0].totalMinutes-compact[2].totalMinutes)*60)} s for £${compact[2].price-compact[0].price} extra. Stronger drives have a measurable modelled time advantage, but it is modest over 5 km with six stops; discuss whether it matters rather than labelling it worthwhile automatically. Service/loading account for a fixed 7.50 min for every build. At the same cruise speed, all drives supply the same mechanical demand for a given mass and drag. With all three drives at 80% nominal efficiency, differences in battery use at equal cruise speed come from the estimated energy and time spent accelerating. Rider energy is not counted as battery energy or monetised.
 
 Larger packs buy reserve and potential use on a future specialist job, but every 150 Wh configuration already finishes this round. They add mass and purchase price; no recharge or battery swapping is modelled. A large percentage reserve alone does not imply best value. Students can defend different cost/time/energy/reserve priorities, without a prescribed weighted score or an automatic recommended build. This round does **not** demonstrate an operational reason to buy more cargo capacity.
 
@@ -91,7 +91,7 @@ Ask “How long would this delivery round take?” before introducing the calcul
 
 ## Verification boundary
 
-Route 0 uses shared physics without registering a route in the active application. Sheffield uses the same corrected solver and has a new v0.12 numerical baseline. Scenario approval and learner validation remain pending.
+Route 0 uses shared physics without registering a route in the active application. Sheffield uses the same 80% nominal drive efficiency and has a v0.13 numerical baseline. Scenario approval and learner validation remain pending.
 `;
 await writeFile(new URL('milton-keynes-route-0.md',folder),report);
 console.log(JSON.stringify({complete:results.filter(r=>r.completed).length,front:front.map(label),cutoffAffectedBuilds:shortfallRows.length,example:{totalMinutes:example.totalMinutes,movingMinutes:example.movingMinutes,energyWh:example.energyWh,powerShortfallW:shortfallExample.powerShortfallW}},null,2));

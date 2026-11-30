@@ -1,7 +1,8 @@
 // Separate operating policy from the assistance cutoff, even where values coincide.
 export const SPEED_POLICY={maxKmh:25,assistCutoffKmh:25};
 export const CHASSIS={compact:{name:'Compact',kg:34,capacity:28,cost:1250,cda:.62},utility:{name:'Utility',kg:47,capacity:48,cost:1620,cda:.74},large:{name:'Large',kg:66,capacity:75,cost:2100,cda:.93}};
-export const DRIVES={economy:{name:'Economy',power:140,torque:43,cost:330,eff:.76},balanced:{name:'Balanced',power:200,torque:65,cost:510,eff:.79},hill:{name:'Performance',power:250,torque:90,cost:760,eff:.82}};
+const NOMINAL_DRIVE_EFFICIENCY=.80;
+export const DRIVES={economy:{name:'Economy',power:140,torque:43,cost:330,eff:NOMINAL_DRIVE_EFFICIENCY},balanced:{name:'Balanced',power:200,torque:65,cost:510,eff:NOMINAL_DRIVE_EFFICIENCY},hill:{name:'Performance',power:250,torque:90,cost:760,eff:NOMINAL_DRIVE_EFFICIENCY}};
 export const BATTERIES={300:{wh:300,kg:2.6,cost:230},450:{wh:450,kg:3.6,cost:340},600:{wh:600,kg:4.7,cost:475},800:{wh:800,kg:6.1,cost:640}};
 // Each route is fictional; cities provide contexts, not measured road profiles.
 export const ROUTES={

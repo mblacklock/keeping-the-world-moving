@@ -1,5 +1,11 @@
 // Frozen v0.11 implementation for historical single-load regression checks.
-import { CHASSIS, DRIVES, BATTERIES, ROUTES, SPEED_POLICY } from '../../src/data/scenario.js';
+import { CHASSIS, DRIVES as CURRENT_DRIVES, BATTERIES, ROUTES, SPEED_POLICY } from '../../src/data/scenario.js';
+// Historical efficiencies are part of the v0.2 and v0.5 regression inputs.
+const DRIVES={
+ economy:{...CURRENT_DRIVES.economy,eff:.76},
+ balanced:{...CURRENT_DRIVES.balanced,eff:.79},
+ hill:{...CURRENT_DRIVES.hill,eff:.82}
+};
 const G=9.81,RHO=1.225,CRR=.009,WHEEL=.34,RIDER_MASS=75,RIDER_WATTS=95,AUX=6,STOP_DELAY=3,DELIVERY_SEC=28;
 export function config(chassis,drive,battery,batteries=BATTERIES){return {price:CHASSIS[chassis].cost+DRIVES[drive].cost+batteries[battery].cost,baseMass:CHASSIS[chassis].kg+batteries[battery].kg+RIDER_MASS};}
 export function resistance(m,grade,cda,v){return m*G*(grade+CRR)+.5*RHO*cda*v*v;}

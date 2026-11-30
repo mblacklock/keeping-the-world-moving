@@ -131,7 +131,7 @@ node scripts/export-run-table.mjs
 node scripts/run-sheffield-combos.mjs
 ```
 
-These update matching numerical/paper outputs and reports. Printable evidence is written to [learning/paper/delivery-job-results-v12.html](learning/paper/delivery-job-results-v12.html); numerical fixtures and technical reports stay in `tests/fixtures/` and `docs/`. Review a numerical change before accepting a regenerated baseline. Current numerical results are v0.12. See the [cutoff comparison](docs/experiments/assist-cutoff-v12.md) for changes from v0.11. The [engineering review](docs/ENGINEERING_REVIEW.md) and [Sheffield combinations](docs/sheffield-all-combos-v12.md) provide evidence. Non-Sheffield outputs are provisional numerical evidence only. The second-city data is inherited from the Melbourne concept; a Greater Manchester label does not establish geographical or educational validity.
+These update matching numerical/paper outputs and reports. Printable evidence is written to [learning/paper/delivery-job-results-v13.html](learning/paper/delivery-job-results-v13.html); numerical fixtures and technical reports stay in `tests/fixtures/` and `docs/`. Review a numerical change before accepting a regenerated baseline. Current numerical results are v0.13. See the [drive efficiency comparison](docs/experiments/drive-efficiency-v13.md) for changes from v0.12. The [engineering review](docs/ENGINEERING_REVIEW.md) and [Sheffield combinations](docs/sheffield-all-combos-v13.md) provide evidence. Non-Sheffield outputs are provisional numerical evidence only. The second-city data is inherited from the Melbourne concept; a Greater Manchester label does not establish geographical or educational validity.
 
 ## Handover folder
 
