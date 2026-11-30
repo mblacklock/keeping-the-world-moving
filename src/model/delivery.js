@@ -26,8 +26,10 @@ export function simulateDeliveryJob(route,chassis,drive,battery){
  function append(e){events.push({...e,start:seconds,energy,distance,deliveredKg,completedStopIds:[...completed]});seconds+=e.duration;energy+=e.wh;distance+=e.km||0;}
  for(const [tripIndex,trip] of trips.entries()){
   const tripNo=tripIndex+1,loadingSeconds=JOB_TIMING.loadSetupSeconds+trip.loadKg*JOB_TIMING.loadSecondsPerKg;
-  append({kind:'loading',trip:tripNo,edgeId:'access',edgeOffsetKm:0,elevationStart:0,payload:0,loadKg:trip.loadKg,duration:loadingSeconds,wh:JOB_TIMING.auxWatts*loadingSeconds/3600,gradient:0,capKmh:22});
-  const itinerary=[job.access,...trip.districts.flatMap(id=>job.districts.find(d=>d.id===id).edges),edges.at(-1)];
+  const districtEdges=trip.districts.flatMap(id=>job.districts.find(d=>d.id===id).edges);
+  const itinerary=job.access?[job.access,...districtEdges,edges.at(-1)]:districtEdges;
+  const firstEdge=itinerary[0];
+  append({kind:'loading',trip:tripNo,edgeId:firstEdge.id,edgeOffsetKm:0,elevationStart:0,payload:0,loadKg:trip.loadKg,duration:loadingSeconds,wh:JOB_TIMING.auxWatts*loadingSeconds/3600,gradient:0,capKmh:firstEdge.limit});
   let payload=trip.loadKg,fromRest=true,elevation=0;
   for(const edge of itinerary){
    const targets=trip.stops.filter(stop=>stop.edgeId===edge.id);let position=0;
@@ -41,7 +43,7 @@ export function simulateDeliveryJob(route,chassis,drive,battery){
      const overhead=Math.max(0,acceleration.extraSeconds-3),duration=km*1000/v+overhead;
      const cruiseSeconds=km*1000/v;
      const wh=motorW/d.eff*cruiseSeconds/3600+acceleration.wh+JOB_TIMING.auxWatts*duration/3600;
-     const movement={kind:'moving',trip:tripNo,edgeId:edge.id,edgeOffsetKm:position,elevationStart:elevation,payload,km,duration,wh,cruiseSeconds,accelerationWh:acceleration.wh,ramp:2*overhead,speed:v*3.6,motorW,gradient:edge.grade,capKmh:Math.min(edge.limit,SPEED_POLICY.maxKmh),phase,districtName:district?.name||'Depot access'};
+     const movement={kind:'moving',trip:tripNo,edgeId:edge.id,edgeOffsetKm:position,elevationStart:elevation,payload,km,duration,wh,cruiseSeconds,accelerationWh:acceleration.wh,ramp:2*overhead,speed:v*3.6,motorW,gradient:edge.grade,capKmh:Math.min(edge.limit,SPEED_POLICY.maxKmh),phase:!job.access&&edge.to==='depot'&&target.id===null&&payload===0?'return to depot':phase,districtName:district?.name||'Depot access'};
      append(movement);segments.push({...movement,minutes:duration/60,energy:wh});slowest=Math.min(slowest,v*3.6);fromRest=false;elevation+=km*1000*edge.grade;
     }
     position=target.km;
@@ -57,7 +59,7 @@ export function simulateDeliveryJob(route,chassis,drive,battery){
  const usable=b.wh*.85,jobKg=stops.reduce((n,s)=>n+s.kg,0),checks={payload:trips.every(t=>t.loadKg<=c.capacity),battery:energy<=usable};
  if(Number.isFinite(job.budget))checks.budget=cfg.price<=job.budget;
  if(Number.isFinite(job.deadline))checks.deadline=seconds/60<=job.deadline;
- return {route,chassis,drive,battery,routeVersion:job.version,price:cfg.price,massFull:cfg.baseMass+Math.max(...trips.map(t=>t.loadKg)),minutes:seconds/60,energyWh:energy,usableWh:usable,reserveWh:usable-energy,slowestKmh:slowest,checks,viable:Object.values(checks).every(Boolean),segments,events,trips,tripCount:trips.length,distanceKm:distance,baseDistanceKm:baseDistance(route),extraAccessKm:2*job.access.km*(trips.length-1),jobKg,stopCount:stops.length,deadline:job.deadline,budget:job.budget};
+ return {route,chassis,drive,battery,routeVersion:job.version,price:cfg.price,massFull:cfg.baseMass+Math.max(...trips.map(t=>t.loadKg)),minutes:seconds/60,energyWh:energy,usableWh:usable,reserveWh:usable-energy,slowestKmh:slowest,checks,viable:Object.values(checks).every(Boolean),segments,events,trips,tripCount:trips.length,distanceKm:distance,baseDistanceKm:baseDistance(route),extraAccessKm:2*(job.access?.km??0)*(trips.length-1),jobKg,stopCount:stops.length,deadline:job.deadline,budget:job.budget};
 }
-export function allDeliveryResults(){const out=[];for(const route of Object.keys(JOBS))for(const chassis of Object.keys(CHASSIS))for(const drive of Object.keys(DRIVES))for(const battery of Object.keys(JOB_BATTERIES))out.push(simulateDeliveryJob(route,chassis,drive,battery));return out;}
+export function allDeliveryResults(routes=Object.keys(JOBS)){const out=[];for(const route of routes)for(const chassis of Object.keys(CHASSIS))for(const drive of Object.keys(DRIVES))for(const battery of Object.keys(JOB_BATTERIES))out.push(simulateDeliveryJob(route,chassis,drive,battery));return out;}
 

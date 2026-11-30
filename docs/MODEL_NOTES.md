@@ -34,6 +34,12 @@ All three drives use 80% nominal motor efficiency for cruising and acceleration.
 
 These are illustrative educational specifications, not commercial product data or quotations. Active job batteries live in `src/data/jobs.js`; legacy scenarios retain their original battery catalogue. There are 27 builds per job. Default Compact/Economy/250 Wh gives a runnable first experiment without labelling it a recommendation.
 
+## Milton Keynes job and geometry
+
+The approved Route 0 loop is a single flat depot-to-depot edge of 5 km. The six interior stops split it into seven equal legs. Each stop unloads 4 kg, with an empty final leg back to the depot. One delivery group fits every chassis and needs no shared access road. Road and company caps are 25 km/h. All components and service assumptions match the v0.13 numerical reference. The route has no budget or deadline.
+
+The production model matches all 27 [reference configurations](experiments/milton-keynes-route-0-results.csv) within numerical tolerance. The difference between subtracting adjacent stop positions and directly using 5/7 km per leg is floating-point rounding. The map, markers and bike use the same schematic curves.
+
 ## Sheffield job and geometry
 
 The fixed job delivers 68 kg at 16 individual stops. District loads are 26 / 24 / 18 kg. Complete districts are assigned in A/B/C order within chassis capacity. Compact takes three loads, Utility takes A then B+C, Large takes A+B+C. No district is split across outings; order/grouping are explicit simplifications, not route optimization.

@@ -30,18 +30,18 @@ Prioritise a complete, integrated learning experience over excessive refinement 
 
 ## Agreed teaching sequence
 
-1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. Exact scenario details remain to be agreed.
+1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. The approved fictional loop is now playable.
 2. **Sheffield — hills and climbing.** Investigate mass and drive performance using the existing reviewed visual prototype, preserving its outstanding engineering-model questions.
 3. **Greater Manchester — cargo capacity, distance, depot trips and efficiency.** A planned specialist investigation; existing Melbourne-derived values are provisional and do not establish a Greater Manchester model.
 4. **London — stop-start deliveries and acceleration.** A planned specialist investigation; existing numerical data is provisional.
 5. **One company, one bike.** Teams share evidence and agree on a compromise specification across the three specialist cities, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
 6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
 
-These are agreed educational intentions, with Milton Keynes proposed as the introductory setting and Greater Manchester replacing the Melbourne concept. The sequence is not a completed teaching pack or a validated two-hour session.
+These are agreed educational intentions, with Milton Keynes implemented as the introduction and Greater Manchester replacing the Melbourne concept. The sequence is not a completed teaching pack or a validated two-hour session.
 
 ## Current boundary
 
-The Sheffield simulator has been reviewed by the project owner as engaging, intuitive and clear. The priority is the integrated, delivery-ready mid-December draft: presentation, teachers' notes, scenario coverage, activities, practical fallback and functional shared-bike finale. Preserve Sheffield's unresolved model questions and avoid unsupported claims while progressing the delivery pack. Greater Manchester and London now have agreed educational focuses, but their jobs and numerical specifications remain provisional. Existing Melbourne-derived data, even if labelled Greater Manchester, is not an agreed Manchester model. Milton Keynes has no agreed route, load, stops or physics.
+The Sheffield simulator has been reviewed by the project owner as engaging, intuitive and clear. The priority is the integrated, delivery-ready mid-December draft: presentation, teachers' notes, scenario coverage, activities, practical fallback and functional shared-bike finale. Preserve Sheffield's unresolved model questions and avoid unsupported claims while progressing the delivery pack. Greater Manchester and London now have agreed educational focuses, but their jobs and numerical specifications remain provisional. Existing Melbourne-derived data, even if labelled Greater Manchester, is not an agreed Manchester model. Milton Keynes opens by default with the approved flat 5 km loop and six deliveries.
 
 There are no final learner worksheets or facilitator guides in these folders yet. The original drafts are preserved in [the handover archive](../docs/archive/handover/reference/) and are linked from the relevant folder READMEs. Keep them historical until revised for the present three-district job; do not mistake archive copies for current teaching materials.
 

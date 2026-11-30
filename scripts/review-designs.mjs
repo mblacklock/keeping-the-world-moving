@@ -1,9 +1,10 @@
 import {writeFile} from 'node:fs/promises';
 import {allDeliveryResults} from '../src/model/delivery.js';
-import {JOBS,JOB_BATTERIES} from '../src/data/jobs.js';
+import {JOBS,JOB_BATTERIES, SPECIALIST_JOB_IDS} from '../src/data/jobs.js';
 
-const results=allDeliveryResults(),f=n=>n.toFixed(1);
-const sections=Object.entries(JOBS).map(([route,job])=>{
+const results=allDeliveryResults(SPECIALIST_JOB_IDS),f=n=>n.toFixed(1);
+const sections=SPECIALIST_JOB_IDS.map(route=>{
+ const job=JOBS[route];
  const rs=results.filter(r=>r.route===route);
  const batteryRows=Object.keys(JOB_BATTERIES).map(key=>{const group=rs.filter(r=>String(r.battery)===key),complete=group.filter(r=>r.checks.battery);return `| ${key} Wh | ${complete.length} / ${group.length} | ${f(Math.min(...group.map(r=>r.reserveWh)))} to ${f(Math.max(...group.map(r=>r.reserveWh)))} Wh |`;}).join('\n');
  const examples=['compact','utility','large'].map(chassis=>{const r=rs.find(r=>r.chassis===chassis&&r.drive==='balanced'&&Number(r.battery)===250);return `| ${chassis} | £${r.price} | ${r.tripCount} | ${f(r.distanceKm)} km | ${f(r.minutes)} min | ${f(r.energyWh)} Wh | ${f(r.reserveWh)} Wh | ${f(r.slowestKmh)} km/h |`;}).join('\n');

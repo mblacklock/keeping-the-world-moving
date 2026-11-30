@@ -19,7 +19,7 @@ const shortfallExample=example.legs[0];
 const comparisons=compact.map(r=>`| ${DRIVES[r.drive].name} | £${r.price} | ${f(r.totalMinutes,3)} | ${f(r.energyWh,3)} |`).join('\n');
 const report=`# Milton Keynes — Route 0 numerical investigation
 
-Exploratory, not approved. Recomputed with physics v0.13. Version: ${PROPOSAL.version}. No interface, city selection or active route registration has been added. This is not a teaching pack or a claim about actual Milton Keynes streets.
+Exploratory work that informed the approved playable loop. Recomputed with physics v0.13. Version: ${PROPOSAL.version}. The production simulator implements the accepted loop through shared delivery and playback. This report remains its independent numerical reference. This is not a teaching pack or a claim about actual Milton Keynes streets.
 
 ## Reproduce and assumptions
 
@@ -91,7 +91,7 @@ Ask “How long would this delivery round take?” before introducing the calcul
 
 ## Verification boundary
 
-Route 0 uses shared physics without registering a route in the active application. Sheffield uses the same 80% nominal drive efficiency and has a v0.13 numerical baseline. Scenario approval and learner validation remain pending.
+The separate exploratory runner uses shared physics. All 27 production builds are checked against this reference. Sheffield uses the same 80% nominal drive efficiency and v0.13 numerical baseline. Learner validation remains pending.
 `;
 await writeFile(new URL('milton-keynes-route-0.md',folder),report);
 console.log(JSON.stringify({complete:results.filter(r=>r.completed).length,front:front.map(label),cutoffAffectedBuilds:shortfallRows.length,example:{totalMinutes:example.totalMinutes,movingMinutes:example.movingMinutes,energyWh:example.energyWh,powerShortfallW:shortfallExample.powerShortfallW}},null,2));

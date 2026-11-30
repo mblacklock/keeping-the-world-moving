@@ -30,17 +30,23 @@ The first draft is required by **mid-December 2026**, ready to deliver rather th
 
 Prioritise a complete, integrated learning experience over excessive refinement of individual simulation features. Readiness requires an end-to-end rehearsal of instructions, resources, transitions and the final challenge; this is a planned check, not a claim that the session is already tested or validated.
 
-All five deliverables remain incomplete as an integrated package. Sheffield is the current working visual prototype. Milton Keynes, Greater Manchester and London are planned scenarios; the shared-fleet finale is agreed in concept but not yet functional.
+All five deliverables remain incomplete as an integrated package. Milton Keynes and Sheffield are playable. Greater Manchester, London and the shared-fleet finale remain planned.
 
 ## Assistance cutoff correction and exploratory Route 0
 
-The [Milton Keynes investigation](experiments/milton-keynes-route-0.md) exercises the shared v0.12 solver without registering a new city. All 27 builds complete. The [cutoff comparison](experiments/assist-cutoff-v12.md) records Sheffield and London’s stable results and eight fewer provisional Greater Manchester finishers. Route 0 remains exploratory and requires review before interface work.
+The [cutoff comparison](experiments/assist-cutoff-v12.md) records the historical model correction and the resulting change to provisional Greater Manchester completion.
 
 ## Common drive efficiency
 
 Baseline v0.13 uses 80% for every drive. The [108-build comparison](experiments/drive-efficiency-v13.md) records one additional finisher in provisional Greater Manchester. Milton Keynes, Sheffield and London retain their completion counts.
 
-## Implemented prototype
+## Implemented Milton Keynes and city selection
+
+Milton Keynes is the default. The flat 5 km loop serves six 4 kg deliveries in one outing, with seven equal travelling legs including return. It uses the common 25 km/h ceiling, with no budget or deadline. All 27 production configurations match the [v0.13 numerical reference](experiments/milton-keynes-route-0.md) within numerical tolerance. The 81 specialist configurations still match their v0.13 fixture.
+
+City switching carries the bike specification, resets active playback and shows only the selected city's comparison history and CSV. Chrome verified both the hosted build and the offline standalone file, including reset after depletion, downloaded city-specific CSV files and a 390 px viewport. The shared-fleet finale and additional city interfaces remain pending.
+
+## Implemented Sheffield prototype
 
 - Sheffield district labels are Hillsborough (A), Peak District (B) and Meadowhall (C); the fictional route geometry and numerical model are unchanged.
 
@@ -70,7 +76,7 @@ Current Compact/250 Wh examples:
 
 Low mass should win in Sheffield. Compact is cheaper, quicker and lower-energy than the corresponding Utility/Large combinations in the present job; that is accepted as a meaningful local finding, not a problem requiring artificial chassis bonuses.
 
-The owner has used earlier Sheffield iterations; model checks and browser checks cover later changes. There are currently 22 automated checks, including 81 provisional specialist-city combinations, legacy 144-case numerical regressions, graph continuity, payload/energy accounting, battery exhaustion and rounded-map geometry. This establishes implementation consistency, not complete physical validation.
+The owner has used earlier Sheffield iterations; model checks and browser checks cover later changes. There are currently 24 automated checks, including 27 Milton Keynes and 81 specialist-city configurations, legacy 144-case numerical regressions, graph continuity, payload/energy accounting, battery exhaustion and rounded-map geometry. This establishes implementation consistency, not complete physical validation.
 
 ## Open engineering question: Sheffield climbing
 
@@ -80,7 +86,7 @@ The current model allows all three drives to climb; weaker drives travel more sl
 
 ## Agreed educational direction
 
-1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. Exact scenario details remain to be agreed.
+1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. The approved route is implemented.
 2. **Sheffield — hills and climbing.** Investigate mass and drive performance using the existing reviewed visual prototype, preserving its outstanding engineering-model questions.
 3. **Greater Manchester — cargo capacity, distance, depot trips and efficiency.** A planned specialist investigation; existing Melbourne-derived values are provisional and do not establish a Greater Manchester model.
 4. **London — stop-start deliveries and acceleration.** A planned specialist investigation; existing numerical data is provisional.
@@ -89,9 +95,9 @@ The current model allows all three drives to climb; weaker drives travel more sl
 
 ## Provisional details and implementation boundary
 
-The proposed introductory setting is Milton Keynes; Greater Manchester replaces the Melbourne concept in the teaching plan. These settings and educational priorities do not specify new routes or numerical models. Existing Melbourne-derived data remains historical/provisional, including values already labelled Greater Manchester by an earlier name-only edit. It is not an agreed model of Greater Manchester. London's existing values are also provisional.
+Milton Keynes is implemented as the introduction. Greater Manchester replaces the Melbourne concept in the teaching plan and still needs an approved route. Existing Melbourne-derived data remains historical/provisional, including values already labelled Greater Manchester by an earlier name-only edit. It is not an agreed model of Greater Manchester. London's existing values are also provisional.
 
-Sheffield remains the current working visual prototype. Its interface, routes, physics and outstanding climbing/maths question are preserved. No Milton Keynes or new Greater Manchester scenario, revised London route, worksheet or additional control has been implemented by this documentation update. Standardisation benefits remain a discussion possibility. The complete approximately two-hour session is not implemented, tested or validated.
+Sheffield remains the current working visual prototype. Its interface, routes, physics and outstanding climbing/maths question are preserved. Greater Manchester and London are unavailable in the student city picker. Standardisation benefits remain a discussion possibility. The complete approximately two-hour session is not implemented, tested or validated.
 
 ## Handover migration
 

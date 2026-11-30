@@ -30,14 +30,14 @@ Prioritise a complete, integrated learning experience over excessive refinement 
 
 ## Intended story
 
-1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. Exact scenario details remain to be agreed.
+1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. The approved fictional loop is now playable.
 2. **Sheffield — hills and climbing.** Investigate mass and drive performance using the existing reviewed visual prototype, preserving its outstanding engineering-model questions.
 3. **Greater Manchester — cargo capacity, distance, depot trips and efficiency.** A planned specialist investigation; existing Melbourne-derived values are provisional and do not establish a Greater Manchester model.
 4. **London — stop-start deliveries and acceleration.** A planned specialist investigation; existing numerical data is provisional.
 5. **One company, one bike.** Teams share evidence and agree on a compromise specification across the three specialist cities, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
 6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
 
-The educational direction is agreed. The proposed Milton Keynes setting and Greater Manchester replacement are planning choices; their route, load, stops, success expectations and numerical specifications still require decisions. Do not announce the shared-fleet twist before the specialist investigations. Standardisation benefits may be discussed later, without inventing an economic optimum. The approximately two-hour sequence and timing remain untested and unvalidated.
+The educational direction is agreed. Milton Keynes is implemented with the approved flat 5 km loop and six deliveries. Greater Manchester and London still require approved numerical scenarios. Do not announce the shared-fleet twist before the specialist investigations. Standardisation benefits may be discussed later, without inventing an economic optimum. The approximately two-hour sequence and timing remain untested and unvalidated.
 
 ## Current specialist scope and implementation
 

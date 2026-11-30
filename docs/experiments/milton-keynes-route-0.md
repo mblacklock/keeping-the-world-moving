@@ -1,6 +1,6 @@
 # Milton Keynes — Route 0 numerical investigation
 
-Exploratory, not approved. Recomputed with physics v0.13. Version: mk-exploration-01. No interface, city selection or active route registration has been added. This is not a teaching pack or a claim about actual Milton Keynes streets.
+Exploratory work that informed the approved playable loop. Recomputed with physics v0.13. Version: mk-exploration-01. The production simulator implements the accepted loop through shared delivery and playback. This report remains its independent numerical reference. This is not a teaching pack or a claim about actual Milton Keynes streets.
 
 ## Reproduce and assumptions
 
@@ -123,4 +123,4 @@ Ask “How long would this delivery round take?” before introducing the calcul
 
 ## Verification boundary
 
-Route 0 uses shared physics without registering a route in the active application. Sheffield uses the same 80% nominal drive efficiency and has a v0.13 numerical baseline. Scenario approval and learner validation remain pending.
+The separate exploratory runner uses shared physics. All 27 production builds are checked against this reference. Sheffield uses the same 80% nominal drive efficiency and v0.13 numerical baseline. Learner validation remains pending.

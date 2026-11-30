@@ -9,16 +9,16 @@ The milestone is a complete two-hour learning experience, not a conceptual revie
 - [ ] Agree a two-hour running order, stage timings, pair assignments, transitions and expected outcomes. Connect the programme's creativity, sustainability and making-the-world-better threads throughout.
 - [ ] Complete the two-hour presentation, including accessible startup, parallel specialist work, evidence sharing, common-bike decision and reflection/sustainability/careers.
 - [ ] Complete teachers' notes: timings, setup, instructions, expected outcomes, support for each pair, practical fallback and authentic near-peer mentoring prompts. Avoid fabricated mentor experiences.
-- [ ] Agree the remaining scenario briefs before implementation: Milton Keynes (short, forgiving fictional startup); Greater Manchester (cargo capacity, distance, depot trips and efficiency); London (stop-start deliveries and acceleration). Decide route/load/stops and visible trade-offs. Melbourne-derived placeholders do not specify Greater Manchester.
-- [ ] Deliver working interactive simulator coverage for the agreed introductory and specialist scenarios. Preserve Sheffield's current prototype and avoid unnecessary new controls or feature polish. These additional scenarios are planned, not implemented.
+- [ ] Agree the remaining scenario briefs before implementation: Greater Manchester (cargo capacity, distance, depot trips and efficiency); London (stop-start deliveries and acceleration). Decide route/load/stops and visible trade-offs. Melbourne-derived placeholders do not specify Greater Manchester.
+- [ ] Deliver working interactive simulator coverage for the agreed introductory and specialist scenarios. Preserve Sheffield's current prototype and avoid unnecessary new controls or feature polish. Milton Keynes and Sheffield are now playable. Greater Manchester and London remain planned.
 - [ ] Complete supporting student activities and a practical fallback for the startup, assigned specialist work and finale. Introduce meaningful calculations through experiments and design decisions; avoid foregrounding “maths” and “physics” in student-facing language.
 - [ ] Make **one company, one bike** functional: teams record/share city evidence, compare a common specification across all three specialist cities, identify sacrifices and agree a justified compromise with facilitator support. No predetermined universal winner or implemented standardisation economics.
 - [ ] Rehearse the integrated two-hour draft, including instructions, simulator transitions, pair support, evidence handover, final challenge and fallback. Address delivery blockers before optional refinement; adapt timing/grouping after trial delivery. Record actual checks without claiming learner validation prematurely.
 
-## Route 0 numerical review — before interface implementation
+## Route 0 implementation
 
 - [x] Evaluate all 27 builds for the exploratory 5 km / 24 kg / six-stop Milton Keynes loop; export [report and CSV](docs/experiments/milton-keynes-route-0.md) separately from approved scenarios.
-- [ ] Review the forgiving job, stop spacing/terrain and time-estimation investigation; agree the scenario before adding an interface.
+- [x] Implement the approved Route 0 loop using shared delivery and playback. Verify all 27 builds against v0.13 and check offline city switching and exports.
 - [x] Correct the shared 25 km/h power balance and regenerate v0.12 evidence. Review the [before/after results](docs/experiments/assist-cutoff-v12.md) alongside the Route 0 proposal.
 
 ## Preserve Sheffield and resolve consequential engineering questions

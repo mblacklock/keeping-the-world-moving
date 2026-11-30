@@ -1,10 +1,11 @@
 import {writeFile} from 'node:fs/promises';
 import {allDeliveryResults} from '../src/model/delivery.js';
 import {runExperiment,sampleExperiment} from '../src/model/playback.js';
-import {JOBS} from '../src/data/jobs.js';
+import {JOBS, SPECIALIST_JOB_IDS} from '../src/data/jobs.js';
 import {CHASSIS,DRIVES} from '../src/data/scenario.js';
-const results=allDeliveryResults();
-const tables=Object.entries(JOBS).map(([route,job])=>{
+const results=allDeliveryResults(SPECIALIST_JOB_IDS);
+const tables=SPECIALIST_JOB_IDS.map(route=>{
+ const job=JOBS[route];
  const rows=results.filter(r=>r.route===route).map(r=>`| ${CHASSIS[r.chassis].name} / ${DRIVES[r.drive].name} | ${r.battery} | £${r.price.toLocaleString('en-GB')} | ${r.minutes.toFixed(1)} | ${r.energyWh.toFixed(1)} | ${r.reserveWh.toFixed(1)} | ${r.slowestKmh.toFixed(1)} | ${r.checks.battery?'Yes':'No'} |`).join('\n');
  const distances=['compact','utility','large'].map(c=>{const r=results.find(r=>r.route===route&&r.chassis===c);return `${CHASSIS[c].name}: ${r.tripCount} outing${r.tripCount===1?"":"s"} / ${r.distanceKm.toFixed(1)} km`;}).join('; ');
  return `**${job.city} — ${Number.isFinite(job.deadline)?`${job.deadline}-minute target`:'journey time for discussion'}**\n\n${distances}.\n\n| Build | Battery Wh | Price | Time min | Energy Wh | Reserve Wh | Slowest km/h | Finishes? |\n|---|---:|---:|---:|---:|---:|---:|:---:|\n${rows}`;

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {JOBS,jobEdges,baseDistance} from '../src/data/jobs.js';
+import {JOBS,jobEdges,baseDistance,SPECIALIST_JOB_IDS} from '../src/data/jobs.js';
 import {CHASSIS} from '../src/data/scenario.js';
 import {allDeliveryResults,simulateDeliveryJob,planDeliveries,deliveryStops} from '../src/model/delivery.js';
 import {runExperiment,sampleExperiment} from '../src/model/playback.js';
@@ -9,7 +9,7 @@ import {planPoint,elevationPoint} from '../src/ui/route.js';
 
 const close=(a,b,message)=>assert.ok(Math.abs(a-b)<1e-7,message||`${a} != ${b}`);
 test('whole district loads respect capacity, and deliveries are assigned exactly once',()=>{
- for(const route of Object.keys(JOBS))for(const chassis of Object.keys(CHASSIS)){
+ for(const route of SPECIALIST_JOB_IDS)for(const chassis of Object.keys(CHASSIS)){
   const trips=planDeliveries(route,chassis),stops=deliveryStops(route),assigned=trips.flatMap(t=>t.stops);
   assert.equal(trips.length,{compact:3,utility:2,large:1}[chassis]);
   assert.deepEqual(trips.map(t=>t.loadKg),{compact:[26,24,18],utility:[26,42],large:[68]}[chassis]);
@@ -19,7 +19,7 @@ test('whole district loads respect capacity, and deliveries are assigned exactly
  }
 });
 test('each district closes at the junction and every outing returns to the depot',()=>{
- for(const route of Object.keys(JOBS)){
+ for(const route of SPECIALIST_JOB_IDS){
   const job=JOBS[route];
   for(const district of job.districts){assert.equal(district.edges[0].from,'junction');assert.equal(district.edges.at(-1).to,'junction');close(district.edges.reduce((n,e)=>n+e.km*1000*e.grade,0),0);}
   const edges=Object.fromEntries(jobEdges(route).map(e=>[e.id,e]));
@@ -34,7 +34,7 @@ test('each district closes at the junction and every outing returns to the depot
  }
 });
 test('capacity adds only real depot access travel; no delivery district is repeated',()=>{
- for(const r of allDeliveryResults()){
+ for(const r of allDeliveryResults(SPECIALIST_JOB_IDS)){
   const job=JOBS[r.route];close(r.distanceKm,baseDistance(r.route)+2*job.access.km*(r.tripCount-1));
   for(const district of job.districts)for(const edge of district.edges)close(r.events.filter(e=>e.kind==='moving'&&e.edgeId===edge.id).reduce((n,e)=>n+e.km,0),edge.km);
   close(r.events.filter(e=>e.kind==='moving'&&e.edgeId==='access').reduce((n,e)=>n+e.km,0),job.access.km*r.tripCount);
@@ -63,7 +63,7 @@ test('rounded district turns have continuous headings and the access route rever
  }
 });
 test('time, cargo, distance and energy are conserved in all 81 branch jobs',()=>{
- for(const r of allDeliveryResults()){
+ for(const r of allDeliveryResults(SPECIALIST_JOB_IDS)){
   const exp=runExperiment(r.chassis,r.drive,r.battery,r.route),moves=exp.events.filter(e=>e.kind==='moving'),deliveries=exp.events.filter(e=>e.kind==='delivery');
   close(exp.events.reduce((n,e)=>n+e.duration,0),r.minutes*60);close(exp.events.reduce((n,e)=>n+e.wh,0),r.energyWh);close(moves.reduce((n,e)=>n+e.km,0),r.distanceKm);
   assert.equal(deliveries.length,r.stopCount);assert.equal(new Set(deliveries.map(e=>e.stopId)).size,r.stopCount);assert.equal(deliveries.reduce((n,e)=>n+e.dropKg,0),68);
@@ -90,11 +90,11 @@ test('an insufficient battery stops the job, with no depot recharge',()=>{
 test('81 job outputs match the v0.13 baseline',()=>{
  const [header,...rows]=readFileSync(new URL('./fixtures/delivery_job_results_v13.csv',import.meta.url),'utf8').trim().split(/\r?\n/).map(r=>r.split(','));
  const records=rows.map(row=>Object.fromEntries(header.map((k,i)=>[k,row[i]])));assert.equal(records.length,81);
- for(const r of allDeliveryResults()){const expected=records.find(e=>e.route===r.route&&e.chassis===r.chassis&&e.drive===r.drive&&e.battery===String(r.battery));assert.ok(expected);for(const key of ['price','tripCount','distanceKm','extraAccessKm','jobKg','minutes','energyWh','reserveWh','slowestKmh'])close(r[key],Number(expected[key]),key);}
+ for(const r of allDeliveryResults(SPECIALIST_JOB_IDS)){const expected=records.find(e=>e.route===r.route&&e.chassis===r.chassis&&e.drive===r.drive&&e.battery===String(r.battery));assert.ok(expected);for(const key of ['price','tripCount','distanceKm','extraAccessKm','jobKg','minutes','energyWh','reserveWh','slowestKmh'])close(r[key],Number(expected[key]),key);}
 });
 test('battery choices allow multiple completing designs and observable capacity failures',()=>{
- const results=allDeliveryResults();
- for(const route of Object.keys(JOBS)){
+ const results=allDeliveryResults(SPECIALIST_JOB_IDS);
+ for(const route of SPECIALIST_JOB_IDS){
   const rs=results.filter(r=>r.route===route);
   assert.ok(rs.some(r=>!r.checks.battery));
   assert.ok(rs.filter(r=>r.checks.battery).length>1);

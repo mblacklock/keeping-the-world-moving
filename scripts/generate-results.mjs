@@ -1,13 +1,14 @@
 import { mkdir,writeFile } from 'node:fs/promises';
 import { allDeliveryResults } from '../src/model/delivery.js';
-import { JOBS,baseDistance } from '../src/data/jobs.js';
+import { JOBS,baseDistance , SPECIALIST_JOB_IDS} from '../src/data/jobs.js';
 import { CHASSIS,DRIVES } from '../src/data/scenario.js';
-const root=new URL('../',import.meta.url),results=allDeliveryResults();
+const root=new URL('../',import.meta.url),results=allDeliveryResults(SPECIALIST_JOB_IDS);
 const columns=['route','routeVersion','chassis','drive','battery','price','tripCount','distanceKm','baseDistanceKm','extraAccessKm','jobKg','massFull','minutes','energyWh','usableWh','reserveWh','slowestKmh'];
 await mkdir(new URL('tests/fixtures/',root),{recursive:true});
 await mkdir(new URL('learning/paper/',root),{recursive:true});
 await writeFile(new URL('tests/fixtures/delivery_job_results_v13.csv',root),[columns.join(','),...results.map(r=>columns.map(k=>r[k]).join(','))].join('\n')+'\n');
-const sections=Object.entries(JOBS).map(([route,job])=>{
+const sections=SPECIALIST_JOB_IDS.map(route=>{
+ const job=JOBS[route];
  const rows=results.filter(r=>r.route===route).map(r=>`<tr><td>${CHASSIS[r.chassis].name}</td><td>${DRIVES[r.drive].name}</td><td>${r.battery}</td><td>£${r.price}</td><td>${r.tripCount}</td><td>${r.distanceKm.toFixed(1)}</td><td>${r.extraAccessKm.toFixed(1)}</td><td>${r.minutes.toFixed(2)}</td><td>${r.energyWh.toFixed(2)}</td><td>${r.reserveWh.toFixed(2)}</td><td>${r.slowestKmh.toFixed(2)}</td></tr>`).join('\n');
  return `<section><h1>${job.city} delivery branches · v0.13</h1><p>Fictional road network · 68 kg total cargo · three delivery districts · ${baseDistance(route)} km to visit all areas in one outing · ${job.access.km} km depot access each way · ${Number.isFinite(job.deadline)?`${job.deadline} min job target`:'journey time recorded for discussion'} · ${Number.isFinite(job.budget)?`£${job.budget} bike budget`:'purchase price recorded for discussion'}. Each district is served once, in A/B/C order. Complete district loads (26, 24 and 18 kg) are grouped into outings within chassis capacity. Outings share the depot access road; no district is repeated to reload. Loading: 120 s setup + 2 s/kg each trip; delivery: 3 s stop delay + 28 s setup + 4 s/kg. Usable battery capacity is 85% of nominal. Charge carries over; no charging or swapping. Negative reserve means full-job demand exceeds usable charge: job time and distance then describe a projection, not an observed finish.</p><table><thead><tr><th>Chassis</th><th>Drive</th><th>Battery Wh</th><th>Price</th><th>Outings</th><th>Job km</th><th>Extra depot km</th><th>Job min</th><th>Energy Wh</th><th>Reserve Wh</th><th>Slowest km/h</th></tr></thead><tbody>${rows}</tbody></table></section>`;
 }).join('\n');

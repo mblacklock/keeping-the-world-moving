@@ -4,20 +4,20 @@ Updated: 23 November 2026. Project root: `C:\Backup Drive\Documents\django-apps\
 
 **Keeping the World Moving** is the published IMechE activity within Levelling Up: Engineering. This repository brings together its simulator, student resources, facilitator guidance, paper fallback and development documentation. Repository name: `keeping-the-world-moving`.
 
-**Can You Deliver? — The Electric Cargo Bike Challenge** is the working challenge and simulator within the overall activity. Sheffield is the active prototype. The project owner has used it and finds it engaging, intuitive and clear. The priority is now a complete, integrated two-hour draft ready to deliver by mid-December 2026. Sheffield remains the working prototype; Milton Keynes, Greater Manchester and London scenario development and the teaching pack are planned, not implemented.
+**Can You Deliver? — The Electric Cargo Bike Challenge** is the working challenge and simulator within the overall activity. Sheffield is the active prototype. The project owner has used it and finds it engaging, intuitive and clear. The priority is now a complete, integrated two-hour draft ready to deliver by mid-December 2026. Milton Keynes is the default playable city and Sheffield is selectable. Greater Manchester, London and the rest of the teaching pack remain planned.
 
 ## Agreed educational direction
 
 The purpose is to develop engineering confidence, creativity, experimentation and meaningful decisions. Introduce useful calculations through testing and design choices, without foregrounding “maths” or “physics” in learner-facing language.
 
-1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. Exact scenario details remain to be agreed.
+1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. The approved 5 km loop is now playable.
 2. **Sheffield — hills and climbing.** Investigate mass and drive performance using the existing reviewed visual prototype, preserving its outstanding engineering-model questions.
 3. **Greater Manchester — cargo capacity, distance, depot trips and efficiency.** A planned specialist investigation; existing Melbourne-derived values are provisional and do not establish a Greater Manchester model.
 4. **London — stop-start deliveries and acceleration.** A planned specialist investigation; existing numerical data is provisional.
 5. **One company, one bike.** Teams share evidence and agree on a compromise specification across the three specialist cities, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
 6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
 
-Sheffield is the current working visual prototype. Milton Keynes is proposed as the introductory setting, and Greater Manchester replaces the earlier Melbourne concept in the teaching plan. Neither has a newly agreed numerical scenario. Existing Melbourne-derived data, even where an earlier edit labels it Greater Manchester, is historical/provisional and does not represent an agreed Greater Manchester model. London also needs scenario design. The complete approximately two-hour session is not implemented, tested or validated.
+Milton Keynes is the implemented introduction and Sheffield is the reviewed specialist prototype. Greater Manchester replaces the earlier Melbourne concept in the teaching plan and awaits its scenario specification. Existing Melbourne-derived data, even where an earlier edit labels it Greater Manchester, is historical/provisional and does not represent an agreed Greater Manchester model. London also needs scenario design. The complete approximately two-hour session is not implemented, tested or validated.
 
 ## IMechE meeting and delivery priority
 
@@ -92,7 +92,12 @@ The small builder supports this project's named local imports and exported decla
 - **Hosted static:** upload `dist/index.html` and `dist/src/` to a static host.
 - **Standalone:** share `dist/can-you-deliver.html`. It embeds the JS, CSS, data and SVG for direct browser/offline use.
 
-Both outputs come from the same editable source. Do not maintain distribution files separately. Hosting remains undecided and unpublished. Direct double-click/offline verification on an institution-managed machine is still pending: the bundled page has been checked over localhost and for embedded dependencies, while automated browser tooling blocked `file://` navigation.
+Both outputs come from the same editable source. Do not maintain distribution files separately. Hosting remains undecided and unpublished. The standalone build has been checked in Chrome as a local file with networking disabled. Verification on an institution-managed machine is still pending.
+
+## Playable cities
+
+- **Milton Keynes** starts the app on a flat fictional 5 km loop with six 4 kg drops and one outing for every chassis. The seven legs are equal, the speed cap is 25 km/h and the job has no budget or deadline. All 27 builds match the approved v0.13 [numerical reference](docs/experiments/milton-keynes-route-0.md).
+- Choose **Sheffield** with the City selector. The chosen bike follows you. Switching stops the run and restores the new job's starting state. Completed attempts and CSV exports belong to their city and last for the browser session.
 
 ## Current Sheffield experience
 
@@ -112,10 +117,11 @@ The model is an illustrative approximation, not commercial vehicle calibration o
 | Path | Responsibility |
 |---|---|
 | `src/data/scenario.js` | Components, speed policy and legacy single-load route data |
-| `src/data/jobs.js` | Current Sheffield job and provisional other-city data, active batteries and service assumptions |
+| `src/data/jobs.js` | Milton Keynes and Sheffield jobs, provisional specialist data, active batteries and service assumptions |
 | `src/model/physics.js` | Speed, resistance, motor-power and acceleration calculations |
 | `src/model/delivery.js` | Loads, actual travel legs, delivery/loading events and job totals |
 | `src/model/playback.js` | Synchronized sampling and battery exhaustion |
+| `src/ui/cities.js` | Playable city list, copy and map selection |
 | `src/ui/route.js` | Shared SVG curves, map positions, terrain, elevation profile and bike drawing |
 | `src/main.js`, `src/styles.css`, `index.html` | Interaction, measurements, comparisons and appearance |
 | `tests/` | Current-job, model/geometry invariants and historical numerical regression checks |
@@ -137,4 +143,4 @@ These update matching numerical/paper outputs and reports. Printable evidence is
 
 The original root handover folder has been removed. All 17 files are preserved under `docs/archive/handover/`, hash-verified against `docs/archive/handover-manifest.csv`, and the regression tests read that archived copy. Keep the archive: the original teaching resources and numerical references have not been discarded.
 
-Only Sheffield is actively developed. Do not expand or rebalance the other cities without discussing their requirements with the user. The delivery priorities are recorded in `TODO.md`: agree the remaining scenario briefs, complete the integrated teaching pack and simulator coverage, and rehearse the shared-bike finale. Preserve Sheffield and track its climbing-model questions alongside that work; avoid unverified climbing claims.
+Milton Keynes and Sheffield are playable. Do not expand or rebalance the other cities without discussing their requirements with the user. The delivery priorities are recorded in `TODO.md`: agree the remaining scenario briefs, complete the integrated teaching pack and simulator coverage, and rehearse the shared-bike finale. Preserve Sheffield and track its climbing-model questions alongside that work; avoid unverified climbing claims.

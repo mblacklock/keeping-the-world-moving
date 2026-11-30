@@ -34,7 +34,7 @@ The first draft is required by **mid-December 2026**, ready to deliver rather th
 
 Prioritise a complete, integrated learning experience over excessive refinement of individual simulation features. Readiness requires an end-to-end rehearsal of instructions, resources, transitions and the final challenge; this is a planned check, not a claim that the session is already tested or validated.
 
-- Treat Milton Keynes, Greater Manchester and London as planned scenarios, not implemented features. Agree their numerical briefs before development; preserve the current Sheffield prototype.
+- Milton Keynes is the default playable city and Sheffield remains the reviewed specialist prototype. Keep Greater Manchester and London off the playable list until their briefs are approved.
 - Do not let optional feature polish or an open-ended model audit displace the complete delivery draft. Keep uncertain model claims explicit and avoid unsupported teaching conclusions.
 - This meeting update is documentation-only: no simulator, model, route, component, test or generated-result changes, and no creation of slides or worksheets in this task. Later implementation work must be explicitly requested.
 
@@ -70,7 +70,7 @@ Prioritise a complete, integrated learning experience over excessive refinement 
 
 The agreed sequence is Milton Keynes startup/Route 0, one assigned expansion city per group (Sheffield, Greater Manchester or London), a facilitator-led common-bike decision, then reflection, sustainability and engineering careers. Expect about six Year 12 students in three pairs, adaptable after trial delivery. All experience Milton Keynes and one specialist city each. Develop confidence and meaningful decisions through experiments and useful engineering calculations; avoid leading student-facing copy with “maths” or “physics”.
 
-Milton Keynes is the proposed introductory setting, inspired by its cycle-friendly environment and Redway network. Aim for a short, forgiving fictional delivery round: intuitive choices, observation, improvement and observable trade-offs, with most reasonable designs succeeding. Its route, load, stops and physics are not agreed; do not claim to reproduce real streets or treat desired success as a validated result.
+Milton Keynes is the approved introduction. Its fictional flat loop covers 5 km, six 4 kg deliveries and a final return, with seven equal legs and a single outing. Use shared v0.13 physics and service assumptions. Keep the explicit playable city list in src/ui/cities.js, preserve the chosen components across city switches, and keep comparisons and exports city-specific.
 
 The final shared-bike twist is not announced before specialist investigations. City preferences should emerge from believable demands and engineering evidence, with overlapping component benefits and a real compromise; avoid assigning one predetermined winning component to each city. Standardisation benefits are a possible later discussion, not an implemented economic calculation. Near-peer mentors share authentic personal experiences showing mechanical engineering's breadth; do not invent anecdotes or ask pupils to recount university experience.
 

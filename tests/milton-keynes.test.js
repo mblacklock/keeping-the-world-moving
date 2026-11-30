@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {CHASSIS,DRIVES} from '../src/data/scenario.js';
+import {allDeliveryResults,deliveryStops} from '../src/model/delivery.js';
+import {runExperiment,sampleExperiment} from '../src/model/playback.js';
+import {elevationPoint,planPoint,sceneMarkup} from '../src/ui/route.js';
+import {PLAYABLE_CITIES} from '../src/ui/cities.js';
+
+const close=(actual,expected,label)=>assert.ok(Math.abs(actual-expected)<1e-8,
+ `${label??'metric'}: ${actual} vs ${expected}`);
+
+test('all 27 production Milton Keynes builds match the approved v0.13 numerical reference',()=>{
+ const [header,...rows]=readFileSync(new URL('../docs/experiments/milton-keynes-route-0-results.csv',import.meta.url),'utf8')
+  .trim().split(/\r?\n/).map(row=>row.split(','));
+ const reference=rows.map(row=>Object.fromEntries(header.map((key,i)=>[key,row[i]])));
+ const results=allDeliveryResults(['mk']);
+ assert.equal(reference.length,27);
+ assert.equal(results.length,27);
+ for(const r of results){
+  const expected=reference.find(e=>e.chassis===CHASSIS[r.chassis].name&&e.drive===DRIVES[r.drive].name&&+e.batteryWh===+r.battery);
+  assert.ok(expected);
+  const moving=r.segments.reduce((sum,leg)=>sum+leg.duration,0)/60;
+  for(const [actual,key] of [[r.price,'purchaseGBP'],[r.tripCount,'outings'],[r.distanceKm,'distanceKm'],
+   [r.minutes,'totalJobMinutes'],[moving,'movingMinutes'],[r.distanceKm/moving*60,'averageMovingKmh'],
+   [r.energyWh,'batteryEnergyWh'],[r.reserveWh,'remainingUsableWh'],
+   [100*r.reserveWh/r.usableWh,'remainingUsablePercent']])close(actual,+expected[key],key);
+  assert.equal(r.viable,expected.completed==='true');
+  assert.deepEqual(Object.keys(r.checks).sort(),['battery','payload']);
+  assert.equal(r.segments.length,7);
+  assert.deepEqual(r.segments.map(e=>e.payload),[24,20,16,12,8,4,0]);
+  for(const leg of r.segments){close(leg.km,5/7);assert.equal(leg.gradient,0);assert.equal(leg.capKmh,25);}
+ }
+});
+
+test('the approved cities have working maps and Milton Keynes playback closes the loop',()=>{
+ assert.deepEqual(Object.keys(PLAYABLE_CITIES),['mk','a']);
+ const exp=runExperiment('compact','economy',150,'mk');
+ const start=sampleExperiment(exp,0),finish=sampleExperiment(exp,exp.end);
+ const origin=planPoint(start.edgeId,start.edgeFraction),end=planPoint(finish.edgeId,finish.edgeFraction);
+ close(origin.x,end.x);close(origin.y,end.y);close(origin.angle,end.angle);
+ assert.equal(finish.kind,'complete');
+ assert.equal(finish.deliveredKg,24);
+ assert.equal(finish.payload,0);
+ assert.equal(finish.completedStopIds.length,6);
+ const markup=sceneMarkup(PLAYABLE_CITIES.mk.map);
+ assert.equal((markup.match(/data-stop-id=/g)||[]).length,6);
+ for(const [i,stop] of deliveryStops('mk').entries()){
+  const event=exp.events.find(e=>e.stopId===stop.id);
+  const unloading=sampleExperiment(exp,event.start+event.duration/2);
+  close(unloading.payload,22-i*4);close(unloading.deliveredKg,2+i*4);
+  close(unloading.edgeFraction,(i+1)/7);
+  close(elevationPoint(unloading.distance,exp.result).elevation,0);
+ }
+ assert.equal(exp.events.at(-1).phase,'return to depot');
+});

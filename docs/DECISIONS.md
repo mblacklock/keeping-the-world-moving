@@ -76,7 +76,7 @@ The earlier Sheffield-first sequencing is superseded as the overall delivery pri
 
 Agreed educational direction, recorded 23 November 2026:
 
-1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. Exact scenario details remain to be agreed.
+1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. The approved route is implemented.
 2. **Sheffield — hills and climbing.** Investigate mass and drive performance using the existing reviewed visual prototype, preserving its outstanding engineering-model questions.
 3. **Greater Manchester — cargo capacity, distance, depot trips and efficiency.** A planned specialist investigation; existing Melbourne-derived values are provisional and do not establish a Greater Manchester model.
 4. **London — stop-start deliveries and acceleration.** A planned specialist investigation; existing numerical data is provisional.
@@ -84,19 +84,25 @@ Agreed educational direction, recorded 23 November 2026:
 6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
 
 - Greater Manchester is the proposed replacement for the earlier Melbourne concept. Its educational focus is agreed; its numerical scenario is not. An earlier name-only edit changed labels in source/results. Those Melbourne-derived values remain historical/provisional and do not establish a Greater Manchester model. Preserve them during this documentation update.
-- The London focus is agreed; its existing numerical values and client assumptions remain provisional. Milton Keynes has no agreed route, load, stops or physics. The desired forgiving introduction and observable trade-offs are design goals, not tested outcomes or a target completion percentage to force through tuning.
+- The London focus is agreed; its existing numerical values and client assumptions remain provisional. The desired forgiving introduction and observable trade-offs are design goals, not tested outcomes or a target completion percentage to force through tuning.
 - Before city development, agree the job, component trade-offs, meaningful maths and observable evidence. Do not silently rename/reuse old numerical data as a new geographical scenario, expose new routes, add controls or draft worksheets on the strength of the narrative alone.
 - Different local priorities should create a real shared-bike compromise, with overlapping component benefits. No predetermined city winners, common-fleet winner or standardisation calculation is agreed.
 - Groups investigate one assigned expansion city each. The common-bike decision is facilitator-led, with no premature disclosure of the twist. Reflection uses authentic undergraduate experiences, without invented anecdotes.
 - The whole approximately two-hour session is not implemented, tested or validated. Sheffield's reviewed prototype and unresolved climbing investigation remain the current development baseline.
 
-## Exploratory Route 0 — pending review
+## Route 0 numerical investigation
 
-On 30 November 2026 the proposed Milton Keynes 5 km / 24 kg / six-stop job was investigated numerically on develop; it is not an approved scenario or an implemented interface. See [Milton Keynes Route 0 investigation](experiments/milton-keynes-route-0.md). The initial run exposed an assist-cutoff power-accounting defect affecting 24 builds. The shared v0.12 solver now balances these operating points. The [comparison](experiments/assist-cutoff-v12.md) records the effect across all jobs. v0.11 evidence remains available for comparison.
+On 30 November 2026 the proposed Milton Keynes 5 km / 24 kg / six-stop job was investigated numerically on develop, before implementation. See [Milton Keynes Route 0 investigation](experiments/milton-keynes-route-0.md). The initial run exposed an assist-cutoff power-accounting defect affecting 24 builds. The shared v0.12 solver now balances these operating points. The [comparison](experiments/assist-cutoff-v12.md) records the effect across all jobs. v0.11 evidence remains available for comparison.
 
 ## Common nominal drive efficiency
 
 Economy, Balanced and Performance use 80% nominal efficiency in v0.13. A higher power rating does not inherently make a motor more efficient. Holding efficiency constant helps students isolate power and torque in their design comparisons. The other component values are as specified for v0.12. See the [before/after investigation](experiments/drive-efficiency-v13.md) for the effects on all four scenarios.
+
+## Approved Milton Keynes and city selection
+
+Milton Keynes uses the accepted v0.13 specification: a fictional flat 5 km loop, seven equal travelling legs, six 4 kg stops, one outing for every chassis, a 25 km/h ceiling, shared components and service timing, and no budget or deadline. The shared engine models a delivery group with a depot-to-depot loop and optional access roads. Sheffield retains its existing branches and access road.
+
+The student city list explicitly enables Milton Keynes (default) and Sheffield. Switching retains the selected components, resets the active run and scopes comparisons and CSV exports to the selected city. Provisional city data remains available for engineering analysis. Greater Manchester, London and the shared-fleet finale require separate implementation.
 
 ## Archive policy
 

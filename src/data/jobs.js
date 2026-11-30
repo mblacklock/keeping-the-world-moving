@@ -18,6 +18,7 @@ function city(city,accessKm,accessGrade,deadline,districts,budget=3400){
  return {version:'0.11-hill-order',city,deadline,budget,
   access:{id:'access',from:'depot',to:'junction',km:accessKm,grade:accessGrade,limit:22,loads:[]},districts};
 }
+export const SPECIALIST_JOB_IDS=Object.freeze(['a','b','c']);
 export const JOBS={
  a:city('Sheffield',.25,.01,null,[
   district('a','Hillsborough',2,2,.06,[4,5,4,4,5,4]),
@@ -30,11 +31,15 @@ export const JOBS={
  c:city('London',.5,0,75,[
   district('a','Market district',1.25,1.25,.012,[2,2,2,2,2,3,2,2,2,2,2,3],21),
   district('b','Station district',1.25,1.25,0,Array(12).fill(2),21),
-  district('c','Canal district',1,1,0,[2,2,2,3,2,2,2,3],20)])
+  district('c','Canal district',1,1,0,[2,2,2,3,2,2,2,3],20)]),
+ mk:{version:'1.0-milton-keynes',city:'Milton Keynes',deadline:null,budget:null,districts:[
+  {id:'loop',name:'Milton Keynes loop',edges:[{id:'mk-loop',from:'depot',to:'depot',km:5,grade:0,limit:25,loads:Array(6).fill(4)}]}
+ ]}
 };
 export function jobEdges(route='a'){
  const job=JOBS[route];if(!job)throw new RangeError('Unknown delivery job');
- return [job.access,...job.districts.flatMap(d=>d.edges),{...job.access,id:'access-back',from:'junction',to:'depot',grade:-job.access.grade}];
+ const edges=job.districts.flatMap(d=>d.edges);
+ return job.access?[job.access,...edges,{...job.access,id:'access-back',from:'junction',to:'depot',grade:-job.access.grade}]:edges;
 }
 export function baseDistance(route='a'){return jobEdges(route).reduce((n,e)=>n+e.km,0);}
 

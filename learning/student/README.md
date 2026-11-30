@@ -10,7 +10,7 @@ Expect about six Year 12 students, preferably three pairs. All encounter Milton 
 
 ## Proposed learner journey
 
-1. Launch in **Milton Keynes (Route 0)**: choose components intuitively, run a short forgiving fictional delivery round, observe trade-offs and improve the design. The proposed setting is inspired by the Redway network, not actual mapped streets. Most reasonable designs should succeed; exact route, load, stops and physics await agreement.
+1. Launch in **Milton Keynes (Route 0)**: choose components intuitively, run a short forgiving fictional delivery round, observe trade-offs and improve the design. The fictional route is inspired by the Redway network. Deliver 24 kg across six stops on the flat 5 km loop.
 2. Investigate **one assigned expansion city**: Sheffield for hills, climbing, mass and drive performance; Greater Manchester for cargo capacity, distance, depot trips and efficiency; London for frequent stops, acceleration and delivery efficiency. Useful calculations should support meaningful design decisions.
 3. Share findings in the facilitator-led **one company, one bike** discussion and justify compromises across the three expansion cities.
 4. Reflect on experimentation, sustainability, making the world better and engineering confidence, with authentic undergraduate mentor examples of the breadth of mechanical engineering.
