@@ -5,7 +5,7 @@ import {PROPOSAL,investigateAll,dominators} from './experiments/milton-keynes-mo
 const results=investigateAll(),folder=new URL('../docs/experiments/',import.meta.url);
 await mkdir(folder,{recursive:true});
 const f=(n,d=2)=>n.toFixed(d),label=r=>`${CHASSIS[r.chassis].name}/${DRIVES[r.drive].name}/${r.battery}`;
-const columns=['chassis','drive','batteryWh','purchaseGBP','completed','distanceKm','outings','totalJobMinutes','movingMinutes','averageMovingKmh','batteryEnergyWh','usableBatteryWh','remainingUsableWh','remainingUsablePercent','cruiseMinutes','accelerationExtraSeconds','loadingSeconds','stopDelaySeconds','deliverySetupSeconds','unloadingSeconds','dominatedOnPriceTimeEnergy','dominatorCount','cutoffPowerBalanceWarning','maxUnaccountedWheelW'];
+const columns=['chassis','drive','batteryWh','purchaseGBP','completed','distanceKm','outings','totalJobMinutes','movingMinutes','averageMovingKmh','batteryEnergyWh','usableBatteryWh','remainingUsableWh','remainingUsablePercent','cruiseMinutes','accelerationSeconds','loadingSeconds','stopDelaySeconds','deliverySetupSeconds','unloadingSeconds','dominatedOnPriceTimeEnergy','dominatorCount','cutoffPowerBalanceWarning','maxUnaccountedWheelW'];
 const data=results.map(r=>[CHASSIS[r.chassis].name,DRIVES[r.drive].name,r.battery,r.price,r.completed,r.distanceKm,r.tripCount,r.totalMinutes,r.movingMinutes,r.averageMovingKmh,r.energyWh,r.usableWh,r.remainingWh,r.remainingPercent,r.cruiseSeconds/60,r.accelerationSeconds,r.loadingSeconds,r.stopDelaySeconds,r.deliverySetupSeconds,r.unloadingSeconds,dominators(r,results).length>0,dominators(r,results).length,r.legs.some(l=>l.powerShortfallW>1e-6),Math.max(...r.legs.map(l=>l.powerShortfallW))]);
 await writeFile(new URL('milton-keynes-route-0-results.csv',folder),[columns.join(','),...data.map(row=>row.join(','))].join('\n')+'\n');
 const example=results.find(r=>r.chassis==='compact'&&r.drive==='economy'&&r.battery===150);
@@ -19,7 +19,7 @@ const [flatLeg,uphillLeg,downhillLeg]=example.legs.slice(1,4);
 const comparisons=compact.map(r=>`| ${DRIVES[r.drive].name} | £${r.price} | ${f(r.totalMinutes,3)} | ${f(r.energyWh,3)} |`).join('\n');
 const report=`# Milton Keynes — Route 0 numerical investigation
 
-Numerical reference for the revised playable route using v0.13 physics and route version ${PROPOSAL.version}. The route is fictional.
+Numerical reference for the revised playable route using v0.14 physics and route version ${PROPOSAL.version}. The route is fictional.
 
 ## Reproduce and assumptions
 
@@ -30,12 +30,12 @@ Run \`node scripts/investigate-milton-keynes.mjs\` from the repository root. Mod
 - Every leg has a 25 km/h cap, subject to the existing operating ceiling and assist cutoff. No lower road caps were invented. No wind/traffic/turn penalties or regenerative braking.
 - Reuse existing CHASSIS/DRIVES, active JOB_BATTERIES (150/250/400 Wh), config, steadyOperatingPoint and accelerate directly. Rider: 75 kg/95 W; drive mass is not separately represented.
 - Loading: 120 s + 2 s/kg = 168 s. Six deliveries: each 3 s stop delay + 28 s setup + 16 s unloading = 47 s, total 282 s. Auxiliary consumption: 6 W throughout. Usable capacity: 85% of nominal; remaining percentage is relative to **usable**, not nominal, energy.
-- Moving time includes steady-speed travel plus the existing additive acceleration delay, starting at the depot and after each of six deliveries (seven starts). Average moving speed = distance / moving time. Braking dynamics are not simulated; the existing 3 s delivery stop delay is stationary service time, not moving time. Final braking has no separate penalty, matching current delivery-model conventions.
-- Departure acceleration is computed by the existing approximate integrator; it is not a full trajectory integration. As in delivery.js, cruise energy plus acceleration energy is additive. Cargo decreases by 4 kg after each delivery. Steady speed is recalculated on each leg using its gradient and remaining cargo.
+- Moving time accounts for the time spent accelerating and cruising, starting at the depot and after each of six deliveries (seven starts). Average moving speed = distance / moving time. Braking dynamics are not simulated; the existing 3 s delivery stop delay is stationary service time, not moving time. Final braking has no separate penalty, matching current delivery-model conventions.
+- Acceleration consumes part of each leg. Only the remaining distance is charged at cruise speed. A force-limited ramp hands off within 0.5% of its steady target.
 
 ## All 27 configurations
 
-All ${results.filter(r=>r.completed).length}/27 finish in physics v0.13. Total time: ${ranges('totalMinutes')} min; moving speed: ${ranges('averageMovingKmh')} km/h; reported demand: ${ranges('energyWh')} Wh; reported usable reserve: ${ranges('remainingPercent')}%.
+All ${results.filter(r=>r.completed).length}/27 finish in physics v0.14. Total time: ${ranges('totalMinutes')} min; moving speed: ${ranges('averageMovingKmh')} km/h; reported demand: ${ranges('energyWh')} Wh; reported usable reserve: ${ranges('remainingPercent')}%.
 
 | Chassis | Drive | Battery Wh | Price £ | Complete | Job min | Moving min | Moving km/h | Used Wh | Reserve Wh | Reserve % |
 |---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
@@ -75,7 +75,7 @@ Example: **Compact / Economy / 150 Wh** (chosen for explanation, not a recommend
 
 - Idealised travelling time at a constant 25 km/h: 5 / 25 × 60 = **12.00 min**. This assumes instant acceleration and excludes all service/loading.
 - Modelled steady-speed travelling time: **${f(example.cruiseSeconds/60,3)} min**. For this build, the flat approach cruises at **${f(flatLeg.cruiseKmh,1)} km/h and ${f(flatLeg.motorW,0)} W**. On the climb it cruises at **${f(uphillLeg.cruiseKmh,1)} km/h and ${f(uphillLeg.motorW,0)} W**. On the descent it cruises at **${f(downhillLeg.cruiseKmh,1)} km/h and ${f(downhillLeg.motorW,0)} W**. These powers are steady mechanical wheel power.
-- Seven starts add **${f(example.accelerationSeconds,2)} s**, producing actual modelled moving time **${f(example.movingMinutes,3)} min**, averaging **${f(example.averageMovingKmh,3)} km/h**. “Actual” here means the model output, not a measured ride.
+- The seven acceleration phases take **${f(example.accelerationSeconds,2)} s** of travel, producing actual modelled moving time **${f(example.movingMinutes,3)} min**, averaging **${f(example.averageMovingKmh,3)} km/h**. “Actual” here means the model output, not a measured ride.
 - Loading adds **168 s (2.80 min)**; six stopping delays **18 s (0.30 min)**; delivery setup **168 s (2.80 min)**; unloading **96 s (1.60 min)**.
 - Total job time = moving time + 2.80 + 0.30 + 2.80 + 1.60 = **${f(example.totalMinutes,3)} min**. The difference from 12 minutes includes variation in cruise speed, acceleration and 7.50 minutes of stationary work.
 
@@ -89,7 +89,7 @@ Ask “How long would this delivery round take?” before introducing the calcul
 
 ## Verification boundary
 
-The separate exploratory runner uses shared physics. All 27 production builds are checked against this reference. Sheffield uses the same 80% nominal drive efficiency and v0.13 numerical baseline. Learner validation remains pending.
+The separate exploratory runner uses shared physics. All 27 production builds are checked against this reference. Sheffield uses the same 80% nominal drive efficiency and v0.14 numerical baseline. Learner validation remains pending.
 `;
 await writeFile(new URL('milton-keynes-route-0.md',folder),report);
 console.log(JSON.stringify({complete:results.filter(r=>r.completed).length,front:front.map(label),cutoffAffectedBuilds:shortfallRows.length,example:{totalMinutes:example.totalMinutes,movingMinutes:example.movingMinutes,energyWh:example.energyWh,uphillKmh:uphillLeg.cruiseKmh,uphillMotorW:uphillLeg.motorW}},null,2));

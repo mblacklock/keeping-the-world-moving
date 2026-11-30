@@ -40,16 +40,46 @@ function accelerationMotorForce(drive,speed){
  if(speed>=SPEED_POLICY.assistCutoffKmh/3.6)return 0;
  return Math.min(drive.torque/WHEEL,drive.power/Math.max(.9,speed));
 }
-export function accelerationMotorWheelWatts(drive,speed){
- return accelerationMotorForce(drive,speed)*speed;
+// Integrate only distance actually travelled under acceleration. A force-limited
+// target is approached asymptotically, so hand off within 0.5% of target speed.
+export function travelLeg(mass,grade,cda,drive,km,point,initialSpeed=0){
+ const metres=km*1000, target=point.speed;
+ let speed=Math.min(initialSpeed,target),seconds=0,distance=0,wh=0;
+ const steps=[];
+ while(speed<target*.995&&distance<metres){
+  const resistanceForce=resistance(mass,grade,cda,speed);
+  const riderForceAtStart=RIDER_WATTS/Math.max(.9,speed);
+  const upperAcceleration=(riderForceAtStart+accelerationMotorForce(drive,speed)-resistanceForce)/mass;
+  const cutoff=SPEED_POLICY.assistCutoffKmh/3.6;
+  const stepCeiling=speed<cutoff?Math.min(target,cutoff):target;
+  const upperSpeed=Math.min(stepCeiling,speed+.15*Math.max(0,upperAcceleration));
+  // Bound work per step using the maximum possible speed over the step.
+  const motorForce=speed>=cutoff?0:accelerationMotorForce(drive,Math.min(upperSpeed,cutoff*(1-Number.EPSILON)));
+  const riderForce=RIDER_WATTS/Math.max(.9,upperSpeed);
+  const acceleration=(riderForce+motorForce-resistanceForce)/mass;
+  if(acceleration<=0)throw new Error('The acceleration model cannot advance this leg');
+  const remaining=metres-distance;
+  const timeToEnd=2*remaining/(speed+Math.sqrt(speed**2+2*acceleration*remaining));
+  const duration=Math.min(.15,(stepCeiling-speed)/acceleration,timeToEnd);
+  const travelled=duration===timeToEnd?remaining:(speed+.5*acceleration*duration)*duration;
+  steps.push({seconds,duration,distance,speed,acceleration,motorForce,wh});
+  seconds+=duration;
+  distance+=travelled;
+  wh+=motorForce*travelled/(drive.eff*3600);
+  speed=duration===(stepCeiling-speed)/acceleration?stepCeiling:speed+acceleration*duration;
+ }
+ const cruiseSeconds=(metres-distance)/target;
+ const cruiseWh=point.motorW*cruiseSeconds/(drive.eff*3600);
+ return {steps,accelerationSeconds:seconds,accelerationMetres:distance,accelerationWh:wh,
+  cruiseSeconds,cruiseWh,duration:seconds+cruiseSeconds,endSpeed:cruiseSeconds>0?target:speed};
 }
-export function accelerate(m,grade,cda,d,target){let v=0,t=0,dist=0,wh=0,dt=.15;for(let j=0;j<800&&v<target;j++){const effective=Math.max(.9,v);const riderForce=RIDER_WATTS/effective;const motorForce=accelerationMotorForce(d,v);const force=Math.max(0,riderForce+motorForce-resistance(m,grade,cda,v));let acc=force/m;const vnext=Math.min(target,v+acc*dt);const actualDt=acc>0?(vnext-v)/acc:dt;const vmid=(v+vnext)/2;dist+=vmid*actualDt;t+=actualDt;wh+=(accelerationMotorWheelWatts(d,vmid)*actualDt/3600)/d.eff;v=vnext;if(acc<1e-5)break;}
-return {extraSeconds:Math.max(0,t-dist/target)+STOP_DELAY,wh};}
+
 export function simulate(route,chassis,drive,battery){const r=ROUTES[route],c=CHASSIS[chassis],d=DRIVES[drive],b=BATTERIES[battery],cfg=config(chassis,drive,battery);let cargo=r.payload,seconds=0,wh=0,slowest=100,segments=[];
-for(const s of r.segments){const m=cfg.baseMass+cargo,{speed:v,motorW:motor}=steadyOperatingPoint(m,s.grade,c.cda,d,s.limit),travelSecs=s.km*1000/v;
-const accel=accelerate(m,s.grade,c.cda,d,v);
-const segmentWh=motor/d.eff*travelSecs/3600 + AUX*travelSecs/3600 + s.stops*accel.wh;
-const segmentSeconds=travelSecs+s.stops*accel.extraSeconds+s.drop*DELIVERY_SEC;
+for(const s of r.segments){const m=cfg.baseMass+cargo,{speed:v,motorW:motor}=steadyOperatingPoint(m,s.grade,c.cda,d,s.limit);
+const intervals=Math.max(1,s.stops),point={speed:v,motorW:motor};
+const leg=travelLeg(m,s.grade,c.cda,d,s.km/intervals,point,s.stops?0:v);
+const segmentWh=intervals*(leg.cruiseWh+leg.accelerationWh+AUX*leg.duration/3600);
+const segmentSeconds=intervals*leg.duration+s.stops*STOP_DELAY+s.drop*DELIVERY_SEC;
 seconds+=segmentSeconds;wh+=segmentWh;slowest=Math.min(slowest,v*3.6);
 segments.push({km:s.km,gradient:s.grade,stops:s.stops,payload:cargo,speed:v*3.6,energy:segmentWh,minutes:segmentSeconds/60});cargo-=s.drop;
 }

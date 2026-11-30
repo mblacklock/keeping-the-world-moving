@@ -15,11 +15,11 @@ Updated: 17 November 2026.
 
 ## Current calculated evidence
 
-- [`sheffield-all-combos-v13.md`](sheffield-all-combos-v13.md) / matching CSV: 27 Sheffield configurations.
-- [`all-runs-v13.md`](all-runs-v13.md) / matching CSV: Sheffield plus unreviewed other-city placeholders.
-- [`delivery-job-results-v13.html`](../learning/paper/delivery-job-results-v13.html): printable results from the same model, now located under `learning/paper/`. Other-city tables are provisional.
+- [`sheffield-all-combos-v14.md`](sheffield-all-combos-v14.md) / matching CSV: 27 Sheffield configurations.
+- [`all-runs-v14.md`](all-runs-v14.md) / matching CSV: Sheffield plus unreviewed other-city placeholders.
+- [`delivery-job-results-v14.html`](../learning/paper/delivery-job-results-v14.html): printable results from the same model, now located under `learning/paper/`. Other-city tables are provisional.
 
-These are model outputs, not a record of every manually clicked browser attempt. For a battery-exhausted run, full-job time/energy describe a projection; the CSV also provides observed stopping outcomes. Numerical baseline v0.13 gives all drives the same nominal efficiency. The [before/after review](experiments/drive-efficiency-v13.md) links the retained v0.12 evidence.
+These are model outputs, not a record of every manually clicked browser attempt. For a battery-exhausted run, full-job time/energy describe a projection; the CSV also provides observed stopping outcomes. Numerical baseline v0.14 corrects acceleration accounting and retains the common nominal drive efficiency. The [before/after review](experiments/drive-efficiency-v13.md) links the retained v0.12 evidence.
 
 ## Historical source material
 

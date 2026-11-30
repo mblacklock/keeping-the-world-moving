@@ -42,7 +42,7 @@ Baseline v0.13 uses 80% for every drive. The [108-build comparison](experiments/
 
 ## Implemented Milton Keynes and city selection
 
-Milton Keynes is the default. The 5 km loop rises at 2% on leg 3, descends at −2% on leg 4 and serves six 4 kg deliveries in one outing, with seven equal travelling legs including return. It uses the common 25 km/h ceiling, with no budget or deadline. All 27 builds finish and the production configurations match the [v0.13 numerical reference](experiments/milton-keynes-route-0.md) within numerical tolerance. The 81 specialist configurations still match their v0.13 fixture.
+Milton Keynes is the default. The 5 km loop rises at 2% on leg 3, descends at −2% on leg 4 and serves six 4 kg deliveries in one outing, with seven equal travelling legs including return. It uses the common 25 km/h ceiling, with no budget or deadline. All 27 builds finish and the production configurations match the [v0.14 numerical reference](experiments/milton-keynes-route-0.md) within numerical tolerance. The 81 specialist configurations and the Milton Keynes outputs were regenerated following the [v0.14 acceleration correction](experiments/acceleration-v14.md).
 
 City switching carries the bike specification, resets active playback and shows only the selected city's comparison history and CSV. Chrome verified both the hosted build and the offline standalone file, including reset after depletion, downloaded city-specific CSV files and a 390 px viewport. The revised standalone also passed terrain and duration checks. Completed and depleted run cards show full-precision times rounded to seconds. The shared-fleet finale and additional city interfaces remain pending.
 

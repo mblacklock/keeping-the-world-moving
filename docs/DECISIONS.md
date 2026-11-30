@@ -113,3 +113,7 @@ Show completed and observed run durations in minutes and seconds across the play
 ## Archive policy
 
 Original handover resources are preserved under `archive/handover/` and historical prototypes/results under their version labels. They are not current instructions. Root `AGENTS.md` and the current brief/status/decisions/model notes govern future work. Numerical changes must be explicit and regenerate matching baselines and paper tables.
+
+### Integrate acceleration over the distance travelled (30 November 2026)
+
+The v0.14 model shares one travelling-leg calculation across delivery jobs and playback. Acceleration consumes part of the leg distance and its mechanical work is integrated over that distance. Cruise covers the remaining distance. See the [baseline comparison](experiments/acceleration-v14.md).

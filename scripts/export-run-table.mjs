@@ -10,11 +10,11 @@ const tables=SPECIALIST_JOB_IDS.map(route=>{
  const distances=['compact','utility','large'].map(c=>{const r=results.find(r=>r.route===route&&r.chassis===c);return `${CHASSIS[c].name}: ${r.tripCount} outing${r.tripCount===1?"":"s"} / ${r.distanceKm.toFixed(1)} km`;}).join('; ');
  return `**${job.city} — ${Number.isFinite(job.deadline)?`${job.deadline}-minute target`:'journey time for discussion'}**\n\n${distances}.\n\n| Build | Battery Wh | Price | Time min | Energy Wh | Reserve Wh | Slowest km/h | Finishes? |\n|---|---:|---:|---:|---:|---:|---:|:---:|\n${rows}`;
 }).join('\n\n');
-const md=`# All current runs — v0.13\n\n81 modelled configurations: 27 in each city. Every job delivers 68 kg. Time and energy below are full-job projections. Negative reserve means usable battery energy runs out and observed playback stops earlier. Slowest speed excludes stops and acceleration.\n\n${tables}\n`;
-await writeFile(new URL('../docs/all-runs-v13.md',import.meta.url),md.replace('\n\n81 modelled','\n\n> Sheffield is the active reviewed task. Other-city results are provisional placeholders; see [current status](STATUS.md).\n\n81 modelled'));
+const md=`# All current runs — v0.14\n\n81 modelled configurations: 27 in each city. Every job delivers 68 kg. Time and energy below are full-job projections. Negative reserve means usable battery energy runs out and observed playback stops earlier. Slowest speed excludes stops and acceleration.\n\n${tables}\n`;
+await writeFile(new URL('../docs/all-runs-v14.md',import.meta.url),md.replace('\n\n81 modelled','\n\n> Sheffield is the active reviewed task. Other-city results are provisional placeholders; see [current status](STATUS.md).\n\n81 modelled'));
 const keys=['city','chassis','drive','batteryWh','priceGBP','outings','distanceKm','jobTargetMin','projectedMinutes','projectedEnergyWh','projectedReserveWh','slowestCruiseKmh','finishes','observedMinutes','observedDistanceKm','observedEnergyWh','deliveredKg'];
 const rows=results.map(r=>{const exp=runExperiment(r.chassis,r.drive,r.battery,r.route),s=sampleExperiment(exp,exp.end);return [JOBS[r.route].city,CHASSIS[r.chassis].name,DRIVES[r.drive].name,r.battery,r.price,r.tripCount,r.distanceKm,JOBS[r.route].deadline,r.minutes,r.energyWh,r.reserveWh,r.slowestKmh,r.checks.battery,s.seconds/60,s.distance,s.energy,s.deliveredKg].join(',');});
-await writeFile(new URL('../docs/all-runs-v13.csv',import.meta.url),[keys.join(','),...rows].join('\r\n')+'\r\n');
+await writeFile(new URL('../docs/all-runs-v14.csv',import.meta.url),[keys.join(','),...rows].join('\r\n')+'\r\n');
 console.log(tables);
 
 

@@ -1,7 +1,7 @@
 // Independent Route 0 numerical reference. The app uses the shared delivery model.
 import {CHASSIS, DRIVES} from '../../src/data/scenario.js';
 import {JOB_BATTERIES, JOB_TIMING} from '../../src/data/jobs.js';
-import {config, steadyOperatingPoint, accelerate} from '../../src/model/physics.js';
+import {config, steadyOperatingPoint, travelLeg} from '../../src/model/physics.js';
 
 export const PROPOSAL=Object.freeze({version:'1.1-milton-keynes',distanceKm:5,cargoKg:24,stops:6,dropKg:4,grades:Object.freeze([0,0,.02,-.02,0,0,0]),limitKmh:25});
 
@@ -15,11 +15,10 @@ export function investigateBuild(chassis,drive,battery){
  for(let i=0;i<=p.stops;i++){
   const km=p.distanceKm/(p.stops+1),mass=cfg.baseMass+payload,grade=p.grades[i];
   const {speed:v,motorW,riderW,brakingW,requiredWheelW}=steadyOperatingPoint(mass,grade,c.cda,d,p.limitKmh);
-  const a=accelerate(mass,grade,c.cda,d,v);
-  // Same additive acceleration approximation as delivery.js; stop delay goes
-  // into service below, rather than being counted twice on departure.
-  const overhead=Math.max(0,a.extraSeconds-3),steadySeconds=km*1000/v;
-  const wh=motorW/d.eff*steadySeconds/3600+a.wh+JOB_TIMING.auxWatts*(steadySeconds+overhead)/3600;
+  const motion=travelLeg(mass,grade,c.cda,d,km,{speed:v,motorW});
+  const {cruiseSeconds:steadySeconds,accelerationSeconds:departureSeconds}=motion;
+  const wh=motion.cruiseWh+motion.accelerationWh+JOB_TIMING.auxWatts*motion.duration/3600;
+  const overhead=departureSeconds;
   legs.push({km,grade,payloadKg:payload,cruiseKmh:v*3.6,cruiseSeconds:steadySeconds,accelerationSeconds:overhead,energyWh:wh,motorW,requiredWheelW,powerShortfallW:Math.max(0,requiredWheelW+brakingW-riderW-motorW)});
   cruiseSeconds+=steadySeconds;accelerationSeconds+=overhead;travelWh+=wh;
   if(i<p.stops)payload-=p.dropKg;

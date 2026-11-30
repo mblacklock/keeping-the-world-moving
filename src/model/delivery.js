@@ -1,6 +1,6 @@
 import { JOBS, JOB_TIMING, JOB_BATTERIES, jobEdges, baseDistance } from '../data/jobs.js';
 import { CHASSIS, DRIVES, SPEED_POLICY } from '../data/scenario.js';
-import { config, steadyOperatingPoint, accelerate } from './physics.js';
+import { config, steadyOperatingPoint, travelLeg } from './physics.js';
 
 export function deliveryStops(route='a'){
  const job=JOBS[route];if(!job)throw new RangeError('Unknown delivery job');
@@ -33,7 +33,7 @@ export function simulateDeliveryJob(route,chassis,drive,battery){
   const itinerary=job.access?[job.access,...districtEdges,edges.at(-1)]:districtEdges;
   const firstEdge=itinerary[0];
   append({kind:'loading',trip:tripNo,edgeId:firstEdge.id,edgeOffsetKm:0,elevationStart:0,payload:0,loadKg:trip.loadKg,duration:loadingSeconds,wh:JOB_TIMING.auxWatts*loadingSeconds/3600,gradient:0,capKmh:firstEdge.limit});
-  let payload=trip.loadKg,fromRest=true,elevation=0;
+  let payload=trip.loadKg,speed=0,elevation=0;
   for(const edge of itinerary){
    const targets=trip.stops.filter(stop=>stop.edgeId===edge.id);let position=0;
    const phase=edge.id==='access'?'depot access':edge.id==='access-back'?(tripNo<trips.length?'return to reload':'return to depot'):'delivery district';
@@ -41,19 +41,18 @@ export function simulateDeliveryJob(route,chassis,drive,battery){
    for(const target of [...targets,{km:edge.km,id:null}]){
     const km=target.km-position;
     if(km>1e-9){
-     const mass=cfg.baseMass+payload,{speed:v,motorW}=steadyOperatingPoint(mass,edge.grade,c.cda,d,edge.limit);
-     const acceleration=fromRest?accelerate(mass,edge.grade,c.cda,d,v):{extraSeconds:3,wh:0};
-     const overhead=Math.max(0,acceleration.extraSeconds-3),duration=km*1000/v+overhead;
-     const cruiseSeconds=km*1000/v;
-     const wh=motorW/d.eff*cruiseSeconds/3600+acceleration.wh+JOB_TIMING.auxWatts*duration/3600;
-     const movement={kind:'moving',trip:tripNo,edgeId:edge.id,edgeOffsetKm:position,elevationStart:elevation,payload,km,duration,wh,cruiseSeconds,accelerationWh:acceleration.wh,ramp:2*overhead,speed:v*3.6,motorW,gradient:edge.grade,capKmh:Math.min(edge.limit,SPEED_POLICY.maxKmh),phase:!job.access&&edge.to==='depot'&&target.id===null&&payload===0?'return to depot':phase,districtName:district?.name||'Depot access'};
-     append(movement);segments.push({...movement,minutes:duration/60,energy:wh});slowest=Math.min(slowest,v*3.6);fromRest=false;elevation+=km*1000*edge.grade;
+     const mass=cfg.baseMass+payload,point=steadyOperatingPoint(mass,edge.grade,c.cda,d,edge.limit);
+     const motion=travelLeg(mass,edge.grade,c.cda,d,km,point,speed);
+     const {duration,cruiseSeconds,accelerationWh}=motion;
+     const wh=motion.cruiseWh+accelerationWh+JOB_TIMING.auxWatts*duration/3600;
+     const movement={kind:'moving',trip:tripNo,edgeId:edge.id,edgeOffsetKm:position,elevationStart:elevation,payload,km,duration,wh,cruiseSeconds,accelerationWh,motion,speed:point.speed*3.6,motorW:point.motorW,gradient:edge.grade,capKmh:Math.min(edge.limit,SPEED_POLICY.maxKmh),phase:!job.access&&edge.to==='depot'&&target.id===null&&payload===0?'return to depot':phase,districtName:district?.name||'Depot access'};
+     append(movement);segments.push({...movement,minutes:duration/60,energy:wh});slowest=Math.min(slowest,point.speed*3.6);speed=motion.endSpeed;elevation+=km*1000*edge.grade;
     }
     position=target.km;
     if(target.id!==null){
      const duration=3+JOB_TIMING.deliverySetupSeconds+target.kg*JOB_TIMING.unloadSecondsPerKg;
      append({kind:'delivery',trip:tripNo,edgeId:edge.id,edgeOffsetKm:position,elevationStart:elevation,payload,stopId:target.id,dropKg:target.kg,duration,wh:JOB_TIMING.auxWatts*duration/3600,gradient:edge.grade,capKmh:Math.min(edge.limit,SPEED_POLICY.maxKmh),districtName:district.name});
-     payload-=target.kg;deliveredKg+=target.kg;completed.push(target.id);fromRest=true;
+     payload-=target.kg;deliveredKg+=target.kg;completed.push(target.id);speed=0;
     }
    }
   }

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DRIVES, SPEED_POLICY} from '../src/data/scenario.js';
 import {JOB_TIMING} from '../src/data/jobs.js';
-import {steadyOperatingPoint, motorWheelWatts, resistance} from '../src/model/physics.js';
+import {steadyOperatingPoint, motorWheelWatts, resistance, travelLeg} from '../src/model/physics.js';
 import {runExperiment, sampleExperiment} from '../src/model/playback.js';
 
 const drive=DRIVES.economy;
@@ -59,12 +59,28 @@ test('road limits, rider-only cruise, coasting and braking balance wheel power',
 
 test('cruising playback shows the same mechanical power charged to the battery',()=>{
  const exp=runExperiment('compact','economy',400,'a');
- const leg=exp.events.find(e=>e.kind==='moving'&&e.km>0&&e.motorW>0&&e.ramp>0);
- const speed=leg.km*1000/leg.cruiseSeconds;
+ const leg=exp.events.find(e=>e.kind==='moving'&&e.km>0&&e.motorW>0&&e.motion.accelerationSeconds>0&&e.cruiseSeconds>1);
+ const speed=leg.speed/3.6;
  const movingMass=exp.result.massFull-exp.result.trips.reduce((max,t)=>Math.max(max,t.loadKg),0)+leg.payload;
  close(leg.motorW+95,resistance(movingMass,leg.gradient,.62,speed)*speed);
- const cruiseSample=sampleExperiment(exp,leg.start+leg.duration*.95);
+ const cruiseSample=sampleExperiment(exp,leg.start+leg.motion.accelerationSeconds+leg.cruiseSeconds*.5);
  close(cruiseSample.motorW,leg.motorW);
  const electricalCruiseWh=leg.wh-leg.accelerationWh-JOB_TIMING.auxWatts*leg.duration/3600;
  close(electricalCruiseWh,cruiseSample.motorW/drive.eff*leg.cruiseSeconds/3600);
+});
+
+test('acceleration and cruise account for each metre and motor work once',()=>{
+ const mass=137,grade=.095,cda=.62,point=steadyOperatingPoint(mass,grade,cda,drive,22);
+ const leg=travelLeg(mass,grade,cda,drive,.9,point);
+ close(leg.accelerationMetres+point.speed*leg.cruiseSeconds,900);
+ close(leg.duration,leg.accelerationSeconds+leg.cruiseSeconds);
+ close(leg.cruiseWh,point.motorW*leg.cruiseSeconds/(drive.eff*3600));
+ const work=leg.steps.reduce((sum,step,i)=>sum+step.motorForce*
+  ((leg.steps[i+1]?.distance??leg.accelerationMetres)-step.distance),0);
+ close(leg.accelerationWh,work/(drive.eff*3600));
+ const short=travelLeg(mass,grade,cda,drive,.001,point);
+ close(short.accelerationMetres,1);
+ assert.equal(short.cruiseSeconds,0);
+ assert.equal(short.cruiseWh,0);
+ assert.ok(short.endSpeed<point.speed);
 });

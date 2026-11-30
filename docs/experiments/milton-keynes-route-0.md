@@ -1,6 +1,6 @@
 # Milton Keynes — Route 0 numerical investigation
 
-Numerical reference for the revised playable route using v0.13 physics and route version 1.1-milton-keynes. The route is fictional.
+Numerical reference for the revised playable route using v0.14 physics and route version 1.1-milton-keynes. The route is fictional.
 
 ## Reproduce and assumptions
 
@@ -11,42 +11,42 @@ Run `node scripts/investigate-milton-keynes.mjs` from the repository root. Model
 - Every leg has a 25 km/h cap, subject to the existing operating ceiling and assist cutoff. No lower road caps were invented. No wind/traffic/turn penalties or regenerative braking.
 - Reuse existing CHASSIS/DRIVES, active JOB_BATTERIES (150/250/400 Wh), config, steadyOperatingPoint and accelerate directly. Rider: 75 kg/95 W; drive mass is not separately represented.
 - Loading: 120 s + 2 s/kg = 168 s. Six deliveries: each 3 s stop delay + 28 s setup + 16 s unloading = 47 s, total 282 s. Auxiliary consumption: 6 W throughout. Usable capacity: 85% of nominal; remaining percentage is relative to **usable**, not nominal, energy.
-- Moving time includes steady-speed travel plus the existing additive acceleration delay, starting at the depot and after each of six deliveries (seven starts). Average moving speed = distance / moving time. Braking dynamics are not simulated; the existing 3 s delivery stop delay is stationary service time, not moving time. Final braking has no separate penalty, matching current delivery-model conventions.
-- Departure acceleration is computed by the existing approximate integrator; it is not a full trajectory integration. As in delivery.js, cruise energy plus acceleration energy is additive. Cargo decreases by 4 kg after each delivery. Steady speed is recalculated on each leg using its gradient and remaining cargo.
+- Moving time accounts for the time spent accelerating and cruising, starting at the depot and after each of six deliveries (seven starts). Average moving speed = distance / moving time. Braking dynamics are not simulated; the existing 3 s delivery stop delay is stationary service time, not moving time. Final braking has no separate penalty, matching current delivery-model conventions.
+- Acceleration consumes part of each leg. Only the remaining distance is charged at cruise speed. A force-limited ramp hands off within 0.5% of its steady target.
 
 ## All 27 configurations
 
-All 27/27 finish in physics v0.13. Total time: 20.04–22.24 min; moving speed: 20.35–23.92 km/h; reported demand: 40.10–71.57 Wh; reported usable reserve: 44.05–88.08%.
+All 27/27 finish in physics v0.14. Total time: 20.07–22.26 min; moving speed: 20.32–23.87 km/h; reported demand: 31.50–52.81 Wh; reported usable reserve: 58.81–90.66%.
 
 | Chassis | Drive | Battery Wh | Price £ | Complete | Job min | Moving min | Moving km/h | Used Wh | Reserve Wh | Reserve % |
 |---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
-| Compact | Economy | 150 | 1,725 | Yes | 20.81 | 13.31 | 22.53 | 40.10 | 87.40 | 68.55 |
-| Compact | Economy | 250 | 1,785 | Yes | 20.83 | 13.33 | 22.51 | 40.28 | 172.22 | 81.04 |
-| Compact | Economy | 400 | 1,885 | Yes | 20.84 | 13.34 | 22.49 | 40.54 | 299.46 | 88.08 |
-| Compact | Balanced | 150 | 1,905 | Yes | 20.31 | 12.81 | 23.41 | 42.79 | 84.71 | 66.44 |
-| Compact | Balanced | 250 | 1,965 | Yes | 20.32 | 12.82 | 23.40 | 42.96 | 169.54 | 79.78 |
-| Compact | Balanced | 400 | 2,065 | Yes | 20.33 | 12.83 | 23.38 | 43.19 | 296.81 | 87.30 |
-| Compact | Performance | 150 | 2,155 | Yes | 20.04 | 12.54 | 23.92 | 45.43 | 82.07 | 64.37 |
-| Compact | Performance | 250 | 2,215 | Yes | 20.05 | 12.55 | 23.91 | 45.60 | 166.90 | 78.54 |
-| Compact | Performance | 400 | 2,315 | Yes | 20.06 | 12.56 | 23.89 | 45.84 | 294.16 | 86.52 |
-| Utility | Economy | 150 | 2,095 | Yes | 21.19 | 13.69 | 21.91 | 58.04 | 69.46 | 54.48 |
-| Utility | Economy | 250 | 2,155 | Yes | 21.21 | 13.71 | 21.88 | 58.35 | 154.15 | 72.54 |
-| Utility | Economy | 400 | 2,255 | Yes | 21.23 | 13.73 | 21.85 | 58.85 | 281.15 | 82.69 |
-| Utility | Balanced | 150 | 2,275 | Yes | 20.54 | 13.04 | 23.00 | 50.79 | 76.71 | 60.17 |
-| Utility | Balanced | 250 | 2,335 | Yes | 20.55 | 13.05 | 22.98 | 50.96 | 161.54 | 76.02 |
-| Utility | Balanced | 400 | 2,435 | Yes | 20.57 | 13.07 | 22.96 | 51.22 | 288.78 | 84.94 |
-| Utility | Performance | 150 | 2,525 | Yes | 20.23 | 12.73 | 23.56 | 52.98 | 74.52 | 58.44 |
-| Utility | Performance | 250 | 2,585 | Yes | 20.24 | 12.74 | 23.55 | 53.15 | 159.35 | 74.99 |
-| Utility | Performance | 400 | 2,685 | Yes | 20.25 | 12.75 | 23.53 | 53.40 | 286.60 | 84.29 |
-| Large | Economy | 150 | 2,575 | Yes | 22.20 | 14.70 | 20.40 | 71.33 | 56.17 | 44.05 |
-| Large | Economy | 250 | 2,635 | Yes | 22.22 | 14.72 | 20.38 | 71.44 | 141.06 | 66.38 |
-| Large | Economy | 400 | 2,735 | Yes | 22.24 | 14.74 | 20.35 | 71.57 | 268.43 | 78.95 |
-| Large | Balanced | 150 | 2,755 | Yes | 20.93 | 13.43 | 22.34 | 68.53 | 58.97 | 46.25 |
-| Large | Balanced | 250 | 2,815 | Yes | 20.94 | 13.44 | 22.33 | 69.03 | 143.47 | 67.51 |
-| Large | Balanced | 400 | 2,915 | Yes | 20.95 | 13.45 | 22.30 | 69.91 | 270.09 | 79.44 |
-| Large | Performance | 150 | 3,005 | Yes | 20.53 | 13.03 | 23.03 | 65.63 | 61.87 | 48.52 |
-| Large | Performance | 250 | 3,065 | Yes | 20.54 | 13.04 | 23.01 | 65.82 | 146.68 | 69.03 |
-| Large | Performance | 400 | 3,165 | Yes | 20.55 | 13.05 | 23.00 | 66.10 | 273.90 | 80.56 |
+| Compact | Economy | 150 | 1,725 | Yes | 20.84 | 13.34 | 22.49 | 31.50 | 96.00 | 75.30 |
+| Compact | Economy | 250 | 1,785 | Yes | 20.85 | 13.35 | 22.47 | 31.60 | 180.90 | 85.13 |
+| Compact | Economy | 400 | 1,885 | Yes | 20.87 | 13.37 | 22.45 | 31.76 | 308.24 | 90.66 |
+| Compact | Balanced | 150 | 1,905 | Yes | 20.34 | 12.84 | 23.37 | 33.95 | 93.55 | 73.37 |
+| Compact | Balanced | 250 | 1,965 | Yes | 20.34 | 12.84 | 23.36 | 34.07 | 178.43 | 83.96 |
+| Compact | Balanced | 400 | 2,065 | Yes | 20.36 | 12.86 | 23.33 | 34.24 | 305.76 | 89.93 |
+| Compact | Performance | 150 | 2,155 | Yes | 20.07 | 12.57 | 23.87 | 35.51 | 91.99 | 72.15 |
+| Compact | Performance | 250 | 2,215 | Yes | 20.07 | 12.57 | 23.86 | 35.64 | 176.86 | 83.23 |
+| Compact | Performance | 400 | 2,315 | Yes | 20.08 | 12.58 | 23.84 | 35.81 | 304.19 | 89.47 |
+| Utility | Economy | 150 | 2,095 | Yes | 21.21 | 13.71 | 21.88 | 37.06 | 90.44 | 70.94 |
+| Utility | Economy | 250 | 2,155 | Yes | 21.23 | 13.73 | 21.85 | 37.13 | 175.37 | 82.53 |
+| Utility | Economy | 400 | 2,255 | Yes | 21.25 | 13.75 | 21.82 | 37.25 | 302.75 | 89.04 |
+| Utility | Balanced | 150 | 2,275 | Yes | 20.57 | 13.07 | 22.96 | 40.54 | 86.96 | 68.21 |
+| Utility | Balanced | 250 | 2,335 | Yes | 20.58 | 13.08 | 22.94 | 40.65 | 171.85 | 80.87 |
+| Utility | Balanced | 400 | 2,435 | Yes | 20.59 | 13.09 | 22.92 | 40.81 | 299.19 | 88.00 |
+| Utility | Performance | 150 | 2,525 | Yes | 20.26 | 12.76 | 23.51 | 42.30 | 85.20 | 66.82 |
+| Utility | Performance | 250 | 2,585 | Yes | 20.27 | 12.77 | 23.50 | 42.42 | 170.08 | 80.04 |
+| Utility | Performance | 400 | 2,685 | Yes | 20.28 | 12.78 | 23.48 | 42.60 | 297.40 | 87.47 |
+| Large | Economy | 150 | 2,575 | Yes | 22.22 | 14.72 | 20.38 | 40.51 | 86.99 | 68.23 |
+| Large | Economy | 250 | 2,635 | Yes | 22.24 | 14.74 | 20.36 | 40.57 | 171.93 | 80.91 |
+| Large | Economy | 400 | 2,735 | Yes | 22.26 | 14.76 | 20.32 | 40.64 | 299.36 | 88.05 |
+| Large | Balanced | 150 | 2,755 | Yes | 20.95 | 13.45 | 22.30 | 50.11 | 77.39 | 60.70 |
+| Large | Balanced | 250 | 2,815 | Yes | 20.96 | 13.46 | 22.29 | 50.21 | 162.29 | 76.37 |
+| Large | Balanced | 400 | 2,915 | Yes | 20.97 | 13.47 | 22.26 | 50.36 | 289.64 | 85.19 |
+| Large | Performance | 150 | 3,005 | Yes | 20.55 | 13.05 | 22.98 | 52.52 | 74.98 | 58.81 |
+| Large | Performance | 250 | 3,065 | Yes | 20.56 | 13.06 | 22.97 | 52.65 | 159.85 | 75.22 |
+| Large | Performance | 400 | 3,165 | Yes | 20.57 | 13.07 | 22.95 | 52.81 | 287.19 | 84.47 |
 
 ## Educational suitability and trade-offs
 
@@ -56,11 +56,11 @@ For Compact/150 Wh, the actual drive comparison is:
 
 | Drive | Price | Job min | Used Wh |
 |---|---:|---:|---:|
-| Economy | £1725 | 20.813 | 40.100 |
-| Balanced | £1905 | 20.312 | 42.793 |
-| Performance | £2155 | 20.042 | 45.429 |
+| Economy | £1725 | 20.837 | 31.496 |
+| Balanced | £1905 | 20.336 | 33.954 |
+| Performance | £2155 | 20.067 | 35.508 |
 
-Economy → Performance saves 46.32 s for £430 extra. Stronger drives have a measurable modelled time advantage, but it is modest over 5 km with six stops; discuss whether it matters rather than labelling it worthwhile automatically. Service/loading account for a fixed 7.50 min for every build. At the same cruise speed, mass, drag and gradient, all drives supply the same mechanical demand at 80% nominal efficiency. The hill can reveal a difference in speed and motor power as well as acceleration. Rider energy is not counted as battery energy or monetised.
+Economy → Performance saves 46.18 s for £430 extra. Stronger drives have a measurable modelled time advantage, but it is modest over 5 km with six stops; discuss whether it matters rather than labelling it worthwhile automatically. Service/loading account for a fixed 7.50 min for every build. At the same cruise speed, mass, drag and gradient, all drives supply the same mechanical demand at 80% nominal efficiency. The hill can reveal a difference in speed and motor power as well as acceleration. Rider energy is not counted as battery energy or monetised.
 
 Larger packs buy reserve and potential use on a future specialist job, but every 150 Wh configuration already finishes this round. They add mass and purchase price; no recharge or battery swapping is modelled. A large percentage reserve alone does not imply best value. Students can defend different cost/time/energy/reserve priorities, without a prescribed weighted score or an automatic recommended build. This round does **not** demonstrate an operational reason to buy more cargo capacity.
 
@@ -106,10 +106,10 @@ Dominance under today's job should be revisited in the specialist city; it is no
 Example: **Compact / Economy / 150 Wh** (chosen for explanation, not a recommended specification).
 
 - Idealised travelling time at a constant 25 km/h: 5 / 25 × 60 = **12.00 min**. This assumes instant acceleration and excludes all service/loading.
-- Modelled steady-speed travelling time: **12.613 min**. For this build, the flat approach cruises at **25.0 km/h and 112 W**. On the climb it cruises at **18.4 km/h and 140 W**. On the descent it cruises at **25.0 km/h and 0 W**. These powers are steady mechanical wheel power.
-- Seven starts add **42.00 s**, producing actual modelled moving time **13.313 min**, averaging **22.534 km/h**. “Actual” here means the model output, not a measured ride.
+- Modelled steady-speed travelling time: **10.057 min**. For this build, the flat approach cruises at **25.0 km/h and 112 W**. On the climb it cruises at **18.4 km/h and 140 W**. On the descent it cruises at **25.0 km/h and 0 W**. These powers are steady mechanical wheel power.
+- The seven acceleration phases take **196.80 s** of travel, producing actual modelled moving time **13.337 min**, averaging **22.494 km/h**. “Actual” here means the model output, not a measured ride.
 - Loading adds **168 s (2.80 min)**; six stopping delays **18 s (0.30 min)**; delivery setup **168 s (2.80 min)**; unloading **96 s (1.60 min)**.
-- Total job time = moving time + 2.80 + 0.30 + 2.80 + 1.60 = **20.813 min**. The difference from 12 minutes includes variation in cruise speed, acceleration and 7.50 minutes of stationary work.
+- Total job time = moving time + 2.80 + 0.30 + 2.80 + 1.60 = **20.837 min**. The difference from 12 minutes includes variation in cruise speed, acceleration and 7.50 minutes of stationary work.
 
 Ask “How long would this delivery round take?” before introducing the calculation. Then separate time spent travelling from time spent doing deliveries. Repeating the estimate at the model's average moving speed reproduces moving time by definition, so the independent prediction should use an assumed speed, not a retrospectively calculated one.
 
@@ -121,4 +121,4 @@ Ask “How long would this delivery round take?” before introducing the calcul
 
 ## Verification boundary
 
-The separate exploratory runner uses shared physics. All 27 production builds are checked against this reference. Sheffield uses the same 80% nominal drive efficiency and v0.13 numerical baseline. Learner validation remains pending.
+The separate exploratory runner uses shared physics. All 27 production builds are checked against this reference. Sheffield uses the same 80% nominal drive efficiency and v0.14 numerical baseline. Learner validation remains pending.

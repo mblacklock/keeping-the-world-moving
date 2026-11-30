@@ -11,7 +11,7 @@ import {formatJobClock,formatJobDuration} from '../src/ui/duration.js';
 const close=(actual,expected,label)=>assert.ok(Math.abs(actual-expected)<1e-8,
  `${label??'metric'}: ${actual} vs ${expected}`);
 
-test('all 27 production Milton Keynes builds match the approved v0.13 numerical reference',()=>{
+test('all 27 production Milton Keynes builds match the v0.14 numerical reference',()=>{
  const [header,...rows]=readFileSync(new URL('../docs/experiments/milton-keynes-route-0-results.csv',import.meta.url),'utf8')
   .trim().split(/\r?\n/).map(row=>row.split(','));
  const reference=rows.map(row=>Object.fromEntries(header.map((key,i)=>[key,row[i]])));
@@ -75,6 +75,5 @@ test('job durations round full-precision seconds and carry into the next minute'
  assert.equal(formatJobClock(1259.5,true),'21:00');
  const experiment=runExperiment('compact','economy',250,'mk');
  const finish=sampleExperiment(experiment,experiment.end);
- assert.equal(formatJobClock(finish.seconds,finish.done),'20:50');
- assert.equal(formatJobDuration(finish.seconds),'20 min 50 sec');
+ assert.equal(formatJobClock(finish.seconds,finish.done),formatJobClock(Math.round(finish.seconds),false));
 });

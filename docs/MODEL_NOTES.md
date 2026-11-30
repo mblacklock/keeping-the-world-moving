@@ -1,6 +1,6 @@
 # Current model and maths notes
 
-Updated: 17 November 2026. Current numerical baseline: v0.13. The [drive efficiency comparison](experiments/drive-efficiency-v13.md) records the changes from v0.12. Read `STATUS.md`, `DECISIONS.md` and root `TODO.md` for current work priorities.
+Updated: 30 November 2026. Current physics baseline: v0.14. The [drive efficiency comparison](experiments/drive-efficiency-v13.md) records the changes from v0.12. Read `STATUS.md`, `DECISIONS.md` and root `TODO.md` for current work priorities.
 
 ## Scope and authority
 
@@ -74,13 +74,13 @@ The solver chooses the fastest feasible cruise under the lower of the road limit
 
 An abrupt cutoff can leave no steady assisted solution exactly at the boundary. For that case the model uses the limiting operating point from below. Bisection retains the feasible endpoint and returns it when the bracket has no representable midpoint. There is no prescribed speed offset or assumed controller taper. The model approximates near-cutoff regulation as steady cruising and preserves zero available motor power at the actual cutoff. The speed display can round the limiting point to 25.0 km/h.
 
-Cruising battery energy is mechanical motor power multiplied by cruise time and divided by drive efficiency. Acceleration energy and auxiliary draw are added separately. Playback shows that same steady mechanical power once its approximate ramp ends. During departure it estimates motor power from the animated speed and the acceleration force rule. Battery charge remains interpolated across each event, so the instantaneous slope of the display need not match the power instrument.
+Acceleration consumes part of the leg distance. The remaining distance alone is used to calculate cruise time and electrical energy at the steady operating point. The model integrates acceleration in steps up to 0.15 s and clips the last step at the distance boundary. Mechanical motor work is force × distance within each step, divided by drive efficiency for electrical energy. Auxiliary draw applies throughout. Playback samples the same distance, speed, power and work, including the point where usable charge runs out.
 
 ## Physics and unresolved climbing question
 
 The equations in `src/model/physics.js` use gravity, rolling resistance and aerodynamic drag. Constants include g=9.81, air density 1.225, rolling coefficient 0.009, wheel radius 0.34 m and rider power 95 W. Available motor wheel power is capped by power and torque. The current torque model directly uses torque/wheel radius; its relation to real gearing/crank or wheel torque needs checking.
 
-Current low-speed approximations include a 0.2 m/s lower bound in the steady-speed solver and a 0.9 m/s effective-speed floor in the acceleration force calculation. The rider is a constant-power source with an approximate low-speed force. Acceleration energy is added to a steady-travel estimate rather than integrated as full vehicle dynamics. Segment transitions and stops are simplified.
+Current low-speed approximations include a 0.2 m/s lower bound in the steady-speed solver and a 0.9 m/s effective-speed floor in the acceleration force calculation. The rider is a constant-power source with an approximate low-speed force. When speed reaches 99.5% of the steady target, the remainder is treated as steady travel. This bounds the handover error and avoids spending arbitrary time approaching a force-limited equilibrium. Speed carries forward between edges and is immediately clamped to a lower target if needed. Braking at stops and reductions in speed are idealised, with no braking time or regenerative energy. The [before/after comparison](experiments/acceleration-v14.md) records the baseline changes.
 
 All current drives can climb in this model, at different speeds. This is model behaviour, not proof that every real bike/rider could start and ride every hill. The user originally intended a calculation about whether the drive is sufficient to move uphill at all. Starting capability concerns available force/torque; power also requires a speed. Audit wheel torque/gearing, rider contribution and the low-speed solver before using a start/stall claim in a worksheet or changing the software to create stalls.
 

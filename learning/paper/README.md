@@ -2,7 +2,7 @@
 
 ## Current model-generated evidence
 
-[Delivery job result tables — v0.13](delivery-job-results-v13.html) contain the current calculated outcomes. Open the HTML in a browser and print it. Sheffield is the actively reviewed task; the other-city tables are provisional numerical placeholders.
+[Delivery job result tables — v0.13](delivery-job-results-v14.html) contain the current calculated outcomes. Open the HTML in a browser and print it. Sheffield is the actively reviewed task; the other-city tables are provisional numerical placeholders.
 
 These result tables are experimental evidence, not a completed student worksheet or approved paper lesson. Negative reserve means the battery runs out: full-job time and energy then describe a projection, while the simulator's observed run ends earlier. Sheffield has no fixed budget or deadline.
 
