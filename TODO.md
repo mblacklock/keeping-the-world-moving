@@ -25,6 +25,8 @@ The milestone is a complete two-hour learning experience, not a conceptual revie
 
 ## Preserve Sheffield and resolve consequential engineering questions
 
+- [ ] Review the [40 kg comparison](docs/experiments/sheffield-40kg-investigation.md), especially mixed versus sustained climbs and the sensitivity of acceleration energy to road caps. Decide whether to revise the playable job.
+
 - [ ] Audit resistance, available wheel force/torque, gearing, the 95 W rider assumption and low-speed/acceleration behaviour before making start/stall claims. The original question is whether a drive can move uphill at all; a power calculation alone requires a speed.
 - [ ] Agree a concise, useful calculation linked to an observable design choice. Document model limits; do not invent an 8 km/h requirement, forced Economy failure, budget or deadline.
 - [ ] Progress the teaching pack and other scenario decisions alongside this audit. Preserve Sheffield's reviewed interface, routes, components and numerical assumptions unless a separate change is explicitly agreed.

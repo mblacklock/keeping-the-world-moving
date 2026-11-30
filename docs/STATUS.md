@@ -80,6 +80,10 @@ Low mass should win in Sheffield. Compact is cheaper, quicker and lower-energy t
 
 The owner has used earlier Sheffield iterations; model checks and browser checks cover later changes. There are currently 25 automated checks, including 27 Milton Keynes and 81 specialist-city configurations, legacy 144-case numerical regressions, graph continuity, payload/energy accounting, battery exhaustion and rounded-map geometry. This establishes implementation consistency, not complete physical validation.
 
+## Sheffield 40 kg exploration
+
+The [40 kg investigation](experiments/sheffield-40kg-investigation.md) covers 135 builds across five fictional routes. The mixed 2% / 9.5% route gives Performance a clear climbing speed advantage and gives Utility a time advantage over Compact with matched Performance drive and battery. The tested steep alternatives make low mass more valuable than saving a depot outing. The shared model and playable Sheffield route are unchanged pending review.
+
 ## Open engineering question: Sheffield climbing
 
 The user's original intention was to calculate whether the drive can move the bike uphill at all. We have not settled this investigation. The earlier proposed 8 km/h climbing requirement was rejected as arbitrary. Do not treat it as an agreed requirement.

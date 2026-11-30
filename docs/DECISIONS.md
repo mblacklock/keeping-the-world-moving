@@ -64,6 +64,10 @@ The earlier Sheffield-first sequencing is superseded as the overall delivery pri
 - Modular development source; build static hosted files and standalone single HTML from the same source. The initially discussed Vite dependency was unnecessary; small Node scripts currently handle serving/building without installation.
 - Hosting/distribution remain undecided. Do not publish merely because a deploy tool is available. Current delivery is local prototype plus generated distribution files.
 
+## Expansion city focus
+
+Sheffield foregrounds drive capability on climbs, Greater Manchester chassis capacity and repeated journeys, and London battery choice in stop-start operation. Each city should have a clear reason to prefer one component while preserving trade-offs among the others. The [40 kg Sheffield investigation](experiments/sheffield-40kg-investigation.md) evaluates alternatives for review.
+
 ## Sheffield climbing: unresolved, with rejected assumptions recorded
 
 - The user originally expected a calculation about whether the drive can move uphill at all. That remains the question to resolve, rather than silently substituting an arbitrary chosen climbing speed.
