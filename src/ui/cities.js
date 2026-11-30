@@ -6,8 +6,8 @@ export const PLAYABLE_CITIES={
   slug:'milton-keynes',title:'Your first delivery contract',
   description:'Design, test and improve your electric cargo bike.',
   context:'The company is based in Milton Keynes, a city known for its extensive cycling infrastructure.',
-  heading:'Six deliveries. One loop.',
-  terrain:'Flat route · 0% gradient',map:miltonMapMarkup
+  heading:'Six deliveries. One gentle hill.',
+  map:miltonMapMarkup
  },
  a:{
   slug:'sheffield',title:'Big hills. <em>Bigger decisions.</em>',

@@ -42,9 +42,9 @@ Baseline v0.13 uses 80% for every drive. The [108-build comparison](experiments/
 
 ## Implemented Milton Keynes and city selection
 
-Milton Keynes is the default. The flat 5 km loop serves six 4 kg deliveries in one outing, with seven equal travelling legs including return. It uses the common 25 km/h ceiling, with no budget or deadline. All 27 production configurations match the [v0.13 numerical reference](experiments/milton-keynes-route-0.md) within numerical tolerance. The 81 specialist configurations still match their v0.13 fixture.
+Milton Keynes is the default. The 5 km loop rises at 2% on leg 3, descends at −2% on leg 4 and serves six 4 kg deliveries in one outing, with seven equal travelling legs including return. It uses the common 25 km/h ceiling, with no budget or deadline. All 27 builds finish and the production configurations match the [v0.13 numerical reference](experiments/milton-keynes-route-0.md) within numerical tolerance. The 81 specialist configurations still match their v0.13 fixture.
 
-City switching carries the bike specification, resets active playback and shows only the selected city's comparison history and CSV. Chrome verified both the hosted build and the offline standalone file, including reset after depletion, downloaded city-specific CSV files and a 390 px viewport. The shared-fleet finale and additional city interfaces remain pending.
+City switching carries the bike specification, resets active playback and shows only the selected city's comparison history and CSV. Chrome verified both the hosted build and the offline standalone file, including reset after depletion, downloaded city-specific CSV files and a 390 px viewport. The revised standalone also passed terrain and duration checks. Completed and depleted run cards show full-precision times rounded to seconds. The shared-fleet finale and additional city interfaces remain pending.
 
 ## Implemented Sheffield prototype
 
@@ -76,7 +76,7 @@ Current Compact/250 Wh examples:
 
 Low mass should win in Sheffield. Compact is cheaper, quicker and lower-energy than the corresponding Utility/Large combinations in the present job; that is accepted as a meaningful local finding, not a problem requiring artificial chassis bonuses.
 
-The owner has used earlier Sheffield iterations; model checks and browser checks cover later changes. There are currently 24 automated checks, including 27 Milton Keynes and 81 specialist-city configurations, legacy 144-case numerical regressions, graph continuity, payload/energy accounting, battery exhaustion and rounded-map geometry. This establishes implementation consistency, not complete physical validation.
+The owner has used earlier Sheffield iterations; model checks and browser checks cover later changes. There are currently 25 automated checks, including 27 Milton Keynes and 81 specialist-city configurations, legacy 144-case numerical regressions, graph continuity, payload/energy accounting, battery exhaustion and rounded-map geometry. This establishes implementation consistency, not complete physical validation.
 
 ## Open engineering question: Sheffield climbing
 

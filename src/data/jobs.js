@@ -32,8 +32,11 @@ export const JOBS={
   district('a','Market district',1.25,1.25,.012,[2,2,2,2,2,3,2,2,2,2,2,3],21),
   district('b','Station district',1.25,1.25,0,Array(12).fill(2),21),
   district('c','Canal district',1,1,0,[2,2,2,3,2,2,2,3],20)]),
- mk:{version:'1.0-milton-keynes',city:'Milton Keynes',deadline:null,budget:null,districts:[
-  {id:'loop',name:'Milton Keynes loop',edges:[{id:'mk-loop',from:'depot',to:'depot',km:5,grade:0,limit:25,loads:Array(6).fill(4)}]}
+ mk:{version:'1.1-milton-keynes',city:'Milton Keynes',deadline:null,budget:null,districts:[
+  {id:'loop',name:'Milton Keynes loop',edges:[0,0,.02,-.02,0,0,0].map((grade,i)=>({
+   id:`mk-leg-${i+1}`,from:i===0?'depot':`mk-stop-${i}`,to:i===6?'depot':`mk-stop-${i+1}`,
+   km:5/7,grade,limit:25,loads:i===6?[]:[4],deliveryAtEnd:i!==6
+  }))}
  ]}
 };
 export function jobEdges(route='a'){

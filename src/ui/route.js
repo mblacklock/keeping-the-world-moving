@@ -1,4 +1,4 @@
-import { JOBS } from '../data/jobs.js';
+import { JOBS, jobEdges } from '../data/jobs.js';
 import { deliveryStops } from '../model/delivery.js';
 const junction={x:260,y:285},depot={x:125,y:445};
 const mapPaths={
@@ -19,6 +19,8 @@ const miltonLoop=[
  [{x:464,y:241},{x:464,y:345},{x:385,y:424},miltonDepot]
 ];
 const mapCurves={...Object.fromEntries(Object.entries(mapPaths).map(([id,path])=>[id,[path]])),'mk-loop':miltonLoop};
+const miltonLegs=jobEdges('mk');
+const miltonLegIndex=Object.fromEntries(miltonLegs.map((edge,i)=>[edge.id,i]));
 function mapCurvePoint(id,t){
  const curves=mapCurves[id],scaled=t*curves.length;
  const index=Math.min(Math.floor(scaled),curves.length-1);
@@ -43,8 +45,13 @@ const curveSamples=Object.fromEntries(Object.keys(mapCurves).map(id=>{
  return [id,samples];
 }));
 export function planPoint(edgeId='access',fraction=0){
+ fraction=Math.max(0,Math.min(1,fraction));
+ if(Object.hasOwn(miltonLegIndex,edgeId)){
+  fraction=(miltonLegIndex[edgeId]+fraction)/miltonLegs.length;
+  edgeId='mk-loop';
+ }
  if(!Object.hasOwn(mapCurves,edgeId))throw new RangeError('Unknown map edge');
- const samples=curveSamples[edgeId],target=Math.max(0,Math.min(1,fraction))*samples.at(-1).length;
+ const samples=curveSamples[edgeId],target=fraction*samples.at(-1).length;
  const index=Math.max(1,samples.findIndex(p=>p.length>=target));
  const a=samples[index-1],b=samples[index],f=(target-a.length)/(b.length-a.length);
  return mapCurvePoint(edgeId,a.t+(b.t-a.t)*f);
@@ -87,9 +94,9 @@ export function sceneMarkup(mapMarkup){
 }
 export function miltonMapMarkup(){
  const path=`M${miltonDepot.x} ${miltonDepot.y}`+miltonLoop.map(([,b,c,d])=>`C${b.x} ${b.y} ${c.x} ${c.y} ${d.x} ${d.y}`).join('');
- const stops=deliveryStops('mk'),edge=JOBS.mk.districts[0].edges[0];
+ const stops=deliveryStops('mk');
  const markers=stops.map(stop=>{
-  const point=planPoint(stop.edgeId,stop.km/edge.km);
+  const point=planPoint(stop.edgeId,1);
   return `<g class="stop-marker" data-stop-id="${stop.id}" transform="translate(${point.x} ${point.y})"><circle r="12" fill="#fffefa" stroke="#795ba8" stroke-width="2"/><text y="4" text-anchor="middle" fill="#34284c" font-size="11" font-weight="700">${stop.id+1}</text><title>Delivery ${stop.id+1}: ${stop.kg} kg</title></g>`;
  }).join('');
  return `<section class="route-view"><div class="view-label"><span>DELIVERY LOOP</span><span>${stops.length} STOPS</span></div>
@@ -100,9 +107,9 @@ export function miltonMapMarkup(){
  <g data-map-edge="mk-loop"><path d="${path}" fill="none" stroke="#34284c" stroke-width="10"/><path d="${path}" fill="none" stroke="#f6edb0" stroke-width="1.5" stroke-dasharray="4 8"/></g>
  ${markers}<g transform="translate(${miltonDepot.x} ${miltonDepot.y})"><rect x="-15" y="-13" width="30" height="27" rx="4" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path d="M-8 9V-3H8V9M-17-13L0-25 17-13" fill="none" stroke="#34284c" stroke-width="2"/><text y="39" text-anchor="middle" fill="#34284c" font-size="12" font-weight="700">DEPOT</text></g>
  <g id="route-position"><circle r="12" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path id="route-heading" d="M7 0L-5-5-2 0-5 5Z" fill="#34284c"/></g></svg>
- <p>Fictional route · not to scale</p></section>`;
+ <p>Fictional route · 2% rise and descent · not to scale</p></section>`;
 }
-export function drawBike(element,chassis,sample,capacity,result,terrain){
+export function drawBike(element,chassis,sample,capacity,result){
  const {distance,gradient,payload,kind}=sample,angle=-Math.atan(gradient*4)*180/Math.PI;
  element.setAttribute('transform',`translate(245 212) rotate(${angle}) scale(1.25)`);
  if(element.dataset.chassis!==chassis){element.innerHTML=bikeMarkup(chassis,'route');element.dataset.chassis=chassis;}
@@ -111,7 +118,7 @@ export function drawBike(element,chassis,sample,capacity,result,terrain){
  const map=planPoint(sample.edgeId,sample.edgeFraction);document.getElementById('route-position').setAttribute('transform',`translate(${map.x} ${map.y})`);document.getElementById('route-heading').setAttribute('transform',`rotate(${map.angle})`);
  document.getElementById('terrain-road').setAttribute('transform',`rotate(${angle} 245 220)`);document.getElementById('road-dashes').setAttribute('stroke-dashoffset',String(-distance*1800));document.getElementById('terrain-scenery').setAttribute('transform',`translate(${-distance*600%100} 0)`);
  document.getElementById('terrain-grade').textContent=`${gradient>=0?'+':''}${(gradient*100).toFixed(1)}%`;document.getElementById('terrain-delivery').setAttribute('visibility',kind==='delivery'?'visible':'hidden');
- document.getElementById('terrain-caption').textContent=kind==='complete'?'Back at the depot · all deliveries made':kind==='loading'?'Loading at the depot · battery charge carries over':kind==='delivery'?`Delivery in ${sample.districtName}`:kind==='depleted'?'Usable battery exhausted · bike stationary':terrain?terrain:`${sample.districtName||'Depot access'} · slope exaggerated for visibility`;
+ document.getElementById('terrain-caption').textContent=kind==='complete'?'Back at the depot · all deliveries made':kind==='loading'?'Loading at the depot · battery charge carries over':kind==='delivery'?`Delivery in ${sample.districtName}`:kind==='depleted'?'Usable battery exhausted · bike stationary':`${sample.districtName||'Depot access'} · slope exaggerated for visibility`;
  const point=elevationPoint(distance,result);document.getElementById('profile-position').setAttribute('cx',point.x);document.getElementById('profile-position').setAttribute('cy',point.y);
 }
 

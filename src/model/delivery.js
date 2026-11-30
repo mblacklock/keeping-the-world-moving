@@ -5,7 +5,10 @@ import { config, steadyOperatingPoint, accelerate } from './physics.js';
 export function deliveryStops(route='a'){
  const job=JOBS[route];if(!job)throw new RangeError('Unknown delivery job');
  let id=0;
- const stops=job.districts.flatMap(d=>d.edges.flatMap(edge=>edge.loads.map((kg,i)=>({id:id++,district:d.id,edgeId:edge.id,km:edge.km*(i+1)/(edge.loads.length+1),kg}))));
+ const stops=job.districts.flatMap(d=>d.edges.flatMap(edge=>edge.loads.map((kg,i)=>({
+  id:id++,district:d.id,edgeId:edge.id,
+  km:edge.deliveryAtEnd?edge.km:edge.km*(i+1)/(edge.loads.length+1),kg
+ }))));
  if(stops.some(s=>!Number.isFinite(s.kg)||s.kg<=0))throw new RangeError('Invalid job deliveries');return stops;
 }
 export function planDeliveries(route,chassis){

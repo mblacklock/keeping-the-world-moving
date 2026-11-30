@@ -100,9 +100,11 @@ Economy, Balanced and Performance use 80% nominal efficiency in v0.13. A higher 
 
 ## Approved Milton Keynes and city selection
 
-Milton Keynes uses the accepted v0.13 specification: a fictional flat 5 km loop, seven equal travelling legs, six 4 kg stops, one outing for every chassis, a 25 km/h ceiling, shared components and service timing, and no budget or deadline. The shared engine models a delivery group with a depot-to-depot loop and optional access roads. Sheffield retains its existing branches and access road.
+Milton Keynes uses v0.13 physics on a fictional 5 km loop, seven equal travelling legs, six 4 kg stops, one outing for every chassis, a 25 km/h ceiling, shared components and service timing, and no budget or deadline. The shared engine models a delivery group with a depot-to-depot loop and optional access roads. The route 1.1 refinement adds a 2% climb on leg 3 and a −2% descent on leg 4. Both legs have equal length, so the route returns to depot elevation. Sheffield retains its existing branches and access road.
 
 The student city list explicitly enables Milton Keynes (default) and Sheffield. Switching retains the selected components, resets the active run and scopes comparisons and CSV exports to the selected city. Provisional city data remains available for engineering analysis. Greater Manchester, London and the shared-fleet finale require separate implementation.
+
+Show completed and observed run durations in minutes and seconds across the playable cities. Round the underlying full-precision duration to the nearest second for display. CSVs retain numerical minutes.
 
 ## Archive policy
 

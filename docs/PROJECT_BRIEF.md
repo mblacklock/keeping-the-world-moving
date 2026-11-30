@@ -37,7 +37,7 @@ Prioritise a complete, integrated learning experience over excessive refinement 
 5. **One company, one bike.** Teams share evidence and agree on a compromise specification across the three specialist cities, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
 6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
 
-The educational direction is agreed. Milton Keynes is implemented with the approved flat 5 km loop and six deliveries. Greater Manchester and London still require approved numerical scenarios. Do not announce the shared-fleet twist before the specialist investigations. Standardisation benefits may be discussed later, without inventing an economic optimum. The approximately two-hour sequence and timing remain untested and unvalidated.
+The educational direction is agreed. Milton Keynes is implemented with the approved 5 km loop, six deliveries and one gentle rise and descent. Greater Manchester and London still require approved numerical scenarios. Do not announce the shared-fleet twist before the specialist investigations. Standardisation benefits may be discussed later, without inventing an economic optimum. The approximately two-hour sequence and timing remain untested and unvalidated.
 
 ## Current specialist scope and implementation
 

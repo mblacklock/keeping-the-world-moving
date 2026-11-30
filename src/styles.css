@@ -20,3 +20,4 @@
 .city-picker{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:12px;font-weight:650}
 .city-picker select{background:#f5f1e8;color:#34284c;font:inherit;padding:6px 8px;border:1px solid #d5c9df;border-radius:6px}
 .city-picker select:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.result-numbers .job-duration{font-size:17px;letter-spacing:-.35px;white-space:normal;line-height:1.15}

@@ -30,6 +30,6 @@ The v0.12 baseline records the new physics. Route identifiers and geometry versi
 | Specialist runs, including observed outcomes | [v0.11](../all-runs-v11.csv) | [v0.12](../all-runs-v12.csv) |
 | Sheffield detail | [v0.11](../sheffield-all-combos-v11.md) | [v0.12](../sheffield-all-combos-v12.md) |
 | Printable evidence | [v0.11](../../learning/paper/delivery-job-results-v11.html) | [v0.12](../../learning/paper/delivery-job-results-v12.html) |
-| Milton Keynes exploration | [Original CSV](milton-keynes-route-0-before-cutoff.csv) | [Current report and CSV](milton-keynes-route-0.md) |
+| Milton Keynes exploration | [Original CSV](milton-keynes-route-0-before-cutoff.csv) | [v0.12 CSV](milton-keynes-route-0-v12.csv) |
 
 The assisted limiting point represents ideal speed regulation near an abrupt cutoff. Real controller taper and rapid switching are outside this model. Acceleration still uses a low-speed force approximation and adds time and energy to the steady cruise estimate. The playback charge trace interpolates event energy, while the motor gauge shows estimated instantaneous mechanical power. The separate Sheffield starting, torque and gearing investigation remains open. [Model notes](../MODEL_NOTES.md)

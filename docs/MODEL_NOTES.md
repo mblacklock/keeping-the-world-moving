@@ -36,9 +36,9 @@ These are illustrative educational specifications, not commercial product data o
 
 ## Milton Keynes job and geometry
 
-The approved Route 0 loop is a single flat depot-to-depot edge of 5 km. The six interior stops split it into seven equal legs. Each stop unloads 4 kg, with an empty final leg back to the depot. One delivery group fits every chassis and needs no shared access road. Road and company caps are 25 km/h. All components and service assumptions match the v0.13 numerical reference. The route has no budget or deadline.
+The approved Route 0 loop (route version 1.1) covers 5 km on seven equal legs of 5/7 km. The first six legs end at delivery stops. Leg 3 climbs at 2%, reaching about 14.3 m above depot elevation. Leg 4 descends at −2%, returning to depot elevation. All other legs are flat. Each stop unloads 4 kg, with an empty final leg back to the depot. One delivery group fits every chassis and needs no shared access road. Road and company caps are 25 km/h. All components and service assumptions match the v0.13 numerical reference. The route has no budget or deadline.
 
-The production model matches all 27 [reference configurations](experiments/milton-keynes-route-0-results.csv) within numerical tolerance. The difference between subtracting adjacent stop positions and directly using 5/7 km per leg is floating-point rounding. The map, markers and bike use the same schematic curves.
+The production model matches all 27 [reference configurations](experiments/milton-keynes-route-0-results.csv) within numerical tolerance. The [original flat reference](experiments/milton-keynes-route-0-flat-v13.csv) remains available for comparison. The map, markers and bike use the same schematic curves, with each leg taking one seventh of the displayed loop by arc length.
 
 ## Sheffield job and geometry
 

@@ -6,6 +6,7 @@ import {allDeliveryResults,deliveryStops} from '../src/model/delivery.js';
 import {runExperiment,sampleExperiment} from '../src/model/playback.js';
 import {elevationPoint,planPoint,sceneMarkup} from '../src/ui/route.js';
 import {PLAYABLE_CITIES} from '../src/ui/cities.js';
+import {formatJobDuration} from '../src/ui/duration.js';
 
 const close=(actual,expected,label)=>assert.ok(Math.abs(actual-expected)<1e-8,
  `${label??'metric'}: ${actual} vs ${expected}`);
@@ -26,10 +27,12 @@ test('all 27 production Milton Keynes builds match the approved v0.13 numerical 
    [r.energyWh,'batteryEnergyWh'],[r.reserveWh,'remainingUsableWh'],
    [100*r.reserveWh/r.usableWh,'remainingUsablePercent']])close(actual,+expected[key],key);
   assert.equal(r.viable,expected.completed==='true');
+  assert.ok(r.viable&&r.reserveWh>0);
   assert.deepEqual(Object.keys(r.checks).sort(),['battery','payload']);
   assert.equal(r.segments.length,7);
   assert.deepEqual(r.segments.map(e=>e.payload),[24,20,16,12,8,4,0]);
-  for(const leg of r.segments){close(leg.km,5/7);assert.equal(leg.gradient,0);assert.equal(leg.capKmh,25);}
+  assert.deepEqual(r.segments.map(e=>e.gradient),[0,0,.02,-.02,0,0,0]);
+  for(const leg of r.segments){close(leg.km,5/7);assert.equal(leg.capKmh,25);}
  }
 });
 
@@ -43,14 +46,29 @@ test('the approved cities have working maps and Milton Keynes playback closes th
  assert.equal(finish.deliveredKg,24);
  assert.equal(finish.payload,0);
  assert.equal(finish.completedStopIds.length,6);
+ close(start.elevation,0);close(finish.elevation,0);
  const markup=sceneMarkup(PLAYABLE_CITIES.mk.map);
  assert.equal((markup.match(/data-stop-id=/g)||[]).length,6);
  for(const [i,stop] of deliveryStops('mk').entries()){
   const event=exp.events.find(e=>e.stopId===stop.id);
   const unloading=sampleExperiment(exp,event.start+event.duration/2);
   close(unloading.payload,22-i*4);close(unloading.deliveredKg,2+i*4);
-  close(unloading.edgeFraction,(i+1)/7);
-  close(elevationPoint(unloading.distance,exp.result).elevation,0);
+  close(unloading.edgeFraction,1);
+  close(unloading.distance,5*(i+1)/7);
+  close(elevationPoint(unloading.distance,exp.result).elevation,i===2?100/7:0);
+  const here=planPoint(stop.edgeId,1),next=planPoint(exp.result.segments[i+1].edgeId,0);
+  close(here.x,next.x);close(here.y,next.y);close(here.angle,next.angle);
  }
+ const [approach,climb,descent]=exp.result.segments.slice(1,4);
+ assert.ok(climb.speed<approach.speed&&climb.motorW>approach.motorW);
+ assert.ok(descent.speed>climb.speed&&descent.motorW<climb.motorW);
  assert.equal(exp.events.at(-1).phase,'return to depot');
+});
+
+test('job durations round full-precision seconds and carry into the next minute',()=>{
+ assert.equal(formatJobDuration(20.3*60),'20 min 18 sec');
+ assert.equal(formatJobDuration(75.5*60),'75 min 30 sec');
+ assert.equal(formatJobDuration(1259.49),'20 min 59 sec');
+ assert.equal(formatJobDuration(1259.5),'21 min 0 sec');
+ assert.equal(formatJobDuration(0),'0 min 0 sec');
 });

@@ -1,9 +1,9 @@
-// Exploratory Route 0 only. Not registered in JOBS or imported by the app.
+// Independent Route 0 numerical reference. The app uses the shared delivery model.
 import {CHASSIS, DRIVES} from '../../src/data/scenario.js';
 import {JOB_BATTERIES, JOB_TIMING} from '../../src/data/jobs.js';
 import {config, steadyOperatingPoint, accelerate} from '../../src/model/physics.js';
 
-export const PROPOSAL=Object.freeze({version:'mk-exploration-01',distanceKm:5,cargoKg:24,stops:6,dropKg:4,grade:0,limitKmh:25});
+export const PROPOSAL=Object.freeze({version:'1.1-milton-keynes',distanceKm:5,cargoKg:24,stops:6,dropKg:4,grades:Object.freeze([0,0,.02,-.02,0,0,0]),limitKmh:25});
 
 export function investigateBuild(chassis,drive,battery){
  if(!Object.hasOwn(CHASSIS,chassis)||!Object.hasOwn(DRIVES,drive)||!Object.hasOwn(JOB_BATTERIES,battery))throw new RangeError('Unknown build');
@@ -13,14 +13,14 @@ export function investigateBuild(chassis,drive,battery){
  const legs=[];
  // Six equally spaced deliveries at 5/7,...,30/7 km, then return to depot.
  for(let i=0;i<=p.stops;i++){
-  const km=p.distanceKm/(p.stops+1),mass=cfg.baseMass+payload;
-  const {speed:v,motorW,riderW,brakingW,requiredWheelW}=steadyOperatingPoint(mass,p.grade,c.cda,d,p.limitKmh);
-  const a=accelerate(mass,p.grade,c.cda,d,v);
+  const km=p.distanceKm/(p.stops+1),mass=cfg.baseMass+payload,grade=p.grades[i];
+  const {speed:v,motorW,riderW,brakingW,requiredWheelW}=steadyOperatingPoint(mass,grade,c.cda,d,p.limitKmh);
+  const a=accelerate(mass,grade,c.cda,d,v);
   // Same additive acceleration approximation as delivery.js; stop delay goes
   // into service below, rather than being counted twice on departure.
   const overhead=Math.max(0,a.extraSeconds-3),steadySeconds=km*1000/v;
   const wh=motorW/d.eff*steadySeconds/3600+a.wh+JOB_TIMING.auxWatts*(steadySeconds+overhead)/3600;
-  legs.push({km,payloadKg:payload,cruiseKmh:v*3.6,cruiseSeconds:steadySeconds,accelerationSeconds:overhead,energyWh:wh,motorW,requiredWheelW,powerShortfallW:Math.max(0,requiredWheelW+brakingW-riderW-motorW)});
+  legs.push({km,grade,payloadKg:payload,cruiseKmh:v*3.6,cruiseSeconds:steadySeconds,accelerationSeconds:overhead,energyWh:wh,motorW,requiredWheelW,powerShortfallW:Math.max(0,requiredWheelW+brakingW-riderW-motorW)});
   cruiseSeconds+=steadySeconds;accelerationSeconds+=overhead;travelWh+=wh;
   if(i<p.stops)payload-=p.dropKg;
  }

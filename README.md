@@ -96,7 +96,7 @@ Both outputs come from the same editable source. Do not maintain distribution fi
 
 ## Playable cities
 
-- **Milton Keynes** starts the app on a flat fictional 5 km loop with six 4 kg drops and one outing for every chassis. The seven legs are equal, the speed cap is 25 km/h and the job has no budget or deadline. All 27 builds match the approved v0.13 [numerical reference](docs/experiments/milton-keynes-route-0.md).
+- **Milton Keynes** starts the app on a fictional 5 km loop with six 4 kg drops and one outing for every chassis. The seven legs are equal, with a 2% climb on leg 3 and a −2% descent on leg 4. The speed cap is 25 km/h and the job has no budget or deadline. All 27 builds finish and match the revised v0.13 [numerical reference](docs/experiments/milton-keynes-route-0.md).
 - Choose **Sheffield** with the City selector. The chosen bike follows you. Switching stops the run and restores the new job's starting state. Completed attempts and CSV exports belong to their city and last for the browser session.
 
 ## Current Sheffield experience

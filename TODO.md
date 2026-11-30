@@ -21,6 +21,8 @@ The milestone is a complete two-hour learning experience, not a conceptual revie
 - [x] Implement the approved Route 0 loop using shared delivery and playback. Verify all 27 builds against v0.13 and check offline city switching and exports.
 - [x] Correct the shared 25 km/h power balance and regenerate v0.12 evidence. Review the [before/after results](docs/experiments/assist-cutoff-v12.md) alongside the Route 0 proposal.
 
+- [x] Add the paired 2% rise and descent to Milton Keynes, regenerate its reference, and show durations rounded to seconds in both cities.
+
 ## Preserve Sheffield and resolve consequential engineering questions
 
 - [ ] Audit resistance, available wheel force/torque, gearing, the 95 W rider assumption and low-speed/acceleration behaviour before making start/stall claims. The original question is whether a drive can move uphill at all; a power calculation alone requires a speed.
