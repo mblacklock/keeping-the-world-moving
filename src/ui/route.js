@@ -100,14 +100,13 @@ export function miltonMapMarkup(){
   return `<g class="stop-marker" data-stop-id="${stop.id}" transform="translate(${point.x} ${point.y})"><circle r="12" fill="#fffefa" stroke="#795ba8" stroke-width="2"/><text y="4" text-anchor="middle" fill="#34284c" font-size="15" font-weight="700">${stop.id+1}</text><title>Delivery ${stop.id+1}: ${stop.kg} kg</title></g>`;
  }).join('');
  return `<section class="route-view"><div class="view-label"><span>DELIVERY LOOP</span><span>${stops.length} STOPS</span></div>
- <svg class="delivery-map" viewBox="0 0 540 500" role="img" aria-label="Fictional Milton Keynes loop with six delivery stops and a return to the depot">
+ <svg class="delivery-map" viewBox="50 32 440 450" role="img" aria-label="Fictional Milton Keynes loop with six delivery stops and a return to the depot">
  <rect width="540" height="500" fill="#f5f1e8"/>
  <path d="M147 176Q180 98 266 105T379 156Q418 235 365 295T193 338Q116 289 147 176Z" fill="#e1e8ce"/>
  <g fill="#e7e1e9"><rect x="135" y="159" width="72" height="43" rx="8"/><rect x="308" y="140" width="77" height="49" rx="8"/><rect x="318" y="296" width="53" height="32" rx="8"/></g>
  <g data-map-edge="mk-loop"><path d="${path}" fill="none" stroke="#34284c" stroke-width="10"/><path d="${path}" fill="none" stroke="#f6edb0" stroke-width="1.5" stroke-dasharray="4 8"/></g>
  ${markers}<g transform="translate(${miltonDepot.x} ${miltonDepot.y})"><rect x="-15" y="-13" width="30" height="27" rx="4" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path d="M-8 9V-3H8V9M-17-13L0-25 17-13" fill="none" stroke="#34284c" stroke-width="2"/><text y="39" text-anchor="middle" fill="#34284c" font-size="17" font-weight="700">DEPOT</text></g>
- <g id="route-position"><circle r="12" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path id="route-heading" d="M7 0L-5-5-2 0-5 5Z" fill="#34284c"/></g></svg>
- <p>Fictional route · 2% rise and descent · not to scale</p></section>`;
+ <g id="route-position"><circle r="12" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path id="route-heading" d="M7 0L-5-5-2 0-5 5Z" fill="#34284c"/></g></svg></section>`;
 }
 export function drawBike(element,chassis,sample,capacity,result){
  const {distance,gradient,payload,kind}=sample,angle=-Math.atan(gradient*4)*180/Math.PI;
@@ -118,7 +117,9 @@ export function drawBike(element,chassis,sample,capacity,result){
  const map=planPoint(sample.edgeId,sample.edgeFraction);document.getElementById('route-position').setAttribute('transform',`translate(${map.x} ${map.y})`);document.getElementById('route-heading').setAttribute('transform',`rotate(${map.angle})`);
  document.getElementById('terrain-road').setAttribute('transform',`rotate(${angle} 245 220)`);document.getElementById('road-dashes').setAttribute('stroke-dashoffset',String(-distance*1800));document.getElementById('terrain-scenery').setAttribute('transform',`translate(${-distance*600%100} 0)`);
  document.getElementById('terrain-grade').textContent=`${gradient>=0?'+':''}${(gradient*100).toFixed(1)}%`;document.getElementById('terrain-delivery').setAttribute('visibility',kind==='delivery'?'visible':'hidden');
- document.getElementById('terrain-caption').textContent=kind==='complete'?'Back at the depot · all deliveries made':kind==='loading'?'Loading at the depot · battery charge carries over':kind==='delivery'?`Delivery in ${sample.districtName}`:kind==='depleted'?'Usable battery exhausted · bike stationary':`${sample.districtName||'Depot access'} · slope exaggerated for visibility`;
+ const terrainCaption=document.getElementById('terrain-caption');
+ terrainCaption.textContent=kind==='complete'?'Back at the depot · all deliveries made':kind==='loading'?'Loading at the depot · battery charge carries over':kind==='delivery'?`Delivery in ${sample.districtName}`:kind==='depleted'?'Usable battery exhausted · bike stationary':result.route==='mk'?'':`${sample.districtName||'Depot access'} · slope exaggerated for visibility`;
+ terrainCaption.hidden=!terrainCaption.textContent;
  const point=elevationPoint(distance,result);document.getElementById('profile-position').setAttribute('cx',point.x);document.getElementById('profile-position').setAttribute('cy',point.y);
 }
 

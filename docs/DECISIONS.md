@@ -58,7 +58,7 @@ The earlier Sheffield-first sequencing is superseded as the overall delivery pri
 ## Visual and technical choices
 
 - Plain HTML/CSS/JavaScript modules and SVG; no backend or runtime network dependencies.
-- Three synchronized views: rounded schematic plan, current terrain/bike, whole-job elevation profile with position dot. The desktop dashboard sizes the views to the viewport and places controls above them and the two latest results alongside. On narrow screens the panels stack. Curves are shared by roads, stops and animated position.
+- Three synchronized views: rounded schematic plan, current terrain/bike, whole-job elevation profile with position dot. On desktop, three equal-height panels fill the available viewport space below the city introduction. The visualisations expand within the central panel, with controls above and results aligned at the top of the adjacent panel. Model assumptions and limitations are documented in MODEL_NOTES.md. On narrow screens the panels stack. Curves are shared by roads, stops and animated position.
 - Bike shape changes with chassis. The rider has longer hair and retains the helmet/practical style; no pedagogical claim is attached to that cosmetic choice.
 - Pause/resume/replay, acceleration to 480×, paired attempt comparison and CSV export. Incomplete attempts distinguish observed outcomes from projected full-job demand.
 - Modular development source; build static hosted files and standalone single HTML from the same source. The initially discussed Vite dependency was unnecessary; small Node scripts currently handle serving/building without installation.

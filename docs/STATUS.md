@@ -46,7 +46,7 @@ Milton Keynes is the default. The 5 km loop rises at 2% on leg 3, descends at �
 
 City switching carries the bike specification, resets active playback and shows only the selected city's comparison history and CSV. Chrome verified both the hosted build and the offline standalone file, including reset after depletion, downloaded city-specific CSV files and a 390 px viewport. The revised standalone also passed terrain and duration checks. Completed and depleted run cards show full-precision times rounded to seconds. The shared-fleet finale and additional city interfaces remain pending.
 
-Both cities share a compact dashboard with the build, experiment and two latest results visible together on desktop. Chrome checks covered 1366 × 768, 1920 × 1080, 1280 × 720 and 390 × 844 at 100% zoom in hosted and offline standalone builds. Narrow screens use normal page scrolling.
+Both cities share a desktop dashboard with three aligned panels that fill the space beneath the introduction. The map, terrain and profile grow with the available height. Results stay at the top of their panel, verified with zero, one and two runs. Chrome checks covered 1366 × 768, 1920 × 1080, 1280 × 720 and 390 × 844 at 100% zoom in hosted and offline standalone builds. Narrow screens use normal page scrolling.
 
 ## Implemented Sheffield prototype
 
