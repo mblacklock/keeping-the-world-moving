@@ -15,11 +15,11 @@ Updated: 17 November 2026.
 
 ## Current calculated evidence
 
-- [`sheffield-all-combos-v11.md`](sheffield-all-combos-v11.md) / matching CSV: 27 Sheffield configurations.
-- [`all-runs-v11.md`](all-runs-v11.md) / matching CSV: Sheffield plus unreviewed other-city placeholders.
-- [`delivery-job-results-v11.html`](../learning/paper/delivery-job-results-v11.html): printable results from the same model, now located under `learning/paper/`. Other-city tables are provisional.
+- [`sheffield-all-combos-v12.md`](sheffield-all-combos-v12.md) / matching CSV: 27 Sheffield configurations.
+- [`all-runs-v12.md`](all-runs-v12.md) / matching CSV: Sheffield plus unreviewed other-city placeholders.
+- [`delivery-job-results-v12.html`](../learning/paper/delivery-job-results-v12.html): printable results from the same model, now located under `learning/paper/`. Other-city tables are provisional.
 
-These are model outputs, not a record of every manually clicked browser attempt. For a battery-exhausted run, full-job time/energy describe a projection; the CSV also provides observed stopping outcomes. Numerical baseline version v0.11 remains current: rounded map paths and hair changes altered presentation, not physics.
+These are model outputs, not a record of every manually clicked browser attempt. For a battery-exhausted run, full-job time/energy describe a projection; the CSV also provides observed stopping outcomes. Numerical baseline v0.12 corrects the assistance cutoff. The [before/after review](experiments/assist-cutoff-v12.md) links the retained v0.11 evidence.
 
 ## Historical source material
 

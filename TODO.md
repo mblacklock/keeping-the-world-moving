@@ -15,6 +15,12 @@ The milestone is a complete two-hour learning experience, not a conceptual revie
 - [ ] Make **one company, one bike** functional: teams record/share city evidence, compare a common specification across all three specialist cities, identify sacrifices and agree a justified compromise with facilitator support. No predetermined universal winner or implemented standardisation economics.
 - [ ] Rehearse the integrated two-hour draft, including instructions, simulator transitions, pair support, evidence handover, final challenge and fallback. Address delivery blockers before optional refinement; adapt timing/grouping after trial delivery. Record actual checks without claiming learner validation prematurely.
 
+## Route 0 numerical review — before interface implementation
+
+- [x] Evaluate all 27 builds for the exploratory 5 km / 24 kg / six-stop Milton Keynes loop; export [report and CSV](docs/experiments/milton-keynes-route-0.md) separately from approved scenarios.
+- [ ] Review the forgiving job, stop spacing/terrain and time-estimation investigation; agree the scenario before adding an interface.
+- [x] Correct the shared 25 km/h power balance and regenerate v0.12 evidence. Review the [before/after results](docs/experiments/assist-cutoff-v12.md) alongside the Route 0 proposal.
+
 ## Preserve Sheffield and resolve consequential engineering questions
 
 - [ ] Audit resistance, available wheel force/torque, gearing, the 95 W rider assumption and low-speed/acceleration behaviour before making start/stall claims. The original question is whether a drive can move uphill at all; a power calculation alone requires a speed.

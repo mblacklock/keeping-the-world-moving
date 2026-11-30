@@ -32,6 +32,10 @@ Prioritise a complete, integrated learning experience over excessive refinement 
 
 All five deliverables remain incomplete as an integrated package. Sheffield is the current working visual prototype. Milton Keynes, Greater Manchester and London are planned scenarios; the shared-fleet finale is agreed in concept but not yet functional.
 
+## Assistance cutoff correction and exploratory Route 0
+
+The [Milton Keynes investigation](experiments/milton-keynes-route-0.md) exercises the shared v0.12 solver without registering a new city. All 27 builds complete. The [cutoff comparison](experiments/assist-cutoff-v12.md) records Sheffield and London’s stable results and eight fewer provisional Greater Manchester finishers. Route 0 remains exploratory and requires review before interface work.
+
 ## Implemented prototype
 
 - Sheffield district labels are Hillsborough (A), Peak District (B) and Meadowhall (C); the fictional route geometry and numerical model are unchanged.
@@ -62,7 +66,7 @@ Current Compact/250 Wh examples:
 
 Low mass should win in Sheffield. Compact is cheaper, quicker and lower-energy than the corresponding Utility/Large combinations in the present job; that is accepted as a meaningful local finding, not a problem requiring artificial chassis bonuses.
 
-The owner has used earlier Sheffield iterations; model checks and browser checks cover later changes. There are currently 18 automated checks, including 81 provisional specialist-city combinations, legacy 144-case numerical regressions, graph continuity, payload/energy accounting, battery exhaustion and rounded-map geometry. This establishes implementation consistency, not complete physical validation.
+The owner has used earlier Sheffield iterations; model checks and browser checks cover later changes. There are currently 22 automated checks, including 81 provisional specialist-city combinations, legacy 144-case numerical regressions, graph continuity, payload/energy accounting, battery exhaustion and rounded-map geometry. This establishes implementation consistency, not complete physical validation.
 
 ## Open engineering question: Sheffield climbing
 

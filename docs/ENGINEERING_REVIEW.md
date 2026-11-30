@@ -1,6 +1,6 @@
-# Engineering choices review · v0.11
+# Engineering choices review · v0.12
 
-> Status: Sheffield is the active, owner-reviewed prototype. Greater Manchester/London sections are provisional numerical placeholders, not agreed educational tasks. The next priority is the climbing-model/maths audit; see [STATUS.md](STATUS.md), [DECISIONS.md](DECISIONS.md) and [TODO.md](../TODO.md).
+> Status: Sheffield is the active, owner-reviewed prototype. Greater Manchester/London sections are provisional numerical placeholders, not agreed educational tasks. See the [v0.12 cutoff comparison](experiments/assist-cutoff-v12.md) and [STATUS.md](STATUS.md), [DECISIONS.md](DECISIONS.md) and [TODO.md](../TODO.md).
 
 Scope: all 81 current specialist-job configurations (27 per city), compared with the v0.7 catalogue. District loads/order, chassis, drives, rider power, speed policy and service timings are unchanged. Sheffield now has a 250 m access road and three climbs ordered medium (6%), big (9.5%), small (4%). Sheffield has no fixed budget or deadline; purchase price and time are discussion evidence. The original battery catalogue and historical numerical scenarios remain separate and unchanged.
 
@@ -35,13 +35,13 @@ Like-for-like examples: Balanced drive, 250 Wh battery.
 
 ## Greater Manchester
 
-Illustrative job target: **120 min**. Full-job projected times span 84.3–110.4 min. There are 22 complete, within-budget builds out of 27; 9 are not dominated on purchase cost, time, energy and total distance considered together. This is an internal audit, not an automatic build recommendation.
+Illustrative job target: **120 min**. Full-job projected times span 84.3–110.4 min. There are 14 complete, within-budget builds out of 27; 9 are not dominated on purchase cost, time, energy and total distance considered together. This is an internal audit, not an automatic build recommendation.
 
 | Battery | Builds completing the job | Full-job reserve range |
 |---|---:|---:|
-| 150 Wh | 5 / 9 | -162.0 to 25.8 Wh |
-| 250 Wh | 8 / 9 | -77.4 to 110.1 Wh |
-| 400 Wh | 9 / 9 | 49.5 to 236.7 Wh |
+| 150 Wh | 0 / 9 | -162.0 to -18.5 Wh |
+| 250 Wh | 5 / 9 | -77.4 to 65.7 Wh |
+| 400 Wh | 9 / 9 | 49.5 to 192.0 Wh |
 
 Negative reserve means projected demand exceeds usable charge; the observed animation stops earlier.
 
@@ -49,9 +49,9 @@ Like-for-like examples: Balanced drive, 250 Wh battery.
 
 | Chassis | Price | Outings | Distance | Job time | Energy | Reserve | Slowest cruise |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| compact | £1965 | 3 | 32.0 km | 109.8 min | 106.2 Wh | 106.3 Wh | 21.0 km/h |
-| utility | £2335 | 2 | 28.0 km | 97.2 min | 125.0 Wh | 87.5 Wh | 21.0 km/h |
-| large | £2815 | 1 | 24.0 km | 84.9 min | 181.0 Wh | 31.5 Wh | 21.0 km/h |
+| compact | £1965 | 3 | 32.0 km | 109.8 min | 152.3 Wh | 60.2 Wh | 21.0 km/h |
+| utility | £2335 | 2 | 28.0 km | 97.2 min | 188.5 Wh | 24.0 Wh | 21.0 km/h |
+| large | £2815 | 1 | 24.0 km | 84.9 min | 259.9 Wh | -47.4 Wh | 21.0 km/h |
 
 ## London
 
@@ -75,7 +75,7 @@ Like-for-like examples: Balanced drive, 250 Wh battery.
 
 ## Interpretation and remaining limits
 
-Sheffield's 150 Wh pack cannot finish any current build. That is a visible failed experiment, not a hidden gate: its charge runs out on the route. The same pack is usable for some Greater Manchester/London builds. The 250 Wh pack completes eight of nine Sheffield builds; Large/Performance needs more usable energy, and Large/Balanced has only 8.8 Wh left. The 400 Wh pack enables that faster large build and buys substantial reserve for others. Its extra mass and price remain visible. No pack is unnecessary across the entire set of specialist jobs.
+Sheffield's 150 Wh pack cannot finish any current build. That is a visible failed experiment, not a hidden gate: its charge runs out on the route. The same pack is usable for seven provisional London builds. It completes none of the provisional Greater Manchester builds under v0.12. The 250 Wh pack completes eight of nine Sheffield builds; Large/Performance needs more usable energy, and Large/Balanced has only 8.8 Wh left. The 400 Wh pack enables that faster large build and buys substantial reserve for others. Its extra mass and price remain visible. No pack is unnecessary across the entire set of specialist jobs.
 
 The default is Compact/Economy/250 Wh so a first run is runnable; it is not scored or presented as a recommended specification. The interface, branches and experimental flow are unchanged. Configuration count falls from 36 to 27 per city.
 

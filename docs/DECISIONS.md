@@ -90,6 +90,10 @@ Agreed educational direction, recorded 23 November 2026:
 - Groups investigate one assigned expansion city each. The common-bike decision is facilitator-led, with no premature disclosure of the twist. Reflection uses authentic undergraduate experiences, without invented anecdotes.
 - The whole approximately two-hour session is not implemented, tested or validated. Sheffield's reviewed prototype and unresolved climbing investigation remain the current development baseline.
 
+## Exploratory Route 0 — pending review
+
+On 30 November 2026 the proposed Milton Keynes 5 km / 24 kg / six-stop job was investigated numerically on develop; it is not an approved scenario or an implemented interface. See [Milton Keynes Route 0 investigation](experiments/milton-keynes-route-0.md). The initial run exposed an assist-cutoff power-accounting defect affecting 24 builds. The shared v0.12 solver now balances these operating points. The [comparison](experiments/assist-cutoff-v12.md) records the effect across all jobs. v0.11 evidence remains available for comparison.
+
 ## Archive policy
 
 Original handover resources are preserved under `archive/handover/` and historical prototypes/results under their version labels. They are not current instructions. Root `AGENTS.md` and the current brief/status/decisions/model notes govern future work. Numerical changes must be explicit and regenerate matching baselines and paper tables.

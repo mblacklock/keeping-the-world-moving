@@ -1,6 +1,6 @@
 import { JOBS, JOB_TIMING, JOB_BATTERIES, jobEdges, baseDistance } from '../data/jobs.js';
 import { CHASSIS, DRIVES, SPEED_POLICY } from '../data/scenario.js';
-import { config, sustainableSpeed, resistance, motorWheelWatts, accelerate } from './physics.js';
+import { config, steadyOperatingPoint, accelerate } from './physics.js';
 
 export function deliveryStops(route='a'){
  const job=JOBS[route];if(!job)throw new RangeError('Unknown delivery job');
@@ -36,11 +36,12 @@ export function simulateDeliveryJob(route,chassis,drive,battery){
    for(const target of [...targets,{km:edge.km,id:null}]){
     const km=target.km-position;
     if(km>1e-9){
-     const mass=cfg.baseMass+payload,v=sustainableSpeed(mass,edge.grade,c.cda,d,edge.limit),acceleration=fromRest?accelerate(mass,edge.grade,c.cda,d,v):{extraSeconds:3,wh:0};
+     const mass=cfg.baseMass+payload,{speed:v,motorW}=steadyOperatingPoint(mass,edge.grade,c.cda,d,edge.limit);
+     const acceleration=fromRest?accelerate(mass,edge.grade,c.cda,d,v):{extraSeconds:3,wh:0};
      const overhead=Math.max(0,acceleration.extraSeconds-3),duration=km*1000/v+overhead;
-     const motorW=Math.min(motorWheelWatts(d,v),Math.max(0,resistance(mass,edge.grade,c.cda,v)*v-95));
-     const wh=motorW/d.eff*(km*1000/v)/3600+acceleration.wh+JOB_TIMING.auxWatts*duration/3600;
-     const movement={kind:'moving',trip:tripNo,edgeId:edge.id,edgeOffsetKm:position,elevationStart:elevation,payload,km,duration,wh,ramp:2*overhead,speed:v*3.6,motorW,gradient:edge.grade,capKmh:Math.min(edge.limit,SPEED_POLICY.maxKmh),phase,districtName:district?.name||'Depot access'};
+     const cruiseSeconds=km*1000/v;
+     const wh=motorW/d.eff*cruiseSeconds/3600+acceleration.wh+JOB_TIMING.auxWatts*duration/3600;
+     const movement={kind:'moving',trip:tripNo,edgeId:edge.id,edgeOffsetKm:position,elevationStart:elevation,payload,km,duration,wh,cruiseSeconds,accelerationWh:acceleration.wh,ramp:2*overhead,speed:v*3.6,motorW,gradient:edge.grade,capKmh:Math.min(edge.limit,SPEED_POLICY.maxKmh),phase,districtName:district?.name||'Depot access'};
      append(movement);segments.push({...movement,minutes:duration/60,energy:wh});slowest=Math.min(slowest,v*3.6);fromRest=false;elevation+=km*1000*edge.grade;
     }
     position=target.km;

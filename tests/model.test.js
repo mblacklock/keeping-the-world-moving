@@ -5,20 +5,21 @@ import { runInNewContext } from 'node:vm';
 import { ROUTES, SPEED_POLICY, DRIVES } from '../src/data/scenario.js';
 
 import { allResults, simulate, motorWheelWatts, sustainableSpeed } from '../src/model/physics.js';
+import { allResults as historicalResults } from '../docs/archive/physics-before-cutoff-v11.mjs';
 import { runExperiment } from '../src/model/playback.js';
 
 function compareBaseline(path) {
   const [header,...rows] = readFileSync(new URL(path,import.meta.url),'utf8').trim().split(/\r?\n/).map(row=>row.split(','));
   const records = rows.map(row=>Object.fromEntries(header.map((key,i)=>[key,row[i]])));
   assert.equal(records.length,144);
-  for (const result of allResults()) {
+  for (const result of historicalResults()) {
     const expected = records.find(r=>r.route===result.route && r.chassis===result.chassis && r.drive===result.drive && r.battery===String(result.battery));
     assert.ok(expected);
     for (const field of ['price','massFull','minutes','energyWh','usableWh','reserveWh','slowestKmh']) assert.ok(Math.abs(result[field]-Number(expected[field]))<1e-8, `${field}: ${JSON.stringify(result)}`);
     for (const [field,key] of [['payloadOK','payload'],['batteryOK','battery'],['deadlineOK','deadline'],['budgetOK','budget']]) assert.equal(result.checks[key],expected[field]==='True');
   }
 }
-test('unchanged physics still reproduces all 144 archived v0.2 results with original route data',()=>{
+test('archived physics reproduces all 144 archived v0.2 results with original route data',()=>{
   const sandbox={module:{exports:{}}};
   runInNewContext(readFileSync(new URL('../docs/archive/handover/prototype/model_v02.js',import.meta.url),'utf8'),sandbox);
   const current=ROUTES.a;

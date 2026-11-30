@@ -1,6 +1,6 @@
 # Current model and maths notes
 
-Updated: 17 November 2026. Numerical baseline: v0.11. Presentation refinements since that baseline have not changed physics. Read `STATUS.md`, `DECISIONS.md` and root `TODO.md` for current work priorities.
+Updated: 17 November 2026. Current numerical baseline: v0.12. The [cutoff comparison](experiments/assist-cutoff-v12.md) records the changes from v0.11. Read `STATUS.md`, `DECISIONS.md` and root `TODO.md` for current work priorities.
 
 ## Scope and authority
 
@@ -60,6 +60,14 @@ The unexposed provisional jobs are Greater Manchester (2 km access, 8/6/6 km dis
 
 The company operating ceiling is 25 km/h, with lower edge caps. It is a scenario policy, not a universal safe speed. Assistance cutoff is separately modelled at 25 km/h. The legal/operational distinction and original source references are preserved in `MODEL_NOTES_v05.md`. Descents assume rider braking to hold the cap. Brake temperature, stopping distance, traffic, weather, fatigue and degraded batteries are not simulated.
 
+## Steady operation at the assistance cutoff
+
+The solver chooses the fastest feasible cruise under the lower of the road limit and company ceiling. It considers rider-only operation at or above the assistance cutoff separately from the assisted range below it. Available motor power is limited by both rated power and wheel torque. Actual steady motor power covers only the part of wheel demand the rider cannot supply. The rider can ease off at a speed cap. When gravity supplies more power than rolling resistance and drag dissipate, the model assumes braking dissipates the surplus.
+
+An abrupt cutoff can leave no steady assisted solution exactly at the boundary. For that case the model uses the limiting operating point from below. Bisection retains the feasible endpoint and returns it when the bracket has no representable midpoint. There is no prescribed speed offset or assumed controller taper. The model approximates near-cutoff regulation as steady cruising and preserves zero available motor power at the actual cutoff. The speed display can round the limiting point to 25.0 km/h.
+
+Cruising battery energy is mechanical motor power multiplied by cruise time and divided by drive efficiency. Acceleration energy and auxiliary draw are added separately. Playback shows that same steady mechanical power once its approximate ramp ends. During departure it estimates motor power from the animated speed and the acceleration force rule. Battery charge remains interpolated across each event, so the instantaneous slope of the display need not match the power instrument.
+
 ## Physics and unresolved climbing question
 
 The equations in `src/model/physics.js` use gravity, rolling resistance and aerodynamic drag. Constants include g=9.81, air density 1.225, rolling coefficient 0.009, wheel radius 0.34 m and rider power 95 W. Available motor wheel power is capped by power and torque. The current torque model directly uses torque/wheel radius; its relation to real gearing/crank or wheel torque needs checking.
@@ -92,7 +100,7 @@ An order experiment compared A/B/C with A/C/B while holding the job and componen
 
 ## Regeneration, checks and historical references
 
-- `node scripts/generate-results.mjs`: current baseline in `tests/fixtures/` and matching printable results in `learning/paper/delivery-job-results-v11.html`.
+- `node scripts/generate-results.mjs`: current baseline in `tests/fixtures/` and matching printable results in `learning/paper/delivery-job-results-v12.html`.
 - `node scripts/review-designs.mjs`: current numerical audit; other-city outputs remain provisional.
 - `node scripts/export-run-table.mjs`: all-job tables, including observed and projected fields in CSV.
 - `node scripts/run-sheffield-combos.mjs`: Sheffield-only 27-build report/CSV.
