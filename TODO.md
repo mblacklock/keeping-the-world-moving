@@ -5,8 +5,7 @@ Updated: 1 December 2026. See [current status](docs/STATUS.md), [decisions](docs
 ## Delivery-ready draft by mid-December 2026
 
 - [ ] Confirm the delivery date and agree the two-hour running order, timing, pair assignments and transitions. Plan for about six Year 12 students, ideally three pairs. Everyone starts in Milton Keynes, then each pair investigates one specialist city.
-- [ ] Agree and implement **Greater Manchester**. Use chassis capacity as the dominant consideration and make payload, travel distance and repeat depot trips observable. Review the [72 kg exploration and 3 km recommendation](docs/experiments/greater-manchester-investigation.md). Treat the Melbourne-derived values as historical placeholders.
-- [ ] Agree and implement **London**. Use battery selection as the dominant consideration in a stop-start delivery job. Review the route, loads, stops and resulting trade-offs before enabling it. Reuse the settled v0.16 shared interface and components and v0.14 physics for both cities.
+- [ ] Agree and implement **London**. Use battery selection as the dominant consideration in a stop-start delivery job. Review the route, loads, stops and resulting trade-offs before enabling it. Reuse the settled v0.16 shared interface and components and v0.14 physics.
 - [ ] Complete the two-hour presentation and facilitator notes, including timing, setup, instructions, expected outcomes, fallback and authentic near-peer mentoring prompts. Connect creativity, sustainability and making the world better throughout.
 - [ ] Complete the student activities and paper fallback. The approved Sheffield activity uses force and power to predict and explain steady speed on the sustained 9.5% climb. Draft and trial the prompts against that approved investigation.
 - [ ] Make **one company, one bike** functional. Teams share evidence across all three specialist cities and justify a common specification. Introduce the challenge after the city investigations.
@@ -14,4 +13,4 @@ Updated: 1 December 2026. See [current status](docs/STATUS.md), [decisions](docs
 
 ## Established baseline
 
-Milton Keynes and Sheffield are approved and playable. The shared simulator uses v0.14 acceleration physics and approved Catalogue B (125 / 200 / 350 Wh, 85% usable). The v0.16 results are verified. Earlier routes, catalogues and models are retained in the [historical evidence](docs/README.md#historical-source-material).
+Milton Keynes, Sheffield and Greater Manchester are approved and playable. The [Greater Manchester investigation](docs/experiments/greater-manchester-investigation.md) provides the basis for student prompts about delivery productivity, force and work. The shared simulator uses v0.14 acceleration physics and approved Catalogue B (125 / 200 / 350 Wh, 85% usable). The v0.17 results are verified. Earlier routes, catalogues and models are retained in the [historical evidence](docs/README.md#historical-source-material).

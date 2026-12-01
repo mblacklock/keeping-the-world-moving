@@ -24,6 +24,13 @@ function rollingDistrict(id,name,legs){
   km,grade:riseMetres/(km*1000),limit:riseMetres<0?25:22,loads:deliveryAtEnd?[5]:[],deliveryAtEnd
  }))};
 }
+function manchesterDistrict(id,name,grades){
+ return {id,name,edges:grades.map((grade,i)=>({
+  id:`gm-${id}-${i+1}`,from:i===0?'junction':`gm-${id}-${i}`,
+  to:i===grades.length-1?'junction':`gm-${id}-${i+1}`,
+  km:1,grade,limit:21,loads:[4]
+ }))};
+}
 export const SPECIALIST_JOB_IDS=Object.freeze(['a','b','c']);
 export const JOBS={
  a:{...city('Sheffield',.2,0,null,[
@@ -34,10 +41,11 @@ export const JOBS={
    [.55,21,true],[.35,-7,true],[1.35,128.25],[.45,16,true],[.70,-65],[.35,18,true],[1,-111.25]
   ])
  ],null),version:'sheffield-40kg-rolling'},
- b:city('Greater Manchester',2,0,120,[
-  district('a','West district',4,4,.004,[4,5,4,4,5,4]),
-  district('b','North district',3,3,0,[3,3,3,3,3,3,3,3]),
-  district('c','East district',3,3,0,[3,3,3,3,3,3])]),
+ b:{...city('Greater Manchester',3,0,null,[
+  manchesterDistrict('salford','Salford',[0,.006,-.006,0,0,0]),
+  manchesterDistrict('bury','Bury',[0,.004,.004,-.004,-.004,0]),
+  manchesterDistrict('oldham','Oldham',[0,0,.008,-.008,0,0])
+ ],null),version:'greater-manchester-72kg'},
  c:city('London',.5,0,75,[
   district('a','Market district',1.25,1.25,.012,[2,2,2,2,2,3,2,2,2,2,2,3],21),
   district('b','Station district',1.25,1.25,0,Array(12).fill(2),21),

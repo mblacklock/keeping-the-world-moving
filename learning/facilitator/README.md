@@ -1,6 +1,6 @@
 # Facilitator materials
 
-Updated: 30 November 2026.
+Updated: 1 December 2026.
 
 The delivery-ready draft still needs a two-hour presentation and facilitator notes covering timings, setup, expected outcomes, pair support, authentic near-peer mentoring prompts and the paper fallback. The full session still needs an integrated rehearsal. See the [project brief](../../docs/PROJECT_BRIEF.md) and [work list](../../TODO.md).
 
@@ -8,7 +8,7 @@ The delivery-ready draft still needs a two-hour presentation and facilitator not
 
 - Plan for about six Year 12 students, preferably three pairs. Everyone starts in Milton Keynes. Assign each pair one specialist city. Follow the [agreed teaching sequence](../README.md#teaching-sequence).
 - In Sheffield, support students in predicting and explaining steady climbing speed from force and power on the sustained 9.5% section with 10 kg aboard. Use the [v0.16 worked inputs](../../docs/MODEL_NOTES.md#current-numerical-evidence). The approved job has no minimum climbing speed, budget or deadline. A later client constraint can prompt discussion.
-- Plan Greater Manchester around chassis capacity and London around battery selection in stop-start delivery. Both jobs are provisional and unavailable in the student interface. Milton Keynes and Sheffield are playable.
+- In Greater Manchester, compare delivery time, mechanical rolling work and electrical demand. Use the [approved worked comparison](../../docs/experiments/greater-manchester-investigation.md#teaching-calculation). London foregrounds battery selection in stop-start delivery and remains provisional and unavailable to students.
 - Introduce **one company, one bike** after the pair investigations. Help students compare the same builds across different demands and justify a common specification. Discuss standardisation benefits qualitatively.
 - Invite mentors to share examples from their own studies and projects. Introduce calculations through students’ observations and design choices.
 

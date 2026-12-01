@@ -1,6 +1,6 @@
 # Current decisions
 
-Updated: 30 November 2026. This record distinguishes current decisions from superseded approaches. See [status](STATUS.md) for the implemented baseline and [TODO](../TODO.md) for outstanding work.
+Updated: 1 December 2026. This record distinguishes current decisions from superseded approaches. See [status](STATUS.md) for the implemented baseline and [TODO](../TODO.md) for outstanding work.
 
 ## Title and repository organization
 
@@ -68,8 +68,8 @@ Sheffield foregrounds drive capability on climbs, Greater Manchester chassis cap
 
 ## Later cities and common fleet
 
-- Greater Manchester replaces Melbourne in the teaching plan. Its agreed focus is chassis capacity. The inherited Melbourne-derived values, including the renamed entries, remain provisional. London foregrounds battery selection. Its existing numerical job and client assumptions are provisional.
-- Keep both cities unavailable to students until their jobs are approved and implemented. The [project brief](PROJECT_BRIEF.md#intended-story) records the session sequence.
+- Greater Manchester replaces Melbourne in the teaching plan. Its agreed focus is chassis capacity. The inherited Melbourne-derived job is archived. London foregrounds battery selection. Its existing numerical job and client assumptions are provisional.
+- Greater Manchester is approved and playable. Keep London unavailable to students until its job is approved and implemented. The [project brief](PROJECT_BRIEF.md#intended-story) records the session sequence.
 - Groups investigate one assigned expansion city. The facilitator introduces **one company, one bike** after those investigations. Different local priorities should create a real compromise with overlapping benefits and no predetermined winner. Standardisation benefits are a later discussion topic. Reflection uses authentic undergraduate experiences.
 - The fleet challenge, remaining student and facilitator resources, presentation, paper fallback and integrated rehearsal are outstanding.
 
@@ -85,7 +85,7 @@ Economy, Balanced and Performance adopted 80% nominal efficiency in v0.13 and re
 
 Milton Keynes was initially implemented with v0.13 physics and now uses the shared v0.14 physics. Its fictional 5 km loop has seven equal travelling legs, six 4 kg stops, one outing for every chassis and a 25 km/h ceiling. It uses the shared components and service timing and has no budget or deadline. The shared engine models a delivery group with a depot-to-depot loop and optional access roads. The route 1.1 refinement adds a 2% climb on leg 3 and a −2% descent on leg 4. Both legs have equal length, so the route returns to depot elevation.
 
-The student city list explicitly enables Milton Keynes (default) and Sheffield. Switching retains the selected components, resets the active run and scopes comparisons and CSV exports to the selected city. Provisional city data remains available for engineering analysis. Greater Manchester, London and the shared-fleet finale require separate implementation.
+The student city list explicitly enables Milton Keynes (default), Sheffield and Greater Manchester. Switching retains the selected components, resets the active run and scopes comparisons and CSV exports to the selected city. Provisional city data remains available for engineering analysis. London and the shared-fleet finale require separate implementation.
 
 Show completed and observed run durations in minutes and seconds across the playable cities. Round the underlying full-precision duration to the nearest second for display. CSVs retain numerical minutes.
 
@@ -104,3 +104,7 @@ Use Hillsborough and Peak District as two rolling delivery loops. The 1.35 km, 9
 ### Adopt shared battery catalogue B (30 November 2026)
 
 Use 125 Wh (1.4 kg, £130), 200 Wh (2.0 kg, £175) and 350 Wh (3.0 kg, £270), with 85% usable capacity. The 200 Wh pack is preselected for the first experiment. The [catalogue investigation](experiments/battery-catalogue-investigation.md) shows why the smallest pack comfortably covers Milton Keynes and why chassis and drive matter at that capacity in Sheffield. This is the agreed battery baseline for Greater Manchester and London development.
+
+### Adopt the 3 km Greater Manchester route (1 December 2026)
+
+Enable the approved 72 kg job. The fictional Salford, Bury and Oldham loops retain the investigated distances, grades and drop positions. Each outing travels the 3 km access road in both directions. Use force and distance to explain mechanical work and compare it with time and electrical demand. The larger chassis can finish sooner while drawing more battery energy. Keep the [inherited job](archive/greater-manchester-provisional-job.json) as historical evidence. See the [approved investigation](experiments/greater-manchester-investigation.md).

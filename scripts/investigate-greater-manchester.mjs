@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {writeFile} from 'node:fs/promises';
 import {JOBS, JOB_TIMING, JOB_BATTERIES} from '../src/data/jobs.js';
 import {CHASSIS, DRIVES} from '../src/data/scenario.js';
@@ -60,7 +62,7 @@ function rollingAndDrag(r) {
  return {representativeKg,weightedKg,representativeKj,rollingKj:rollingJ/1000,dragKj:dragJ/1000,riderWh:riderJ/3600};
 }
 
-function evaluate(accessKm) {
+export function evaluate(accessKm) {
  // Keep the exploratory job local to this process. The inherited job keeps its key.
  const route = Symbol('exploratory-greater-manchester');
  JOBS[route] = {
@@ -99,44 +101,46 @@ function evaluate(accessKm) {
  return rows;
 }
 
-const objectives = ['price','minutes','demand'];
-const dominates = (a,b) => objectives.every(key=>a[key]<=b[key]+1e-9)
- && objectives.some(key=>a[key]<b[key]-1e-9);
-const f = n=>n.toFixed(2);
-const title = r=>`${CHASSIS[r.chassis].name} / ${DRIVES[r.drive].name} / ${r.battery}`;
-const range = values=>`${f(Math.min(...values))}–${f(Math.max(...values))}`;
-const sections = accessDistances.map(accessKm=>{
- const runs = evaluate(accessKm);
- const finishers = runs.filter(r=>r.finished);
- const frontier = finishers.filter(r=>!finishers.some(other=>dominates(other,r)));
- const rows = runs.map(r=>`| ${title(r)} | £${r.price} | ${r.outings} | ${f(r.distance)} | ${r.finished?'Yes':'No'} | ${f(r.delivered)} | ${f(r.minutes)} | ${f(r.demand)} | ${f(r.reserve)} | ${f(r.observedDistance)} | ${f(r.observedMinutes)} | ${f(r.observedWh)} | ${frontier.includes(r)?'Yes':'—'} |`);
- const mechanics = runs.filter(r=>r.drive==='economy' && r.battery==='350').map(r=>
-  `| ${CHASSIS[r.chassis].name} | ${f(r.representativeKg)} | ${f(r.weightedKg)} | ${f(r.representativeKj)} | ${f(r.rollingKj)} | ${f(r.dragKj)} | ${f(r.riderWh)} | ${f(r.mechanicalMotorWh)} | ${f(r.auxiliaryWh)} |`);
- const summary = Object.keys(CHASSIS).map(chassis=>{
-  const same = runs.filter(r=>r.chassis===chassis);
-  const counts = Object.keys(JOB_BATTERIES).map(battery=>same.filter(r=>r.battery===battery&&r.finished).length);
-  return `${CHASSIS[chassis].name} ${counts.join('/')}, demand ${range(same.map(r=>r.demand))} Wh`;
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
+ const objectives = ['price','minutes','demand'];
+ const dominates = (a,b) => objectives.every(key=>a[key]<=b[key]+1e-9)
+  && objectives.some(key=>a[key]<b[key]-1e-9);
+ const f = n=>n.toFixed(2);
+ const title = r=>`${CHASSIS[r.chassis].name} / ${DRIVES[r.drive].name} / ${r.battery}`;
+ const range = values=>`${f(Math.min(...values))}–${f(Math.max(...values))}`;
+ const sections = accessDistances.map(accessKm=>{
+  const runs = evaluate(accessKm);
+  const finishers = runs.filter(r=>r.finished);
+  const frontier = finishers.filter(r=>!finishers.some(other=>dominates(other,r)));
+  const rows = runs.map(r=>`| ${title(r)} | £${r.price} | ${r.outings} | ${f(r.distance)} | ${r.finished?'Yes':'No'} | ${f(r.delivered)} | ${f(r.minutes)} | ${f(r.demand)} | ${f(r.reserve)} | ${f(r.observedDistance)} | ${f(r.observedMinutes)} | ${f(r.observedWh)} | ${frontier.includes(r)?'Yes':'—'} |`);
+  const mechanics = runs.filter(r=>r.drive==='economy' && r.battery==='350').map(r=>
+   `| ${CHASSIS[r.chassis].name} | ${f(r.representativeKg)} | ${f(r.weightedKg)} | ${f(r.representativeKj)} | ${f(r.rollingKj)} | ${f(r.dragKj)} | ${f(r.riderWh)} | ${f(r.mechanicalMotorWh)} | ${f(r.auxiliaryWh)} |`);
+  const summary = Object.keys(CHASSIS).map(chassis=>{
+   const same = runs.filter(r=>r.chassis===chassis);
+   const counts = Object.keys(JOB_BATTERIES).map(battery=>same.filter(r=>r.battery===battery&&r.finished).length);
+   return `${CHASSIS[chassis].name} ${counts.join('/')}, demand ${range(same.map(r=>r.demand))} Wh`;
+  });
+  console.log(`${accessKm} km: ${finishers.length}/27. ${summary.join(' | ')}. Frontier: ${frontier.map(title).join(', ')}`);
+  return [
+   `## ${accessKm} km access each way`, '',
+   `Completed **${finishers.length}/27**. Non-dominated finishers: ${frontier.map(title).join(', ')}.`, '',
+   '| Chassis / drive / pack Wh | Price | Planned outings | Planned km | Finish | Delivered kg | Projected min | Demand Wh | Signed reserve Wh | Observed km | Observed min | Observed Wh | Non-dominated |',
+   '|---|---:|---:|---:|:---:|---:|---:|---:|---:|---:|---:|---:|:---:|', ...rows, '',
+   '### Work comparison (Economy, 350 Wh)', '',
+   '| Chassis | Half-peak mass kg | Distance-weighted mass kg | Half-peak rolling kJ | Leg-by-leg rolling kJ | Aerodynamic kJ | Rider wheel Wh | Motor wheel Wh | Electrical auxiliary Wh |',
+   '|---|---:|---:|---:|---:|---:|---:|---:|---:|', ...mechanics
+  ].join('\n');
  });
- console.log(`${accessKm} km: ${finishers.length}/27. ${summary.join(' | ')}. Frontier: ${frontier.map(title).join(', ')}`);
- return [
-  `## ${accessKm} km access each way`, '',
-  `Completed **${finishers.length}/27**. Non-dominated finishers: ${frontier.map(title).join(', ')}.`, '',
-  '| Chassis / drive / pack Wh | Price | Planned outings | Planned km | Finish | Delivered kg | Projected min | Demand Wh | Signed reserve Wh | Observed km | Observed min | Observed Wh | Non-dominated |',
-  '|---|---:|---:|---:|:---:|---:|---:|---:|---:|---:|---:|---:|:---:|', ...rows, '',
-  '### Work comparison (Economy, 350 Wh)', '',
-  '| Chassis | Half-peak mass kg | Distance-weighted mass kg | Half-peak rolling kJ | Leg-by-leg rolling kJ | Aerodynamic kJ | Rider wheel Wh | Motor wheel Wh | Electrical auxiliary Wh |',
-  '|---|---:|---:|---:|---:|---:|---:|---:|---:|', ...mechanics
+
+ const intro = [
+  '# Greater Manchester exploratory results', '',
+  'v0.16 components and v0.14 physics. Run `node scripts/investigate-greater-manchester.mjs` to regenerate these tables.',
+  'Each case uses 72 kg, 18 drops and three 6 km loops. Only the length of the flat depot access varies.',
+  'The projected columns describe the full planned job. The observed columns show where a run stops if the battery is exhausted. Delivered mass can include a partially unloaded stop.',
+  'A negative signed reserve is the projected usable-energy shortfall. A finishing design is non-dominated when no other finisher for that access distance is at least as good on price, time and electrical demand and strictly better on at least one.',
+  'See the [investigation and teaching calculation](greater-manchester-investigation.md) for assumptions and interpretation.'
  ].join('\n');
-});
 
-const intro = [
- '# Greater Manchester exploratory results', '',
- 'v0.16 components and v0.14 physics. Run `node scripts/investigate-greater-manchester.mjs` to regenerate these tables.',
- 'Each case uses 72 kg, 18 drops and three 6 km loops. Only the length of the flat depot access varies.',
- 'The projected columns describe the full planned job. The observed columns show where a run stops if the battery is exhausted. Delivered mass can include a partially unloaded stop.',
- 'A negative signed reserve is the projected usable-energy shortfall. A finishing design is non-dominated when no other finisher for that access distance is at least as good on price, time and electrical demand and strictly better on at least one.',
- 'See the [investigation and teaching calculation](greater-manchester-investigation.md) for assumptions and interpretation.'
-].join('\n');
-
-await writeFile(new URL('../docs/experiments/greater-manchester-results.md',import.meta.url),
- [intro,...sections].join('\n\n')+'\n');
+ await writeFile(new URL('../docs/experiments/greater-manchester-results.md',import.meta.url),
+  [intro,...sections].join('\n\n')+'\n');
+}

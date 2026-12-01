@@ -1,6 +1,6 @@
 # Keeping the World Moving — project brief
 
-Updated: 30 November 2026. Current progress is in `STATUS.md`; settled decisions are in `DECISIONS.md`.
+Updated: 1 December 2026. Current progress is in `STATUS.md`; settled decisions are in `DECISIONS.md`.
 
 ## Purpose
 
@@ -37,13 +37,13 @@ Prioritise a complete, integrated learning experience over excessive refinement 
 5. **One company, one bike.** Teams share evidence and agree on a compromise specification across the three specialist cities, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
 6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
 
-Milton Keynes and Sheffield are approved and implemented. Greater Manchester and London still require approved jobs and are unavailable in the student interface. Do not announce the shared-fleet twist before the specialist investigations. Standardisation benefits may be discussed later, without inventing an economic optimum. The approximately two-hour sequence and timing remain untested and unvalidated.
+Milton Keynes, Sheffield and Greater Manchester are approved and implemented. London remains provisional and unavailable in the student interface. Do not announce the shared-fleet twist before the specialist investigations. Standardisation benefits may be discussed later, without inventing an economic optimum. The approximately two-hour sequence and timing remain untested and unvalidated.
 
 ## Current specialist scope and implementation
 
 Sheffield is playable. A lighter chassis climbs faster and consumes less on like-for-like builds, while Utility can save time by serving both districts in one outing. Drive capability is the main local consideration.
 
-Greater Manchester replaces Melbourne in the teaching plan. Its inherited Melbourne-derived figures and the existing London figures are provisional. Develop both jobs with the settled shared interface, v0.14 physics and v0.16 battery catalogue. See [status](STATUS.md) for the baseline.
+Greater Manchester’s approved job makes productivity and repeat journeys observable. Use its [force and work calculation](experiments/greater-manchester-investigation.md#teaching-calculation) to explain why faster delivery and lower mechanical work can accompany higher electrical demand. London’s numerical figures remain provisional. Develop London with the settled interface, v0.14 physics and v0.16 battery catalogue. See [status](STATUS.md) for the baseline.
 
 The common specification should involve meaningful compromises supported by engineering evidence. Local preferences may overlap; do not predetermine one winning component for each city. This compromise has not yet been demonstrated.
 

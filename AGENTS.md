@@ -1,6 +1,6 @@
 # Keeping the World Moving — project instructions
 
-Updated: 30 November 2026.
+Updated: 1 December 2026.
 
 ## Start here
 
@@ -8,11 +8,11 @@ Read [README.md](README.md) for the repository and build, [STATUS.md](docs/STATU
 
 ## Scenario development
 
-- Milton Keynes and Sheffield are approved and implemented. Milton Keynes is the default. Greater Manchester and London are provisional and remain off the student city list in `src/ui/cities.js` until their jobs are approved.
+- Milton Keynes, Sheffield and Greater Manchester are approved and implemented. Milton Keynes is the default. Keep London off the student city list in `src/ui/cities.js` until its job is approved.
 - Use the settled v0.16 shared interface and components and the v0.14 physics, including the acceleration correction. Catalogue B uses 125 Wh (1.4 kg, £130), 200 Wh (2.0 kg, £175) and 350 Wh (3.0 kg, £270), with 85% usable capacity. Subsequent scenario work should reuse this baseline.
 - Each specialist city has an agreed dominant consideration. Sheffield explores drive capability on hills. Greater Manchester explores chassis capacity through payload, distance and repeated depot trips. London explores battery selection during stop-start deliveries. Preserve meaningful trade-offs without predetermining a winning build.
 - Sheffield’s approved investigation uses force and power to predict and explain steady speed on the sustained 1.35 km, 9.5% climb with 10 kg aboard. The earlier hill-start and stall enquiry is superseded. Low-speed rider effort, gearing and starting capability are model limitations. The Sheffield job has no imposed budget, deadline or minimum climbing speed.
-- Greater Manchester replaces the Melbourne teaching concept. Inherited Melbourne-derived data and London's existing figures are provisional, including their client assumptions. Develop city jobs from agreed scenario briefs, with fictional schematic routes and transparent demands. Surface model limitations and avoid tuning towards arbitrary failure counts.
+- Greater Manchester’s approved 72 kg job uses 3 km of depot access each way. See its [mechanical work investigation](docs/experiments/greater-manchester-investigation.md). The Melbourne-derived job is archived. London’s existing figures and client assumptions remain provisional. Surface model limitations and avoid tuning towards arbitrary failure counts.
 
 ## Simulator and repository
 

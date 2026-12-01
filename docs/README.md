@@ -1,6 +1,6 @@
 # Documentation map
 
-Updated: 30 November 2026.
+Updated: 1 December 2026.
 
 ## Current authoritative context
 
@@ -9,19 +9,22 @@ Updated: 30 November 2026.
 - [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md): audience, purpose, intended narrative and resource boundaries.
 - [`DECISIONS.md`](DECISIONS.md): settled choices, rejected assumptions and discussion-only ideas.
 - [`MODEL_NOTES.md`](MODEL_NOTES.md): current numerical assumptions, limitations, visual geometry and steady climbing calculation.
-- [`ENGINEERING_REVIEW.md`](ENGINEERING_REVIEW.md): generated numerical audit; Sheffield is approved, with a separate reference for approved Milton Keynes. Greater Manchester and London sections are provisional model outputs.
+- [`ENGINEERING_REVIEW.md`](ENGINEERING_REVIEW.md): generated numerical audit; covers approved Sheffield and Greater Manchester and provisional London. Milton Keynes has its own reference.
 - Root [`TODO.md`](../TODO.md): prioritized work and deferred decisions.
 - Root [`AGENTS.md`](../AGENTS.md): instructions for agents working in this project.
 
 ## Current calculated evidence
 
 - [`sheffield-all-combos-v16.md`](sheffield-all-combos-v16.md) / matching CSV: 27 Sheffield configurations.
-- [`all-runs-v16.md`](all-runs-v16.md) / matching CSV: Sheffield plus unreviewed other-city placeholders.
-- [`delivery-job-results-v16.html`](../learning/paper/delivery-job-results-v16.html): printable results for both playable cities and the two provisional jobs, under `learning/paper/`.
+- [`all-runs-v17.md`](all-runs-v17.md) / matching CSV: Sheffield, Greater Manchester and provisional London.
+- [Greater Manchester investigation](experiments/greater-manchester-investigation.md): approved 3 km case and comparison against three other access lengths.
+- [`delivery-job-results-v17.html`](../learning/paper/delivery-job-results-v17.html): printable results for three playable cities and provisional London, under `learning/paper/`.
 
-These are model outputs, not a record of every manually clicked browser attempt. For a battery-exhausted run, full-job time/energy describe a projection; the CSV also provides observed stopping outcomes. The v0.16 evidence applies the approved battery catalogue using v0.14 physics. The [Milton Keynes reference](experiments/milton-keynes-route-0-v16.md) covers its 27 builds. The [before/after review](experiments/drive-efficiency-v13.md) links the retained v0.12 evidence.
+These are model outputs, not a record of every manually clicked browser attempt. For a battery-exhausted run, full-job time/energy describe a projection; the CSV also provides observed stopping outcomes. The v0.17 evidence uses the v0.16 components and v0.14 physics. The [Milton Keynes reference](experiments/milton-keynes-route-0-v16.md) covers its 27 builds. The [before/after review](experiments/drive-efficiency-v13.md) links the retained v0.12 evidence.
 
 ## Historical source material
+
+The [inherited Greater Manchester job](archive/greater-manchester-provisional-job.json) preserves the Melbourne-derived placeholder. Its results are retained in the [v0.16 specialist evidence](all-runs-v16.md).
 
 The previous catalogue, [job battery specifications](archive/job-batteries-v15.json), [Sheffield v0.15 results](sheffield-all-combos-v15.csv) and [Milton Keynes results](experiments/milton-keynes-route-0-results.csv) are retained with their earlier printable snapshots.
 

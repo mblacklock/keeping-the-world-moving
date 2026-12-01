@@ -2,7 +2,9 @@
 
 **1 December 2026 · v0.16 components · v0.14 physics**
 
-**Recommend 3 km of flat depot access each way for review.** This makes the one-outing advantage easy to see while keeping Utility a useful middle choice. Large runs the job much faster and does less rolling-resistance work than Compact. Compact still draws less battery energy. The scenario supports asking how a heavier bike can be a more efficient delivery vehicle by making students specify what they mean by *efficient*.
+The 3 km case was approved and is implemented in v0.17. The original West, North and East labels below correspond to Salford, Bury and Oldham in the fictional map. [Greater Manchester Combined Authority boroughs](https://www.greatermanchester-ca.gov.uk/who-we-are/)
+
+**Original recommendation: 3 km of flat depot access each way.** This makes the one-outing advantage easy to see while keeping Utility a useful middle choice. Large runs the job much faster and does less rolling-resistance work than Compact. Compact still draws less battery energy. The scenario supports asking how a heavier bike can be a more efficient delivery vehicle by making students specify what they mean by *efficient*.
 
 ## Route and method
 
@@ -16,7 +18,7 @@ The fictional job serves 72 kg in three 24 kg districts, visited West, North and
 
 Use a uniform 21 km/h district limit and the inherited 22 km/h limit on the flat access. The shared model governs rider effort, loading, unloading, acceleration, reserve and exhaustion. Each outing serves whole districts in fixed order with a battery charge that carries over between outings. Compact takes 24 + 24 + 24 kg, Utility 48 + 24 kg, and Large 72 kg in one outing. There is no purchase budget or delivery deadline. Only the access length varies between the four cases. Every additional kilometre each way adds 6 km to Compact’s job, 4 km to Utility’s and 2 km to Large’s.
 
-Run `node scripts/investigate-greater-manchester.mjs` from the repository root. The runner uses the production planning and playback functions with a process-local experimental job key. The [108 numerical results](greater-manchester-results.md) include planned distances and outings, projected times and electrical demand, reserve, observed delivered cargo and stopping outcomes, purchase price and the non-dominated finishers. The inherited placeholder remains in its original slot and in the [v0.16 evidence](../all-runs-v16.md).
+Run `node scripts/investigate-greater-manchester.mjs` from the repository root. The runner uses the production planning and playback functions with a process-local experimental job key. The [108 numerical results](greater-manchester-results.md) include planned distances and outings, projected times and electrical demand, reserve, observed delivered cargo and stopping outcomes, purchase price and the non-dominated finishers. The inherited placeholder remains in the [archive](../archive/greater-manchester-provisional-job.json) and in the [v0.16 evidence](../all-runs-v16.md).
 
 ## What changes with depot distance
 

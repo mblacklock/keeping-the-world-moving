@@ -22,7 +22,30 @@ const miltonLoop=[
  [{x:270,y:58},{x:385,y:58},{x:464,y:137},{x:464,y:241}],
  [{x:464,y:241},{x:464,y:345},{x:385,y:424},miltonDepot]
 ];
-const mapCurves={...Object.fromEntries(Object.entries(mapPaths).map(([id,path])=>[id,[path]])),...sheffieldLoops,'mk-loop':miltonLoop};
+const manchesterJunction={x:270,y:307},manchesterDepot={x:112,y:456};
+const manchesterAccess=[manchesterDepot,{x:203,y:444},{x:251,y:416},manchesterJunction];
+const manchesterWest={x:69,y:236},manchesterNorth={x:246,y:83},manchesterEast={x:465,y:203};
+const manchesterLoops={
+ salford:[
+  [manchesterJunction,{x:200,y:307},{x:71,y:352},manchesterWest],
+  [manchesterWest,{x:66,y:134},{x:150,y:174},{x:190,y:220}],
+  [{x:190,y:220},{x:224,y:259},{x:237,y:297},manchesterJunction]
+ ],
+ bury:[
+  [manchesterJunction,{x:269,y:224},{x:196,y:193},{x:198,y:132}],
+  [{x:198,y:132},{x:199,y:101},{x:219,y:83},manchesterNorth],
+  [manchesterNorth,{x:335,y:83},{x:343,y:173},{x:306,y:218}],
+  [{x:306,y:218},{x:288,y:240},{x:276,y:269},manchesterJunction]
+ ],
+ oldham:[
+  [manchesterJunction,{x:327,y:278},{x:335,y:200},{x:392,y:178}],
+  [{x:392,y:178},{x:422,y:166},{x:452,y:177},manchesterEast],
+  [manchesterEast,{x:516,y:285},{x:446,y:323},{x:386,y:322}],
+  [{x:386,y:322},{x:338,y:321},{x:301,y:321},manchesterJunction]
+ ]
+};
+const mapCurves={...Object.fromEntries(Object.entries(mapPaths).map(([id,path])=>[id,[path]])),...sheffieldLoops,...manchesterLoops,'mk-loop':miltonLoop,
+ 'gm-access':[manchesterAccess],'gm-access-back':[[...manchesterAccess].reverse()]};
 const mappedLegs={};
 function mapLegs(loop,edges){
  const total=edges.reduce((sum,edge)=>sum+edge.km,0);
@@ -34,6 +57,7 @@ function mapLegs(loop,edges){
 }
 for(const district of JOBS.a.districts)mapLegs(district.id,district.edges);
 mapLegs('mk-loop',jobEdges('mk'));
+for(const district of JOBS.b.districts)mapLegs(district.id,district.edges);
 function mapCurvePoint(id,t){
  const curves=mapCurves[id],scaled=t*curves.length;
  const index=Math.min(Math.floor(scaled),curves.length-1);
@@ -57,8 +81,9 @@ const curveSamples=Object.fromEntries(Object.keys(mapCurves).map(id=>{
  }
  return [id,samples];
 }));
-export function planPoint(edgeId='access',fraction=0){
+export function planPoint(edgeId='access',fraction=0,route='a'){
  fraction=Math.max(0,Math.min(1,fraction));
+ if(route==='b'&&(edgeId==='access'||edgeId==='access-back'))edgeId='gm-'+edgeId;
  const leg=mappedLegs[edgeId];
  if(leg){
   fraction=Math.min(1,leg.start+leg.length*fraction);
@@ -144,13 +169,53 @@ export function miltonMapMarkup(){
  ${markers}<g transform="translate(${miltonDepot.x} ${miltonDepot.y})"><rect x="-15" y="-13" width="30" height="27" rx="4" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path d="M-8 9V-3H8V9M-17-13L0-25 17-13" fill="none" stroke="#34284c" stroke-width="2"/><text y="39" text-anchor="middle" fill="#34284c" font-size="17" font-weight="700">DEPOT</text></g>
  <g id="route-position"><circle r="12" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path id="route-heading" d="M7 0L-5-5-2 0-5 5Z" fill="#34284c"/></g></svg></section>`;
 }
+function svgRoadPath(curves){
+ const [{x,y}]=curves[0];
+ return `M${x} ${y}`+curves.map(([,b,c,d])=>`C${b.x} ${b.y} ${c.x} ${c.y} ${d.x} ${d.y}`).join('');
+}
+
+export function manchesterMapMarkup(){
+ const loops=Object.entries(manchesterLoops).map(([id,curves])=>{
+  const path=svgRoadPath(curves);
+  return `<g data-map-edge="${id}"><path d="${path}" fill="none" stroke="#34284c" stroke-width="9"/>
+  <path d="${path}" fill="none" stroke="#f6edb0" stroke-width="1.5" stroke-dasharray="4 8"/></g>`;
+ }).join('');
+ const edgeLengths=Object.fromEntries(JOBS.b.districts.flatMap(d=>d.edges).map(edge=>[edge.id,edge.km]));
+ const markers=deliveryStops('b').map(stop=>{
+  const p=planPoint(stop.edgeId,stop.km/edgeLengths[stop.edgeId],'b');
+  return `<g class="stop-marker" data-stop-id="${stop.id}" transform="translate(${p.x} ${p.y})"><circle r="8.5" fill="#fffefa" stroke="#795ba8" stroke-width="2"/><text y="3" text-anchor="middle" fill="#34284c" font-size="9.5" font-weight="700">${stop.id+1}</text><title>Delivery ${stop.id+1} · 4 kg</title></g>`;
+ }).join('');
+ const access=svgRoadPath([manchesterAccess]);
+ return `<section class="route-view"><div class="view-label"><span>FICTIONAL DELIVERY ROUTES</span><span>18 STOPS</span></div>
+ <svg class="delivery-map" viewBox="0 30 540 480" role="img" aria-label="Fictional delivery loops in Salford, Bury and Oldham reached by a shared depot road. The same road is travelled again on reload trips.">
+ <rect width="540" height="520" fill="#f5f1e8"/>
+ <g fill="#e7e1e9"><rect x="95" y="207" width="41" height="24" rx="5"/><rect x="116" y="287" width="42" height="20" rx="4"/><rect x="212" y="117" width="35" height="20" rx="4"/><rect x="272" y="100" width="23" height="24" rx="4"/><rect x="407" y="205" width="32" height="19" rx="4"/><rect x="413" y="282" width="37" height="17" rx="4"/></g>
+ <path d="M0 368Q113 330 207 375T396 373Q469 339 540 350" fill="none" stroke="#d8e5e0" stroke-width="18"/>
+ <g data-map-edge="gm-access"><path d="${access}" fill="none" stroke="#795ba8" stroke-width="12" stroke-linecap="round"/>
+ <path d="${access}" fill="none" stroke="#fff1a9" stroke-width="2.5" stroke-dasharray="5 8"/></g>
+ ${loops}${markers}
+ <g fill="#34284c" font-family="system-ui" font-size="19" font-weight="700" text-anchor="middle">
+  <text x="153" y="253">SALFORD<tspan x="153" dy="20" font-size="14">24 kg · 6 stops</tspan></text>
+  <text x="249" y="159">BURY<tspan x="249" dy="20" font-size="14">24 kg · 6 stops</tspan></text>
+  <text x="414" y="251">OLDHAM<tspan x="414" dy="20" font-size="14">24 kg · 6 stops</tspan></text>
+  <text x="111" y="495">DEPOT</text>
+ </g>
+ <g fill="#59417e" font-family="system-ui" font-size="15" font-weight="700">
+  <text x="283" y="413">3 km depot access each way</text>
+  <text id="manchester-access-journeys" x="283" y="435" font-size="14" font-weight="500"></text>
+ </g>
+ <circle cx="${manchesterJunction.x}" cy="${manchesterJunction.y}" r="6" fill="#fffefa" stroke="#34284c" stroke-width="2"/>
+ <g transform="translate(${manchesterDepot.x} ${manchesterDepot.y})"><rect x="-16" y="-14" width="32" height="28" rx="4" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path d="M-8 10V-3H8V10M-19-14L0-26 19-14" fill="none" stroke="#34284c" stroke-width="2"/></g>
+ <g id="route-position"><circle r="12" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path id="route-heading" d="M7 0L-5-5-2 0-5 5Z" fill="#34284c"/></g></svg></section>`;
+}
+
 export function drawBike(element,chassis,sample,capacity,result){
  const {distance,gradient,payload,kind}=sample,angle=-Math.atan(gradient*4)*180/Math.PI;
  element.setAttribute('transform',`translate(245 212) rotate(${angle}) scale(1.25)`);
  if(element.dataset.chassis!==chassis){element.innerHTML=bikeMarkup(chassis,'route');element.dataset.chassis=chassis;}
  const fraction=Math.max(0,Math.min(1,payload/capacity));element.querySelector('.cargo-box').setAttribute('transform',`translate(0 ${-21*(1-fraction)}) scale(1 ${fraction})`);
  for(const wheel of element.querySelectorAll('.wheel')){const circle=wheel.querySelector('circle');wheel.setAttribute('transform',`rotate(${distance*1000/2.136*360} ${circle.getAttribute('cx')} -9)`);}
- const map=planPoint(sample.edgeId,sample.edgeFraction);document.getElementById('route-position').setAttribute('transform',`translate(${map.x} ${map.y})`);document.getElementById('route-heading').setAttribute('transform',`rotate(${map.angle})`);
+ const map=planPoint(sample.edgeId,sample.edgeFraction,result.route);document.getElementById('route-position').setAttribute('transform',`translate(${map.x} ${map.y})`);document.getElementById('route-heading').setAttribute('transform',`rotate(${map.angle})`);
  document.getElementById('terrain-road').setAttribute('transform',`rotate(${angle} 245 220)`);document.getElementById('road-dashes').setAttribute('stroke-dashoffset',String(-distance*1800));document.getElementById('terrain-scenery').setAttribute('transform',`translate(${-distance*600%100} 0)`);
  document.getElementById('terrain-grade').textContent=`${gradient>=0?'+':''}${(gradient*100).toFixed(1)}%`;document.getElementById('terrain-delivery').setAttribute('visibility',kind==='delivery'?'visible':'hidden');
  const point=elevationPoint(distance,result);document.getElementById('profile-position').setAttribute('cx',point.x);document.getElementById('profile-position').setAttribute('cy',point.y);

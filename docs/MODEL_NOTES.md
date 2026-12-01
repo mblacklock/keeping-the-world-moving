@@ -1,10 +1,10 @@
 # Current model and maths notes
 
-Updated: 30 November 2026. Current numerical baseline v0.16 uses v0.14 physics. See [status](STATUS.md) for delivery progress and [decisions](DECISIONS.md) for the record of approved and superseded approaches.
+Updated: 1 December 2026. Current numerical baseline v0.17 uses v0.14 physics. See [status](STATUS.md) for delivery progress and [decisions](DECISIONS.md) for the record of approved and superseded approaches.
 
 ## Scope and authority
 
-Milton Keynes and Sheffield are the approved, implemented jobs. Subsequent scenario work uses the settled shared interface, physics and components. Greater Manchester and London have agreed teaching focuses and provisional numerical jobs. Their placeholder outcomes are for engineering review.
+Milton Keynes, Sheffield and Greater Manchester are approved and implemented. Subsequent scenario work uses the settled shared interface, physics and components. London’s numerical job remains provisional and its outcomes are for engineering review.
 
 ## Components
 
@@ -42,9 +42,13 @@ The production model matches all 27 [reference configurations](experiments/milto
 
 The job serves 40 kg at eight 5 kg stops. Hillsborough and Peak District are 4.75 km rolling loops, each serving 20 kg. A flat 200 m access road connects their common junction to the depot. Compact serves one district per outing and covers 10.3 km. Utility and Large serve both in one outing and cover 9.9 km. The route returns to depot elevation after each outing.
 
-Hillsborough adds 46 m and Peak District adds 183.25 m of cumulative ascent. The 1.35 km, 9.5% Peak District leg begins immediately after stop 6 and carries 10 kg until the next leg. The [v0.15 route comparison](experiments/sheffield-rolling-route.md) uses the previous battery catalogue. The [v0.16 teaching inputs](#current-numerical-evidence) use Catalogue B. The v0.16 current-job fixtures use v0.14 physics. The [previous 68 kg job](archive/sheffield-68kg-job.json) is archived with its numerical fixtures.
+Hillsborough adds 46 m and Peak District adds 183.25 m of cumulative ascent. The 1.35 km, 9.5% Peak District leg begins immediately after stop 6 and carries 10 kg until the next leg. The [v0.15 route comparison](experiments/sheffield-rolling-route.md) uses the previous battery catalogue. The [v0.16 teaching inputs](#current-numerical-evidence) use Catalogue B. The current-job fixtures use v0.14 physics. The [previous 68 kg job](archive/sheffield-68kg-job.json) is archived with its numerical fixtures.
 
-The unexposed provisional jobs are Greater Manchester (2 km access, 8/6/6 km districts, 20 stops) and London (0.5 km access, 2.5/2.5/2 km districts, 32 stops), each with 68 kg. Their former deadline/budget assumptions remain provisional; Sheffield has neither imposed constraint.
+## Greater Manchester job and geometry
+
+The approved 72 kg job uses three 6 km loops in the fictional Salford, Bury and Oldham districts. Each loop has six 4 kg drops, a 21 km/h limit and grades between −0.8% and +0.8%. The flat 3 km access road has a 22 km/h limit. Compact takes three outings for 36 km, Utility two for 30 km, and Large one for 24 km. There is no budget or deadline. The [investigation](experiments/greater-manchester-investigation.md) specifies the exact grades and explains how distance, payload and rider work affect energy.
+
+London is the remaining unexposed provisional job. The [inherited Greater Manchester job](archive/greater-manchester-provisional-job.json) is archived.
 
 ## Timing and energy
 
@@ -98,7 +102,7 @@ A v0.11 order experiment compared A/B/C with A/C/B while holding the job and com
 
 ## Regeneration, checks and historical references
 
-- `node scripts/generate-results.mjs`: current baseline in `tests/fixtures/` and matching printable results in `learning/paper/delivery-job-results-v16.html`.
+- `node scripts/generate-results.mjs`: current baseline in `tests/fixtures/` and matching printable results in `learning/paper/delivery-job-results-v17.html`.
 - `node scripts/review-designs.mjs`: current numerical audit; other-city outputs remain provisional.
 - `node scripts/export-run-table.mjs`: all-job tables, including observed and projected fields in CSV.
 - `node scripts/run-sheffield-combos.mjs`: Sheffield-only 27-build report/CSV.

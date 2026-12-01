@@ -1,10 +1,10 @@
 # Keeping the World Moving
 
-Updated: 30 November 2026. Project root: `C:\Backup Drive\Documents\django-apps\levelling_up`.
+Updated: 1 December 2026. Project root: `C:\Backup Drive\Documents\django-apps\levelling_up`.
 
 **Keeping the World Moving** is the published IMechE activity within Levelling Up: Engineering. This repository brings together its simulator, student resources, facilitator guidance, paper fallback and development documentation. Repository name: `keeping-the-world-moving`.
 
-**Can You Deliver? — The Electric Cargo Bike Challenge** is the browser simulator. Milton Keynes and Sheffield are approved and implemented. The shared interface, v0.14 acceleration physics and v0.16 Catalogue B (125 / 200 / 350 Wh, 85% usable) are settled for subsequent scenario development. Greater Manchester and London are provisional and unavailable in the student interface.
+**Can You Deliver? — The Electric Cargo Bike Challenge** is the browser simulator. Milton Keynes, Sheffield and Greater Manchester are approved and implemented. The shared interface, v0.14 acceleration physics and v0.16 Catalogue B (125 / 200 / 350 Wh, 85% usable) are settled for subsequent scenario development. London remains provisional and unavailable in the student interface.
 
 ## Agreed educational direction
 
@@ -81,6 +81,8 @@ Both outputs come from the same editable source. Do not maintain distribution fi
 - **Milton Keynes** starts the app on a fictional 5 km loop with six 4 kg drops and one outing for every chassis. The seven legs are equal, with a 2% climb on leg 3 and a −2% descent on leg 4. The speed cap is 25 km/h and the job has no budget or deadline. All 27 builds finish and match the v0.16 [numerical reference](docs/experiments/milton-keynes-route-0-v16.md).
 - Choose **Sheffield** with the City selector. The chosen bike follows you. Switching stops the run and restores the new job's starting state. Completed attempts and CSV exports belong to their city and last for the browser session.
 
+- **Greater Manchester** compares chassis capacity on a 72 kg job through fictional Salford, Bury and Oldham loops. The shared 3 km depot road makes repeat trips visible. Compact, Utility and Large run 36, 30 and 24 km respectively. [Approved investigation](docs/experiments/greater-manchester-investigation.md) · [v0.17 results](docs/all-runs-v17.md)
+
 On desktop the dashboard shows the build, playback and two latest results together. On smaller screens the panels stack and scroll with the page.
 
 ## Current Sheffield experience
@@ -122,10 +124,10 @@ node scripts/run-sheffield-combos.mjs
 node scripts/investigate-milton-keynes.mjs
 ```
 
-These update matching numerical/paper outputs and reports. Printable evidence is written to [learning/paper/delivery-job-results-v16.html](learning/paper/delivery-job-results-v16.html); numerical fixtures and technical reports stay in `tests/fixtures/` and `docs/`. Review a numerical change before accepting a regenerated baseline. The approved 125 / 200 / 350 Wh catalogue is the baseline for developing Greater Manchester and London. Current physics uses v0.14. See the [drive efficiency comparison](docs/experiments/drive-efficiency-v13.md) for changes from v0.12. The [engineering review](docs/ENGINEERING_REVIEW.md) and [Sheffield combinations](docs/sheffield-all-combos-v16.md) provide evidence. Greater Manchester and London outputs remain provisional. The [Sheffield route comparison and teaching calculation](docs/experiments/sheffield-rolling-route.md) explain the revised scenario. The second-city data is inherited from the Melbourne concept; a Greater Manchester label does not establish geographical or educational validity.
+These update matching numerical/paper outputs and reports. Printable evidence is written to [learning/paper/delivery-job-results-v17.html](learning/paper/delivery-job-results-v16.html); numerical fixtures and technical reports stay in `tests/fixtures/` and `docs/`. Review a numerical change before accepting a regenerated baseline. The approved 125 / 200 / 350 Wh catalogue is the baseline for developing Greater Manchester and London. Current physics uses v0.14. See the [drive efficiency comparison](docs/experiments/drive-efficiency-v13.md) for changes from v0.12. The [engineering review](docs/ENGINEERING_REVIEW.md) and [Sheffield combinations](docs/sheffield-all-combos-v16.md) provide evidence. The v0.17 results add approved Greater Manchester. London remains provisional. The [Sheffield route comparison and teaching calculation](docs/experiments/sheffield-rolling-route.md) explain the revised scenario. The [earlier Melbourne-derived job](docs/archive/greater-manchester-provisional-job.json) is archived.
 
 ## Handover folder
 
 The original root handover folder has been removed. All 17 files are preserved under `docs/archive/handover/`, hash-verified against `docs/archive/handover-manifest.csv`, and the regression tests read that archived copy. Keep the archive: the original teaching resources and numerical references have not been discarded.
 
-Milton Keynes and Sheffield are playable. Do not expand or rebalance the other cities without discussing their requirements with the user. The delivery priorities are recorded in `TODO.md`: agree the remaining scenario briefs, complete the integrated teaching pack and simulator coverage, and rehearse the shared-bike finale. Sheffield’s approved steady-climbing investigation is ready to inform the student materials.
+London still requires an approved job. The delivery priorities are recorded in `TODO.md`: agree the remaining scenario briefs, complete the integrated teaching pack and simulator coverage, and rehearse the shared-bike finale. Sheffield’s approved steady-climbing investigation is ready to inform the student materials.

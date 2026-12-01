@@ -42,10 +42,14 @@ function updateBuild(){
  previewExperiment=runExperiment(selection.chassis,selection.drive,selection.battery,route);
  const r=previewExperiment.result,job=JOBS[route],cfg=config(selection.chassis,selection.drive,selection.battery,JOB_BATTERIES);
  $("profile-panel").innerHTML=elevationMarkup(r);
+ const accessJourneys=$('manchester-access-journeys');
+ if(accessJourneys)accessJourneys.textContent=`${r.tripCount*2} planned journeys on this road`;
  const steepest=Math.max(...Object.values(previewExperiment.edgeById).map(edge=>edge.grade*100));
+ const stopsBrief=`<span><strong>${r.stopCount}</strong>delivery stops</span>`;
+ const terrainBrief=route==='b'?stopsBrief:`<span><strong>${steepest.toFixed(1)}<small>%</small></strong>steepest hill</span>`;
  $('route-brief').innerHTML=job.access
-  ?`<span><strong>${r.baseDistanceKm.toFixed(1)} <small>km</small></strong>shortest possible route</span><span><strong>${steepest.toFixed(1)}<small>%</small></strong>steepest hill</span><span><strong>${r.jobKg} <small>kg</small></strong>delivery job</span>`
-  :`<span><strong>${Number(r.baseDistanceKm.toFixed(1))} <small>km</small></strong>delivery loop</span><span><strong>${r.stopCount}</strong>delivery stops</span><span><strong>${r.jobKg} <small>kg</small></strong>delivery job</span>`;
+  ?`<span><strong>${r.baseDistanceKm.toFixed(1)} <small>km</small></strong>shortest possible route</span>${terrainBrief}<span><strong>${r.jobKg} <small>kg</small></strong>delivery job</span>`
+  :`<span><strong>${Number(r.baseDistanceKm.toFixed(1))} <small>km</small></strong>delivery loop</span>${stopsBrief}<span><strong>${r.jobKg} <small>kg</small></strong>delivery job</span>`;
  $('price').textContent=money(cfg.price);
  $('build-summary').textContent=`${r.tripCount} depot trip${r.tripCount===1?"":"s"} · ${r.distanceKm.toFixed(1)} km total${r.extraAccessKm?` (+${r.extraAccessKm.toFixed(1)} km depot travel)`:''} · loads ${r.trips.map(t=>t.loadKg).join(' / ')} kg`;
  $('bike-preview').innerHTML=`<svg viewBox="-85 -95 210 115">${bikeMarkup(selection.chassis)}</svg>`;

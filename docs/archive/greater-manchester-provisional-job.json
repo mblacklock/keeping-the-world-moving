@@ -1,0 +1,141 @@
+{
+  "version": "0.11-hill-order",
+  "city": "Greater Manchester",
+  "deadline": 120,
+  "budget": 3400,
+  "access": {
+    "id": "access",
+    "from": "depot",
+    "to": "junction",
+    "km": 2,
+    "grade": 0,
+    "limit": 22,
+    "loads": []
+  },
+  "districts": [
+    {
+      "id": "a",
+      "name": "West district",
+      "loads": [
+        4,
+        5,
+        4,
+        4,
+        5,
+        4
+      ],
+      "edges": [
+        {
+          "id": "a-out",
+          "from": "junction",
+          "to": "a-peak",
+          "km": 4,
+          "grade": 0.004,
+          "limit": 21,
+          "loads": [
+            4,
+            5,
+            4
+          ]
+        },
+        {
+          "id": "a-back",
+          "from": "a-peak",
+          "to": "junction",
+          "km": 4,
+          "grade": -0.004,
+          "limit": 25,
+          "loads": [
+            4,
+            5,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "name": "North district",
+      "loads": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "edges": [
+        {
+          "id": "b-out",
+          "from": "junction",
+          "to": "b-peak",
+          "km": 3,
+          "grade": 0,
+          "limit": 21,
+          "loads": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "b-back",
+          "from": "b-peak",
+          "to": "junction",
+          "km": 3,
+          "grade": 0,
+          "limit": 25,
+          "loads": [
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "name": "East district",
+      "loads": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "edges": [
+        {
+          "id": "c-out",
+          "from": "junction",
+          "to": "c-peak",
+          "km": 3,
+          "grade": 0,
+          "limit": 21,
+          "loads": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "c-back",
+          "from": "c-peak",
+          "to": "junction",
+          "km": 3,
+          "grade": 0,
+          "limit": 25,
+          "loads": [
+            3,
+            3,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}
