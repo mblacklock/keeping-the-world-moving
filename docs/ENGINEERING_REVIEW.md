@@ -1,6 +1,6 @@
-# Engineering choices review · v0.17
+# Engineering choices review · v0.19
 
-> Sheffield and Greater Manchester are approved and playable. The London figures are provisional and unavailable in the student interface. Milton Keynes has a [separate v0.16 reference](experiments/milton-keynes-route-0-v16.md). See [current status](STATUS.md).
+> Sheffield and Greater Manchester are approved and playable. The London figures are provisional and unavailable in the student interface. Milton Keynes has a [separate v0.19 reference](experiments/milton-keynes-route-0-v19.md). See [current status](STATUS.md).
 
 Scope: all 81 current specialist-job configurations (27 per city), using v0.14 physics with 80% nominal efficiency for every drive. Sheffield’s rolling 40 kg route includes a sustained 9.5% climb. Sheffield has no fixed budget or deadline; purchase price and time are discussion evidence. The original battery catalogue and historical numerical scenarios remain separate and unchanged.
 
@@ -15,13 +15,13 @@ Scope: all 81 current specialist-job configurations (27 per city), using v0.14 p
 
 ## Sheffield
 
-Journey time is an observed result for discussion; no imposed deadline. Full-job projected times span 43.3–55.6 min. There are 22 complete builds out of 27; 6 are not dominated on purchase cost, time, energy and total distance considered together. This is an internal audit, not an automatic build recommendation.
+Journey time is an observed result for discussion; no imposed deadline. Full-job projected times span 43.6–55.8 min. There are 22 complete builds out of 27; 6 are not dominated on purchase cost, time, energy and total distance considered together. This is an internal audit, not an automatic build recommendation.
 
 | Battery | Builds completing the job | Full-job reserve range |
 |---|---:|---:|
-| 125 Wh | 4 / 9 | -28.1 to 20.6 Wh |
-| 200 Wh | 9 / 9 | 35.3 to 84.0 Wh |
-| 350 Wh | 9 / 9 | 162.1 to 210.9 Wh |
+| 125 Wh | 4 / 9 | -28.5 to 20.9 Wh |
+| 200 Wh | 9 / 9 | 34.9 to 84.3 Wh |
+| 350 Wh | 9 / 9 | 161.8 to 211.2 Wh |
 
 Negative reserve means projected demand exceeds usable charge; the observed animation stops earlier.
 
@@ -29,19 +29,19 @@ Like-for-like examples: Balanced drive, 200 Wh battery.
 
 | Chassis | Price | Outings | Distance | Job time | Energy | Reserve | Slowest cruise |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| compact | £1935 | 2 | 10.3 km | 47.0 min | 98.7 Wh | 71.3 Wh | 8.5 km/h |
-| utility | £2305 | 1 | 9.9 km | 46.4 min | 109.3 Wh | 60.7 Wh | 7.7 km/h |
-| large | £2785 | 1 | 9.9 km | 49.4 min | 124.5 Wh | 45.5 Wh | 6.7 km/h |
+| compact | £1935 | 2 | 10.3 km | 47.3 min | 97.9 Wh | 72.1 Wh | 8.5 km/h |
+| utility | £2305 | 1 | 9.9 km | 46.6 min | 109.0 Wh | 61.0 Wh | 7.7 km/h |
+| large | £2785 | 1 | 9.9 km | 49.6 min | 125.0 Wh | 45.0 Wh | 6.7 km/h |
 
 ## Greater Manchester
 
-Journey time is an observed result for discussion; no imposed deadline. Full-job projected times span 87.6–124.5 min. There are 15 complete builds out of 27; 9 are not dominated on purchase cost, time, energy and total distance considered together. This is an internal audit, not an automatic build recommendation.
+Journey time is an observed result for discussion; no imposed deadline. Full-job projected times span 87.6–124.6 min. There are 15 complete builds out of 27; 9 are not dominated on purchase cost, time, energy and total distance considered together. This is an internal audit, not an automatic build recommendation.
 
 | Battery | Builds completing the job | Full-job reserve range |
 |---|---:|---:|
-| 125 Wh | 0 / 9 | -80.5 to -23.6 Wh |
-| 200 Wh | 6 / 9 | -17.2 to 39.4 Wh |
-| 350 Wh | 9 / 9 | 109.5 to 165.7 Wh |
+| 125 Wh | 0 / 9 | -81.8 to -24.2 Wh |
+| 200 Wh | 6 / 9 | -18.5 to 38.8 Wh |
+| 350 Wh | 9 / 9 | 108.1 to 165.2 Wh |
 
 Negative reserve means projected demand exceeds usable charge; the observed animation stops earlier.
 
@@ -49,9 +49,9 @@ Like-for-like examples: Balanced drive, 200 Wh battery.
 
 | Chassis | Price | Outings | Distance | Job time | Energy | Reserve | Slowest cruise |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| compact | £1935 | 3 | 36.0 km | 124.2 min | 131.9 Wh | 38.1 Wh | 21.0 km/h |
-| utility | £2305 | 2 | 30.0 km | 106.0 min | 155.9 Wh | 14.1 Wh | 21.0 km/h |
-| large | £2785 | 1 | 24.0 km | 88.0 min | 185.8 Wh | -15.8 Wh | 21.0 km/h |
+| compact | £1935 | 3 | 36.0 km | 124.2 min | 132.4 Wh | 37.6 Wh | 21.0 km/h |
+| utility | £2305 | 2 | 30.0 km | 106.0 min | 157.1 Wh | 12.9 Wh | 21.0 km/h |
+| large | £2785 | 1 | 24.0 km | 88.0 min | 187.1 Wh | -17.1 Wh | 21.0 km/h |
 
 ## London
 

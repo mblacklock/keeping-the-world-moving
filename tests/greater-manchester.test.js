@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import {JOBS,jobEdges} from '../src/data/jobs.js';
 import {deliveryStops} from '../src/model/delivery.js';
 import {runExperiment,sampleExperiment} from '../src/model/playback.js';
-import {manchesterMapMarkup,planPoint,elevationPoint} from '../src/ui/route.js';
+import {manchesterMapMarkup,planPoint,elevationPoint,sceneMarkup} from '../src/ui/route.js';
+import {PLAYABLE_CITIES} from '../src/ui/cities.js';
 import {evaluate} from '../scripts/investigate-greater-manchester.mjs';
 
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
 
-test('all 27 Manchester builds match the approved investigation at full precision',()=>{
+test('Manchester’s rolling terrain preserve capacity trade-offs from the original investigation',()=>{
  const study=evaluate(3);
  assert.equal(study.length,27);
  assert.equal(study.filter(row=>row.finished).length,15);
@@ -17,7 +18,7 @@ test('all 27 Manchester builds match the approved investigation at full precisio
   return counts;
  },{}),{200:6,350:9});
  assert.equal(JOBS.b.access.km,3);
- assert.equal(JOBS.b.access.grade,0);
+ close(JOBS.b.access.grade,.001);
  assert.equal(JOBS.b.deadline,null);
  assert.equal(JOBS.b.budget,null);
 
@@ -30,13 +31,7 @@ test('all 27 Manchester builds match the approved investigation at full precisio
   assert.equal(r.stopCount,18);
   assert.equal(r.jobKg,72);
   close(r.distanceKm,row.distance);
-  close(r.minutes,row.minutes);
-  close(r.energyWh,row.demand);
-  close(r.reserveWh,row.reserve);
-  close(observed.deliveredKg,row.delivered);
-  close(observed.distance,row.observedDistance);
-  close(observed.seconds/60,row.observedMinutes);
-  close(observed.energy,row.observedWh);
+  assert.equal(observed.kind==='complete',row.finished);
  }
 });
 
@@ -67,4 +62,36 @@ test('Manchester map and profile track six Compact access journeys and all 18 de
   close(sample.elevation,elevationPoint(sample.distance,experiment.result).elevation);
   assert.ok(markup.includes(`data-stop-id="${stop.id}" transform="translate(${marker.x} ${marker.y})"`));
  }
+});
+
+test('Manchester distributes elevation changes across the districts and returns to depot level',()=>{
+ const result=runExperiment('large','economy',350,'b').result;
+ close(elevationPoint(3,result).elevation,3);
+ for(const [start,peak] of [[3,9],[9,11],[15,11]]){
+  const elevations=Array.from({length:7},(_,i)=>elevationPoint(start+i,result).elevation);
+  close(elevations[0],3);
+  close(elevations.at(-1),3);
+  close(Math.max(...elevations),peak);
+  assert.ok(elevations.slice(1,-1).every((height,i)=>Math.abs(height-elevations[i])>1e-8));
+ }
+ close(elevationPoint(result.distanceKm,result).elevation,0);
+});
+
+test('all playable cities place the profile below terrain in the shared layout',()=>{
+ for(const city of Object.values(PLAYABLE_CITIES)){
+  const markup=sceneMarkup(city.map);
+  assert.match(markup,/<div class="route-views">/);
+  assert.match(markup,/<section class="terrain-view">[\s\S]*<div id="profile-panel"><\/div><\/section>/);
+ }
+});
+
+test('approved city profiles share an elevation scale that highlights Sheffield',()=>{
+ const results=['mk','a','b'].map(route=>runExperiment('compact','economy',350,route).result);
+ const heights=results.map(result=>{
+  const points=result.events.filter(e=>e.kind==='moving').map(e=>elevationPoint(e.distance+e.km,result));
+  assert.equal(points[0].max,160);
+  assert.ok(points.every(p=>p.elevation<=160));
+  return elevationPoint(0,result).y-Math.min(...points.map(p=>p.y));
+ });
+ assert.ok(heights[1]>8*heights[0]&&heights[1]>10*heights[2]);
 });

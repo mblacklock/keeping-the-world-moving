@@ -1,47 +1,68 @@
 import { JOBS, jobEdges } from '../data/jobs.js';
 import { deliveryStops } from '../model/delivery.js';
-const junction={x:270,y:340},depot={x:270,y:455};
-const mapPaths={
- access:[depot,{x:280,y:412},{x:280,y:381},junction],
- 'access-back':[junction,{x:280,y:381},{x:280,y:412},depot]
-};
+const junction={x:270,y:345},depot={x:239,y:455};
+const sheffieldAccess=[depot,{x:278,y:423},{x:285,y:396},junction];
+const mapPaths={access:sheffieldAccess,'access-back':[...sheffieldAccess].reverse()};
+const hillsboroughSouth={x:135,y:332},hillsboroughWest={x:46,y:285},hillsboroughNorth={x:104,y:134};
+const hillsboroughHighStreet={x:167,y:145},hillsboroughTurn={x:179,y:236};
+const peakApproach={x:341,y:234},peakCrest={x:417,y:91};
+const peakEast={x:492,y:156},peakLowerTurn={x:467,y:278},peakReturn={x:383,y:322};
 const sheffieldLoops={
  a:[
-  [junction,{x:195,y:300},{x:131,y:91},{x:76,y:91}],
-  [{x:76,y:91},{x:17,y:91},{x:16,y:350},junction]
+  [junction,{x:226,y:340},{x:177,y:333},hillsboroughSouth],
+  [hillsboroughSouth,{x:79,y:331},{x:48,y:326},hillsboroughWest],
+  [hillsboroughWest,{x:44,y:245},{x:30,y:131},hillsboroughNorth],
+  [hillsboroughNorth,{x:125,y:135},{x:151,y:129},hillsboroughHighStreet],
+  [hillsboroughHighStreet,{x:185,y:163},{x:156,y:206},hillsboroughTurn],
+  [hillsboroughTurn,{x:205,y:270},{x:249,y:284},junction]
  ],
  b:[
-  [junction,{x:324,y:285},{x:350,y:88},{x:421,y:88}],
-  [{x:421,y:88},{x:523,y:88},{x:542,y:338},junction]
+  [junction,{x:305,y:324},{x:325,y:292},peakApproach],
+  [peakApproach,{x:359,y:169},{x:359,y:101},peakCrest],
+  [peakCrest,{x:460,y:84},{x:486,y:120},peakEast],
+  [peakEast,{x:499,y:198},{x:494,y:247},peakLowerTurn],
+  [peakLowerTurn,{x:441,y:308},{x:415,y:309},peakReturn],
+  [peakReturn,{x:337,y:341},{x:305,y:348},junction]
  ]
 };
-const miltonDepot={x:270,y:424};
+const miltonDepot={x:223,y:423},miltonWest={x:85,y:335},miltonNorthWest={x:109,y:127};
+const miltonNorth={x:295,y:67},miltonEast={x:454,y:136},miltonInlet={x:401,y:250},miltonSouthEast={x:414,y:359};
 const miltonLoop=[
- [miltonDepot,{x:155,y:424},{x:76,y:345},{x:76,y:241}],
- [{x:76,y:241},{x:76,y:137},{x:155,y:58},{x:270,y:58}],
- [{x:270,y:58},{x:385,y:58},{x:464,y:137},{x:464,y:241}],
- [{x:464,y:241},{x:464,y:345},{x:385,y:424},miltonDepot]
+ [miltonDepot,{x:164,y:423},{x:101,y:410},miltonWest],
+ [miltonWest,{x:76,y:293},{x:63,y:195},miltonNorthWest],
+ [miltonNorthWest,{x:147,y:71},{x:226,y:61},miltonNorth],
+ [miltonNorth,{x:365,y:73},{x:446,y:88},miltonEast],
+ [miltonEast,{x:461,y:178},{x:410,y:201},miltonInlet],
+ [miltonInlet,{x:393,y:294},{x:445,y:308},miltonSouthEast],
+ [miltonSouthEast,{x:384,y:409},{x:288,y:423},miltonDepot]
 ];
-const manchesterJunction={x:270,y:307},manchesterDepot={x:112,y:456};
-const manchesterAccess=[manchesterDepot,{x:203,y:444},{x:251,y:416},manchesterJunction];
-const manchesterWest={x:69,y:236},manchesterNorth={x:246,y:83},manchesterEast={x:465,y:203};
+const manchesterJunction={x:270,y:356},manchesterDepot={x:105,y:545};
+const manchesterAccess=[manchesterDepot,{x:201,y:530},{x:251,y:488},manchesterJunction];
+const salfordCorner={x:56,y:337},salfordFarEnd={x:42,y:232},salfordTop={x:105,y:184},salfordTurn={x:171,y:223};
+const ordsallWest={x:204,y:110},ordsallTop={x:291,y:42},ordsallEast={x:477,y:107},ordsallTurn={x:369,y:165};
+const wharfsideEntry={x:350,y:308},wharfsideTop={x:449,y:270},wharfsideBend={x:507,y:314},wharfsideSouth={x:448,y:451};
 const manchesterLoops={
  salford:[
-  [manchesterJunction,{x:200,y:307},{x:71,y:352},manchesterWest],
-  [manchesterWest,{x:66,y:134},{x:150,y:174},{x:190,y:220}],
-  [{x:190,y:220},{x:224,y:259},{x:237,y:297},manchesterJunction]
+  [manchesterJunction,{x:211,y:368},{x:77,y:366},salfordCorner],
+  [salfordCorner,{x:40,y:315},{x:42,y:276},salfordFarEnd],
+  [salfordFarEnd,{x:42,y:192},{x:69,y:181},salfordTop],
+  [salfordTop,{x:141,y:187},{x:151,y:204},salfordTurn],
+  [salfordTurn,{x:212,y:262},{x:217,y:344},manchesterJunction]
  ],
  bury:[
-  [manchesterJunction,{x:269,y:224},{x:196,y:193},{x:198,y:132}],
-  [{x:198,y:132},{x:199,y:101},{x:219,y:83},manchesterNorth],
-  [manchesterNorth,{x:335,y:83},{x:343,y:173},{x:306,y:218}],
-  [{x:306,y:218},{x:288,y:240},{x:276,y:269},manchesterJunction]
+  [manchesterJunction,{x:259,y:255},{x:198,y:177},ordsallWest],
+  [ordsallWest,{x:208,y:65},{x:247,y:42},ordsallTop],
+  [ordsallTop,{x:350,y:42},{x:487,y:41},ordsallEast],
+  [ordsallEast,{x:469,y:155},{x:421,y:158},ordsallTurn],
+  [ordsallTurn,{x:312,y:173},{x:296,y:281},manchesterJunction]
  ],
  oldham:[
-  [manchesterJunction,{x:327,y:278},{x:335,y:200},{x:392,y:178}],
-  [{x:392,y:178},{x:422,y:166},{x:452,y:177},manchesterEast],
-  [manchesterEast,{x:516,y:285},{x:446,y:323},{x:386,y:322}],
-  [{x:386,y:322},{x:338,y:321},{x:301,y:321},manchesterJunction]
+  [manchesterJunction,{x:308,y:355},{x:328,y:328},wharfsideEntry],
+  [wharfsideEntry,{x:373,y:287},{x:410,y:269},wharfsideTop],
+  [wharfsideTop,{x:489,y:271},{x:507,y:283},wharfsideBend],
+  [wharfsideBend,{x:507,y:350},{x:482,y:371},{x:482,y:405}],
+  [{x:482,y:405},{x:482,y:433},{x:477,y:451},wharfsideSouth],
+  [wharfsideSouth,{x:399,y:451},{x:307,y:436},manchesterJunction]
  ]
 };
 const mapCurves={...Object.fromEntries(Object.entries(mapPaths).map(([id,path])=>[id,[path]])),...sheffieldLoops,...manchesterLoops,'mk-loop':miltonLoop,
@@ -95,18 +116,41 @@ export function planPoint(edgeId='access',fraction=0,route='a'){
  const a=samples[index-1],b=samples[index],f=(target-a.length)/(b.length-a.length);
  return mapCurvePoint(edgeId,a.t+(b.t-a.t)*f);
 }
+// Comparing cities uses the same vertical scale at every route distance.
+const PROFILE={left:53,right:512,baseline:114,rise:76,max:160};
+
+function profileY(elevation){
+ return PROFILE.baseline-elevation/PROFILE.max*PROFILE.rise;
+}
+
 export function elevationPoint(distance,result){
  const movement=result.events.find(e=>e.kind==='moving'&&distance<=e.distance+e.km+1e-9)||result.events.filter(e=>e.kind==='moving').at(-1);
  const within=Math.max(0,Math.min(movement.km,distance-movement.distance));
  const elevation=movement.elevationStart+within*1000*movement.gradient;
- const max=Math.max(1,...result.events.map(e=>e.elevationStart+(e.km||0)*1000*e.gradient));
- return {x:28+Math.max(0,Math.min(result.distanceKm,distance))/result.distanceKm*484,y:114-elevation/max*76,elevation,max};
+ const {left,right,max}=PROFILE;
+ const fraction=Math.max(0,Math.min(result.distanceKm,distance))/result.distanceKm;
+ return {x:left+fraction*(right-left),y:profileY(elevation),elevation,max};
 }
+
 export function elevationMarkup(result){
+ const {left,right,baseline,max}=PROFILE;
  const points=[elevationPoint(0,result),...result.events.filter(e=>e.kind==='moving').map(e=>elevationPoint(e.distance+e.km,result))];
  const flat=points.every(p=>Math.abs(p.elevation)<1e-8);
- const line=points.map(p=>`${p.x},${p.y}`).join(' '),reloads=result.events.filter(e=>e.kind==='loading'&&e.trip>1).map(e=>{const p=elevationPoint(e.distance,result);return `<g fill="#736080" font-size="14"><path d="M${p.x} 114v11" stroke="#795ba8"/><text x="${p.x-12}" y="136">reload</text></g>`;}).join('');
- return `<div class="elevation-profile"><div class="view-label"><span>JOB PROFILE</span><span>${flat?'FLAT ROUTE':'ALL TRIPS'} · ${result.distanceKm.toFixed(1)} KM</span></div><svg viewBox="0 0 540 150" role="img" aria-label="Elevation profile of the selected delivery job, including depot returns and current position"><path d="${flat?'M28 114H512':'M28 114H512M28 76H512M28 38H512'}" stroke="#e3ddd9" stroke-dasharray="3 5"/><polygon points="28,114 ${line} 512,114" fill="#e1e5ce"/><polyline points="${line}" stroke="#795ba8" stroke-width="3" fill="none" stroke-linejoin="round"/><g fill="#736080" font-family="system-ui" font-size="16"><text x="5" y="117">0 m</text><text x="5" y="30">${flat?'':points[0].max.toFixed(0)+' m'}</text><text x="28" y="148">depot</text><text x="478" y="148">depot</text>${reloads}</g><circle id="profile-position" cx="28" cy="114" r="6" fill="#d9f274" stroke="#34284c" stroke-width="2"/></svg></div>`;
+ const grid=[0,max/4,max/2,3*max/4,max].map(m=>({m,y:profileY(m)}));
+ const gridPath=grid.map(({y})=>`M${left} ${y}H${right}`).join('');
+ const labels=grid.map(({m,y})=>`<text x="${left-6}" y="${y+4}" font-size="14" text-anchor="end">${m} m</text>`).join('');
+ const line=points.map(({x,y})=>`${x},${y}`).join(' ');
+ const reloads=result.events.filter(e=>e.kind==='loading'&&e.trip>1).map(e=>{
+  const {x}=elevationPoint(e.distance,result);
+  return `<g font-size="14"><path d="M${x} ${baseline}v9" stroke="#795ba8"/><text x="${x}" y="136" text-anchor="middle">reload</text></g>`;
+ }).join('');
+ return `<div class="elevation-profile"><div class="view-label"><span>ELEVATION · SHARED SCALE</span><span>${flat?'FLAT ROUTE':'ALL TRIPS'} · ${result.distanceKm.toFixed(1)} KM</span></div>
+ <svg viewBox="0 0 540 150" role="img" aria-label="Elevation profile of the selected delivery job, including depot returns and current position">
+ <path d="${gridPath}" stroke="#e3ddd9" stroke-dasharray="3 5"/>
+ <polygon points="${left},${baseline} ${line} ${right},${baseline}" fill="#e1e5ce"/>
+ <polyline points="${line}" stroke="#795ba8" stroke-width="3" fill="none" stroke-linejoin="round"/>
+ <g fill="#736080" font-family="system-ui" font-size="16">${labels}<text x="${left}" y="148">depot</text><text x="${right}" y="148" text-anchor="end">depot</text>${reloads}</g>
+ <circle id="profile-position" cx="${left}" cy="${baseline}" r="6" fill="#d9f274" stroke="#34284c" stroke-width="2"/></svg></div>`;
 }
 export function bikeMarkup(chassis='compact', id='preview') {
   const length = {compact:0,utility:12,large:27}[chassis];
@@ -124,8 +168,7 @@ export function bikeMarkup(chassis='compact', id='preview') {
 export function sheffieldMapMarkup(){
  const job=JOBS.a;
  const roads=['access',...job.districts.map(d=>d.id)].map(id=>{
-  const curves=mapCurves[id],start=curves[0][0];
-  const path=`M${start.x} ${start.y}`+curves.map(([,b,c,d])=>`C${b.x} ${b.y} ${c.x} ${c.y} ${d.x} ${d.y}`).join('');
+  const path=svgRoadPath(mapCurves[id]);
   return `<g data-map-edge="${id}"><path d="${path}" fill="none" stroke="${id==='access'?'#a295b2':'#34284c'}" stroke-width="9" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#f6edb0" stroke-width="1.5" stroke-dasharray="4 8"/></g>`;
  }).join('');
  const climb=job.districts.flatMap(d=>d.edges).reduce((a,b)=>a.grade>b.grade?a:b);
@@ -136,15 +179,15 @@ export function sheffieldMapMarkup(){
  }).join('');
  return `<section class="route-view"><div class="view-label"><span>DELIVERY LOOPS</span><span>8 STOPS</span></div>
  <svg class="delivery-map" viewBox="0 0 540 510" role="img" aria-label="Fictional Sheffield delivery loops in Hillsborough and Peak District. The purple section marks the sustained 9.5% climb.">
- <rect width="540" height="510" fill="#f5f1e8"/><path d="M385 240q35-82 70-42t-2 67t-68-25" fill="#dfe7cb"/>
- <g fill="#e7e1e9"><rect x="68" y="190" width="42" height="34" rx="7"/><rect x="105" y="234" width="45" height="30" rx="7"/><rect x="411" y="120" width="35" height="26" rx="6"/></g>
+ <rect width="540" height="510" fill="#f5f1e8"/><path d="M390 233Q419 187 450 211T451 254Q419 281 390 263Z" fill="#dfe7cb"/>
+ <g fill="#e7e1e9"><rect x="64" y="190" width="32" height="34" rx="7"/><rect x="83" y="265" width="43" height="30" rx="7"/><rect x="415" y="126" width="35" height="26" rx="6"/></g>
  ${roads}<polyline points="${highlight}" fill="none" stroke="#795ba8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
  <polyline points="${highlight}" fill="none" stroke="#f6edb0" stroke-width="1.5" stroke-dasharray="4 8"/>${markers}
  <g fill="#34284c" font-family="system-ui" font-size="17" font-weight="700">
  <text x="24" y="30">A · HILLSBOROUGH</text><text x="24" y="53">20 kg · 4 stops</text>
  <text x="516" y="30" text-anchor="end">B · PEAK DISTRICT</text><text x="516" y="53" text-anchor="end">20 kg · 4 stops</text>
- <text x="394" y="188" text-anchor="middle" fill="#59417e">${(climb.grade*100).toFixed(1)}% climb</text>
- <text x="298" y="411">${job.access.km*1000} m access</text><text x="270" y="493" text-anchor="middle">DEPOT</text></g>
+ <text x="422" y="178" text-anchor="middle" fill="#59417e">${(climb.grade*100).toFixed(1)}% climb</text>
+ <text x="296" y="410">${job.access.km*1000} m access</text><text x="239" y="493" text-anchor="middle">DEPOT</text></g>
  <circle cx="${junction.x}" cy="${junction.y}" r="6" fill="#fffefa" stroke="#34284c" stroke-width="2"/>
  <g transform="translate(${depot.x} ${depot.y})"><rect x="-14" y="-13" width="28" height="26" rx="4" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path d="M-8 9V-3H8V9M-17-13L0-25 17-13" fill="none" stroke="#34284c" stroke-width="2"/></g>
  <g id="route-position"><circle r="12" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path id="route-heading" d="M7 0L-5-5-2 0-5 5Z" fill="#34284c"/></g></svg></section>`;
@@ -154,7 +197,7 @@ export function sceneMarkup(mapMarkup){
  return `<div class="route-views">${mapMarkup()}<section class="terrain-view"><div class="view-label"><span>CURRENT TERRAIN</span><strong id="terrain-grade">0.0%</strong></div><svg viewBox="0 0 540 310" role="img" aria-label="Side view of the bike on its current gradient"><rect width="540" height="310" fill="#f5f1e8"/><circle cx="458" cy="56" r="25" fill="#e6edb7"/><g id="terrain-scenery" fill="#e1dbe8"><path d="M-60 220v-85h35v-20h25v105m95 0v-105h30v105m40 0v-70h55v70m145 0v-100h37v100m40 0v-70h55v70m85 0v-90h32v90"/></g><g id="terrain-road"><path d="M-350 220H890V600H-350Z" fill="#e1e5ce"/><path d="M-350 220H890" stroke="#34284c" stroke-width="11"/><path id="road-dashes" d="M-350 220H890" stroke="#f6edb0" stroke-width="2" stroke-dasharray="6 12"/></g><g id="route-bike"></g><g id="terrain-delivery" visibility="hidden" transform="translate(365 212)"><path d="M0 0v-61" stroke="#795ba8" stroke-width="3"/><rect x="-23" y="-93" width="46" height="32" rx="6" fill="#795ba8"/><path d="M-9-83h18v13H-9Z" fill="#d9f274"/></g></svg><div id="profile-panel"></div></section></div>`;
 }
 export function miltonMapMarkup(){
- const path=`M${miltonDepot.x} ${miltonDepot.y}`+miltonLoop.map(([,b,c,d])=>`C${b.x} ${b.y} ${c.x} ${c.y} ${d.x} ${d.y}`).join('');
+ const path=svgRoadPath(miltonLoop);
  const stops=deliveryStops('mk');
  const markers=stops.map(stop=>{
   const point=planPoint(stop.edgeId,1);
@@ -163,8 +206,8 @@ export function miltonMapMarkup(){
  return `<section class="route-view"><div class="view-label"><span>DELIVERY LOOP</span><span>${stops.length} STOPS</span></div>
  <svg class="delivery-map" viewBox="50 32 440 450" role="img" aria-label="Fictional Milton Keynes loop with six delivery stops and a return to the depot">
  <rect width="540" height="500" fill="#f5f1e8"/>
- <path d="M147 176Q180 98 266 105T379 156Q418 235 365 295T193 338Q116 289 147 176Z" fill="#e1e8ce"/>
- <g fill="#e7e1e9"><rect x="135" y="159" width="72" height="43" rx="8"/><rect x="308" y="140" width="77" height="49" rx="8"/><rect x="318" y="296" width="53" height="32" rx="8"/></g>
+ <path d="M121 243Q130 176 184 160Q223 149 252 119Q285 95 340 126Q366 147 364 190Q329 239 351 277Q368 315 309 354Q251 393 186 356Q130 317 121 243Z" fill="#e1e8ce"/>
+ <g fill="#e7e1e9"><rect x="129" y="145" width="60" height="43" rx="8"/><rect x="304" y="125" width="62" height="49" rx="8"/><rect x="301" y="302" width="53" height="32" rx="8"/></g>
  <g data-map-edge="mk-loop"><path d="${path}" fill="none" stroke="#34284c" stroke-width="10"/><path d="${path}" fill="none" stroke="#f6edb0" stroke-width="1.5" stroke-dasharray="4 8"/></g>
  ${markers}<g transform="translate(${miltonDepot.x} ${miltonDepot.y})"><rect x="-15" y="-13" width="30" height="27" rx="4" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path d="M-8 9V-3H8V9M-17-13L0-25 17-13" fill="none" stroke="#34284c" stroke-width="2"/><text y="39" text-anchor="middle" fill="#34284c" font-size="17" font-weight="700">DEPOT</text></g>
  <g id="route-position"><circle r="12" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path id="route-heading" d="M7 0L-5-5-2 0-5 5Z" fill="#34284c"/></g></svg></section>`;
@@ -186,23 +229,23 @@ export function manchesterMapMarkup(){
   return `<g class="stop-marker" data-stop-id="${stop.id}" transform="translate(${p.x} ${p.y})"><circle r="8.5" fill="#fffefa" stroke="#795ba8" stroke-width="2"/><text y="3" text-anchor="middle" fill="#34284c" font-size="9.5" font-weight="700">${stop.id+1}</text><title>Delivery ${stop.id+1} · 4 kg</title></g>`;
  }).join('');
  const access=svgRoadPath([manchesterAccess]);
- return `<section class="route-view"><div class="view-label"><span>FICTIONAL DELIVERY ROUTES</span><span>18 STOPS</span></div>
- <svg class="delivery-map" viewBox="0 30 540 480" role="img" aria-label="Fictional delivery loops in Salford, Bury and Oldham reached by a shared depot road. The same road is travelled again on reload trips.">
- <rect width="540" height="520" fill="#f5f1e8"/>
- <g fill="#e7e1e9"><rect x="95" y="207" width="41" height="24" rx="5"/><rect x="116" y="287" width="42" height="20" rx="4"/><rect x="212" y="117" width="35" height="20" rx="4"/><rect x="272" y="100" width="23" height="24" rx="4"/><rect x="407" y="205" width="32" height="19" rx="4"/><rect x="413" y="282" width="37" height="17" rx="4"/></g>
- <path d="M0 368Q113 330 207 375T396 373Q469 339 540 350" fill="none" stroke="#d8e5e0" stroke-width="18"/>
+ return `<section class="route-view"><div class="view-label"><span>DELIVERY ROUTES</span><span>18 STOPS</span></div>
+ <svg class="delivery-map" viewBox="0 0 540 600" role="img" aria-label="Delivery loops in Salford Quays, Ordsall and Trafford Wharfside. Each outing uses the shared canal route from Castlefield and back.">
+ <rect width="540" height="600" fill="#f5f1e8"/>
+ <g fill="#e7e1e9"><rect x="66" y="222" width="41" height="24" rx="5"/><rect x="81" y="302" width="42" height="20" rx="4"/><rect x="250" y="75" width="35" height="20" rx="4"/><rect x="405" y="89" width="23" height="24" rx="4"/><rect x="430" y="295" width="32" height="19" rx="4"/><rect x="405" y="413" width="37" height="17" rx="4"/></g>
+ <path d="M0 552C44 568 96 555 146 560C223 563 277 513 295 457C315 434 361 475 426 480C468 483 506 465 540 451" fill="none" stroke="#d8e5e0" stroke-width="18"/>
  <g data-map-edge="gm-access"><path d="${access}" fill="none" stroke="#795ba8" stroke-width="12" stroke-linecap="round"/>
  <path d="${access}" fill="none" stroke="#fff1a9" stroke-width="2.5" stroke-dasharray="5 8"/></g>
  ${loops}${markers}
  <g fill="#34284c" font-family="system-ui" font-size="19" font-weight="700" text-anchor="middle">
-  <text x="153" y="253">SALFORD<tspan x="153" dy="20" font-size="14">24 kg · 6 stops</tspan></text>
-  <text x="249" y="159">BURY<tspan x="249" dy="20" font-size="14">24 kg · 6 stops</tspan></text>
-  <text x="414" y="251">OLDHAM<tspan x="414" dy="20" font-size="14">24 kg · 6 stops</tspan></text>
-  <text x="111" y="495">DEPOT</text>
+  <text x="120" y="260" font-size="16">SALFORD QUAYS<tspan x="120" dy="20" font-size="14">24 kg · 6 stops</tspan></text>
+  <text x="338" y="101">ORDSALL<tspan x="338" dy="20" font-size="14">24 kg · 6 stops</tspan></text>
+  <text x="412" y="348" font-size="16">TRAFFORD<tspan x="412" dy="17">WHARFSIDE</tspan><tspan x="412" dy="19" font-size="14">24 kg · 6 stops</tspan></text>
+  <text x="105" y="585" font-size="16">CASTLEFIELD HUB</text>
  </g>
  <g fill="#59417e" font-family="system-ui" font-size="15" font-weight="700">
-  <text x="283" y="413">3 km depot access each way</text>
-  <text id="manchester-access-journeys" x="283" y="435" font-size="14" font-weight="500"></text>
+  <text x="304" y="525">Canal route · 3 km each way</text>
+  <text id="manchester-access-journeys" x="304" y="547" font-size="14" font-weight="500"></text>
  </g>
  <circle cx="${manchesterJunction.x}" cy="${manchesterJunction.y}" r="6" fill="#fffefa" stroke="#34284c" stroke-width="2"/>
  <g transform="translate(${manchesterDepot.x} ${manchesterDepot.y})"><rect x="-16" y="-14" width="32" height="28" rx="4" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path d="M-8 10V-3H8V10M-19-14L0-26 19-14" fill="none" stroke="#34284c" stroke-width="2"/></g>

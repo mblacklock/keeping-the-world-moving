@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {writeFile} from 'node:fs/promises';
+import {readFile,writeFile} from 'node:fs/promises';
 import {JOBS} from '../src/data/jobs.js';
 import {previousCatalogue, withBatteryCatalogue} from './experiments/battery-catalogue.mjs';
 import {CHASSIS, DRIVES} from '../src/data/scenario.js';
@@ -76,7 +76,8 @@ function investigate({id,grades,job=experimentalJob(grades)}){
  }finally{delete JOBS[route];}
 }
 
-const compared=[...scenarios,{id:'revised',job:JOBS.a}];
+const earlierJob=JSON.parse(await readFile(new URL('../docs/archive/sheffield-rolling-v18-job.json',import.meta.url),'utf8'));
+const compared=[...scenarios,{id:'revised',job:earlierJob}];
 const rows=withBatteryCatalogue(previousCatalogue,()=>compared.flatMap(investigate));
 const columns=Object.keys(rows[0]);
 await writeFile(new URL('../docs/experiments/sheffield-40kg-corrected-results.csv',import.meta.url),

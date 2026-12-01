@@ -7,7 +7,7 @@ const rows=results.map(r=>{const exp=runExperiment(r.chassis,r.drive,r.battery,'
 const header='| Chassis | Drive | Battery Wh | Price | Full-job min | Demand Wh | Reserve Wh | Finishes? |';
 const table=[header,'|---|---|---:|---:|---:|---:|---:|:---:|',...rows.map(r=>`| ${CHASSIS[r.chassis].name} | ${DRIVES[r.drive].name} | ${r.battery} | £${r.price.toLocaleString('en-GB')} | ${r.minutes.toFixed(1)} | ${r.energyWh.toFixed(1)} | ${r.reserveWh.toFixed(1)} | ${r.finished?'Yes':'No'} |`)].join('\n');
 const summary=`${rows.length} combinations run; ${rows.filter(r=>r.finished).length} finish, ${rows.filter(r=>!r.finished).length} exhaust their usable battery.`;
-await writeFile(new URL('../docs/sheffield-all-combos-v16.md',import.meta.url),`# Sheffield — all combinations, v0.16\n\n${summary}\n\nTwo rolling 20 kg districts, a sustained 9.5% climb and 200 m depot access each way. Demand and full-job time are projections for unfinished runs; negative reserve means battery exhaustion. No budget or deadline verdict.\n\n${table}\n`);
+await writeFile(new URL('../docs/sheffield-all-combos-v19.md',import.meta.url),`# Sheffield — all combinations, v0.19\n\n${summary}\n\nTwo rolling 20 kg districts, a sustained 9.5% climb and 200 m depot access each way. Demand and full-job time are projections for unfinished runs; negative reserve means battery exhaustion. No budget or deadline verdict.\n\n${table}\n`);
 const keys=['chassis','drive','battery','price','tripCount','distanceKm','minutes','energyWh','reserveWh','slowestKmh','finished','observedMinutes','deliveredKg'];
-await writeFile(new URL('../docs/sheffield-all-combos-v16.csv',import.meta.url),[keys.join(','),...rows.map(r=>keys.map(k=>r[k]).join(','))].join('\r\n')+'\r\n');
+await writeFile(new URL('../docs/sheffield-all-combos-v19.csv',import.meta.url),[keys.join(','),...rows.map(r=>keys.map(k=>r[k]).join(','))].join('\r\n')+'\r\n');
 console.log(summary);console.log(table);

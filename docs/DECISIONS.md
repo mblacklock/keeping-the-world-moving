@@ -107,4 +107,12 @@ Use 125 Wh (1.4 kg, £130), 200 Wh (2.0 kg, £175) and 350 Wh (3.0 kg, £270), w
 
 ### Adopt the 3 km Greater Manchester route (1 December 2026)
 
-Enable the approved 72 kg job. The fictional Salford, Bury and Oldham loops retain the investigated distances, grades and drop positions. Each outing travels the 3 km access road in both directions. Use force and distance to explain mechanical work and compare it with time and electrical demand. The larger chassis can finish sooner while drawing more battery energy. Keep the [inherited job](archive/greater-manchester-provisional-job.json) as historical evidence. See the [approved investigation](experiments/greater-manchester-investigation.md).
+Enable the approved 72 kg job. The Salford Quays, Ordsall and Trafford Wharfside loops retain the investigated distances, grades and drop positions. Each outing travels the 3 km access road in both directions. Use force and distance to explain mechanical work and compare it with time and electrical demand. The larger chassis can finish sooner while drawing more battery energy. Keep the [inherited job](archive/greater-manchester-provisional-job.json) as historical evidence. See the [approved investigation](experiments/greater-manchester-investigation.md).
+
+### Spread the Manchester elevation changes across each district (1 December 2026)
+
+The three loops now use different rolling grades across their full 6 km. The canal-side access rises gently by 3 m before the junction and returns to depot level on the way back. The districts retain their earlier peak heights relative to the junction. The shared dashboard and elevation renderer serve all cities. The [original Manchester job](archive/greater-manchester-v17-job.json) and [v0.17 evidence](all-runs-v17.md) retain the earlier immediate descents. The revised Manchester terrain was first recorded in [v0.18](all-runs-v18.md).
+
+### Refine the Milton Keynes and Sheffield profiles (1 December 2026)
+
+Milton Keynes keeps a 2% climb within a broader rise and a stepped descent. Sheffield varies the approach and return grades while keeping 229.25 m of ascent, the 158.25 m high point and the sustained 1.35 km teaching climb at 9.5% with 10 kg aboard. Cargo, stop locations and travel distances are unchanged. See [Milton Keynes v0.19](experiments/milton-keynes-route-0-v19.md) and [Sheffield v0.19](sheffield-all-combos-v19.md). The [previous Sheffield route](archive/sheffield-rolling-v18-job.json) remains in the archive.

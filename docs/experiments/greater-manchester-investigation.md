@@ -2,7 +2,7 @@
 
 **1 December 2026 · v0.16 components · v0.14 physics**
 
-The 3 km case was approved and is implemented in v0.17. The original West, North and East labels below correspond to Salford, Bury and Oldham in the fictional map. [Greater Manchester Combined Authority boroughs](https://www.greatermanchester-ca.gov.uk/who-we-are/)
+The original 3 km case was implemented in v0.17. The [v0.18 results](../all-runs-v18.md) keep the same distances and completion outcomes with different rolling profiles and a 3 m rise along the canal-side access. The grades and calculations below describe the original investigation. The original West, North and East labels below correspond to Salford Quays, Ordsall and Trafford Wharfside on the Castlefield map.
 
 **Original recommendation: 3 km of flat depot access each way.** This makes the one-outing advantage easy to see while keeping Utility a useful middle choice. Large runs the job much faster and does less rolling-resistance work than Compact. Compact still draws less battery energy. The scenario supports asking how a heavier bike can be a more efficient delivery vehicle by making students specify what they mean by *efficient*.
 

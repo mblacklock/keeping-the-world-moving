@@ -15,8 +15,8 @@ export const PLAYABLE_CITIES={
   heading:'Two districts. Rolling hills.',map:sheffieldMapMarkup
  },
  b:{
-  slug:'greater-manchester',title:'More cargo. <em>Fewer trips.</em>',
-  description:'Deliver 72 kg across three districts. Compare how each chassis changes the job.',
-  heading:'Three districts. One depot.',map:manchesterMapMarkup
+  slug:'greater-manchester',title:'The waterfront delivery job',
+  description:'Collect your cargo at Castlefield and deliver it across three districts.',
+  heading:'Castlefield Delivery Hub',map:manchesterMapMarkup
  }
 };

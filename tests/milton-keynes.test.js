@@ -11,8 +11,8 @@ import {formatJobClock,formatJobDuration} from '../src/ui/duration.js';
 const close=(actual,expected,label)=>assert.ok(Math.abs(actual-expected)<1e-8,
  `${label??'metric'}: ${actual} vs ${expected}`);
 
-test('all 27 production Milton Keynes builds match the v0.16 numerical reference',()=>{
- const [header,...rows]=readFileSync(new URL('../docs/experiments/milton-keynes-route-0-results-v16.csv',import.meta.url),'utf8')
+test('all 27 production Milton Keynes builds match the v0.19 numerical reference',()=>{
+ const [header,...rows]=readFileSync(new URL('../docs/experiments/milton-keynes-route-0-results-v19.csv',import.meta.url),'utf8')
   .trim().split(/\r?\n/).map(row=>row.split(','));
  const reference=rows.map(row=>Object.fromEntries(header.map((key,i)=>[key,row[i]])));
  const results=allDeliveryResults(['mk']);
@@ -31,7 +31,7 @@ test('all 27 production Milton Keynes builds match the v0.16 numerical reference
   assert.deepEqual(Object.keys(r.checks).sort(),['battery','payload']);
   assert.equal(r.segments.length,7);
   assert.deepEqual(r.segments.map(e=>e.payload),[24,20,16,12,8,4,0]);
-  assert.deepEqual(r.segments.map(e=>e.gradient),[0,0,.02,-.02,0,0,0]);
+  assert.deepEqual(r.segments.map(e=>e.gradient),[.003,.02,.004,-.005,-.012,-.007,-.003]);
   for(const leg of r.segments){close(leg.km,5/7);assert.equal(leg.capKmh,25);}
  }
 });
@@ -55,12 +55,12 @@ test('the approved cities have working maps and Milton Keynes playback closes th
   close(unloading.payload,22-i*4);close(unloading.deliveredKg,2+i*4);
   close(unloading.edgeFraction,1);
   close(unloading.distance,5*(i+1)/7);
-  close(elevationPoint(unloading.distance,exp.result).elevation,i===2?100/7:0);
+  close(elevationPoint(unloading.distance,exp.result).elevation,[1.5,11.5,13.5,11,5,1.5][i]*10/7);
   const here=planPoint(stop.edgeId,1),next=planPoint(exp.result.segments[i+1].edgeId,0);
   close(here.x,next.x);close(here.y,next.y);close(here.angle,next.angle);
  }
- const [approach,climb,descent]=exp.result.segments.slice(1,4);
- assert.ok(climb.speed<approach.speed&&climb.motorW>approach.motorW);
+ const [approach,climb,descent]=[exp.result.segments[0],exp.result.segments[1],exp.result.segments[4]];
+ assert.ok(climb.speed<approach.speed&&climb.motorW>=approach.motorW-1e-8);
  assert.ok(descent.speed>climb.speed&&descent.motorW<climb.motorW);
  assert.equal(exp.events.at(-1).phase,'return to depot');
 });

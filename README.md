@@ -78,10 +78,10 @@ Both outputs come from the same editable source. Do not maintain distribution fi
 
 ## Playable cities
 
-- **Milton Keynes** starts the app on a fictional 5 km loop with six 4 kg drops and one outing for every chassis. The seven legs are equal, with a 2% climb on leg 3 and a −2% descent on leg 4. The speed cap is 25 km/h and the job has no budget or deadline. All 27 builds finish and match the v0.16 [numerical reference](docs/experiments/milton-keynes-route-0-v16.md).
+- **Milton Keynes** starts the app on a fictional 5 km loop with six 4 kg drops and one outing for every chassis. The seven legs are equal. Grades build to a short 2% climb and then ease through a multi-stage descent. The speed cap is 25 km/h and the job has no budget or deadline. All 27 builds finish and match the v0.19 [numerical reference](docs/experiments/milton-keynes-route-0-v19.md).
 - Choose **Sheffield** with the City selector. The chosen bike follows you. Switching stops the run and restores the new job's starting state. Completed attempts and CSV exports belong to their city and last for the browser session.
 
-- **Greater Manchester** compares chassis capacity on a 72 kg job through fictional Salford, Bury and Oldham loops. The shared 3 km depot road makes repeat trips visible. Compact, Utility and Large run 36, 30 and 24 km respectively. [Approved investigation](docs/experiments/greater-manchester-investigation.md) · [v0.17 results](docs/all-runs-v17.md)
+- **Greater Manchester** compares chassis capacity on a 72 kg job through Salford Quays, Ordsall and Trafford Wharfside loops. The shared 3 km canal route from Castlefield makes repeat trips visible. Compact, Utility and Large run 36, 30 and 24 km respectively. [Approved investigation](docs/experiments/greater-manchester-investigation.md) · [v0.19 results](docs/all-runs-v19.md)
 
 On desktop the dashboard shows the build, playback and two latest results together. On smaller screens the panels stack and scroll with the page.
 
@@ -124,7 +124,7 @@ node scripts/run-sheffield-combos.mjs
 node scripts/investigate-milton-keynes.mjs
 ```
 
-These update matching numerical/paper outputs and reports. Printable evidence is written to [learning/paper/delivery-job-results-v17.html](learning/paper/delivery-job-results-v16.html); numerical fixtures and technical reports stay in `tests/fixtures/` and `docs/`. Review a numerical change before accepting a regenerated baseline. The approved 125 / 200 / 350 Wh catalogue is the baseline for developing Greater Manchester and London. Current physics uses v0.14. See the [drive efficiency comparison](docs/experiments/drive-efficiency-v13.md) for changes from v0.12. The [engineering review](docs/ENGINEERING_REVIEW.md) and [Sheffield combinations](docs/sheffield-all-combos-v16.md) provide evidence. The v0.17 results add approved Greater Manchester. London remains provisional. The [Sheffield route comparison and teaching calculation](docs/experiments/sheffield-rolling-route.md) explain the revised scenario. The [earlier Melbourne-derived job](docs/archive/greater-manchester-provisional-job.json) is archived.
+These update matching numerical/paper outputs and reports. Printable evidence is written to [learning/paper/delivery-job-results-v19.html](learning/paper/delivery-job-results-v19.html); numerical fixtures and technical reports stay in `tests/fixtures/` and `docs/`. Review a numerical change before accepting a regenerated baseline. The approved 125 / 200 / 350 Wh catalogue is the baseline for developing Greater Manchester and London. Current physics uses v0.14. See the [drive efficiency comparison](docs/experiments/drive-efficiency-v13.md) for changes from v0.12. The [engineering review](docs/ENGINEERING_REVIEW.md) and [Sheffield combinations](docs/sheffield-all-combos-v19.md) provide evidence. The v0.19 results include the revised profiles in Milton Keynes and Sheffield and the rolling Manchester route. London remains provisional. The [Sheffield route comparison and teaching calculation](docs/experiments/sheffield-rolling-route.md) explain the revised scenario. The [earlier Melbourne-derived job](docs/archive/greater-manchester-provisional-job.json) is archived.
 
 ## Handover folder
 

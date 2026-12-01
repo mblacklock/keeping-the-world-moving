@@ -15,12 +15,12 @@ Updated: 1 December 2026.
 
 ## Current calculated evidence
 
-- [`sheffield-all-combos-v16.md`](sheffield-all-combos-v16.md) / matching CSV: 27 Sheffield configurations.
-- [`all-runs-v17.md`](all-runs-v17.md) / matching CSV: Sheffield, Greater Manchester and provisional London.
+- [`sheffield-all-combos-v19.md`](sheffield-all-combos-v19.md) / matching CSV: 27 Sheffield configurations.
+- [`all-runs-v19.md`](all-runs-v19.md) / matching CSV: Sheffield, Greater Manchester and provisional London.
 - [Greater Manchester investigation](experiments/greater-manchester-investigation.md): approved 3 km case and comparison against three other access lengths.
-- [`delivery-job-results-v17.html`](../learning/paper/delivery-job-results-v17.html): printable results for three playable cities and provisional London, under `learning/paper/`.
+- [`delivery-job-results-v19.html`](../learning/paper/delivery-job-results-v19.html): printable results for three playable cities and provisional London, under `learning/paper/`.
 
-These are model outputs, not a record of every manually clicked browser attempt. For a battery-exhausted run, full-job time/energy describe a projection; the CSV also provides observed stopping outcomes. The v0.17 evidence uses the v0.16 components and v0.14 physics. The [Milton Keynes reference](experiments/milton-keynes-route-0-v16.md) covers its 27 builds. The [before/after review](experiments/drive-efficiency-v13.md) links the retained v0.12 evidence.
+These are model outputs, not a record of every manually clicked browser attempt. For a battery-exhausted run, full-job time/energy describe a projection; the CSV also provides observed stopping outcomes. The v0.19 evidence uses the v0.16 components and v0.14 physics. The [Milton Keynes reference](experiments/milton-keynes-route-0-v19.md) covers its 27 builds. The [before/after review](experiments/drive-efficiency-v13.md) links the retained v0.12 evidence.
 
 ## Historical source material
 

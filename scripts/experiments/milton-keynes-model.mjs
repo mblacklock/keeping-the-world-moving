@@ -3,7 +3,7 @@ import {CHASSIS, DRIVES} from '../../src/data/scenario.js';
 import {JOB_BATTERIES, JOB_TIMING} from '../../src/data/jobs.js';
 import {config, steadyOperatingPoint, travelLeg} from '../../src/model/physics.js';
 
-export const PROPOSAL=Object.freeze({version:'1.1-milton-keynes',distanceKm:5,cargoKg:24,stops:6,dropKg:4,grades:Object.freeze([0,0,.02,-.02,0,0,0]),limitKmh:25});
+export const PROPOSAL=Object.freeze({version:'1.2-milton-keynes',distanceKm:5,cargoKg:24,stops:6,dropKg:4,grades:Object.freeze([.003,.02,.004,-.005,-.012,-.007,-.003]),limitKmh:25});
 
 export function investigateBuild(chassis,drive,battery){
  if(!Object.hasOwn(CHASSIS,chassis)||!Object.hasOwn(DRIVES,drive)||!Object.hasOwn(JOB_BATTERIES,battery))throw new RangeError('Unknown build');

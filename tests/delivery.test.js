@@ -99,9 +99,13 @@ test('all current jobs and the archived Sheffield job match their baselines',()=
  const records=rows.map(row=>Object.fromEntries(header.map((k,i)=>[k,row[i]])));assert.equal(records.length,81);
  for(const r of results){const expected=records.find(e=>e.route===r.route&&e.chassis===r.chassis&&e.drive===r.drive&&e.battery===String(r.battery));assert.ok(expected);for(const key of ['price','tripCount','distanceKm','extraAccessKm','jobKg','minutes','energyWh','reserveWh','slowestKmh'])close(r[key],Number(expected[key]),key);}
  };
- verify(17,allDeliveryResults(SPECIALIST_JOB_IDS));
+ verify(19,allDeliveryResults(SPECIALIST_JOB_IDS));
  const {a:sheffield,b:manchester}=JOBS;
  try{
+  JOBS.a=JSON.parse(readFileSync(new URL('../docs/archive/sheffield-rolling-v18-job.json',import.meta.url),'utf8'));
+  verify(18,allDeliveryResults(SPECIALIST_JOB_IDS));
+  JOBS.b=JSON.parse(readFileSync(new URL('../docs/archive/greater-manchester-v17-job.json',import.meta.url),'utf8'));
+  verify(17,allDeliveryResults(SPECIALIST_JOB_IDS));
   JOBS.b=JSON.parse(readFileSync(new URL('../docs/archive/greater-manchester-provisional-job.json',import.meta.url),'utf8'));
   verify(16,allDeliveryResults(SPECIALIST_JOB_IDS));
   withBatteryCatalogue(previousCatalogue,()=>{

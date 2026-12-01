@@ -8,7 +8,7 @@ Updated: 1 December 2026.
 |---|---|
 | [Student activities](student/README.md) | Prompts, predictions, calculations, interpretations and reflection |
 | [Facilitator materials](facilitator/README.md) | Two-hour presentation, facilitator notes, near-peer prompts and the shared-fleet challenge |
-| [Paper fallback](paper/README.md) | A complete practical activity, supported by the available v0.17 printable evidence |
+| [Paper fallback](paper/README.md) | A complete practical activity, supported by the available v0.19 printable evidence |
 
 ## Teaching sequence
 

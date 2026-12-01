@@ -1,0 +1,185 @@
+{
+  "version": "sheffield-40kg-rolling",
+  "city": "Sheffield",
+  "deadline": null,
+  "budget": null,
+  "access": {
+    "id": "access",
+    "from": "depot",
+    "to": "junction",
+    "km": 0.2,
+    "grade": 0,
+    "limit": 22,
+    "loads": []
+  },
+  "districts": [
+    {
+      "id": "a",
+      "name": "Hillsborough",
+      "edges": [
+        {
+          "id": "a-rolling-1",
+          "from": "junction",
+          "to": "a-node-1",
+          "km": 0.6,
+          "grade": 0.02,
+          "limit": 22,
+          "loads": [
+            5
+          ],
+          "deliveryAtEnd": true
+        },
+        {
+          "id": "a-rolling-2",
+          "from": "a-node-1",
+          "to": "a-node-2",
+          "km": 0.45,
+          "grade": -0.015555555555555555,
+          "limit": 25,
+          "loads": [],
+          "deliveryAtEnd": false
+        },
+        {
+          "id": "a-rolling-3",
+          "from": "a-node-2",
+          "to": "a-node-3",
+          "km": 0.7,
+          "grade": 0.03,
+          "limit": 22,
+          "loads": [
+            5
+          ],
+          "deliveryAtEnd": true
+        },
+        {
+          "id": "a-rolling-4",
+          "from": "a-node-3",
+          "to": "a-node-4",
+          "km": 0.65,
+          "grade": -0.013846153846153847,
+          "limit": 25,
+          "loads": [],
+          "deliveryAtEnd": false
+        },
+        {
+          "id": "a-rolling-5",
+          "from": "a-node-4",
+          "to": "a-node-5",
+          "km": 0.75,
+          "grade": 0.017333333333333333,
+          "limit": 22,
+          "loads": [
+            5
+          ],
+          "deliveryAtEnd": true
+        },
+        {
+          "id": "a-rolling-6",
+          "from": "a-node-5",
+          "to": "a-node-6",
+          "km": 0.65,
+          "grade": -0.018461538461538463,
+          "limit": 25,
+          "loads": [
+            5
+          ],
+          "deliveryAtEnd": true
+        },
+        {
+          "id": "a-rolling-7",
+          "from": "a-node-6",
+          "to": "junction",
+          "km": 0.95,
+          "grade": -0.018947368421052633,
+          "limit": 25,
+          "loads": [],
+          "deliveryAtEnd": false
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "name": "Peak District",
+      "edges": [
+        {
+          "id": "b-rolling-1",
+          "from": "junction",
+          "to": "b-node-1",
+          "km": 0.55,
+          "grade": 0.038181818181818185,
+          "limit": 22,
+          "loads": [
+            5
+          ],
+          "deliveryAtEnd": true
+        },
+        {
+          "id": "b-rolling-2",
+          "from": "b-node-1",
+          "to": "b-node-2",
+          "km": 0.35,
+          "grade": -0.02,
+          "limit": 25,
+          "loads": [
+            5
+          ],
+          "deliveryAtEnd": true
+        },
+        {
+          "id": "b-rolling-3",
+          "from": "b-node-2",
+          "to": "b-node-3",
+          "km": 1.35,
+          "grade": 0.095,
+          "limit": 22,
+          "loads": [],
+          "deliveryAtEnd": false
+        },
+        {
+          "id": "b-rolling-4",
+          "from": "b-node-3",
+          "to": "b-node-4",
+          "km": 0.45,
+          "grade": 0.035555555555555556,
+          "limit": 22,
+          "loads": [
+            5
+          ],
+          "deliveryAtEnd": true
+        },
+        {
+          "id": "b-rolling-5",
+          "from": "b-node-4",
+          "to": "b-node-5",
+          "km": 0.7,
+          "grade": -0.09285714285714286,
+          "limit": 25,
+          "loads": [],
+          "deliveryAtEnd": false
+        },
+        {
+          "id": "b-rolling-6",
+          "from": "b-node-5",
+          "to": "b-node-6",
+          "km": 0.35,
+          "grade": 0.05142857142857143,
+          "limit": 22,
+          "loads": [
+            5
+          ],
+          "deliveryAtEnd": true
+        },
+        {
+          "id": "b-rolling-7",
+          "from": "b-node-6",
+          "to": "junction",
+          "km": 1,
+          "grade": -0.11125,
+          "limit": 25,
+          "loads": [],
+          "deliveryAtEnd": false
+        }
+      ]
+    }
+  ]
+}

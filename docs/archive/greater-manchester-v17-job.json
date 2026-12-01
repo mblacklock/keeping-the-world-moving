@@ -1,0 +1,233 @@
+{
+  "version": "greater-manchester-72kg",
+  "city": "Greater Manchester",
+  "deadline": null,
+  "budget": null,
+  "access": {
+    "id": "access",
+    "from": "depot",
+    "to": "junction",
+    "km": 3,
+    "grade": 0,
+    "limit": 22,
+    "loads": []
+  },
+  "districts": [
+    {
+      "id": "salford",
+      "name": "Salford",
+      "edges": [
+        {
+          "id": "gm-salford-1",
+          "from": "junction",
+          "to": "gm-salford-1",
+          "km": 1,
+          "grade": 0,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        },
+        {
+          "id": "gm-salford-2",
+          "from": "gm-salford-1",
+          "to": "gm-salford-2",
+          "km": 1,
+          "grade": 0.006,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        },
+        {
+          "id": "gm-salford-3",
+          "from": "gm-salford-2",
+          "to": "gm-salford-3",
+          "km": 1,
+          "grade": -0.006,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        },
+        {
+          "id": "gm-salford-4",
+          "from": "gm-salford-3",
+          "to": "gm-salford-4",
+          "km": 1,
+          "grade": 0,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        },
+        {
+          "id": "gm-salford-5",
+          "from": "gm-salford-4",
+          "to": "gm-salford-5",
+          "km": 1,
+          "grade": 0,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        },
+        {
+          "id": "gm-salford-6",
+          "from": "gm-salford-5",
+          "to": "junction",
+          "km": 1,
+          "grade": 0,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bury",
+      "name": "Bury",
+      "edges": [
+        {
+          "id": "gm-bury-1",
+          "from": "junction",
+          "to": "gm-bury-1",
+          "km": 1,
+          "grade": 0,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        },
+        {
+          "id": "gm-bury-2",
+          "from": "gm-bury-1",
+          "to": "gm-bury-2",
+          "km": 1,
+          "grade": 0.004,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        },
+        {
+          "id": "gm-bury-3",
+          "from": "gm-bury-2",
+          "to": "gm-bury-3",
+          "km": 1,
+          "grade": 0.004,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        },
+        {
+          "id": "gm-bury-4",
+          "from": "gm-bury-3",
+          "to": "gm-bury-4",
+          "km": 1,
+          "grade": -0.004,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        },
+        {
+          "id": "gm-bury-5",
+          "from": "gm-bury-4",
+          "to": "gm-bury-5",
+          "km": 1,
+          "grade": -0.004,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        },
+        {
+          "id": "gm-bury-6",
+          "from": "gm-bury-5",
+          "to": "junction",
+          "km": 1,
+          "grade": 0,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oldham",
+      "name": "Oldham",
+      "edges": [
+        {
+          "id": "gm-oldham-1",
+          "from": "junction",
+          "to": "gm-oldham-1",
+          "km": 1,
+          "grade": 0,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        },
+        {
+          "id": "gm-oldham-2",
+          "from": "gm-oldham-1",
+          "to": "gm-oldham-2",
+          "km": 1,
+          "grade": 0,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        },
+        {
+          "id": "gm-oldham-3",
+          "from": "gm-oldham-2",
+          "to": "gm-oldham-3",
+          "km": 1,
+          "grade": 0.008,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        },
+        {
+          "id": "gm-oldham-4",
+          "from": "gm-oldham-3",
+          "to": "gm-oldham-4",
+          "km": 1,
+          "grade": -0.008,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        },
+        {
+          "id": "gm-oldham-5",
+          "from": "gm-oldham-4",
+          "to": "gm-oldham-5",
+          "km": 1,
+          "grade": 0,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        },
+        {
+          "id": "gm-oldham-6",
+          "from": "gm-oldham-5",
+          "to": "junction",
+          "km": 1,
+          "grade": 0,
+          "limit": 21,
+          "loads": [
+            4
+          ]
+        }
+      ]
+    }
+  ]
+}

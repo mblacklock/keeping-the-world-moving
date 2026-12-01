@@ -1,6 +1,6 @@
 # Current model and maths notes
 
-Updated: 1 December 2026. Current numerical baseline v0.17 uses v0.14 physics. See [status](STATUS.md) for delivery progress and [decisions](DECISIONS.md) for the record of approved and superseded approaches.
+Updated: 1 December 2026. Current numerical baseline v0.19 uses v0.14 physics. See [status](STATUS.md) for delivery progress and [decisions](DECISIONS.md) for the record of approved and superseded approaches.
 
 ## Scope and authority
 
@@ -34,19 +34,19 @@ Catalogue B is approved with 85% usable capacity. These are illustrative educati
 
 ## Milton Keynes job and geometry
 
-The approved Route 0 loop (route version 1.1) covers 5 km on seven equal legs of 5/7 km. The first six legs end at delivery stops. Leg 3 climbs at 2%, reaching about 14.3 m above depot elevation. Leg 4 descends at −2%, returning to depot elevation. All other legs are flat. Each stop unloads 4 kg, with an empty final leg back to the depot. One delivery group fits every chassis and needs no shared access road. Road and company caps are 25 km/h. The route uses the approved shared components and the existing service assumptions. The route has no budget or deadline.
+The approved Route 0 loop (route version 1.2) covers 5 km on seven equal legs of 5/7 km. The first six legs end at delivery stops. The initial grades of +0.3%, +2.0% and +0.4% bring the route to about 19.3 m above depot elevation. Four descending legs at −0.5%, −1.2%, −0.7% and −0.3% return to depot level. Each stop unloads 4 kg, with an empty final leg back to the depot. One delivery group fits every chassis and needs no shared access road. Road and company caps are 25 km/h. The route uses the approved shared components and the existing service assumptions. The route has no budget or deadline.
 
-The production model matches all 27 [reference configurations](experiments/milton-keynes-route-0-results-v16.csv) within numerical tolerance. The [original flat reference](experiments/milton-keynes-route-0-flat-v13.csv) remains available for comparison. The map, markers and bike use the same schematic curves, with each leg taking one seventh of the displayed loop by arc length.
+The production model matches all 27 [reference configurations](experiments/milton-keynes-route-0-results-v19.csv) within numerical tolerance. The [original flat reference](experiments/milton-keynes-route-0-flat-v13.csv) remains available for comparison. The map, markers and bike use the same schematic curves, with each leg taking one seventh of the displayed loop by arc length.
 
 ## Sheffield job and geometry
 
 The job serves 40 kg at eight 5 kg stops. Hillsborough and Peak District are 4.75 km rolling loops, each serving 20 kg. A flat 200 m access road connects their common junction to the depot. Compact serves one district per outing and covers 10.3 km. Utility and Large serve both in one outing and cover 9.9 km. The route returns to depot elevation after each outing.
 
-Hillsborough adds 46 m and Peak District adds 183.25 m of cumulative ascent. The 1.35 km, 9.5% Peak District leg begins immediately after stop 6 and carries 10 kg until the next leg. The [v0.15 route comparison](experiments/sheffield-rolling-route.md) uses the previous battery catalogue. The [v0.16 teaching inputs](#current-numerical-evidence) use Catalogue B. The current-job fixtures use v0.14 physics. The [previous 68 kg job](archive/sheffield-68kg-job.json) is archived with its numerical fixtures.
+Hillsborough adds 46 m and Peak District adds 183.25 m of cumulative ascent. The 1.35 km, 9.5% Peak District leg begins immediately after stop 6 and carries 10 kg until the next leg. The [v0.15 route comparison](experiments/sheffield-rolling-route.md) uses the previous battery catalogue. The [current teaching inputs](#current-numerical-evidence) use Catalogue B. The current-job fixtures use v0.14 physics. The [previous 68 kg job](archive/sheffield-68kg-job.json) is archived with its numerical fixtures.
 
 ## Greater Manchester job and geometry
 
-The approved 72 kg job uses three 6 km loops in the fictional Salford, Bury and Oldham districts. Each loop has six 4 kg drops, a 21 km/h limit and grades between −0.8% and +0.8%. The flat 3 km access road has a 22 km/h limit. Compact takes three outings for 36 km, Utility two for 30 km, and Large one for 24 km. There is no budget or deadline. The [investigation](experiments/greater-manchester-investigation.md) specifies the exact grades and explains how distance, payload and rider work affect energy.
+The approved 72 kg job uses three 6 km loops in the Salford Quays, Ordsall and Trafford Wharfside delivery areas. Each loop has six 4 kg drops, a 21 km/h limit and grades between −0.6% and +0.5%. Salford Quays rolls gently, Ordsall builds to a longer stepped rise and descent, and Trafford Wharfside has two rises with a shallow dip between them. Each district returns to junction elevation. The 3 km canal-side access road rises 3 m outbound, falls 3 m inbound and has a 22 km/h limit. Compact takes three outings for 36 km, Utility two for 30 km, and Large one for 24 km. There is no budget or deadline. The [original investigation](experiments/greater-manchester-investigation.md) explains how distance, payload and rider work affect energy. See [v0.19 results](all-runs-v19.md) for the rolling route.
 
 London is the remaining unexposed provisional job. The [inherited Greater Manchester job](archive/greater-manchester-provisional-job.json) is archived.
 
@@ -82,6 +82,8 @@ The approved Sheffield investigation predicts and explains steady speed on the s
 
 The plan, terrain, whole-job profile and instruments share the same sampled experiment. The profile is calculated from actual travelled road edges and marks depot reloads; time/distance/energy/deliveries remain cumulative. Battery energy is distributed across events to conserve model totals; the motor instrument is estimated mechanical wheel power, not the derivative of the electrical-charge trace.
 
+All playable cities use a common 0–160 m elevation axis above depot level. The horizontal axis spans the selected job.
+
 The plan is schematic and not to scale. Roads are cubic curves. Delivery markers and animated position/headings use the same curve definitions, with arc-length sampling. District-end turns are smooth; the shared junction remains an intersection. The map expands vertically alongside the terrain and profile, with responsive stacking. None of this changes physical road distances or outcomes. The helmeted rider has longer hair; bike geometry changes with chassis and cargo changes with loading/unloading.
 
 ## Current numerical evidence
@@ -90,9 +92,9 @@ Under the v0.16 catalogue, 22 of 27 Sheffield builds finish. The 125 Wh pack fin
 
 | Compact with 200 Wh | Price | Job time | Demand | Reserve | Steady speed at 9.5% |
 |---|---:|---:|---:|---:|---:|
-| Economy | £1,755 | 51.57 min | 86.02 Wh | 83.98 Wh | 6.78 km/h |
-| Balanced | £1,935 | 47.03 min | 98.69 Wh | 71.31 Wh | 8.46 km/h |
-| Performance | £2,185 | 44.70 min | 105.59 Wh | 64.41 Wh | 9.84 km/h |
+| Economy | £1,755 | 51.79 min | 85.70 Wh | 84.30 Wh | 6.78 km/h |
+| Balanced | £1,935 | 47.31 min | 97.87 Wh | 72.13 Wh | 8.46 km/h |
+| Performance | £2,185 | 44.96 min | 104.67 Wh | 65.33 Wh | 9.84 km/h |
 
 On the steady teaching climb, this configuration has 121.0 kg total mass including 10 kg of cargo. The model gives 112.77 N of gravitational resistance and 10.68 N of rolling resistance. The rider supplies 95 W and the modelled motors supply 140, 200 or 250 W respectively. Utility climbs more slowly than Compact with the same drive and pack. Utility / Performance finishes sooner because it takes one outing.
 
@@ -102,7 +104,7 @@ A v0.11 order experiment compared A/B/C with A/C/B while holding the job and com
 
 ## Regeneration, checks and historical references
 
-- `node scripts/generate-results.mjs`: current baseline in `tests/fixtures/` and matching printable results in `learning/paper/delivery-job-results-v17.html`.
+- `node scripts/generate-results.mjs`: current baseline in `tests/fixtures/` and matching printable results in `learning/paper/delivery-job-results-v19.html`.
 - `node scripts/review-designs.mjs`: current numerical audit; other-city outputs remain provisional.
 - `node scripts/export-run-table.mjs`: all-job tables, including observed and projected fields in CSV.
 - `node scripts/run-sheffield-combos.mjs`: Sheffield-only 27-build report/CSV.

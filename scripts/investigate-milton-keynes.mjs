@@ -7,7 +7,7 @@ await mkdir(folder,{recursive:true});
 const f=(n,d=2)=>n.toFixed(d),label=r=>`${CHASSIS[r.chassis].name}/${DRIVES[r.drive].name}/${r.battery}`;
 const columns=['chassis','drive','batteryWh','purchaseGBP','completed','distanceKm','outings','totalJobMinutes','movingMinutes','averageMovingKmh','batteryEnergyWh','usableBatteryWh','remainingUsableWh','remainingUsablePercent','cruiseMinutes','accelerationSeconds','loadingSeconds','stopDelaySeconds','deliverySetupSeconds','unloadingSeconds','dominatedOnPriceTimeEnergy','dominatorCount','cutoffPowerBalanceWarning','maxUnaccountedWheelW'];
 const data=results.map(r=>[CHASSIS[r.chassis].name,DRIVES[r.drive].name,r.battery,r.price,r.completed,r.distanceKm,r.tripCount,r.totalMinutes,r.movingMinutes,r.averageMovingKmh,r.energyWh,r.usableWh,r.remainingWh,r.remainingPercent,r.cruiseSeconds/60,r.accelerationSeconds,r.loadingSeconds,r.stopDelaySeconds,r.deliverySetupSeconds,r.unloadingSeconds,dominators(r,results).length>0,dominators(r,results).length,r.legs.some(l=>l.powerShortfallW>1e-6),Math.max(...r.legs.map(l=>l.powerShortfallW))]);
-await writeFile(new URL('milton-keynes-route-0-results-v16.csv',folder),[columns.join(','),...data.map(row=>row.join(','))].join('\n')+'\n');
+await writeFile(new URL('milton-keynes-route-0-results-v19.csv',folder),[columns.join(','),...data.map(row=>row.join(','))].join('\n')+'\n');
 const example=results.find(r=>r.chassis==='compact'&&r.drive==='economy'&&r.battery===125);
 const front=results.filter(r=>!dominators(r,results).length);
 const table=results.map(r=>`| ${CHASSIS[r.chassis].name} | ${DRIVES[r.drive].name} | ${r.battery} | ${r.price.toLocaleString('en-GB')} | ${r.completed?'Yes':'No'} | ${f(r.totalMinutes)} | ${f(r.movingMinutes)} | ${f(r.averageMovingKmh)} | ${f(r.energyWh)} | ${f(r.remainingWh)} | ${f(r.remainingPercent)} |`).join('\n');
@@ -15,18 +15,18 @@ const dominance=results.filter(r=>dominators(r,results).length).map(r=>`| ${labe
 const ranges=key=>`${f(Math.min(...results.map(r=>r[key])))}–${f(Math.max(...results.map(r=>r[key])))}`;
 const compact=Object.keys(DRIVES).map(d=>results.find(r=>r.chassis==='compact'&&r.drive===d&&r.battery===125));
 const shortfallRows=results.filter(r=>r.legs.some(l=>l.powerShortfallW>1e-6));
-const [flatLeg,uphillLeg,downhillLeg]=example.legs.slice(1,4);
+const [flatLeg,uphillLeg,downhillLeg]=[example.legs[0],example.legs[1],example.legs[4]];
 const comparisons=compact.map(r=>`| ${DRIVES[r.drive].name} | £${r.price} | ${f(r.totalMinutes,3)} | ${f(r.energyWh,3)} |`).join('\n');
 const report=`# Milton Keynes — Route 0 numerical investigation
 
-Numerical reference for the revised playable route using v0.14 physics, the v0.16 battery catalogue and route version ${PROPOSAL.version}. The route is fictional.
+v0.19 numerical reference for the playable rolling route using v0.14 physics, the v0.16 battery catalogue and route version ${PROPOSAL.version}. The route is fictional.
 
 ## Reproduce and assumptions
 
-Run \`node scripts/investigate-milton-keynes.mjs\` from the repository root. Model: [isolated experiment](../../scripts/experiments/milton-keynes-model.mjs). [Full-precision CSV](milton-keynes-route-0-results-v16.csv). Use unrounded values for comparisons. The [v0.14 rolling-route CSV](milton-keynes-route-0-results.csv) preserves the previous battery catalogue. The [original CSV](milton-keynes-route-0-before-cutoff.csv) preserves outputs before the cutoff correction. The [flat v0.13 reference](milton-keynes-route-0-flat-v13.csv) preserves the results immediately before the hill was added. Earlier flat-route results are documented in the [efficiency comparison](drive-efficiency-v13.md).
+Run \`node scripts/investigate-milton-keynes.mjs\` from the repository root. Model: [isolated experiment](../../scripts/experiments/milton-keynes-model.mjs). [Full-precision CSV](milton-keynes-route-0-results-v19.csv). Use unrounded values for comparisons. The [previous v0.16 route and results](milton-keynes-route-0-v16.md) retain the original hill. The [v0.14 rolling-route CSV](milton-keynes-route-0-results.csv) preserves the previous battery catalogue. The [original CSV](milton-keynes-route-0-before-cutoff.csv) preserves outputs before the cutoff correction. The [flat v0.13 reference](milton-keynes-route-0-flat-v13.csv) preserves the results immediately before the hill was added. Earlier flat-route results are documented in the [efficiency comparison](drive-efficiency-v13.md).
 
 - Job: 5 km including return, 24 kg, six 4 kg drops, one outing for every chassis, no budget/deadline. All capacities exceed 24 kg.
-- Seven equal legs of 5/7 km, with deliveries after legs 1–6 and an empty final leg back to the depot. Leg 3 rises at 2% and leg 4 descends at −2%. The other five legs are flat. The route peaks about 14.3 m above the depot at stop 3 and returns to its starting elevation at stop 4.
+- Seven equal legs of 5/7 km, with deliveries after legs 1–6 and an empty final leg back to the depot. The three outbound grades are +0.3%, +2.0% and +0.4%. The route peaks at about 19.3 m at stop 3 and descends at −0.5%, −1.2%, −0.7% and −0.3% to the depot.
 - Every leg has a 25 km/h cap, subject to the existing operating ceiling and assist cutoff. No lower road caps were invented. No wind/traffic/turn penalties or regenerative braking.
 - Reuse existing CHASSIS/DRIVES, active JOB_BATTERIES (125/200/350 Wh), config, steadyOperatingPoint and travelLeg directly. Rider: 75 kg/95 W; drive mass is not separately represented.
 - Loading: 120 s + 2 s/kg = 168 s. Six deliveries: each 3 s stop delay + 28 s setup + 16 s unloading = 47 s, total 282 s. Auxiliary consumption: 6 W throughout. Usable capacity: 85% of nominal; remaining percentage is relative to **usable**, not nominal, energy.
@@ -74,7 +74,7 @@ Dominance under today's job should be revisited in the specialist city; it is no
 Example: **Compact / Economy / 125 Wh** (chosen for explanation, not a recommended specification).
 
 - Idealised travelling time at a constant 25 km/h: 5 / 25 × 60 = **12.00 min**. This assumes instant acceleration and excludes all service/loading.
-- Modelled steady-speed travelling time: **${f(example.cruiseSeconds/60,3)} min**. For this build, the flat approach cruises at **${f(flatLeg.cruiseKmh,1)} km/h and ${f(flatLeg.motorW,0)} W**. On the climb it cruises at **${f(uphillLeg.cruiseKmh,1)} km/h and ${f(uphillLeg.motorW,0)} W**. On the descent it cruises at **${f(downhillLeg.cruiseKmh,1)} km/h and ${f(downhillLeg.motorW,0)} W**. These powers are steady mechanical wheel power.
+- Modelled steady-speed travelling time: **${f(example.cruiseSeconds/60,3)} min**. For this build, the gentle approach cruises at **${f(flatLeg.cruiseKmh,1)} km/h and ${f(flatLeg.motorW,0)} W**. On the climb it cruises at **${f(uphillLeg.cruiseKmh,1)} km/h and ${f(uphillLeg.motorW,0)} W**. On the descent it cruises at **${f(downhillLeg.cruiseKmh,1)} km/h and ${f(downhillLeg.motorW,0)} W**. These powers are steady mechanical wheel power.
 - The seven acceleration phases take **${f(example.accelerationSeconds,2)} s** of travel, producing actual modelled moving time **${f(example.movingMinutes,3)} min**, averaging **${f(example.averageMovingKmh,3)} km/h**. “Actual” here means the model output, not a measured ride.
 - Loading adds **168 s (2.80 min)**; six stopping delays **18 s (0.30 min)**; delivery setup **168 s (2.80 min)**; unloading **96 s (1.60 min)**.
 - Total job time = moving time + 2.80 + 0.30 + 2.80 + 1.60 = **${f(example.totalMinutes,3)} min**. The difference from 12 minutes includes variation in cruise speed, acceleration and 7.50 minutes of stationary work.
@@ -91,5 +91,5 @@ Ask “How long would this delivery round take?” before introducing the calcul
 
 The separate exploratory runner uses shared physics. All 27 production builds are checked against this reference. Sheffield uses the same 80% nominal drive efficiency and v0.14 numerical baseline. Learner validation remains pending.
 `;
-await writeFile(new URL('milton-keynes-route-0-v16.md',folder),report);
+await writeFile(new URL('milton-keynes-route-0-v19.md',folder),report);
 console.log(JSON.stringify({complete:results.filter(r=>r.completed).length,front:front.map(label),cutoffAffectedBuilds:shortfallRows.length,example:{totalMinutes:example.totalMinutes,movingMinutes:example.movingMinutes,energyWh:example.energyWh,uphillKmh:uphillLeg.cruiseKmh,uphillMotorW:uphillLeg.motorW}},null,2));

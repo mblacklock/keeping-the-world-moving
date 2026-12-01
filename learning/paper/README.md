@@ -4,7 +4,7 @@ Updated: 1 December 2026.
 
 ## Current model-generated evidence
 
-[Delivery job result tables — v0.17](delivery-job-results-v17.html) contain the current calculated outcomes. Open the HTML in a browser and print it. The Milton Keynes, Sheffield and Greater Manchester tables use the playable jobs. The London table is provisional and for engineering review.
+[Delivery job result tables — v0.19](delivery-job-results-v19.html) contain the current calculated outcomes. Open the HTML in a browser and print it. The Milton Keynes, Sheffield and Greater Manchester tables use the playable jobs. The London table is provisional and for engineering review.
 
 These result tables are experimental evidence, not a completed student worksheet or approved paper lesson. Negative reserve means the battery runs out: full-job time and energy then describe a projection, while the simulator's observed run ends earlier. Sheffield has no fixed budget or deadline.
 
