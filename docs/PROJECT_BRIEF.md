@@ -33,7 +33,7 @@ Prioritise a complete, integrated learning experience over excessive refinement 
 1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. The approved fictional loop is now playable.
 2. **Sheffield — drive capability.** Investigate steady climbing speed on the rolling Sheffield route.
 3. **Greater Manchester — chassis capacity.** Explore cargo capacity, distance and repeated depot trips.
-4. **London — battery selection.** Explore battery choice during stop-start deliveries.
+4. **London — stop-start performance.** Explore repeated acceleration, vehicle mass and kinetic energy.
 5. **One company, one bike.** Teams share evidence and agree on a compromise specification across the three specialist cities, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
 6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
 

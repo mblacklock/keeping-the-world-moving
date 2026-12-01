@@ -13,7 +13,7 @@ Updated: 1 December 2026.
 ## Teaching sequence
 
 1. Everyone starts in **Milton Keynes**. Choose components, run the short job, observe trade-offs and improve the design.
-2. Each pair investigates one specialist city. **Sheffield** foregrounds drive capability and uses force and power to predict and explain steady speed on the sustained 9.5% climb. **Greater Manchester** foregrounds chassis capacity through payload, distance and repeat trips. **London** foregrounds battery selection in stop-start deliveries.
+2. Each pair investigates one specialist city. **Sheffield** foregrounds drive capability and uses force and power to predict and explain steady speed on the sustained 9.5% climb. **Greater Manchester** foregrounds chassis capacity through payload, distance and repeat trips. **London** foregrounds repeated acceleration, vehicle mass and kinetic energy.
 3. The facilitator introduces **one company, one bike**. Pairs share evidence and justify a common specification across the three specialist cities.
 4. Reflect on creativity, sustainability, making the world better and engineering careers through authentic undergraduate experiences.
 

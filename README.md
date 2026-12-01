@@ -13,7 +13,7 @@ The purpose is to develop engineering confidence, creativity, experimentation an
 1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. The approved 5 km loop is now playable.
 2. **Sheffield — drive capability.** Use force and power to predict and explain steady climbing speed on the sustained 9.5% section.
 3. **Greater Manchester — chassis capacity.** Explore payload, distance and repeated depot trips.
-4. **London — battery selection.** Explore battery choice in stop-start deliveries.
+4. **London — stop-start performance.** Explore repeated acceleration, vehicle mass and kinetic energy.
 5. **One company, one bike.** Teams share evidence and agree on a compromise specification across the three specialist cities, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
 6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
 

@@ -57,7 +57,7 @@ The former 68 kg job had 16 stops in Hillsborough, Peak District and Meadowhall,
 
 ## Expansion city focus
 
-Sheffield foregrounds drive capability on climbs, Greater Manchester chassis capacity and repeated journeys, and London battery choice in stop-start operation. Each city should have a clear reason to prefer one component while preserving trade-offs among the others. The [40 kg Sheffield investigation](experiments/sheffield-40kg-investigation.md) evaluates alternatives for review.
+Sheffield foregrounds drive capability on climbs, Greater Manchester chassis capacity and repeated journeys, and London repeated acceleration, vehicle mass and kinetic energy in stop-start operation. Each city should have a clear reason to prefer one component while preserving trade-offs among the others. The [40 kg Sheffield investigation](experiments/sheffield-40kg-investigation.md) evaluates alternatives for review.
 
 ## Sheffield steady climbing and superseded approaches
 
@@ -68,7 +68,7 @@ Sheffield foregrounds drive capability on climbs, Greater Manchester chassis cap
 
 ## Later cities and common fleet
 
-- Greater Manchester replaces Melbourne in the teaching plan. Its agreed focus is chassis capacity. The inherited Melbourne-derived job is archived. London foregrounds battery selection. Its existing numerical job and client assumptions are provisional.
+- Greater Manchester replaces Melbourne in the teaching plan. Its agreed focus is chassis capacity. The inherited Melbourne-derived job is archived. London foregrounds repeated acceleration. Battery reserve remains an observable outcome. Its existing numerical job and client assumptions are provisional.
 - Greater Manchester is approved and playable. Keep London unavailable to students until its job is approved and implemented. The [project brief](PROJECT_BRIEF.md#intended-story) records the session sequence.
 - Groups investigate one assigned expansion city. The facilitator introduces **one company, one bike** after those investigations. Different local priorities should create a real compromise with overlapping benefits and no predetermined winner. Standardisation benefits are a later discussion topic. Reflection uses authentic undergraduate experiences.
 - The fleet challenge, remaining student and facilitator resources, presentation, paper fallback and integrated rehearsal are outstanding.

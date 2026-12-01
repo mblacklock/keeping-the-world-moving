@@ -11,7 +11,7 @@ The shared interface, physics and components are settled for subsequent scenario
 | Milton Keynes | Approved and implemented. Default city. | Forgiving introductory job. All 27 builds finish. [v0.19 reference](experiments/milton-keynes-route-0-v19.md) |
 | Sheffield | Approved and implemented. | Drive capability on hills. Use force and power to predict and explain steady climbing speed on the sustained 9.5% section with 10 kg aboard. 22 of 27 builds finish, including four on 125 Wh and all builds on either larger pack. [v0.19 results](sheffield-all-combos-v19.md) |
 | Greater Manchester | Approved and implemented. | Chassis capacity and delivery productivity. Three 24 kg districts share 3 km of access each way. 15 of 27 builds finish. [v0.19 results](all-runs-v19.md) · [Teaching calculation](experiments/greater-manchester-investigation.md#teaching-calculation) |
-| London | Provisional. Unavailable in the student interface. | Battery selection in stop-start deliveries. The existing numerical job and client assumptions are placeholders. |
+| London | Provisional. Unavailable in the student interface. | Repeated acceleration, vehicle mass and kinetic energy. The [exploration](experiments/london-investigation.md) recommends a dense 6 km job for review. The inherited figures remain placeholders. |
 
 The Sheffield hill-start and stall enquiry has been superseded. Starting capability, gearing and low-speed rider effort remain limitations of the model. The [decision record](DECISIONS.md#sheffield-steady-climbing-and-superseded-approaches) preserves the earlier question and rejected approaches.
 
