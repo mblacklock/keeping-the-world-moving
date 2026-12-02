@@ -21,6 +21,8 @@ All 34 automated tests passed. London matches the approved investigation for all
 
 [v0.20 printable results](../learning/paper/delivery-job-results-v20.html) cover all four approved cities. The complete paper fallback is pending.
 
+The [common-bike investigation](experiments/fleet-investigation.md) found 15 specifications that finish all four jobs. The fleet review screen and teaching activity remain outstanding.
+
 ## Delivery-ready draft
 
 The [23 November 2026 meeting decisions](DECISIONS.md#imeche-meeting-decisions--23-november-2026) set the mid-December target and the preferred three-pair format. The exact delivery date remains to be confirmed. Complete the student activities, two-hour presentation, facilitator notes, paper fallback and functional shared-fleet challenge. Rehearse the integrated session before delivery. See [TODO.md](../TODO.md) for the work list and the [project brief](PROJECT_BRIEF.md) for the learning sequence.

@@ -22,6 +22,8 @@ Updated: 2 December 2026.
 
 These are model outputs, not a record of every manually clicked browser attempt. For a battery-exhausted run, full-job time/energy describe a projection; the CSV also provides observed stopping outcomes. The v0.20 evidence uses the v0.16 components and v0.14 physics. The [Milton Keynes reference](experiments/milton-keynes-route-0-v19.md) covers its 27 builds. The [before/after review](experiments/drive-efficiency-v13.md) links the retained v0.12 evidence.
 
+The [fleet investigation](experiments/fleet-investigation.md) compares common specifications across all four approved cities and proposes measurements for the facilitator review.
+
 ## Historical source material
 
 The [inherited Greater Manchester job](archive/greater-manchester-provisional-job.json) preserves the Melbourne-derived placeholder. Its results are retained in the [v0.16 specialist evidence](all-runs-v16.md). The [inherited London job](archive/london-provisional-job.json) is archived and its numerical results are preserved in the [v0.19 specialist evidence](all-runs-v19.md).
