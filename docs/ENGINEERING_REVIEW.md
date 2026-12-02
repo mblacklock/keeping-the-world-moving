@@ -1,6 +1,6 @@
-# Engineering choices review · v0.19
+# Engineering choices review · v0.20
 
-> Sheffield and Greater Manchester are approved and playable. The London figures are provisional and unavailable in the student interface. Milton Keynes has a [separate v0.19 reference](experiments/milton-keynes-route-0-v19.md). See [current status](STATUS.md).
+> Sheffield, Greater Manchester and London are approved and playable. Milton Keynes has a [separate v0.19 reference](experiments/milton-keynes-route-0-v19.md). See [current status](STATUS.md).
 
 Scope: all 81 current specialist-job configurations (27 per city), using v0.14 physics with 80% nominal efficiency for every drive. Sheffield’s rolling 40 kg route includes a sustained 9.5% climb. Sheffield has no fixed budget or deadline; purchase price and time are discussion evidence. The original battery catalogue and historical numerical scenarios remain separate and unchanged.
 
@@ -8,7 +8,7 @@ Scope: all 81 current specialist-job configurations (27 per city), using v0.14 p
 
 - The approved shared catalogue gives the short job ample reserve on the smallest pack and makes Sheffield’s reserve and completion depend on chassis and drive.
 - Illustrative pack specifications: 125 Wh / 1.4 kg / £130, 200 Wh / 2.0 kg / £175, and 350 Wh / 3.0 kg / £270. These broadly follow the former mass/cost scale, not product specifications or quotations. Usable capacity remains 85%: 106.25, 170 and 297.5 Wh.
-- Sheffield has no imposed delivery deadline or purchase budget. Purchase price, job time and climbing speed are measurements for students to weigh against price and reserve. A facilitator can introduce a client budget or deadline later in discussion. Greater Manchester also has no imposed budget or deadline. London's 75-minute target remains provisional.
+- Sheffield has no imposed delivery deadline or purchase budget. Purchase price, job time and climbing speed are measurements for students to weigh against price and reserve. A facilitator can introduce a client budget or deadline later in discussion. Greater Manchester and London also have no imposed budgets or deadlines.
 - Keep chassis and drive choices. In Sheffield, lighter Compact saves cost/energy and climbs faster; Utility and Large each save one depot outing. Greater Manchester makes the effect of chassis capacity on distance and journey time explicit. With matched components, the larger chassis shorten the job and draw more electricity.
 - Stronger drives buy climbing speed and time at a higher purchase price. Sheffield's stronger drive can increase full-job electrical energy because less journey time is supplied by the rider. No drive is given a hidden bonus.
 - Reserve remains a reported quantity; there is no arbitrary extra reserve pass threshold, degradation penalty, random traffic or forced recommended build.
@@ -55,13 +55,13 @@ Like-for-like examples: Balanced drive, 200 Wh battery.
 
 ## London
 
-Illustrative job target: **75 min**. Full-job projected times span 50.7–60.3 min. There are 27 complete, within-budget builds out of 27; 9 are not dominated on purchase cost, time, energy and total distance considered together. This is an internal audit, not an automatic build recommendation.
+Journey time is an observed result for discussion; no imposed deadline. Full-job projected times span 64.0–70.2 min. There are 19 complete builds out of 27; 6 are not dominated on purchase cost, time, energy and total distance considered together. This is an internal audit, not an automatic build recommendation.
 
 | Battery | Builds completing the job | Full-job reserve range |
 |---|---:|---:|
-| 125 Wh | 9 / 9 | 23.9 to 53.0 Wh |
-| 200 Wh | 9 / 9 | 87.5 to 116.5 Wh |
-| 350 Wh | 9 / 9 | 214.7 to 243.6 Wh |
+| 125 Wh | 1 / 9 | -59.1 to 7.3 Wh |
+| 200 Wh | 9 / 9 | 4.3 to 70.7 Wh |
+| 350 Wh | 9 / 9 | 131.3 to 197.7 Wh |
 
 Negative reserve means projected demand exceeds usable charge; the observed animation stops earlier.
 
@@ -69,13 +69,15 @@ Like-for-like examples: Balanced drive, 200 Wh battery.
 
 | Chassis | Price | Outings | Distance | Job time | Energy | Reserve | Slowest cruise |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| compact | £1935 | 3 | 10.0 km | 59.5 min | 56.2 Wh | 113.8 Wh | 20.0 km/h |
-| utility | £2305 | 2 | 9.0 km | 55.2 min | 66.2 Wh | 103.8 Wh | 20.0 km/h |
-| large | £2785 | 1 | 8.0 km | 51.5 min | 78.3 Wh | 91.7 Wh | 18.3 km/h |
+| compact | £1935 | 2 | 12.4 km | 66.5 min | 107.1 Wh | 62.9 Wh | 25.0 km/h |
+| utility | £2305 | 1 | 12.2 km | 65.1 min | 130.4 Wh | 39.6 Wh | 25.0 km/h |
+| large | £2785 | 1 | 12.2 km | 66.7 min | 151.7 Wh | 18.3 Wh | 23.7 km/h |
 
 ## Interpretation and remaining limits
 
 Sheffield’s 125 Wh pack finishes all Compact builds and Utility / Economy. Every Sheffield build finishes with 200 or 350 Wh. More capacity buys reserve with a modest mass and purchase-cost penalty. In Greater Manchester, Compact and Utility finish with 200 or 350 Wh. Large needs 350 Wh. Explore the [mechanical work calculation](experiments/greater-manchester-investigation.md#teaching-calculation) alongside the battery figures.
+
+London’s 48-stop job gives 19 finishers. Compact / Economy is the only finisher on 125 Wh. Every chassis and drive finishes on 200 or 350 Wh. [London investigation](experiments/london-investigation.md#revised-distance-study).
 
 The default is Compact/Economy/200 Wh so a first run is runnable; it is not scored or presented as a recommended specification. Each specialist job has 27 possible configurations.
 

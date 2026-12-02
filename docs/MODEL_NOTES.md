@@ -1,10 +1,10 @@
 # Current model and maths notes
 
-Updated: 1 December 2026. Current numerical baseline v0.19 uses v0.14 physics. See [status](STATUS.md) for delivery progress and [decisions](DECISIONS.md) for the record of approved and superseded approaches.
+Updated: 2 December 2026. Current numerical baseline v0.20 uses v0.14 physics. See [status](STATUS.md) for delivery progress and [decisions](DECISIONS.md) for the record of approved and superseded approaches.
 
 ## Scope and authority
 
-Milton Keynes, Sheffield and Greater Manchester are approved and implemented. Subsequent scenario work uses the settled shared interface, physics and components. London’s numerical job remains provisional and its outcomes are for engineering review.
+Milton Keynes, Sheffield, Greater Manchester and London are approved and share the same interface, physics and component catalogue.
 
 ## Components
 
@@ -48,7 +48,9 @@ Hillsborough adds 46 m and Peak District adds 183.25 m of cumulative ascent. The
 
 The approved 72 kg job uses three 6 km loops in the Salford Quays, Ordsall and Trafford Wharfside delivery areas. Each loop has six 4 kg drops, a 21 km/h limit and grades between −0.6% and +0.5%. Salford Quays rolls gently, Ordsall builds to a longer stepped rise and descent, and Trafford Wharfside has two rises with a shallow dip between them. Each district returns to junction elevation. The 3 km canal-side access road rises 3 m outbound, falls 3 m inbound and has a 22 km/h limit. Compact takes three outings for 36 km, Utility two for 30 km, and Large one for 24 km. There is no budget or deadline. The [original investigation](experiments/greater-manchester-investigation.md) explains how distance, payload and rider work affect energy. See [v0.19 results](all-runs-v19.md) for the rolling route.
 
-London is the remaining unexposed provisional job. The [inherited Greater Manchester job](archive/greater-manchester-provisional-job.json) is archived.
+## London delivery job
+
+The two fictional 6 km loops each have 24 drops of 5/6 kg, with 40 kg across the job. The flat 100 m depot access joins both districts. Compact travels 12.4 km in two outings. Utility and Large travel 12.2 km in one. Mild positive and negative grades cancel across each district. The 25 km/h operating ceiling applies throughout. See the [approved investigation](experiments/london-investigation.md#revised-distance-study) for how acceleration overhead, cruising, loading and delivery service contribute to job duration. Without a separate braking or regeneration model, each delivery launch starts from rest and no braking energy is recovered. The [inherited London job](archive/london-provisional-job.json) and [inherited Greater Manchester job](archive/greater-manchester-provisional-job.json) remain in the archive.
 
 ## Timing and energy
 
@@ -88,7 +90,7 @@ The plan is schematic and not to scale. Roads are cubic curves. Delivery markers
 
 ## Current numerical evidence
 
-Under the v0.16 catalogue, 22 of 27 Sheffield builds finish. The 125 Wh pack finishes all Compact builds and Utility / Economy. The 200 Wh and 350 Wh packs each finish every build. Milton Keynes finishes all 27 builds. Use these approved components as the baseline for Greater Manchester and London.
+Under the v0.16 catalogue, 22 of 27 Sheffield builds finish. The 125 Wh pack finishes all Compact builds and Utility / Economy. The 200 Wh and 350 Wh packs each finish every build. Milton Keynes finishes all 27 builds. Greater Manchester and London also use this approved catalogue.
 
 | Compact with 200 Wh | Price | Job time | Demand | Reserve | Steady speed at 9.5% |
 |---|---:|---:|---:|---:|---:|
@@ -104,8 +106,8 @@ A v0.11 order experiment compared A/B/C with A/C/B while holding the job and com
 
 ## Regeneration, checks and historical references
 
-- `node scripts/generate-results.mjs`: current baseline in `tests/fixtures/` and matching printable results in `learning/paper/delivery-job-results-v19.html`.
-- `node scripts/review-designs.mjs`: current numerical audit; other-city outputs remain provisional.
+- `node scripts/generate-results.mjs`: current baseline in `tests/fixtures/` and matching printable results in `learning/paper/delivery-job-results-v20.html`.
+- `node scripts/review-designs.mjs`: current numerical audit for the specialist cities.
 - `node scripts/export-run-table.mjs`: all-job tables, including observed and projected fields in CSV.
 - `node scripts/run-sheffield-combos.mjs`: Sheffield-only 27-build report/CSV.
 - `node --test`: model/geometry/build checks, including original numerical regressions. Check count and last validation are in `STATUS.md`.

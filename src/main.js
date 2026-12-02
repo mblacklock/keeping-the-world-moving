@@ -9,6 +9,7 @@ const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n);
 let selection={chassis:'compact',drive:'economy',battery:200},previewExperiment,experiment=null,elapsed=0,playing=false,lastFrame=null,recorded=false;
 let route=Object.keys(PLAYABLE_CITIES)[0];
+const formatCargo=kg=>Number(Math.max(0,kg).toFixed(PLAYABLE_CITIES[route].cargoDecimals??0));
 const cityHistory=Object.fromEntries(Object.keys(PLAYABLE_CITIES).map(id=>[id,[]]));
 const groups=[
  {key:'chassis',title:'Chassis',items:CHASSIS,detail:c=>`${c.kg} kg frame · ${c.capacity} kg capacity`,name:c=>c.name},
@@ -46,10 +47,10 @@ function updateBuild(){
  if(accessJourneys)accessJourneys.textContent=`${r.tripCount*2} planned journeys on this road`;
  const steepest=Math.max(...Object.values(previewExperiment.edgeById).map(edge=>edge.grade*100));
  const stopsBrief=`<span><strong>${r.stopCount}</strong>delivery stops</span>`;
- const terrainBrief=route==='b'?stopsBrief:`<span><strong>${steepest.toFixed(1)}<small>%</small></strong>steepest hill</span>`;
+ const terrainBrief=route!=='a'?stopsBrief:`<span><strong>${steepest.toFixed(1)}<small>%</small></strong>steepest hill</span>`;
  $('route-brief').innerHTML=job.access
-  ?`<span><strong>${r.baseDistanceKm.toFixed(1)} <small>km</small></strong>shortest possible route</span>${terrainBrief}<span><strong>${r.jobKg} <small>kg</small></strong>delivery job</span>`
-  :`<span><strong>${Number(r.baseDistanceKm.toFixed(1))} <small>km</small></strong>delivery loop</span>${stopsBrief}<span><strong>${r.jobKg} <small>kg</small></strong>delivery job</span>`;
+  ?`<span><strong>${r.baseDistanceKm.toFixed(1)} <small>km</small></strong>shortest possible route</span>${terrainBrief}<span><strong>${r.jobKg.toFixed(0)} <small>kg</small></strong>delivery job</span>`
+  :`<span><strong>${Number(r.baseDistanceKm.toFixed(1))} <small>km</small></strong>delivery loop</span>${stopsBrief}<span><strong>${r.jobKg.toFixed(0)} <small>kg</small></strong>delivery job</span>`;
  $('price').textContent=money(cfg.price);
  $('build-summary').textContent=`${r.tripCount} depot trip${r.tripCount===1?"":"s"} · ${r.distanceKm.toFixed(1)} km total${r.extraAccessKm?` (+${r.extraAccessKm.toFixed(1)} km depot travel)`:''} · loads ${r.trips.map(t=>t.loadKg).join(' / ')} kg`;
  $('bike-preview').innerHTML=`<svg viewBox="-85 -95 210 115">${bikeMarkup(selection.chassis)}</svg>`;
@@ -62,8 +63,8 @@ function render(){
  $('time').textContent=formatJobClock(sample.seconds,sample.done);
  $('battery').textContent=Math.round(sample.battery*100);$('battery-fill').style.width=`${sample.battery*100}%`;$('battery-fill').className=sample.battery<.15?'low':'';
  $('distance').textContent=`${sample.distance.toFixed(1)} / ${r.distanceKm.toFixed(1)}`;
- $('delivered').textContent=`${sample.deliveredKg.toFixed(0)} / ${r.jobKg}`;
- $('cargo').textContent=sample.payload.toFixed(0);
+ $('delivered').textContent=`${formatCargo(sample.deliveredKg)} / ${r.jobKg.toFixed(0)}`;
+ $('cargo').textContent=formatCargo(sample.payload);
  const speedCap=sample.capKmh;
  drawBike($('route-bike'),selection.chassis,sample,CHASSIS[selection.chassis].capacity,r);
  for(const marker of document.querySelectorAll('[data-stop-id]'))marker.classList.toggle('visited',sample.completedStopIds.includes(Number(marker.dataset.stopId)));
@@ -71,21 +72,21 @@ function render(){
  if(!experiment)return;
  if(sample.done){
   playing=false;
-  if(sample.kind==='depleted')status('Usable battery exhausted.',`${sample.deliveredKg.toFixed(0)} / ${r.jobKg} kg delivered · stopped on trip ${sample.trip} at ${sample.distance.toFixed(2)} km total. Depot visits do not recharge the battery.`,'OUT OF CHARGE');
+  if(sample.kind==='depleted')status('Usable battery exhausted.',`${formatCargo(sample.deliveredKg)} / ${r.jobKg.toFixed(0)} kg delivered · stopped on trip ${sample.trip} at ${sample.distance.toFixed(2)} km total. Depot visits do not recharge the battery.`,'OUT OF CHARGE');
   else status('Delivery job complete.',`${r.tripCount} depot trip${r.tripCount===1?"":"s"} · ${formatJobDuration(sample.seconds)} · ${r.energyWh.toFixed(0)} Wh used · ${r.reserveWh.toFixed(0)} Wh reserve`,'JOB COMPLETE');
   if(!recorded){recorded=true;const history=cityHistory[route];history.unshift({...r,city:job.city,driveName:DRIVES[r.drive].name,number:history.length+1,finished:sample.kind==='complete',observedSeconds:sample.seconds,observedMinutes:sample.seconds/60,observedDistanceKm:sample.distance,observedEnergyWh:sample.energy,deliveredKg:sample.deliveredKg,observedTrip:sample.trip});renderResults();}
  }else if(!playing)status('Experiment paused.',`Trip ${sample.trip} / ${r.tripCount} · ${sample.completedStopIds.length} / ${r.stopCount} deliveries complete.`,'PAUSED');
  else if(sample.kind==='loading')status(sample.trip===1?'Loading at the depot.':'Back at the depot. Reloading.',`Trip ${sample.trip} / ${r.tripCount} · loading ${r.trips[sample.trip-1].loadKg} kg · battery charge carries over.`,'DEPOT LOADING');
  else if(sample.kind==='delivery')status('Making a delivery.',`${sample.completedStopIds.length+1} / ${r.stopCount} delivery stops · unloading cargo on trip ${sample.trip}.`,'AT A DELIVERY');
  else if(sample.phase==='return to reload'||sample.phase==='return to depot')status('Returning to the depot.',!job.access?'All deliveries made · returning to the depot.':`Following the access road to ${sample.trip<r.tripCount?'reload for the remaining districts':'finish the job'} · battery charge carries over.`,'DEPOT RETURN');
- else if(job.access&&sample.payload===0)status('District deliveries complete.',`Returning from ${sample.districtName} to the junction, then the depot.`,'BACK TO JUNCTION');
- else if(sample.gradient>.08)status('Climbing the steep stretch.',`${sample.payload.toFixed(0)} kg aboard · ${sample.speed.toFixed(1)} km/h on the ${(sample.gradient*100).toFixed(1)}% hill · trip ${sample.trip} / ${r.tripCount}.`,'ON THE CLIMB');
- else if(sample.gradient>=.025)status(`Climbing in ${sample.districtName}.`,`${sample.payload.toFixed(0)} kg aboard · ${sample.speed.toFixed(1)} km/h on the ${(sample.gradient*100).toFixed(1)}% hill.`,'ON THE CLIMB');
- else if(sample.gradient<0&&sample.speed>=speedCap-.05)status('Controlled descent.',`Holding the ${speedCap} km/h operating cap with braking · motor assistance off.`,'SPEED CAPPED');
+ else if(job.access&&sample.payload<=1e-8)status('District deliveries complete.',`Returning from ${sample.districtName} to the junction, then the depot.`,'BACK TO JUNCTION');
+ else if(sample.gradient>.08)status('Climbing the steep stretch.',`${formatCargo(sample.payload)} kg aboard · ${sample.speed.toFixed(1)} km/h on the ${(sample.gradient*100).toFixed(1)}% hill · trip ${sample.trip} / ${r.tripCount}.`,'ON THE CLIMB');
+ else if(sample.gradient>=.025)status(`Climbing in ${sample.districtName}.`,`${formatCargo(sample.payload)} kg aboard · ${sample.speed.toFixed(1)} km/h on the ${(sample.gradient*100).toFixed(1)}% hill.`,'ON THE CLIMB');
+ else if(sample.gradient<0&&sample.speed>=speedCap-.05&&sample.motorW===0)status('Controlled descent.',`Holding the ${speedCap} km/h operating cap with braking · motor assistance off.`,'SPEED CAPPED');
  else status('Out on the delivery route.',job.access?`Trip ${sample.trip} / ${r.tripCount} · ${sample.completedStopIds.length} / ${r.stopCount} deliveries complete. ${sample.districtName}. Each delivery area is visited once.`:`${sample.completedStopIds.length} / ${r.stopCount} deliveries complete.`,'ON THE ROAD');
 }
 function start(){experiment=runExperiment(selection.chassis,selection.drive,selection.battery,route);elapsed=0;recorded=false;playing=true;lastFrame=null;$('run').textContent='Restart job ↗';render();}
-function reset(){playing=false;experiment=null;elapsed=0;recorded=false;lastFrame=null;$('run').textContent='Run delivery →';updateBuild();render();status('Your delivery plan is ready.',`${previewExperiment.result.tripCount} depot ${previewExperiment.result.tripCount===1?'trip':'trips'} to deliver ${previewExperiment.result.jobKg} kg. Earlier runs are in this city’s results.`,'READY TO ROLL');}
+function reset(){playing=false;experiment=null;elapsed=0;recorded=false;lastFrame=null;$('run').textContent='Run delivery →';updateBuild();render();status('Your delivery plan is ready.',`${previewExperiment.result.tripCount} depot ${previewExperiment.result.tripCount===1?'trip':'trips'} to deliver ${previewExperiment.result.jobKg.toFixed(0)} kg. Earlier runs are in this city’s results.`,'READY TO ROLL');}
 $('components').addEventListener('change',e=>{selection[e.target.name]=e.target.name==='battery'?Number(e.target.value):e.target.value;reset();});
 $('run').addEventListener('click',start);$('replay').addEventListener('click',start);$('pause').addEventListener('click',()=>{playing=!playing;lastFrame=null;render();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;lastFrame=null;render();}});
@@ -98,7 +99,7 @@ function renderResults(){
   $('results').innerHTML=`<p class="empty">Your ${city} runs will appear here. Change one component, run again and compare.</p>`;
   return;
  }
- $('results').innerHTML=`<div class="comparison">${history.slice(0,2).map((r,i)=>`<article class="result-card"><div class="result-title"><span class="eyebrow">RUN ${String(r.number).padStart(2,'0')}${i===0?' / LATEST':''}</span><span class="tag">${r.finished?'Job complete':'Battery exhausted'}</span></div><h3>${CHASSIS[r.chassis].name} · ${DRIVES[r.drive].name}</h3><p class="result-spec">${r.battery} Wh · ${money(r.price)} · ${r.tripCount} planned trip${r.tripCount===1?"":"s"} / ${r.distanceKm.toFixed(1)} km${r.extraAccessKm?` / +${r.extraAccessKm.toFixed(1)} km depot travel`:''}</p><div class="result-numbers"><div><strong class="job-duration">${formatJobDuration(r.observedSeconds)}</strong><span>${r.finished?'whole job time':'time before stop'}</span></div><div><strong>${r.observedEnergyWh.toFixed(0)}<small>Wh</small></strong><span>energy used</span></div><div><strong>${Math.max(0,r.usableWh-r.observedEnergyWh).toFixed(0)}<small>Wh</small></strong><span>usable reserve</span></div><div><strong>${r.slowestKmh.toFixed(1)}<small>km/h</small></strong><span>${r.finished?"slowest cruising speed":"slowest planned cruise"}</span></div></div><p class="observation">${r.finished?`${r.jobKg} kg delivered in ${r.tripCount} trip${r.tripCount===1?"":"s"}. `:`${r.deliveredKg.toFixed(0)} / ${r.jobKg} kg delivered. Stopped on trip ${r.observedTrip} at ${r.observedDistanceKm.toFixed(2)} km. Full-job demand ${r.energyWh.toFixed(0)} Wh.`}</p></article>`).join('')}${history.length===1?'<div class="compare-prompt"><span aria-hidden="true">↔</span><h3>Compare another build</h3><p>Your next result will sit beside this one.</p></div>':''}</div><p class="results-foot">${history.length} attempt${history.length===1?"":"s"} in CSV · history lasts for this session</p>`;
+ $('results').innerHTML=`<div class="comparison">${history.slice(0,2).map((r,i)=>`<article class="result-card"><div class="result-title"><span class="eyebrow">RUN ${String(r.number).padStart(2,'0')}${i===0?' / LATEST':''}</span><span class="tag">${r.finished?'Job complete':'Battery exhausted'}</span></div><h3>${CHASSIS[r.chassis].name} · ${DRIVES[r.drive].name}</h3><p class="result-spec">${r.battery} Wh · ${money(r.price)} · ${r.tripCount} planned trip${r.tripCount===1?"":"s"} / ${r.distanceKm.toFixed(1)} km${r.extraAccessKm?` / +${r.extraAccessKm.toFixed(1)} km depot travel`:''}</p><div class="result-numbers"><div><strong class="job-duration">${formatJobDuration(r.observedSeconds)}</strong><span>${r.finished?'whole job time':'time before stop'}</span></div><div><strong>${r.observedEnergyWh.toFixed(0)}<small>Wh</small></strong><span>energy used</span></div><div><strong>${Math.max(0,r.usableWh-r.observedEnergyWh).toFixed(0)}<small>Wh</small></strong><span>usable reserve</span></div><div><strong>${r.slowestKmh.toFixed(1)}<small>km/h</small></strong><span>${r.finished?"slowest cruising speed":"slowest planned cruise"}</span></div></div><p class="observation">${r.finished?`${r.jobKg.toFixed(0)} kg delivered in ${r.tripCount} trip${r.tripCount===1?"":"s"}. `:`${formatCargo(r.deliveredKg)} / ${r.jobKg.toFixed(0)} kg delivered. Stopped on trip ${r.observedTrip} at ${r.observedDistanceKm.toFixed(2)} km. Full-job demand ${r.energyWh.toFixed(0)} Wh.`}</p></article>`).join('')}${history.length===1?'<div class="compare-prompt"><span aria-hidden="true">↔</span><h3>Compare another build</h3><p>Your next result will sit beside this one.</p></div>':''}</div><p class="results-foot">${history.length} attempt${history.length===1?"":"s"} in CSV · history lasts for this session</p>`;
 }
 $('export').addEventListener('click',()=>{
  const history=cityHistory[route];

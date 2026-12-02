@@ -86,7 +86,7 @@ test('all playable cities place the profile below terrain in the shared layout',
 });
 
 test('approved city profiles share an elevation scale that highlights Sheffield',()=>{
- const results=['mk','a','b'].map(route=>runExperiment('compact','economy',350,route).result);
+ const results=['mk','a','b','c'].map(route=>runExperiment('compact','economy',350,route).result);
  const heights=results.map(result=>{
   const points=result.events.filter(e=>e.kind==='moving').map(e=>elevationPoint(e.distance+e.km,result));
   assert.equal(points[0].max,160);

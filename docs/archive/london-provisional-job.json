@@ -1,0 +1,165 @@
+{
+  "version": "0.11-hill-order",
+  "city": "London",
+  "deadline": 75,
+  "budget": 3400,
+  "access": {
+    "id": "access",
+    "from": "depot",
+    "to": "junction",
+    "km": 0.5,
+    "grade": 0,
+    "limit": 22,
+    "loads": []
+  },
+  "districts": [
+    {
+      "id": "a",
+      "name": "Market district",
+      "loads": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "edges": [
+        {
+          "id": "a-out",
+          "from": "junction",
+          "to": "a-peak",
+          "km": 1.25,
+          "grade": 0.012,
+          "limit": 21,
+          "loads": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "a-back",
+          "from": "a-peak",
+          "to": "junction",
+          "km": 1.25,
+          "grade": -0.012,
+          "limit": 21,
+          "loads": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "name": "Station district",
+      "loads": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "edges": [
+        {
+          "id": "b-out",
+          "from": "junction",
+          "to": "b-peak",
+          "km": 1.25,
+          "grade": 0,
+          "limit": 21,
+          "loads": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "b-back",
+          "from": "b-peak",
+          "to": "junction",
+          "km": 1.25,
+          "grade": 0,
+          "limit": 21,
+          "loads": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "name": "Canal district",
+      "loads": [
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        3
+      ],
+      "edges": [
+        {
+          "id": "c-out",
+          "from": "junction",
+          "to": "c-peak",
+          "km": 1,
+          "grade": 0,
+          "limit": 21,
+          "loads": [
+            2,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "c-back",
+          "from": "c-peak",
+          "to": "junction",
+          "km": 1,
+          "grade": 0,
+          "limit": 20,
+          "loads": [
+            2,
+            2,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}

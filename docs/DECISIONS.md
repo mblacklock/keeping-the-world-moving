@@ -1,6 +1,6 @@
 # Current decisions
 
-Updated: 1 December 2026. This record distinguishes current decisions from superseded approaches. See [status](STATUS.md) for the implemented baseline and [TODO](../TODO.md) for outstanding work.
+Updated: 2 December 2026. This record distinguishes current decisions from superseded approaches. See [status](STATUS.md) for the implemented baseline and [TODO](../TODO.md) for outstanding work.
 
 ## Title and repository organization
 
@@ -68,8 +68,8 @@ Sheffield foregrounds drive capability on climbs, Greater Manchester chassis cap
 
 ## Later cities and common fleet
 
-- Greater Manchester replaces Melbourne in the teaching plan. Its agreed focus is chassis capacity. The inherited Melbourne-derived job is archived. London foregrounds repeated acceleration. Battery reserve remains an observable outcome. Its existing numerical job and client assumptions are provisional.
-- Greater Manchester is approved and playable. Keep London unavailable to students until its job is approved and implemented. The [project brief](PROJECT_BRIEF.md#intended-story) records the session sequence.
+- Greater Manchester replaces Melbourne in the teaching plan. Its agreed focus is chassis capacity. The inherited Melbourne-derived job is archived. London foregrounds repeated acceleration. Battery reserve remains an observable outcome. Its inherited numerical job and client assumptions were provisional.
+- Greater Manchester became playable before the London scenario was approved. The [project brief](PROJECT_BRIEF.md#intended-story) records the session sequence.
 - Groups investigate one assigned expansion city. The facilitator introduces **one company, one bike** after those investigations. Different local priorities should create a real compromise with overlapping benefits and no predetermined winner. Standardisation benefits are a later discussion topic. Reflection uses authentic undergraduate experiences.
 - The fleet challenge, remaining student and facilitator resources, presentation, paper fallback and integrated rehearsal are outstanding.
 
@@ -85,7 +85,7 @@ Economy, Balanced and Performance adopted 80% nominal efficiency in v0.13 and re
 
 Milton Keynes was initially implemented with v0.13 physics and now uses the shared v0.14 physics. Its fictional 5 km loop has seven equal travelling legs, six 4 kg stops, one outing for every chassis and a 25 km/h ceiling. It uses the shared components and service timing and has no budget or deadline. The shared engine models a delivery group with a depot-to-depot loop and optional access roads. The route 1.1 refinement adds a 2% climb on leg 3 and a −2% descent on leg 4. Both legs have equal length, so the route returns to depot elevation.
 
-The student city list explicitly enables Milton Keynes (default), Sheffield and Greater Manchester. Switching retains the selected components, resets the active run and scopes comparisons and CSV exports to the selected city. Provisional city data remains available for engineering analysis. London and the shared-fleet finale require separate implementation.
+The student city list explicitly enables Milton Keynes (default), Sheffield and Greater Manchester. Switching retains the selected components, resets the active run and scopes comparisons and CSV exports to the selected city. Provisional city data remains available for engineering analysis. The first release of the selector excluded London. The shared-fleet finale still requires separate implementation.
 
 Show completed and observed run durations in minutes and seconds across the playable cities. Round the underlying full-precision duration to the nearest second for display. CSVs retain numerical minutes.
 
@@ -116,3 +116,7 @@ The three loops now use different rolling grades across their full 6 km. The can
 ### Refine the Milton Keynes and Sheffield profiles (1 December 2026)
 
 Milton Keynes keeps a 2% climb within a broader rise and a stepped descent. Sheffield varies the approach and return grades while keeping 229.25 m of ascent, the 158.25 m high point and the sustained 1.35 km teaching climb at 9.5% with 10 kg aboard. Cargo, stop locations and travel distances are unchanged. See [Milton Keynes v0.19](experiments/milton-keynes-route-0-v19.md) and [Sheffield v0.19](sheffield-all-combos-v19.md). The [previous Sheffield route](archive/sheffield-rolling-v18-job.json) remains in the archive.
+
+### Adopt the 12 km London route (2 December 2026)
+
+Enable the two fictional 6 km loops in Soho and Covent Garden. Each district has 24 drops and 20 kg of cargo. Keep the investigated rolling grades, 100 m of flat depot access each way and the shared 25 km/h operating ceiling. Compact takes two outings for 12.4 km. Utility and Large take one outing for 12.2 km. Use repeated acceleration, vehicle mass and kinetic energy in the student investigation. Keep the route introduction neutral about component choices. See the [approved investigation](experiments/london-investigation.md#revised-distance-study), [v0.20 results](all-runs-v20.md) and [archived provisional job](archive/london-provisional-job.json).

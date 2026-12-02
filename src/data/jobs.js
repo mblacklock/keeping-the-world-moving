@@ -7,12 +7,6 @@ export const JOB_BATTERIES={
  200:{wh:200,kg:2.0,cost:175},
  350:{wh:350,kg:3.0,cost:270}
 };
-function district(id,name,outKm,backKm,grade,loads,limit=25){
- const split=Math.ceil(loads.length/2);
- return {id,name,loads,edges:[
-  {id:`${id}-out`,from:'junction',to:`${id}-peak`,km:outKm,grade,limit:grade>.04?22:21,loads:loads.slice(0,split)},
-  {id:`${id}-back`,from:`${id}-peak`,to:'junction',km:backKm,grade:-grade*outKm/backKm,limit,loads:loads.slice(split)}]};
-}
 function city(city,accessKm,accessGrade,deadline,districts,budget=3400){
  return {version:'0.11-hill-order',city,deadline,budget,
   access:{id:'access',from:'depot',to:'junction',km:accessKm,grade:accessGrade,limit:22,loads:[]},districts};
@@ -31,6 +25,23 @@ function manchesterDistrict(id,name,grades){
   km:1,grade,limit:21,loads:[4]
  }))};
 }
+export function londonDistrict(id,name,km,stops,limit,grades){
+ // Integer offsets make stops and grade boundaries coincide exactly.
+ const units=(stops+1)*grades.length;
+ const stopsAt=new Set(Array.from({length:stops},(_,i)=>(i+1)*grades.length));
+ const gradeBoundaries=Array.from({length:grades.length+1},(_,i)=>i*(stops+1));
+ const nodes=[...new Set([...gradeBoundaries,...stopsAt])].sort((a,b)=>a-b);
+ const edges=nodes.slice(1).map((end,i)=>{
+  const start=nodes[i],grade=grades[Math.floor(start/(stops+1))];
+  return {
+   id:'london-'+id+'-'+(i+1),from:i===0?'junction':id+'-'+i,
+   to:end===units?'junction':id+'-'+(i+1),km:km*(end-start)/units,grade,limit,
+   loads:stopsAt.has(end)?[20/stops]:[],deliveryAtEnd:true
+  };
+ });
+ return {id,name,edges};
+}
+
 export const SPECIALIST_JOB_IDS=Object.freeze(['a','b','c']);
 export const JOBS={
  a:{...city('Sheffield',.2,0,null,[
@@ -46,10 +57,13 @@ export const JOBS={
   manchesterDistrict('bury','Ordsall',[.001,.002,.005,-.001,-.003,-.004]),
   manchesterDistrict('oldham','Trafford Wharfside',[.004,.003,-.001,.002,-.002,-.006])
  ],null),version:'greater-manchester-72kg-rolling'},
- c:city('London',.5,0,75,[
-  district('a','Market district',1.25,1.25,.012,[2,2,2,2,2,3,2,2,2,2,2,3],21),
-  district('b','Station district',1.25,1.25,0,Array(12).fill(2),21),
-  district('c','Canal district',1,1,0,[2,2,2,3,2,2,2,3],20)]),
+ c:{version:'london-40kg-stop-start',city:'London',deadline:null,budget:null,
+  access:{id:'access',from:'depot',to:'junction',km:.1,grade:0,limit:25,loads:[]},
+  districts:[
+   londonDistrict('soho','Soho',6,24,25,[.0015,.0025,0,-.001,-.003]),
+   londonDistrict('covent-garden','Covent Garden',6,24,25,[.002,-.0015,.003,-.0025,-.001])
+  ]
+ },
  mk:{version:'1.2-milton-keynes',city:'Milton Keynes',deadline:null,budget:null,districts:[
   {id:'loop',name:'Milton Keynes loop',edges:[.003,.02,.004,-.005,-.012,-.007,-.003].map((grade,i)=>({
    id:`mk-leg-${i+1}`,from:i===0?'depot':`mk-stop-${i}`,to:i===6?'depot':`mk-stop-${i+1}`,

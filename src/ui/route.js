@@ -65,8 +65,40 @@ const manchesterLoops={
   [wharfsideSouth,{x:399,y:451},{x:307,y:436},manchesterJunction]
  ]
 };
-const mapCurves={...Object.fromEntries(Object.entries(mapPaths).map(([id,path])=>[id,[path]])),...sheffieldLoops,...manchesterLoops,'mk-loop':miltonLoop,
- 'gm-access':[manchesterAccess],'gm-access-back':[[...manchesterAccess].reverse()]};
+const londonJunction={x:270,y:406},londonDepot={x:270,y:492};
+const londonAccess=[londonDepot,{x:270,y:462},{x:270,y:435},londonJunction];
+const londonLoops={
+ soho:roundedStreet(londonJunction,[[234,425],[38,425],[38,276],[87,276],[87,153],
+  [38,153],[38,83],[224,83],[224,212],[178,212],[178,325],[227,325],[227,373]]),
+ 'covent-garden':roundedStreet(londonJunction,[[307,373],[307,290],[355,290],[355,191],
+  [306,191],[306,104],[496,104],[496,218],[455,218],[455,321],[504,321],[504,432],[315,432]])
+};
+// Represent streets and rounded junction turns with the same cubics used for playback.
+function roundedStreet(junction,waypoints){
+ const points=[junction,...waypoints.map(([x,y])=>({x,y})),junction];
+ const move=(a,b,d)=>{
+  const fraction=d/Math.hypot(b.x-a.x,b.y-a.y);
+  return {x:a.x+(b.x-a.x)*fraction,y:a.y+(b.y-a.y)*fraction};
+ };
+ const curves=[];
+ let previous=junction;
+ for(let i=1;i<points.length-1;i++){
+  const current=points[i],before=points[i-1],after=points[i+1];
+  const cut=Math.min(13,Math.hypot(current.x-before.x,current.y-before.y)/3,
+   Math.hypot(after.x-current.x,after.y-current.y)/3);
+  const entry=move(current,before,cut),exit=move(current,after,cut);
+  curves.push([previous,move(previous,entry,Math.hypot(entry.x-previous.x,entry.y-previous.y)/3),
+   move(entry,previous,Math.hypot(entry.x-previous.x,entry.y-previous.y)/3),entry]);
+  curves.push([entry,move(entry,current,cut*2/3),move(exit,current,cut*2/3),exit]);
+  previous=exit;
+ }
+ const remaining=Math.hypot(junction.x-previous.x,junction.y-previous.y)/3;
+ curves.push([previous,move(previous,junction,remaining),move(junction,previous,remaining),junction]);
+ return curves;
+}
+const mapCurves={...Object.fromEntries(Object.entries(mapPaths).map(([id,path])=>[id,[path]])),...sheffieldLoops,...manchesterLoops,...londonLoops,'mk-loop':miltonLoop,
+ 'gm-access':[manchesterAccess],'gm-access-back':[[...manchesterAccess].reverse()],
+ 'ldn-access':[londonAccess],'ldn-access-back':[[...londonAccess].reverse()]};
 const mappedLegs={};
 function mapLegs(loop,edges){
  const total=edges.reduce((sum,edge)=>sum+edge.km,0);
@@ -78,7 +110,7 @@ function mapLegs(loop,edges){
 }
 for(const district of JOBS.a.districts)mapLegs(district.id,district.edges);
 mapLegs('mk-loop',jobEdges('mk'));
-for(const district of JOBS.b.districts)mapLegs(district.id,district.edges);
+for(const route of ['b','c'])for(const district of JOBS[route].districts)mapLegs(district.id,district.edges);
 function mapCurvePoint(id,t){
  const curves=mapCurves[id],scaled=t*curves.length;
  const index=Math.min(Math.floor(scaled),curves.length-1);
@@ -96,15 +128,17 @@ function curvePoint(points,t){
 // Arc-length sampling avoids visible speed changes from the curve parameter.
 const curveSamples=Object.fromEntries(Object.keys(mapCurves).map(id=>{
  const samples=[{...mapCurvePoint(id,0),t:0,length:0}];
- for(let i=1;i<=120;i++){
-  const p=mapCurvePoint(id,i/120),previous=samples.at(-1);
-  samples.push({...p,t:i/120,length:previous.length+Math.hypot(p.x-previous.x,p.y-previous.y)});
+ const steps=Math.max(120,mapCurves[id].length*12);
+ for(let i=1;i<=steps;i++){
+  const p=mapCurvePoint(id,i/steps),previous=samples.at(-1);
+  samples.push({...p,t:i/steps,length:previous.length+Math.hypot(p.x-previous.x,p.y-previous.y)});
  }
  return [id,samples];
 }));
 export function planPoint(edgeId='access',fraction=0,route='a'){
  fraction=Math.max(0,Math.min(1,fraction));
- if(route==='b'&&(edgeId==='access'||edgeId==='access-back'))edgeId='gm-'+edgeId;
+ const prefix={b:'gm-',c:'ldn-'}[route];
+ if(prefix&&(edgeId==='access'||edgeId==='access-back'))edgeId=prefix+edgeId;
  const leg=mappedLegs[edgeId];
  if(leg){
   fraction=Math.min(1,leg.start+leg.length*fraction);
@@ -249,6 +283,48 @@ export function manchesterMapMarkup(){
  </g>
  <circle cx="${manchesterJunction.x}" cy="${manchesterJunction.y}" r="6" fill="#fffefa" stroke="#34284c" stroke-width="2"/>
  <g transform="translate(${manchesterDepot.x} ${manchesterDepot.y})"><rect x="-16" y="-14" width="32" height="28" rx="4" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path d="M-8 10V-3H8V10M-19-14L0-26 19-14" fill="none" stroke="#34284c" stroke-width="2"/></g>
+ <g id="route-position"><circle r="12" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path id="route-heading" d="M7 0L-5-5-2 0-5 5Z" fill="#34284c"/></g></svg></section>`;
+}
+
+export function londonMapMarkup(){
+ const job=JOBS.c;
+ const streets=job.districts.map(d=>svgRoadPath(londonLoops[d.id]));
+ const edges=Object.fromEntries(job.districts.flatMap(d=>d.edges).map(edge=>[edge.id,edge]));
+ const stops=deliveryStops('c');
+ const markers=stops.map(stop=>{
+  const edge=edges[stop.edgeId],p=planPoint(stop.edgeId,stop.km/edge.km,'c');
+  return `<g class="stop-marker" data-stop-id="${stop.id}" transform="translate(${p.x} ${p.y})">
+   <circle r="5.2" fill="#fffefa" stroke="#795ba8" stroke-width="1.6"/><title>${job.districts.find(d=>d.id===stop.district).name} · Delivery ${stop.id+1}</title></g>`;
+ }).join('');
+ const access=svgRoadPath([londonAccess]);
+ return `<section class="route-view"><div class="view-label"><span>DELIVERY ROUTES</span><span>${stops.length} STOPS</span></div>
+ <svg class="delivery-map" viewBox="0 0 540 545" role="img" aria-label="Fictional city routes through Soho and Covent Garden. Small circles mark the 48 deliveries.">
+ <rect width="540" height="545" fill="#f5f1e8"/>
+ <g fill="none" stroke="#e7e1e9" stroke-width="5" opacity=".85">
+ <path d="M13 46H527M13 475H527M252 27V355M288 27V345M16 245H93M110 307H255M282 238H528M368 364H525"/>
+ </g>
+ <g fill="#e1dbe6" opacity=".9">
+ <rect x="58" y="100" width="63" height="25" rx="5"/><rect x="139" y="100" width="68" height="25" rx="5"/>
+ <rect x="105" y="148" width="42" height="42" rx="5"/><rect x="159" y="148" width="44" height="42" rx="5"/>
+ <rect x="52" y="293" width="47" height="30" rx="5"/><rect x="111" y="293" width="46" height="30" rx="5"/>
+ <rect x="55" y="344" width="69" height="55" rx="5"/><rect x="141" y="346" width="55" height="53" rx="5"/>
+ <rect x="324" y="121" width="60" height="43" rx="5"/><rect x="398" y="121" width="76" height="43" rx="5"/>
+ <rect x="380" y="177" width="96" height="24" rx="5"/><rect x="372" y="224" width="57" height="36" rx="5"/>
+ <rect x="325" y="336" width="63" height="34" rx="5"/><rect x="410" y="340" width="72" height="27" rx="5"/>
+ <rect x="372" y="384" width="108" height="25" rx="5"/>
+ </g>
+ <g fill="#dfe7cb"><rect x="104" y="211" width="53" height="36" rx="8"/><rect x="238" y="154" width="55" height="68" rx="7"/></g>
+ <path d="${access}" fill="none" stroke="#a295b2" stroke-width="9"/>
+ <path d="${access}" fill="none" stroke="#fff1a9" stroke-width="1.5" stroke-dasharray="4 7"/>
+ ${streets.map(path=>`<path d="${path}" fill="none" stroke="#34284c" stroke-width="8"/>`).join('')}
+ ${streets.map(path=>`<path d="${path}" fill="none" stroke="#f6edb0" stroke-width="1.4" stroke-dasharray="4 7"/>`).join('')}${markers}
+ <g fill="#34284c" font-family="system-ui" text-anchor="middle" font-weight="700">
+ <text x="126" y="61" font-size="18">SOHO</text><text x="403" y="80" font-size="18">COVENT GARDEN</text>
+ <text x="131" y="263" font-size="15">24 stops</text><text x="404" y="282" font-size="15">24 stops</text>
+ <text x="318" y="456" font-size="14" text-anchor="start">100 m access</text><text x="270" y="531" font-size="17">DEPOT</text>
+ </g>
+ <circle cx="${londonJunction.x}" cy="${londonJunction.y}" r="5.5" fill="#fffefa" stroke="#34284c" stroke-width="2"/>
+ <g transform="translate(${londonDepot.x} ${londonDepot.y})"><rect x="-15" y="-13" width="30" height="27" rx="4" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path d="M-8 9V-3H8V9M-17-13L0-25 17-13" fill="none" stroke="#34284c" stroke-width="2"/></g>
  <g id="route-position"><circle r="12" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path id="route-heading" d="M7 0L-5-5-2 0-5 5Z" fill="#34284c"/></g></svg></section>`;
 }
 

@@ -1,6 +1,6 @@
 # Facilitator materials
 
-Updated: 1 December 2026.
+Updated: 2 December 2026.
 
 The delivery-ready draft still needs a two-hour presentation and facilitator notes covering timings, setup, expected outcomes, pair support, authentic near-peer mentoring prompts and the paper fallback. The full session still needs an integrated rehearsal. See the [project brief](../../docs/PROJECT_BRIEF.md) and [work list](../../TODO.md).
 
@@ -8,7 +8,7 @@ The delivery-ready draft still needs a two-hour presentation and facilitator not
 
 - Plan for about six Year 12 students, preferably three pairs. Everyone starts in Milton Keynes. Assign each pair one specialist city. Follow the [agreed teaching sequence](../README.md#teaching-sequence).
 - In Sheffield, support students in predicting and explaining steady climbing speed from force and power on the sustained 9.5% section with 10 kg aboard. Use the [v0.16 worked inputs](../../docs/MODEL_NOTES.md#current-numerical-evidence). The approved job has no minimum climbing speed, budget or deadline. A later client constraint can prompt discussion.
-- In Greater Manchester, compare delivery time, mechanical rolling work and electrical demand. Use the [approved worked comparison](../../docs/experiments/greater-manchester-investigation.md#teaching-calculation). London foregrounds repeated acceleration and kinetic energy in stop-start delivery. The [exploratory worked example](../../docs/experiments/london-investigation.md#teaching-calculation) compares mechanical and electrical energy. The city remains provisional and unavailable to students.
+- In Greater Manchester, compare delivery time, mechanical rolling work and electrical demand. Use the [approved worked comparison](../../docs/experiments/greater-manchester-investigation.md#teaching-calculation). London foregrounds repeated acceleration and kinetic energy in stop-start delivery. The [exploratory worked example](../../docs/experiments/london-investigation.md#teaching-calculation) compares mechanical and electrical energy. The [approved London route](../../docs/experiments/london-investigation.md#revised-distance-study) has 48 stops across Soho and Covent Garden.
 - Introduce **one company, one bike** after the pair investigations. Help students compare the same builds across different demands and justify a common specification. Discuss standardisation benefits qualitatively.
 - Invite mentors to share examples from their own studies and projects. Introduce calculations through students’ observations and design choices.
 

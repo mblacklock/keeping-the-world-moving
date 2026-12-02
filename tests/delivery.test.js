@@ -15,10 +15,10 @@ test('whole district loads respect capacity, and deliveries are assigned exactly
   const loads={
    a:{compact:[20,20],utility:[40],large:[40]},
    b:{compact:[24,24,24],utility:[48,24],large:[72]},
-   c:{compact:[26,24,18],utility:[26,42],large:[68]}
+   c:{compact:[20,20],utility:[40],large:[40]}
   }[route];
   assert.deepEqual(trips.map(t=>t.loadKg),loads[chassis]);
-  assert.equal(trips.reduce((n,t)=>n+t.loadKg,0),{a:40,b:72,c:68}[route]);assert.deepEqual(assigned.map(s=>s.id),stops.map(s=>s.id));
+  close(trips.reduce((n,t)=>n+t.loadKg,0),{a:40,b:72,c:40}[route]);assert.deepEqual(assigned.map(s=>s.id),stops.map(s=>s.id));
   assert.deepEqual(trips.flatMap(t=>t.districts),JOBS[route].districts.map(d=>d.id));
   for(const t of trips)assert.ok(t.loadKg<=CHASSIS[chassis].capacity);
  }
@@ -72,8 +72,8 @@ test('time, cargo, distance and energy are conserved in all 81 branch jobs',()=>
  for(const r of allDeliveryResults(SPECIALIST_JOB_IDS)){
   const exp=runExperiment(r.chassis,r.drive,r.battery,r.route),moves=exp.events.filter(e=>e.kind==='moving'),deliveries=exp.events.filter(e=>e.kind==='delivery');
   close(exp.events.reduce((n,e)=>n+e.duration,0),r.minutes*60);close(exp.events.reduce((n,e)=>n+e.wh,0),r.energyWh);close(moves.reduce((n,e)=>n+e.km,0),r.distanceKm);
-  assert.equal(deliveries.length,r.stopCount);assert.equal(new Set(deliveries.map(e=>e.stopId)).size,r.stopCount);assert.equal(deliveries.reduce((n,e)=>n+e.dropKg,0),r.jobKg);
-  for(const e of moves){assert.ok(e.payload>=0&&e.payload<=CHASSIS[r.chassis].capacity);assert.ok(e.speed<=e.capKmh+1e-8);}
+  assert.equal(deliveries.length,r.stopCount);assert.equal(new Set(deliveries.map(e=>e.stopId)).size,r.stopCount);close(deliveries.reduce((n,e)=>n+e.dropKg,0),r.jobKg);
+  for(const e of moves){assert.ok(e.payload>=-1e-8&&e.payload<=CHASSIS[r.chassis].capacity);assert.ok(e.speed<=e.capKmh+1e-8);}
   let distance=-1,energy=-1,delivered=-1;
   for(let t=0;t<=exp.end;t+=19){const s=sampleExperiment(exp,t);assert.ok(s.distance>=distance-1e-8);assert.ok(s.energy>=energy-1e-8);assert.ok(s.deliveredKg>=delivered-1e-8);assert.ok(s.battery>=0&&s.battery<=1);assert.ok(s.edgeFraction>=0&&s.edgeFraction<=1+1e-8);distance=s.distance;energy=s.energy;delivered=s.deliveredKg;}
   const end=sampleExperiment(exp,exp.end);assert.equal(end.done,true);close(r.reserveWh,r.usableWh-r.energyWh);
@@ -93,15 +93,17 @@ test('an insufficient battery stops the job, with no depot recharge',()=>{
  assert.equal(exp.result.checks.battery,false);assert.ok(exp.end<exp.duration);
  const s=sampleExperiment(exp,exp.end);assert.equal(s.kind,'depleted');assert.equal(s.battery,0);assert.equal(s.energy,exp.result.usableWh);assert.ok(s.distance<exp.result.distanceKm);
 });
-test('all current jobs and the archived Sheffield job match their baselines',()=>{
+test('current and archived delivery jobs match their numerical baselines',()=>{
  const verify=(version,results)=>{
  const [header,...rows]=readFileSync(new URL(`./fixtures/delivery_job_results_v${version}.csv`,import.meta.url),'utf8').trim().split(/\r?\n/).map(r=>r.split(','));
  const records=rows.map(row=>Object.fromEntries(header.map((k,i)=>[k,row[i]])));assert.equal(records.length,81);
  for(const r of results){const expected=records.find(e=>e.route===r.route&&e.chassis===r.chassis&&e.drive===r.drive&&e.battery===String(r.battery));assert.ok(expected);for(const key of ['price','tripCount','distanceKm','extraAccessKm','jobKg','minutes','energyWh','reserveWh','slowestKmh'])close(r[key],Number(expected[key]),key);}
  };
- verify(19,allDeliveryResults(SPECIALIST_JOB_IDS));
- const {a:sheffield,b:manchester}=JOBS;
+ verify(20,allDeliveryResults(SPECIALIST_JOB_IDS));
+ const {a:sheffield,b:manchester,c:london}=JOBS;
  try{
+  JOBS.c=JSON.parse(readFileSync(new URL('../docs/archive/london-provisional-job.json',import.meta.url),'utf8'));
+  verify(19,allDeliveryResults(SPECIALIST_JOB_IDS));
   JOBS.a=JSON.parse(readFileSync(new URL('../docs/archive/sheffield-rolling-v18-job.json',import.meta.url),'utf8'));
   verify(18,allDeliveryResults(SPECIALIST_JOB_IDS));
   JOBS.b=JSON.parse(readFileSync(new URL('../docs/archive/greater-manchester-v17-job.json',import.meta.url),'utf8'));
@@ -113,7 +115,7 @@ test('all current jobs and the archived Sheffield job match their baselines',()=
    JOBS.a=JSON.parse(readFileSync(new URL('../docs/archive/sheffield-68kg-job.json',import.meta.url),'utf8'));
    verify(14,allDeliveryResults(SPECIALIST_JOB_IDS));
   });
- }finally{Object.assign(JOBS,{a:sheffield,b:manchester});}
+ }finally{Object.assign(JOBS,{a:sheffield,b:manchester,c:london});}
 });
 test('battery choices allow completing designs and observable capacity failures',()=>{
  assert.deepEqual(JOB_BATTERIES,{

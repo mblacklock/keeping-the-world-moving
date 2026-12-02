@@ -1,4 +1,4 @@
-import { miltonMapMarkup, sheffieldMapMarkup, manchesterMapMarkup } from './route.js';
+import { miltonMapMarkup, sheffieldMapMarkup, manchesterMapMarkup, londonMapMarkup } from './route.js';
 
 // Only approved playable scenarios belong in this list.
 export const PLAYABLE_CITIES={
@@ -18,5 +18,10 @@ export const PLAYABLE_CITIES={
   slug:'greater-manchester',title:'The waterfront delivery job',
   description:'Collect your cargo at Castlefield and deliver it across three districts.',
   heading:'Castlefield Delivery Hub',map:manchesterMapMarkup
+ },
+ c:{
+  slug:'london',title:'The city delivery round',
+  description:'Run a rapid delivery service across Soho and Covent Garden.',
+  heading:'Central London Depot',map:londonMapMarkup,cargoDecimals:1
  }
 };

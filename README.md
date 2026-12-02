@@ -1,10 +1,10 @@
 # Keeping the World Moving
 
-Updated: 1 December 2026. Project root: `C:\Backup Drive\Documents\django-apps\levelling_up`.
+Updated: 2 December 2026. Project root: `C:\Backup Drive\Documents\django-apps\levelling_up`.
 
 **Keeping the World Moving** is the published IMechE activity within Levelling Up: Engineering. This repository brings together its simulator, student resources, facilitator guidance, paper fallback and development documentation. Repository name: `keeping-the-world-moving`.
 
-**Can You Deliver? — The Electric Cargo Bike Challenge** is the browser simulator. Milton Keynes, Sheffield and Greater Manchester are approved and implemented. The shared interface, v0.14 acceleration physics and v0.16 Catalogue B (125 / 200 / 350 Wh, 85% usable) are settled for subsequent scenario development. London remains provisional and unavailable in the student interface.
+**Can You Deliver? — The Electric Cargo Bike Challenge** is the browser simulator. Milton Keynes, Sheffield, Greater Manchester and London are approved and playable. They share the v0.14 physics and v0.16 Catalogue B (125 / 200 / 350 Wh, 85% usable).
 
 ## Agreed educational direction
 
@@ -83,6 +83,8 @@ Both outputs come from the same editable source. Do not maintain distribution fi
 
 - **Greater Manchester** compares chassis capacity on a 72 kg job through Salford Quays, Ordsall and Trafford Wharfside loops. The shared 3 km canal route from Castlefield makes repeat trips visible. Compact, Utility and Large run 36, 30 and 24 km respectively. [Approved investigation](docs/experiments/greater-manchester-investigation.md) · [v0.19 results](docs/all-runs-v19.md)
 
+- **London** is a 40 kg job with 48 drops across two fictional 6 km loops in Soho and Covent Garden. The flat 100 m depot access repeats for Compact. The route uses the shared 25 km/h operating ceiling. [Approved investigation](docs/experiments/london-investigation.md#revised-distance-study) · [v0.20 results](docs/all-runs-v20.md)
+
 On desktop the dashboard shows the build, playback and two latest results together. On smaller screens the panels stack and scroll with the page.
 
 ## Current Sheffield experience
@@ -103,7 +105,7 @@ The model is an illustrative approximation, not commercial vehicle calibration o
 | Path | Responsibility |
 |---|---|
 | `src/data/scenario.js` | Components, speed policy and legacy single-load route data |
-| `src/data/jobs.js` | Milton Keynes and Sheffield jobs, provisional specialist data, active batteries and service assumptions |
+| `src/data/jobs.js` | Approved delivery jobs for all four cities, active batteries and service assumptions |
 | `src/model/physics.js` | Speed, resistance, motor-power and acceleration calculations |
 | `src/model/delivery.js` | Loads, actual travel legs, delivery/loading events and job totals |
 | `src/model/playback.js` | Synchronized sampling and battery exhaustion |
@@ -124,10 +126,10 @@ node scripts/run-sheffield-combos.mjs
 node scripts/investigate-milton-keynes.mjs
 ```
 
-These update matching numerical/paper outputs and reports. Printable evidence is written to [learning/paper/delivery-job-results-v19.html](learning/paper/delivery-job-results-v19.html); numerical fixtures and technical reports stay in `tests/fixtures/` and `docs/`. Review a numerical change before accepting a regenerated baseline. The approved 125 / 200 / 350 Wh catalogue is the baseline for developing Greater Manchester and London. Current physics uses v0.14. See the [drive efficiency comparison](docs/experiments/drive-efficiency-v13.md) for changes from v0.12. The [engineering review](docs/ENGINEERING_REVIEW.md) and [Sheffield combinations](docs/sheffield-all-combos-v19.md) provide evidence. The v0.19 results include the revised profiles in Milton Keynes and Sheffield and the rolling Manchester route. London remains provisional. The [Sheffield route comparison and teaching calculation](docs/experiments/sheffield-rolling-route.md) explain the revised scenario. The [earlier Melbourne-derived job](docs/archive/greater-manchester-provisional-job.json) is archived.
+These regenerate the current [v0.20 numerical results](docs/all-runs-v20.md), regression fixtures, [printable tables](learning/paper/delivery-job-results-v20.html) and [engineering review](docs/ENGINEERING_REVIEW.md). Review any numerical change before accepting a new baseline. The [documentation index](docs/README.md) links historical results and archived routes.
 
 ## Handover folder
 
 The original root handover folder has been removed. All 17 files are preserved under `docs/archive/handover/`, hash-verified against `docs/archive/handover-manifest.csv`, and the regression tests read that archived copy. Keep the archive: the original teaching resources and numerical references have not been discarded.
 
-London still requires an approved job. The delivery priorities are recorded in `TODO.md`: agree the remaining scenario briefs, complete the integrated teaching pack and simulator coverage, and rehearse the shared-bike finale. Sheffield’s approved steady-climbing investigation is ready to inform the student materials.
+The [delivery priorities](TODO.md) are to complete the integrated teaching pack and shared-fleet challenge, then rehearse the session.

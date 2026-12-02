@@ -1,6 +1,6 @@
 # Student materials
 
-Updated: 1 December 2026.
+Updated: 2 December 2026.
 
 This is the home for current student resources for **Keeping the World Moving**, including the **Can You Deliver?** cargo-bike investigation.
 
@@ -17,7 +17,7 @@ Expect about six Year 12 students, preferably three pairs. All encounter Milton 
 3. Share findings in the facilitator-led **one company, one bike** discussion and justify compromises across the three expansion cities.
 4. Reflect on experimentation, sustainability, making the world better and engineering confidence, with authentic undergraduate mentor examples of the breadth of mechanical engineering.
 
-Milton Keynes, Sheffield and Greater Manchester are approved and implemented. London remains provisional and unavailable in the student interface. The student activities and integrated rehearsal remain outstanding.
+Milton Keynes and all three specialist cities are approved and playable. The student activities and integrated rehearsal remain outstanding.
 
 ## Historical drafts for reference
 

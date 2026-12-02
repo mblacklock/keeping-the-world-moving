@@ -37,7 +37,7 @@ test('all 27 production Milton Keynes builds match the v0.19 numerical reference
 });
 
 test('the approved cities have working maps and Milton Keynes playback closes the loop',()=>{
- assert.deepEqual(Object.keys(PLAYABLE_CITIES),['mk','a','b']);
+ assert.deepEqual(Object.keys(PLAYABLE_CITIES),['mk','a','b','c']);
  const exp=runExperiment('compact','economy',125,'mk');
  const start=sampleExperiment(exp,0),finish=sampleExperiment(exp,exp.end);
  const origin=planPoint(start.edgeId,start.edgeFraction),end=planPoint(finish.edgeId,finish.edgeFraction);
