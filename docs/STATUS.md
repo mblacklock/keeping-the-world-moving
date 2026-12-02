@@ -17,15 +17,15 @@ The Sheffield hill-start and stall enquiry has been superseded. Starting capabil
 
 ## Verification and distribution
 
-All 34 automated tests passed. London matches the approved investigation for all 27 builds. Milton Keynes, Sheffield and Greater Manchester match their existing numerical baselines. Chrome verified the hosted and offline standalone builds, including all 27 London runs, separate histories and CSV exports, component persistence and run reset on city switches. The owner reviewed the Sheffield interaction. Learner delivery and checks on institution-managed devices are still pending. Hosting and distribution are undecided.
+All 36 automated tests passed. London matches the approved investigation for all 27 builds. Milton Keynes, Sheffield and Greater Manchester match their existing numerical baselines. Chrome verified the hosted and offline standalone builds, including all 27 London runs, separate histories and CSV exports, component persistence and run reset on city switches. The owner reviewed the Sheffield interaction. Learner delivery and checks on institution-managed devices are still pending. Hosting and distribution are undecided.
 
 [v0.20 printable results](../learning/paper/delivery-job-results-v20.html) cover all four approved cities. The complete paper fallback is pending.
 
-The [common-bike investigation](experiments/fleet-investigation.md) found 15 specifications that finish all four jobs. The fleet review screen and teaching activity remain outstanding.
+**One company, one bike** is playable from the existing navigation. It evaluates the selected bike immediately in all four cities and can retain one build for comparison during the session. Its 108 city results match the [approved common-bike investigation](experiments/fleet-investigation.md), including 15 fleet finishers. Chrome verified selection, incomplete outcomes, comparison and preserved city histories in the hosted and offline builds. The facilitation prompts and integrated rehearsal are pending.
 
 ## Delivery-ready draft
 
-The [23 November 2026 meeting decisions](DECISIONS.md#imeche-meeting-decisions--23-november-2026) set the mid-December target and the preferred three-pair format. The exact delivery date remains to be confirmed. Complete the student activities, two-hour presentation, facilitator notes, paper fallback and functional shared-fleet challenge. Rehearse the integrated session before delivery. See [TODO.md](../TODO.md) for the work list and the [project brief](PROJECT_BRIEF.md) for the learning sequence.
+The [23 November 2026 meeting decisions](DECISIONS.md#imeche-meeting-decisions--23-november-2026) set the mid-December target and the preferred three-pair format. The exact delivery date remains to be confirmed. Complete the student activities, two-hour presentation, facilitator notes, paper fallback and shared-fleet facilitation prompts. Rehearse the integrated session before delivery. See [TODO.md](../TODO.md) for the work list and the [project brief](PROJECT_BRIEF.md) for the learning sequence.
 
 ## Historical evidence
 

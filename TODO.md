@@ -7,7 +7,7 @@ Updated: 2 December 2026. See [current status](docs/STATUS.md), [decisions](docs
 - [ ] Confirm the delivery date and agree the two-hour running order, timing, pair assignments and transitions. Plan for about six Year 12 students, ideally three pairs. Everyone starts in Milton Keynes, then each pair investigates one specialist city.
 - [ ] Complete the two-hour presentation and facilitator notes, including timing, setup, instructions, expected outcomes, fallback and authentic near-peer mentoring prompts. Connect creativity, sustainability and making the world better throughout.
 - [ ] Complete the student activities and paper fallback. The approved Sheffield activity uses force and power to predict and explain steady speed on the sustained 9.5% climb. Draft and trial the prompts for that climb, Manchester delivery productivity and London repeated acceleration.
-- [ ] Make **one company, one bike** functional. Teams share evidence across all three specialist cities and justify a common specification. Introduce the challenge after the city investigations.
+- [ ] Write and trial the **one company, one bike** facilitation prompts. Use the implemented Fleet review mode after the city investigations. Teams bring evidence from their specialist cities and justify a common specification for all four jobs.
 - [ ] Rehearse the complete session, including transitions, pair support, evidence sharing, the fleet decision and the paper fallback. Check the intended classroom devices and accessibility needs. Confirm static hosting, standalone HTML or both for distribution.
 
 ## Established baseline

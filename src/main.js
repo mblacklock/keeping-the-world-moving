@@ -5,20 +5,32 @@ import { runExperiment, sampleExperiment } from './model/playback.js';
 import { bikeMarkup, sceneMarkup, drawBike, elevationMarkup } from './ui/route.js';
 import { PLAYABLE_CITIES } from './ui/cities.js';
 import { formatJobClock, formatJobDuration } from './ui/duration.js';
+import { evaluateFleet } from './model/fleet.js';
+import { fleetMarkup, formatPrice } from './ui/fleet.js';
 const $=id=>document.getElementById(id);
-const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n);
 let selection={chassis:'compact',drive:'economy',battery:200},previewExperiment,experiment=null,elapsed=0,playing=false,lastFrame=null,recorded=false;
-let route=Object.keys(PLAYABLE_CITIES)[0];
+const cityIds=Object.keys(PLAYABLE_CITIES);
+let route=cityIds[0],currentFleet,savedFleet;
 const formatCargo=kg=>Number(Math.max(0,kg).toFixed(PLAYABLE_CITIES[route].cargoDecimals??0));
-const cityHistory=Object.fromEntries(Object.keys(PLAYABLE_CITIES).map(id=>[id,[]]));
+const cityHistory=Object.fromEntries(cityIds.map(id=>[id,[]]));
 const groups=[
  {key:'chassis',title:'Chassis',items:CHASSIS,detail:c=>`${c.kg} kg frame · ${c.capacity} kg capacity`,name:c=>c.name},
  {key:'drive',title:'Drive',items:DRIVES,detail:d=>`${d.power} W · ${d.torque} Nm`,name:d=>d.name},
  {key:'battery',title:'Battery',items:JOB_BATTERIES,detail:b=>`${b.kg} kg · ${b.wh*.85} Wh usable`,name:b=>`${b.wh} Wh`}
 ];
-$('components').innerHTML=groups.map(g=>`<fieldset><legend>${g.title}</legend><div class="options ${g.key}">${Object.entries(g.items).map(([key,item])=>`<label class="option"><input type="radio" name="${g.key}" value="${key}" ${String(selection[g.key])===key?'checked':''}><span><strong>${g.name(item)}</strong><small>${g.detail(item)}</small></span><b>${money(item.cost)}</b></label>`).join('')}</div></fieldset>`).join('');
-$('city').innerHTML=Object.keys(PLAYABLE_CITIES).map(id=>`<option value="${id}">${JOBS[id].city}</option>`).join('');
+$('components').innerHTML=groups.map(g=>`<fieldset><legend>${g.title}</legend><div class="options ${g.key}">${Object.entries(g.items).map(([key,item])=>`<label class="option"><input type="radio" name="${g.key}" value="${key}" ${String(selection[g.key])===key?'checked':''}><span><strong>${g.name(item)}</strong><small>${g.detail(item)}</small></span><b>${formatPrice(item.cost)}</b></label>`).join('')}</div></fieldset>`).join('');
+$('city').innerHTML=cityIds.map(id=>`<option value="${id}">${JOBS[id].city}</option>`).join('');
+function setFleetMode(active){
+ $('workspace').classList.toggle('is-fleet',active);
+ $('fleet-panel').hidden=!active;
+ $('experiment-panel').hidden=active;
+ $('city-results').hidden=active;
+ $('route-brief').hidden=active;
+ $('build-summary').hidden=active;
+ $('fleet-toggle').textContent=active?'Back to city':'Fleet review';
+}
 function showCity(){
+ setFleetMode(false);
  const city=PLAYABLE_CITIES[route],job=JOBS[route];
  document.title=`Can You Deliver? · ${job.city} experiment`;
  $('city-eyebrow').textContent=`DELIVERY LAB / ${job.city.toUpperCase()}`;
@@ -32,9 +44,37 @@ function showCity(){
  reset();
  renderResults();
 }
+function renderFleet(){
+ $('fleet-results').innerHTML=fleetMarkup(currentFleet,savedFleet);
+ $('fleet-save').textContent=savedFleet?'Replace saved build':'Save for comparison';
+ $('fleet-save').disabled=!!savedFleet&&Object.keys(selection).every(key=>savedFleet.selection[key]===selection[key]);
+ $('fleet-clear').hidden=!savedFleet;
+}
+function updateFleet(){
+ currentFleet=evaluateFleet(selection,cityIds);
+ renderFleet();
+}
+function showFleet(){
+ playing=false;
+ experiment=null;
+ lastFrame=null;
+ setFleetMode(true);
+ document.title='Can You Deliver? · One company, one bike';
+ $('city-eyebrow').textContent='FLEET REVIEW';
+ $('city-title').textContent='One company, one bike';
+ $('city-description').textContent='Choose a common bike specification and compare how it performs on all four delivery jobs.';
+ $('city-context').hidden=true;
+ updateFleet();
+}
+$('fleet-toggle').addEventListener('click',()=>{
+ if($('fleet-panel').hidden)showFleet();
+ else showCity();
+});
+$('fleet-save').addEventListener('click',()=>{savedFleet=currentFleet;renderFleet();$('fleet-clear').focus();});
+$('fleet-clear').addEventListener('click',()=>{savedFleet=null;renderFleet();$('fleet-save').focus();});
 $('city').addEventListener('change',()=>{
  const selected=$('city').value;
- if(Object.hasOwn(PLAYABLE_CITIES,selected)&&selected!==route){
+ if(Object.hasOwn(PLAYABLE_CITIES,selected)&&(selected!==route||!$('fleet-panel').hidden)){
   route=selected;
   showCity();
  }
@@ -51,7 +91,7 @@ function updateBuild(){
  $('route-brief').innerHTML=job.access
   ?`<span><strong>${r.baseDistanceKm.toFixed(1)} <small>km</small></strong>shortest possible route</span>${terrainBrief}<span><strong>${r.jobKg.toFixed(0)} <small>kg</small></strong>delivery job</span>`
   :`<span><strong>${Number(r.baseDistanceKm.toFixed(1))} <small>km</small></strong>delivery loop</span>${stopsBrief}<span><strong>${r.jobKg.toFixed(0)} <small>kg</small></strong>delivery job</span>`;
- $('price').textContent=money(cfg.price);
+ $('price').textContent=formatPrice(cfg.price);
  $('build-summary').textContent=`${r.tripCount} depot trip${r.tripCount===1?"":"s"} · ${r.distanceKm.toFixed(1)} km total${r.extraAccessKm?` (+${r.extraAccessKm.toFixed(1)} km depot travel)`:''} · loads ${r.trips.map(t=>t.loadKg).join(' / ')} kg`;
  $('bike-preview').innerHTML=`<svg viewBox="-85 -95 210 115">${bikeMarkup(selection.chassis)}</svg>`;
 }
@@ -87,7 +127,11 @@ function render(){
 }
 function start(){experiment=runExperiment(selection.chassis,selection.drive,selection.battery,route);elapsed=0;recorded=false;playing=true;lastFrame=null;$('run').textContent='Restart job ↗';render();}
 function reset(){playing=false;experiment=null;elapsed=0;recorded=false;lastFrame=null;$('run').textContent='Run delivery →';updateBuild();render();status('Your delivery plan is ready.',`${previewExperiment.result.tripCount} depot ${previewExperiment.result.tripCount===1?'trip':'trips'} to deliver ${previewExperiment.result.jobKg.toFixed(0)} kg. Earlier runs are in this city’s results.`,'READY TO ROLL');}
-$('components').addEventListener('change',e=>{selection[e.target.name]=e.target.name==='battery'?Number(e.target.value):e.target.value;reset();});
+$('components').addEventListener('change',e=>{
+ selection[e.target.name]=e.target.name==='battery'?Number(e.target.value):e.target.value;
+ if($('fleet-panel').hidden)reset();
+ else updateFleet();
+});
 $('run').addEventListener('click',start);$('replay').addEventListener('click',start);$('pause').addEventListener('click',()=>{playing=!playing;lastFrame=null;render();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;lastFrame=null;render();}});
 function frame(now){if(playing&&experiment){if(lastFrame!==null)elapsed=Math.min(experiment.end,elapsed+Math.min((now-lastFrame)/1000,.25)*Number($('rate').value));lastFrame=now;render();}else lastFrame=null;requestAnimationFrame(frame);}
@@ -99,7 +143,7 @@ function renderResults(){
   $('results').innerHTML=`<p class="empty">Your ${city} runs will appear here. Change one component, run again and compare.</p>`;
   return;
  }
- $('results').innerHTML=`<div class="comparison">${history.slice(0,2).map((r,i)=>`<article class="result-card"><div class="result-title"><span class="eyebrow">RUN ${String(r.number).padStart(2,'0')}${i===0?' / LATEST':''}</span><span class="tag">${r.finished?'Job complete':'Battery exhausted'}</span></div><h3>${CHASSIS[r.chassis].name} · ${DRIVES[r.drive].name}</h3><p class="result-spec">${r.battery} Wh · ${money(r.price)} · ${r.tripCount} planned trip${r.tripCount===1?"":"s"} / ${r.distanceKm.toFixed(1)} km${r.extraAccessKm?` / +${r.extraAccessKm.toFixed(1)} km depot travel`:''}</p><div class="result-numbers"><div><strong class="job-duration">${formatJobDuration(r.observedSeconds)}</strong><span>${r.finished?'whole job time':'time before stop'}</span></div><div><strong>${r.observedEnergyWh.toFixed(0)}<small>Wh</small></strong><span>energy used</span></div><div><strong>${Math.max(0,r.usableWh-r.observedEnergyWh).toFixed(0)}<small>Wh</small></strong><span>usable reserve</span></div><div><strong>${r.slowestKmh.toFixed(1)}<small>km/h</small></strong><span>${r.finished?"slowest cruising speed":"slowest planned cruise"}</span></div></div><p class="observation">${r.finished?`${r.jobKg.toFixed(0)} kg delivered in ${r.tripCount} trip${r.tripCount===1?"":"s"}. `:`${formatCargo(r.deliveredKg)} / ${r.jobKg.toFixed(0)} kg delivered. Stopped on trip ${r.observedTrip} at ${r.observedDistanceKm.toFixed(2)} km. Full-job demand ${r.energyWh.toFixed(0)} Wh.`}</p></article>`).join('')}${history.length===1?'<div class="compare-prompt"><span aria-hidden="true">↔</span><h3>Compare another build</h3><p>Your next result will sit beside this one.</p></div>':''}</div><p class="results-foot">${history.length} attempt${history.length===1?"":"s"} in CSV · history lasts for this session</p>`;
+ $('results').innerHTML=`<div class="comparison">${history.slice(0,2).map((r,i)=>`<article class="result-card"><div class="result-title"><span class="eyebrow">RUN ${String(r.number).padStart(2,'0')}${i===0?' / LATEST':''}</span><span class="tag">${r.finished?'Job complete':'Battery exhausted'}</span></div><h3>${CHASSIS[r.chassis].name} · ${DRIVES[r.drive].name}</h3><p class="result-spec">${r.battery} Wh · ${formatPrice(r.price)} · ${r.tripCount} planned trip${r.tripCount===1?"":"s"} / ${r.distanceKm.toFixed(1)} km${r.extraAccessKm?` / +${r.extraAccessKm.toFixed(1)} km depot travel`:''}</p><div class="result-numbers"><div><strong class="job-duration">${formatJobDuration(r.observedSeconds)}</strong><span>${r.finished?'whole job time':'time before stop'}</span></div><div><strong>${r.observedEnergyWh.toFixed(0)}<small>Wh</small></strong><span>energy used</span></div><div><strong>${Math.max(0,r.usableWh-r.observedEnergyWh).toFixed(0)}<small>Wh</small></strong><span>usable reserve</span></div><div><strong>${r.slowestKmh.toFixed(1)}<small>km/h</small></strong><span>${r.finished?"slowest cruising speed":"slowest planned cruise"}</span></div></div><p class="observation">${r.finished?`${r.jobKg.toFixed(0)} kg delivered in ${r.tripCount} trip${r.tripCount===1?"":"s"}. `:`${formatCargo(r.deliveredKg)} / ${r.jobKg.toFixed(0)} kg delivered. Stopped on trip ${r.observedTrip} at ${r.observedDistanceKm.toFixed(2)} km. Full-job demand ${r.energyWh.toFixed(0)} Wh.`}</p></article>`).join('')}${history.length===1?'<div class="compare-prompt"><span aria-hidden="true">↔</span><h3>Compare another build</h3><p>Your next result will sit beside this one.</p></div>':''}</div><p class="results-foot">${history.length} attempt${history.length===1?"":"s"} in CSV · history lasts for this session</p>`;
 }
 $('export').addEventListener('click',()=>{
  const history=cityHistory[route];

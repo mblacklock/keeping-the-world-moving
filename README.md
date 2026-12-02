@@ -14,12 +14,12 @@ The purpose is to develop engineering confidence, creativity, experimentation an
 2. **Sheffield — drive capability.** Use force and power to predict and explain steady climbing speed on the sustained 9.5% section.
 3. **Greater Manchester — chassis capacity.** Explore payload, distance and repeated depot trips.
 4. **London — stop-start performance.** Explore repeated acceleration, vehicle mass and kinetic energy.
-5. **One company, one bike.** Teams share evidence and agree on a compromise specification across the three specialist cities, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
+5. **One company, one bike.** Teams share evidence and agree on a common specification for all four city jobs, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
 6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
 
 ## Delivery milestone
 
-The mid-December 2026 milestone is a delivery-ready two-hour draft for about six Year 12 students, preferably three pairs. Everyone starts in Milton Keynes and each pair investigates one specialist city before the fleet challenge. The student activities, presentation, facilitator notes, paper fallback, fleet challenge and integrated rehearsal are outstanding. See the [meeting decisions](docs/DECISIONS.md#imeche-meeting-decisions--23-november-2026) and [work list](TODO.md).
+The mid-December 2026 milestone is a delivery-ready two-hour draft for about six Year 12 students, preferably three pairs. Everyone starts in Milton Keynes and each pair investigates one specialist city before the fleet challenge. The simulator's fleet review is implemented. The student activities, presentation, facilitator notes, paper fallback and integrated rehearsal are outstanding. See the [meeting decisions](docs/DECISIONS.md#imeche-meeting-decisions--23-november-2026) and [work list](TODO.md).
 
 ## Start here
 
@@ -87,6 +87,12 @@ Both outputs come from the same editable source. Do not maintain distribution fi
 
 On desktop the dashboard shows the build, playback and two latest results together. On smaller screens the panels stack and scroll with the page.
 
+## Fleet review
+
+Choose **Fleet review** in the navigation to open **One company, one bike**. Your selected components carry over. The table immediately shows price per bike, completed jobs and the results for each city. Use **Save for comparison** to retain one build while testing another. The saved build and city results are kept for the browser session.
+
+When a battery runs out, the table shows time before stop, cargo delivered and actual travel alongside planned distance, projected full-job demand and the energy shortfall. A complete job includes returning to the depot. The [approved fleet investigation](docs/experiments/fleet-investigation.md) explains the trade-offs.
+
 ## Current Sheffield experience
 
 - A fictional 40 kg job across Hillsborough and Peak District. Each loop serves four 5 kg drops.
@@ -132,4 +138,4 @@ These regenerate the current [v0.20 numerical results](docs/all-runs-v20.md), re
 
 The original root handover folder has been removed. All 17 files are preserved under `docs/archive/handover/`, hash-verified against `docs/archive/handover-manifest.csv`, and the regression tests read that archived copy. Keep the archive: the original teaching resources and numerical references have not been discarded.
 
-The [delivery priorities](TODO.md) are to complete the integrated teaching pack and shared-fleet challenge, then rehearse the session.
+The [delivery priorities](TODO.md) are to complete the integrated teaching pack, then rehearse the session including fleet review.

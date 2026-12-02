@@ -71,7 +71,7 @@ Sheffield foregrounds drive capability on climbs, Greater Manchester chassis cap
 - Greater Manchester replaces Melbourne in the teaching plan. Its agreed focus is chassis capacity. The inherited Melbourne-derived job is archived. London foregrounds repeated acceleration. Battery reserve remains an observable outcome. Its inherited numerical job and client assumptions were provisional.
 - Greater Manchester became playable before the London scenario was approved. The [project brief](PROJECT_BRIEF.md#intended-story) records the session sequence.
 - Groups investigate one assigned expansion city. The facilitator introduces **one company, one bike** after those investigations. Different local priorities should create a real compromise with overlapping benefits and no predetermined winner. Standardisation benefits are a later discussion topic. Reflection uses authentic undergraduate experiences.
-- The fleet challenge, remaining student and facilitator resources, presentation, paper fallback and integrated rehearsal are outstanding.
+- The fleet review screen is implemented. The student and facilitator resources, presentation, paper fallback and integrated rehearsal are outstanding.
 
 ## Historical Route 0 numerical investigation
 
@@ -85,7 +85,7 @@ Economy, Balanced and Performance adopted 80% nominal efficiency in v0.13 and re
 
 Milton Keynes was initially implemented with v0.13 physics and now uses the shared v0.14 physics. Its fictional 5 km loop has seven equal travelling legs, six 4 kg stops, one outing for every chassis and a 25 km/h ceiling. It uses the shared components and service timing and has no budget or deadline. The shared engine models a delivery group with a depot-to-depot loop and optional access roads. The route 1.1 refinement adds a 2% climb on leg 3 and a −2% descent on leg 4. Both legs have equal length, so the route returns to depot elevation.
 
-The student city list explicitly enables Milton Keynes (default), Sheffield and Greater Manchester. Switching retains the selected components, resets the active run and scopes comparisons and CSV exports to the selected city. Provisional city data remains available for engineering analysis. The first release of the selector excluded London. The shared-fleet finale still requires separate implementation.
+The student city list explicitly enables Milton Keynes (default), Sheffield and Greater Manchester. Switching retains the selected components, resets the active run and scopes comparisons and CSV exports to the selected city. Provisional city data remains available for engineering analysis. The first release of the selector excluded London. Fleet review was added separately after all four city jobs were approved.
 
 Show completed and observed run durations in minutes and seconds across the playable cities. Round the underlying full-precision duration to the nearest second for display. CSVs retain numerical minutes.
 
@@ -120,3 +120,7 @@ Milton Keynes keeps a 2% climb within a broader rise and a stepped descent. Shef
 ### Adopt the 12 km London route (2 December 2026)
 
 Enable the two fictional 6 km loops in Soho and Covent Garden. Each district has 24 drops and 20 kg of cargo. Keep the investigated rolling grades, 100 m of flat depot access each way and the shared 25 km/h operating ceiling. Compact takes two outings for 12.4 km. Utility and Large take one outing for 12.2 km. Use repeated acceleration, vehicle mass and kinetic energy in the student investigation. Keep the route introduction neutral about component choices. See the [approved investigation](experiments/london-investigation.md#revised-distance-study), [v0.20 results](all-runs-v20.md) and [archived provisional job](archive/london-provisional-job.json).
+
+### Implement fleet review
+
+Use the approved city jobs and existing component controls to evaluate one common specification. Allow one saved comparison build for the browser session. Keep the four city histories separate, show actual outcomes and projected shortfall for incomplete jobs, and let the group decide which compromise it prefers. See the [fleet investigation](experiments/fleet-investigation.md).

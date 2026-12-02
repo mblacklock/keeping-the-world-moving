@@ -34,10 +34,10 @@ Prioritise a complete, integrated learning experience over excessive refinement 
 2. **Sheffield — drive capability.** Investigate steady climbing speed on the rolling Sheffield route.
 3. **Greater Manchester — chassis capacity.** Explore cargo capacity, distance and repeated depot trips.
 4. **London — stop-start performance.** Explore repeated acceleration, vehicle mass and kinetic energy.
-5. **One company, one bike.** Teams share evidence and agree on a compromise specification across the three specialist cities, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
+5. **One company, one bike.** Teams share evidence and agree on a common specification for all four city jobs, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
 6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
 
-Milton Keynes and the three specialist cities are approved and playable. Do not announce the shared-fleet twist before the specialist investigations. Standardisation benefits may be discussed later, without inventing an economic optimum. The approximately two-hour sequence and timing remain untested and unvalidated.
+Milton Keynes and the three specialist cities are approved and playable. The shared fleet review compares one specification across all four jobs and lets the group retain one comparison build. Do not announce the shared-fleet twist before the specialist investigations. Standardisation benefits may be discussed later, without inventing an economic optimum. The approximately two-hour sequence and timing remain untested and unvalidated.
 
 ## Current specialist scope and implementation
 
