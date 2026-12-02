@@ -227,8 +227,13 @@ export function sheffieldMapMarkup(){
  <g id="route-position"><circle r="12" fill="#d9f274" stroke="#34284c" stroke-width="2"/><path id="route-heading" d="M7 0L-5-5-2 0-5 5Z" fill="#34284c"/></g></svg></section>`;
 }
 
-export function sceneMarkup(mapMarkup){
- return `<div class="route-views">${mapMarkup()}<section class="terrain-view"><div class="view-label"><span>CURRENT TERRAIN</span><strong id="terrain-grade">0.0%</strong></div><svg viewBox="0 0 540 310" role="img" aria-label="Side view of the bike on its current gradient"><rect width="540" height="310" fill="#f5f1e8"/><circle cx="458" cy="56" r="25" fill="#e6edb7"/><g id="terrain-scenery" fill="#e1dbe8"><path d="M-60 220v-85h35v-20h25v105m95 0v-105h30v105m40 0v-70h55v70m145 0v-100h37v100m40 0v-70h55v70m85 0v-90h32v90"/></g><g id="terrain-road"><path d="M-350 220H890V600H-350Z" fill="#e1e5ce"/><path d="M-350 220H890" stroke="#34284c" stroke-width="11"/><path id="road-dashes" d="M-350 220H890" stroke="#f6edb0" stroke-width="2" stroke-dasharray="6 12"/></g><g id="route-bike"></g><g id="terrain-delivery" visibility="hidden" transform="translate(365 212)"><path d="M0 0v-61" stroke="#795ba8" stroke-width="3"/><rect x="-23" y="-93" width="46" height="32" rx="6" fill="#795ba8"/><path d="M-9-83h18v13H-9Z" fill="#d9f274"/></g></svg><div id="profile-panel"></div></section></div>`;
+const defaultTerrain={
+ period:100,
+ markup:'<path fill="#e1dbe8" d="M-60 220v-85h35v-20h25v105m95 0v-105h30v105m40 0v-70h55v70m145 0v-100h37v100m40 0v-70h55v70m85 0v-90h32v90"/>'
+};
+
+export function sceneMarkup(mapMarkup,scenery=defaultTerrain){
+ return `<div class="route-views">${mapMarkup()}<section class="terrain-view"><div class="view-label"><span>CURRENT TERRAIN</span><strong id="terrain-grade">0.0%</strong></div><svg viewBox="0 0 540 310" role="img" aria-label="Side view of the bike on its current gradient"><rect width="540" height="310" fill="#f5f1e8"/><circle cx="458" cy="56" r="25" fill="#e6edb7"/><g id="terrain-scenery" data-period="${scenery.period}" aria-hidden="true">${scenery.markup}</g><g id="terrain-road"><path d="M-350 220H890V600H-350Z" fill="#e1e5ce"/><path d="M-350 220H890" stroke="${scenery.roadColor??'#34284c'}" stroke-width="11"/><path id="road-dashes" d="M-350 220H890" stroke="#f6edb0" stroke-width="2" stroke-dasharray="6 12"/></g><g id="route-bike"></g><g id="terrain-delivery" visibility="hidden" transform="translate(365 212)"><path d="M0 0v-61" stroke="#795ba8" stroke-width="3"/><rect x="-23" y="-93" width="46" height="32" rx="6" fill="#795ba8"/><path d="M-9-83h18v13H-9Z" fill="#d9f274"/></g></svg><div id="profile-panel"></div></section></div>`;
 }
 export function miltonMapMarkup(){
  const path=svgRoadPath(miltonLoop);
@@ -335,7 +340,9 @@ export function drawBike(element,chassis,sample,capacity,result){
  const fraction=Math.max(0,Math.min(1,payload/capacity));element.querySelector('.cargo-box').setAttribute('transform',`translate(0 ${-21*(1-fraction)}) scale(1 ${fraction})`);
  for(const wheel of element.querySelectorAll('.wheel')){const circle=wheel.querySelector('circle');wheel.setAttribute('transform',`rotate(${distance*1000/2.136*360} ${circle.getAttribute('cx')} -9)`);}
  const map=planPoint(sample.edgeId,sample.edgeFraction,result.route);document.getElementById('route-position').setAttribute('transform',`translate(${map.x} ${map.y})`);document.getElementById('route-heading').setAttribute('transform',`rotate(${map.angle})`);
- document.getElementById('terrain-road').setAttribute('transform',`rotate(${angle} 245 220)`);document.getElementById('road-dashes').setAttribute('stroke-dashoffset',String(-distance*1800));document.getElementById('terrain-scenery').setAttribute('transform',`translate(${-distance*600%100} 0)`);
+ document.getElementById('terrain-road').setAttribute('transform',`rotate(${angle} 245 220)`);document.getElementById('road-dashes').setAttribute('stroke-dashoffset',String(-distance*1800));
+ const scenery=document.getElementById('terrain-scenery');
+ scenery.setAttribute('transform',`translate(${-distance*600%Number(scenery.dataset.period)} 0)`);
  document.getElementById('terrain-grade').textContent=`${gradient>=0?'+':''}${(gradient*100).toFixed(1)}%`;document.getElementById('terrain-delivery').setAttribute('visibility',kind==='delivery'?'visible':'hidden');
  const point=elevationPoint(distance,result);document.getElementById('profile-position').setAttribute('cx',point.x);document.getElementById('profile-position').setAttribute('cy',point.y);
 }

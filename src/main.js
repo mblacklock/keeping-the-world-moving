@@ -28,7 +28,7 @@ function showCity(){
  $('city-context').hidden=!city.context;
  $('experiment-heading').textContent=city.heading;
  $('experiment-panel').setAttribute('aria-label',`${job.city} route experiment`);
- $('scene').innerHTML=sceneMarkup(city.map);
+ $('scene').innerHTML=sceneMarkup(city.map,city.terrain);
  reset();
  renderResults();
 }
