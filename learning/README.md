@@ -19,6 +19,14 @@ Edit the HTML in the relevant learning folder. Use the [shared design system](DE
 
 From the repository root, run `npm run build:learning-pdfs`. The builder uses installed Chrome, Chromium or Edge. Set `LEARNING_BROWSER` to the full path of the browser executable if it is installed in a custom location. No browser download or npm package install is required. Generated PDFs go to `learning/output/` under the same audience folder as the HTML. After editing, rebuild and check every page before distributing the PDFs.
 
+## Guided discovery in every city
+
+**The scenario defines the problem. The students define the investigation. Engineering helps them understand the results.**
+
+Structure each city activity so pairs discover the challenge, explore the simulator, complete a core engineering calculation, design and run their own tests, then recommend a design using numerical evidence. Give students control of their builds and experimental questions. The calculation is required. Provide equations, definitions, units and reference inputs so students can do the substitution, arithmetic and interpretation themselves. Keep worked answers in facilitator materials.
+
+Use the Sheffield activity as the prototype. For its roughly 40-minute specialist session, allow about 3 minutes to discover, 7 to explore, 8 for the calculation, 17 to experiment and improve, and 5 to recommend. Adjust timings as needed. Both students should use the simulator and contribute to the calculation and design decisions, with undergraduate near-peer support.
+
 ## Teaching sequence
 
 1. Everyone starts in **Milton Keynes**. Choose components, run the short job, observe trade-offs and improve the design.

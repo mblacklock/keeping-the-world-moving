@@ -14,7 +14,7 @@ The delivery-ready draft still needs a two-hour presentation and facilitator not
 
 ## Sheffield prototype check
 
-The [student activity](../student/sheffield.html) is designed for pairs with a near-peer mentor. Allow about 40 minutes. The three Compact runs isolate the drive, and the fourth run isolates the chassis. For the fifth run, ask pairs which question they want to answer and what observation would affect their recommendation. Leave the build choice to them.
+The [student activity](../student/sheffield.html) is designed for pairs with a near-peer mentor. Allow about 40 minutes. Use the [guided discovery timings](../README.md#guided-discovery-in-every-city) flexibly. After free exploration, support both students in completing the core calculation. Ask what they noticed, what they want to test and what evidence would change their recommendation. Let pairs choose their configurations and share simulator time. The calculation inputs describe a reference build.
 
 For 121 kg, the simplified estimate is 112.77 N of hill resistance plus 10.68 N rolling resistance, or 123.45 N. At 10 km/h (about 2.78 m/s), this requires about 343 W. The combined rider and drive powers are 235, 295 and 345 W, giving approximate speeds of 6.85, 8.60 and 10.06 km/h. The simulator predicts 6.78, 8.46 and 9.84 km/h. Ask what air resistance and the torque limit add to the model. With Utility / Performance / 200 Wh, the steady climb is slower at 8.90 km/h, but the single outing brings the job time down to 43 min 40 sec (43.67 min in the numerical reference). Students should gather their own simulator observations.
 

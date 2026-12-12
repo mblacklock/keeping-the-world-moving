@@ -17,16 +17,12 @@
       </header>
       <div class="sheet-body stack">
         <div class="city-panel">
-          <p class="section-label">01 · The contract</p>
+          <p class="section-label">01 · Discover the challenge · About 3 min</p>
           <h1 id="the-contract">Sheffield</h1>
           <p class="lede">What does it take to keep a cargo bike moving uphill?</p>
-          <p class="metadata">Specialist city investigation · About 40 minutes · Work in pairs with a near-peer mentor</p>
+          <p class="metadata">Specialist city investigation · About 40 minutes · Work in pairs with an undergraduate near-peer mentor</p>
+          <p><strong>Your decision.</strong> Recommend a bike for Sheffield. Use what you discover on the route, your climbing calculation and your test results to justify your choice.</p>
         </div>
-
-        <section class="objective">
-          <h3>Your decision</h3>
-          <p>Recommend a bike for Sheffield. Use a calculation to predict its climbing speed, then use simulator evidence to decide what matters across the whole job.</p>
-        </section>
 
         <section class="contract tight">
           <h3>The delivery job</h3>
@@ -41,7 +37,7 @@
           <p>A flat <strong>200 m</strong> access road links the depot to both districts. A second outing repeats the access road in both directions. The contract sets no purchase budget or delivery deadline.</p>
         </section>
 
-        <figure class="diagram">
+        <figure class="diagram route-profile">
           <svg viewBox="0 0 610 194" role="img" aria-labelledby="profile-title profile-description">
             <title id="profile-title">Sheffield elevation profile</title>
             <desc id="profile-description">The Hillsborough loop rises and falls gently. The Peak District loop includes a sustained 1.35 kilometre, 9.5 percent climb, followed by a return to depot elevation.</desc>
@@ -66,11 +62,18 @@
 
         <section class="prompt">
           <h3>Predict before you test</h3>
-          <dl class="prompt-list">
-            <dt>Which component do you expect to matter most on the climb? Why?</dt><dd><span class="write-line" aria-hidden="true"></span></dd>
-            <dt>What do you expect to notice as the bike climbs?</dt><dd><span class="write-line" aria-hidden="true"></span></dd>
-            <dt>What would you like to find out?</dt><dd><span class="write-line" aria-hidden="true"></span></dd>
+          <dl class="prompt-list response-grid">
+            <div class="full-response"><dt>Which component do you expect to matter most on the climb? Why?</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>What do you expect to notice as the bike climbs?</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>What would you like to find out?</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
           </dl>
+        </section>
+
+        <section class="objective" aria-labelledby="explore">
+          <p class="section-label">02 · Explore · About 7 min</p>
+          <h3 id="explore">What surprises you?</h3>
+          <p>Select <strong>Sheffield</strong> and take turns trying bikes of your choice. Watch the highlighted climb. What changes when you try different components? What would you like to understand?</p>
+          <span class="write-line" aria-hidden="true"></span>
         </section>
       </div>
       <footer class="doc-footer"><span>Levelling Up: Engineering · Sheffield</span><span>Page 1 of 3</span></footer>
@@ -82,14 +85,14 @@
       </header>
       <div class="sheet-body stack">
         <div>
-          <p class="section-label">02 · Understand the climb</p>
+          <p class="section-label">03 · Understand the engineering · About 8 min</p>
           <h2 id="understand">How much power does the hill need?</h2>
         </div>
-        <p>Immediately after delivery 6 in Peak District, the bike climbs <strong>1.35 km</strong> at <strong>9.5%</strong> with <strong>10 kg aboard</strong>. There is no delivery stop on the climb. Estimate the speed once it settles.</p>
+        <p>Immediately after delivery 6 in Peak District, the bike climbs <strong>1.35 km</strong> at <strong>9.5%</strong> with <strong>10 kg aboard</strong>. There is no delivery stop on the climb. Work out together how much wheel power it takes to sustain 10 km/h. Use your calculation to explain something you noticed while exploring. Ask your mentor for support if needed.</p>
 
         <div class="split">
           <table class="data-table">
-            <caption>Comparison configuration</caption>
+            <caption>Comparison configuration for the calculation</caption>
             <thead><tr><th scope="col">Item</th><th scope="col" class="numeric">Mass</th></tr></thead>
             <tbody>
               <tr><th scope="row">Compact chassis</th><td class="numeric">34 kg</td></tr>
@@ -120,7 +123,7 @@
         </div>
 
         <section class="calculation">
-          <h3>Estimate the force opposing motion</h3>
+          <h3>Forces on the climb</h3>
           <div class="split">
             <div><span class="equation"><var>F</var><sub>hill</sub> ≈ <var>m</var> × <var>g</var> × <var>G</var></span><p><var>g</var> = 9.81 m/s². Use <var>G</var> = 0.095 for 9.5%.</p></div>
             <div><span class="equation"><var>F</var><sub>rolling</sub> = <var>C</var><sub>rr</sub> × <var>m</var> × <var>g</var></span><p><var>C</var><sub>rr</sub> = 0.009, the rolling resistance coefficient.</p></div>
@@ -130,15 +133,15 @@
           <span class="write-line" aria-hidden="true"></span>
         </section>
 
-        <section class="worked-example">
-          <h3>Try a steady 10 km/h</h3>
-          <p><strong>Worked conversion</strong> · 10 km/h ÷ 3.6 ≈ 2.78 m/s. Use <span class="equation"><var>P</var> = <var>F</var><sub>total</sub> × <var>v</var></span> to find the wheel power needed at that speed.</p>
+        <section class="calculation">
+          <h3>Wheel power at a steady 10 km/h</h3>
+          <p><span class="equation"><var>P</var> = <var>F</var><sub>total</sub> × <var>v</var></span> · Power <var>P</var> in watts, force in newtons, speed <var>v</var> in m/s. To convert km/h to m/s, divide by 3.6.</p>
           <span class="write-line" aria-hidden="true"></span>
         </section>
 
         <section class="tight" aria-labelledby="power-prediction">
           <h3 id="power-prediction">Compare power and predict speed</h3>
-          <p>The rider contributes <strong>95 W</strong> at the wheel in the model. Add the rider and drive wheel powers. Which combinations can supply the required power at 10 km/h in this estimate? Predict the speed for each using <span class="equation"><var>v</var> = <var>P</var> ÷ <var>F</var><sub>total</sub></span>. Multiply m/s by 3.6 to get km/h.</p>
+          <p>The rider contributes <strong>95 W</strong> at the wheel in the model. Use the reference powers to judge which drives could sustain 10 km/h with the rider. Estimate their steady speeds from <span class="equation"><var>v</var> = <var>P</var> ÷ <var>F</var><sub>total</sub></span>. How does this explain what you saw?</p>
           <table class="data-table">
             <thead><tr><th scope="col">Drive</th><th scope="col">Modelled drive wheel power</th><th scope="col">Combined power (W)</th><th scope="col">Estimated speed (km/h)</th></tr></thead>
             <tbody>
@@ -160,52 +163,41 @@
       </header>
       <div class="sheet-body stack">
         <div>
-          <p class="section-label">03 · Experiment and recommend</p>
-          <h2 id="experiment">Test your prediction</h2>
+          <p class="section-label">04 · Experiment and improve · About 17 min</p>
+          <h2 id="experiment">Design your own tests</h2>
         </div>
-        <section class="tight">
-          <p>Select <strong>Sheffield</strong>. Use the builds below. Change only the drive for runs 2 and 3, then only the chassis for run 4. Predict what will change and why before each run.</p>
-          <div class="prediction-grid">
-            <div><strong>Run 1</strong> · Your expected climb speed<span class="write-line" aria-hidden="true"></span></div>
-            <div><strong>Run 2</strong> · What changes with Balanced?<span class="write-line" aria-hidden="true"></span></div>
-            <div><strong>Run 3</strong> · What changes with Performance?<span class="write-line" aria-hidden="true"></span></div>
-            <div><strong>Run 4</strong> · What changes with Utility?<span class="write-line" aria-hidden="true"></span></div>
-          </div>
-          <p>After stop 6, slow playback or pause to read the settled speed on the highlighted climb. Record time, energy and reserve once the job ends. Read the price from the build panel.</p>
-        </section>
-        <table class="data-table results-table" role="table">
-            <caption>Record your simulator observations</caption>
-            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Run</th><th scope="col" role="columnheader">Chassis</th><th scope="col" role="columnheader">Drive</th><th scope="col" role="columnheader">Battery</th><th scope="col" role="columnheader">Climb speed<br>(km/h)</th><th scope="col" role="columnheader">Job time<br>(min, sec)</th><th scope="col" role="columnheader">Energy<br>(Wh)</th><th scope="col" role="columnheader">Reserve<br>(Wh)</th><th scope="col" role="columnheader">Price<br>(£)</th></tr></thead>
-            <tbody role="rowgroup">
-              <tr role="row"><th scope="row" role="rowheader">Run 1</th><td role="cell"><span class="cell-label" aria-hidden="true">Chassis</span>Compact</td><td role="cell"><span class="cell-label" aria-hidden="true">Drive</span>Economy</td><td role="cell"><span class="cell-label" aria-hidden="true">Battery</span>200 Wh</td><td role="cell"><span class="cell-label" aria-hidden="true">Climb speed (km/h)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Job time (min, sec)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Energy used (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Reserve (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Price (£)</span></td></tr>
-              <tr role="row"><th scope="row" role="rowheader">Run 2</th><td role="cell"><span class="cell-label" aria-hidden="true">Chassis</span>Compact</td><td role="cell"><span class="cell-label" aria-hidden="true">Drive</span>Balanced</td><td role="cell"><span class="cell-label" aria-hidden="true">Battery</span>200 Wh</td><td role="cell"><span class="cell-label" aria-hidden="true">Climb speed (km/h)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Job time (min, sec)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Energy used (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Reserve (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Price (£)</span></td></tr>
-              <tr role="row"><th scope="row" role="rowheader">Run 3</th><td role="cell"><span class="cell-label" aria-hidden="true">Chassis</span>Compact</td><td role="cell"><span class="cell-label" aria-hidden="true">Drive</span>Performance</td><td role="cell"><span class="cell-label" aria-hidden="true">Battery</span>200 Wh</td><td role="cell"><span class="cell-label" aria-hidden="true">Climb speed (km/h)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Job time (min, sec)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Energy used (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Reserve (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Price (£)</span></td></tr>
-              <tr role="row"><th scope="row" role="rowheader">Run 4</th><td role="cell"><span class="cell-label" aria-hidden="true">Chassis</span>Utility</td><td role="cell"><span class="cell-label" aria-hidden="true">Drive</span>Performance</td><td role="cell"><span class="cell-label" aria-hidden="true">Battery</span>200 Wh</td><td role="cell"><span class="cell-label" aria-hidden="true">Climb speed (km/h)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Job time (min, sec)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Energy used (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Reserve (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Price (£)</span></td></tr>
-            </tbody>
-          </table>
-        <section class="prompt" aria-labelledby="own-experiment">
-          <h3 id="own-experiment">Your own engineering experiment</h3>
-          <p>For run 5, choose a build to answer your own question. Explore a battery, a different chassis or a new combination. Predict, test and decide if the evidence changes your recommendation.</p>
+        <p>Choose something you want to improve or understand. Pick a chassis, drive, battery or combination to investigate. Make a prediction, run the bike and use what you observe to decide what to test next.</p>
+        <p class="note">After stop 6, slow or pause playback once the speed settles on the highlighted climb. Choose the other measures that answer your question, such as job time, energy, battery reserve or price.</p>
+        <section class="prompt" aria-labelledby="test-1">
+          <h3 id="test-1">Experiment 1</h3>
           <dl class="prompt-list response-grid">
-            <div class="full-response"><dt>Configuration (chassis, drive, battery)</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>What I wanted to find out</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>My prediction and why</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>What I observed</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>What I learned</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>Configuration (chassis, drive, battery)</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>What we want to find out or improve</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div class="full-response"><dt>Our prediction and why</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>What we observed (include numbers and units)</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>What we learned</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
           </dl>
         </section>
-        <section>
+        <section class="prompt" aria-labelledby="test-2">
+          <h3 id="test-2">Experiment 2</h3>
+          <dl class="prompt-list response-grid">
+            <div><dt>Configuration (chassis, drive, battery)</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>What we want to find out or improve</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div class="full-response"><dt>Our prediction and why</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>What we observed (include numbers and units)</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>What we learned</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
+          </dl>
+        </section>
+        <section class="prompt">
           <h3>Explain what happened</h3>
-          <ul class="prompt-points">
-            <li>Why did climbing speed change? Where did the results differ from your predictions?</li>
-            <li>Did the fastest climb give the fastest job? How might a heavier bike finish sooner? When would a larger battery help?</li>
-          </ul>
+          <p>What did your tests tell you about the climb or the whole job? Use your calculation where it helps explain the result.</p>
           <span class="write-line" aria-hidden="true"></span>
         </section>
         <section class="prompt">
+          <p class="section-label">05 · Recommend · About 5 min</p>
           <h3>Recommend a bike for Sheffield</h3>
           <dl class="prompt-list response-grid">
-            <div><dt>Our chosen bike</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>Our chosen bike and why</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
             <div><dt>Two pieces of numerical evidence</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
             <div><dt>A compromise we have accepted</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
             <div><dt>An alternative design we considered</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>

@@ -20,5 +20,5 @@ a { color: inherit; }
 .tight > * + * { margin-top: 7px; }
 .city-panel { padding: 10px 13px; }
 .experiment-sheet .stack > * + * { margin-top: 6px; }
-.experiment-sheet .results-table tbody td { height: 7.5mm; }
+.route-profile svg { max-height: 46mm; }
 .experiment-sheet .response-grid { row-gap: 3px; }
