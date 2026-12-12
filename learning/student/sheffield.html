@@ -138,7 +138,7 @@
 
         <section class="tight" aria-labelledby="power-prediction">
           <h3 id="power-prediction">Compare power and predict speed</h3>
-          <p>The rider contributes <strong>95 W</strong> in the model. Add the rider and drive wheel powers. Which combinations can supply the required power at 10 km/h in this estimate? Predict the speed for each using <span class="equation"><var>v</var> = <var>P</var> ÷ <var>F</var><sub>total</sub></span>. Multiply m/s by 3.6 to get km/h.</p>
+          <p>The rider contributes <strong>95 W</strong> at the wheel in the model. Add the rider and drive wheel powers. Which combinations can supply the required power at 10 km/h in this estimate? Predict the speed for each using <span class="equation"><var>v</var> = <var>P</var> ÷ <var>F</var><sub>total</sub></span>. Multiply m/s by 3.6 to get km/h.</p>
           <table class="data-table">
             <thead><tr><th scope="col">Drive</th><th scope="col">Modelled drive wheel power</th><th scope="col">Combined power (W)</th><th scope="col">Estimated speed (km/h)</th></tr></thead>
             <tbody>
@@ -153,7 +153,7 @@
       </div>
       <footer class="doc-footer"><span>Levelling Up: Engineering · Sheffield</span><span>Page 2 of 3</span></footer>
     </section>
-    <section class="sheet" aria-labelledby="experiment">
+    <section class="sheet experiment-sheet" aria-labelledby="experiment">
       <header class="doc-header">
         <div class="wordmark"><strong>Keeping the World Moving</strong><span>Can You Deliver? — The Electric Cargo Bike Challenge</span></div>
         <span>Sheffield · Student investigation</span>
@@ -164,18 +164,18 @@
           <h2 id="experiment">Test your prediction</h2>
         </div>
         <section class="tight">
-          <p>In the simulator, select <strong>Sheffield</strong>. Start with Compact / Economy / 200 Wh. Change only the drive for runs 2 and 3, then change only the chassis for run 4. Before each run, predict what will change and why.</p>
+          <p>Select <strong>Sheffield</strong>. Use the builds below. Change only the drive for runs 2 and 3, then only the chassis for run 4. Predict what will change and why before each run.</p>
           <div class="prediction-grid">
             <div><strong>Run 1</strong> · Your expected climb speed<span class="write-line" aria-hidden="true"></span></div>
             <div><strong>Run 2</strong> · What changes with Balanced?<span class="write-line" aria-hidden="true"></span></div>
             <div><strong>Run 3</strong> · What changes with Performance?<span class="write-line" aria-hidden="true"></span></div>
             <div><strong>Run 4</strong> · What changes with Utility?<span class="write-line" aria-hidden="true"></span></div>
           </div>
-          <p>After stop 6, watch the live speed on the highlighted climb. Slow playback or pause once the speed settles. Let the job finish before you record the time, energy and reserve from the results panel. Read the purchase price from the build panel.</p>
+          <p>After stop 6, slow playback or pause to read the settled speed on the highlighted climb. Record time, energy and reserve once the job ends. Read the price from the build panel.</p>
         </section>
         <table class="data-table results-table" role="table">
             <caption>Record your simulator observations</caption>
-            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Run</th><th scope="col" role="columnheader">Chassis</th><th scope="col" role="columnheader">Drive</th><th scope="col" role="columnheader">Battery</th><th scope="col" role="columnheader">Climb speed<br>(km/h)</th><th scope="col" role="columnheader">Job time<br>(min, sec)</th><th scope="col" role="columnheader">Energy used<br>(Wh)</th><th scope="col" role="columnheader">Reserve<br>(Wh)</th><th scope="col" role="columnheader">Price<br>(£)</th></tr></thead>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Run</th><th scope="col" role="columnheader">Chassis</th><th scope="col" role="columnheader">Drive</th><th scope="col" role="columnheader">Battery</th><th scope="col" role="columnheader">Climb speed<br>(km/h)</th><th scope="col" role="columnheader">Job time<br>(min, sec)</th><th scope="col" role="columnheader">Energy<br>(Wh)</th><th scope="col" role="columnheader">Reserve<br>(Wh)</th><th scope="col" role="columnheader">Price<br>(£)</th></tr></thead>
             <tbody role="rowgroup">
               <tr role="row"><th scope="row" role="rowheader">Run 1</th><td role="cell"><span class="cell-label" aria-hidden="true">Chassis</span>Compact</td><td role="cell"><span class="cell-label" aria-hidden="true">Drive</span>Economy</td><td role="cell"><span class="cell-label" aria-hidden="true">Battery</span>200 Wh</td><td role="cell"><span class="cell-label" aria-hidden="true">Climb speed (km/h)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Job time (min, sec)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Energy used (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Reserve (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Price (£)</span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">Run 2</th><td role="cell"><span class="cell-label" aria-hidden="true">Chassis</span>Compact</td><td role="cell"><span class="cell-label" aria-hidden="true">Drive</span>Balanced</td><td role="cell"><span class="cell-label" aria-hidden="true">Battery</span>200 Wh</td><td role="cell"><span class="cell-label" aria-hidden="true">Climb speed (km/h)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Job time (min, sec)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Energy used (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Reserve (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Price (£)</span></td></tr>
@@ -183,25 +183,35 @@
               <tr role="row"><th scope="row" role="rowheader">Run 4</th><td role="cell"><span class="cell-label" aria-hidden="true">Chassis</span>Utility</td><td role="cell"><span class="cell-label" aria-hidden="true">Drive</span>Performance</td><td role="cell"><span class="cell-label" aria-hidden="true">Battery</span>200 Wh</td><td role="cell"><span class="cell-label" aria-hidden="true">Climb speed (km/h)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Job time (min, sec)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Energy used (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Reserve (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Price (£)</span></td></tr>
             </tbody>
           </table>
+        <section class="prompt" aria-labelledby="own-experiment">
+          <h3 id="own-experiment">Your own engineering experiment</h3>
+          <p>For run 5, choose a build to answer your own question. Explore a battery, a different chassis or a new combination. Predict, test and decide if the evidence changes your recommendation.</p>
+          <dl class="prompt-list response-grid">
+            <div class="full-response"><dt>Configuration (chassis, drive, battery)</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>What I wanted to find out</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>My prediction and why</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>What I observed</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>What I learned</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+          </dl>
+        </section>
         <section>
           <h3>Explain what happened</h3>
           <ul class="prompt-points">
             <li>Why did climbing speed change? Where did the results differ from your predictions?</li>
-            <li>Did the fastest climb give the fastest job? How might a heavier bike finish sooner?</li>
-            <li>When would a larger battery help? If you have time, change only the battery on one build and test your reasoning.</li>
+            <li>Did the fastest climb give the fastest job? How might a heavier bike finish sooner? When would a larger battery help?</li>
           </ul>
           <span class="write-line" aria-hidden="true"></span>
         </section>
         <section class="prompt">
           <h3>Recommend a bike for Sheffield</h3>
-          <dl class="prompt-list">
-            <dt>Our chosen bike</dt><dd><span class="write-line" aria-hidden="true"></span></dd>
-            <dt>Two pieces of numerical evidence</dt><dd><span class="write-line" aria-hidden="true"></span></dd>
-            <dt>A compromise we have accepted</dt><dd><span class="write-line" aria-hidden="true"></span></dd>
-            <dt>An alternative design we considered</dt><dd><span class="write-line" aria-hidden="true"></span></dd>
+          <dl class="prompt-list response-grid">
+            <div><dt>Our chosen bike</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>Two pieces of numerical evidence</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>A compromise we have accepted</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>An alternative design we considered</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
           </dl>
         </section>
-        <p class="note"><strong>Prepare a one-minute handover.</strong> Explain what makes this route demanding, which observation mattered most and what you would trade for a better result in Sheffield.</p>
+        <p class="note"><strong>One-minute handover.</strong> Share the route challenge, your strongest evidence and the trade-off you accept.</p>
       </div>
       <footer class="doc-footer"><span>Levelling Up: Engineering · Sheffield</span><span>Page 3 of 3</span></footer>
     </section>

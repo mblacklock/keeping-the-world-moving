@@ -4,7 +4,7 @@ Updated 12 December 2026.
 
 This is the home for current student resources for **Keeping the World Moving**, including the **Can You Deliver?** cargo-bike investigation.
 
-Start with the Sheffield prototype. It takes about 40 minutes for a pair with a near-peer mentor. The three pages cover the contract and predictions, the steady climbing estimate, and the simulator investigation and recommendation.
+Start with the Sheffield prototype. It takes about 40 minutes for a pair with a near-peer mentor. The three pages cover the contract and predictions, the steady climbing estimate, and the simulator investigation and recommendation. The four controlled simulator runs lead into a fifth run that students design themselves.
 
 - [Open the Sheffield HTML master](sheffield.html)
 - [Print the A4 activity](../output/student/sheffield.pdf)

@@ -62,6 +62,9 @@ p + p { margin-top: 6px; }
 .prompt-list dt { font-weight: 650; font-size: 10pt; }
 .prompt-list dd { margin: 0 0 4px; }
 .prompt-list dd:last-child { margin-bottom: 0; }
+.response-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 14px; }
+.response-grid .full-response { grid-column: 1 / -1; }
+p + .response-grid { margin-top: 6px; }
 .diagram { padding: 7px 9px; background: var(--scene); border-radius: var(--radius); }
 .diagram svg { display: block; width: 100%; height: auto; }
 .diagram svg text { font-family: var(--font); fill: var(--ink); }
@@ -93,7 +96,7 @@ figcaption { color: var(--muted); font-size: 8.5pt; margin-top: 4px; }
 @media screen and (max-width: 560px) {
   h1 { font-size: 25pt; }
   h2 { font-size: 20pt; }
-  .split { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .split, .response-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .data-table { table-layout: fixed; }
   .data-table th, .data-table td { overflow-wrap: anywhere; }
   .results-table, .results-table tbody, .results-table caption { display: block; }
