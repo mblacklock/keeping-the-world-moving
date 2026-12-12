@@ -4,7 +4,7 @@ Updated 12 December 2026.
 
 This is the home for current student resources for **Keeping the World Moving**, including the **Can You Deliver?** cargo-bike investigation.
 
-Start with the Sheffield prototype. It takes about 40 minutes for a pair with a near-peer mentor. The three pages move from the contract and free exploration to the required climbing calculation, then to two student-designed experiments and an evidence-based recommendation. The [guided discovery principles](../README.md#guided-discovery-in-every-city) apply to the other city activities too.
+Start with the Sheffield prototype. Allow about 40 minutes, with near-peer mentor support. The three pages move from the contract and free exploration to the required climbing calculation, then to two student-designed experiments and an evidence-based recommendation. The [guided discovery principles](../README.md#guided-discovery-in-every-city) apply to the other city activities too.
 
 - [Open the Sheffield HTML master](sheffield.html)
 - [Print the A4 activity](../output/student/sheffield.pdf)
@@ -13,7 +13,7 @@ Edit the HTML master using the [shared design system](../DESIGN.md). From the re
 
 ## Delivery planning
 
-Expect about six Year 12 students, preferably three pairs. All encounter Milton Keynes then one assigned specialist city, not all three; adapt after trial delivery. Activities and a practical fallback must support that journey and the functional final common-bike discussion by mid-December 2026. See the [Notion project plan](https://app.notion.com/p/421bfb2f7762815ebbd4eef6da98057a).
+Confirm attendance and city assignments before delivery. Everyone starts in Milton Keynes, then investigates one assigned specialist city, individually or with others. Activities and a practical fallback must support that journey and the functional final common-bike discussion by mid-December 2026. See the [Notion project plan](https://app.notion.com/p/421bfb2f7762815ebbd4eef6da98057a).
 
 ## Agreed learner journey
 
