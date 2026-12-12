@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sheffield student investigation · Keeping the World Moving</title>
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/learning.css">
+  <link rel="stylesheet" href="../styles/print.css" media="print">
+</head>
+<body>
+  <main class="document">
+    <section class="sheet" aria-labelledby="the-contract">
+      <header class="doc-header">
+        <div class="wordmark"><strong>Keeping the World Moving</strong><span>Can You Deliver? — The Electric Cargo Bike Challenge</span></div>
+        <span>Sheffield · Student investigation</span>
+      </header>
+      <div class="sheet-body stack">
+        <div class="city-panel">
+          <p class="section-label">01 · The contract</p>
+          <h1 id="the-contract">Sheffield</h1>
+          <p class="lede">What does it take to keep a cargo bike moving uphill?</p>
+          <p class="metadata">Specialist city investigation · About 40 minutes · Work in pairs with a near-peer mentor</p>
+        </div>
+
+        <section class="objective">
+          <h3>Your decision</h3>
+          <p>Recommend a bike for Sheffield. Use a calculation to predict its climbing speed, then use simulator evidence to decide what matters across the whole job.</p>
+        </section>
+
+        <section class="contract tight">
+          <h3>The delivery job</h3>
+          <p>Deliver <strong>40 kg</strong> across Hillsborough and Peak District. Each district receives <strong>20 kg</strong> in four drops, for <strong>eight 5 kg deliveries</strong>. The climbs add up to <strong>229.25 m</strong> of ascent.</p>
+          <table class="data-table">
+            <thead><tr><th scope="col">Chassis</th><th scope="col">Depot outings</th><th scope="col">Total distance</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Compact</th><td>2 · one district per outing</td><td>10.3 km</td></tr>
+              <tr><th scope="row">Utility or Large</th><td>1 · both districts</td><td>9.9 km</td></tr>
+            </tbody>
+          </table>
+          <p>A flat <strong>200 m</strong> access road links the depot to both districts. A second outing repeats the access road in both directions. The contract sets no purchase budget or delivery deadline.</p>
+        </section>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 610 194" role="img" aria-labelledby="profile-title profile-description">
+            <title id="profile-title">Sheffield elevation profile</title>
+            <desc id="profile-description">The Hillsborough loop rises and falls gently. The Peak District loop includes a sustained 1.35 kilometre, 9.5 percent climb, followed by a return to depot elevation.</desc>
+            <path d="M52 145H577M52 77H577" fill="none" stroke="#c2b9c3" stroke-dasharray="4 5"/>
+            <path d="M314 36V147" fill="none" stroke="#c2b9c3" stroke-dasharray="3 4"/>
+            <path d="M52 145 63 145 76 143 94 137 118 142 134 137 155 127 190 133 230 125 264 133 288 140 314 145 344 131 362 135 434 48 457 37 484 71 495 58 513 82 542 120 566 145 577 145Z" fill="#e2e8cc"/>
+            <polyline points="52,145 63,145 76,143 94,137 118,142 134,137 155,127 190,133 230,125 264,133 288,140 314,145 344,131 362,135 434,48 457,37 484,71 495,58 513,82 542,120 566,145 577,145" fill="none" stroke="#34284c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M362 135 434 48" fill="none" stroke="#795ba8" stroke-width="5" stroke-linecap="round"/>
+            <path d="M376 66H401l7 13" fill="none" stroke="#34284c" stroke-width="1.2"/>
+            <g font-size="15">
+              <text x="52" y="19" font-weight="700">Elevation above depot</text>
+              <text x="46" y="82" text-anchor="end">100 m</text><text x="46" y="150" text-anchor="end">0 m</text>
+              <text x="182" y="52" text-anchor="middle" font-weight="700">Hillsborough</text>
+              <text x="508" y="25" text-anchor="middle" font-weight="700">Peak District</text>
+              <text x="372" y="61" text-anchor="end" font-weight="700">9.5% climb</text>
+              <text x="52" y="168">Depot</text><text x="577" y="168" text-anchor="end">Depot</text>
+              <text x="314" y="188" text-anchor="middle">Distance along the job →</text>
+            </g>
+          </svg>
+          <figcaption>Fictional route profile for one outing. Compact repeats the flat depot access between districts.</figcaption>
+        </figure>
+
+        <section class="prompt">
+          <h3>Predict before you test</h3>
+          <dl class="prompt-list">
+            <dt>Which component do you expect to matter most on the climb? Why?</dt><dd><span class="write-line" aria-hidden="true"></span></dd>
+            <dt>What do you expect to notice as the bike climbs?</dt><dd><span class="write-line" aria-hidden="true"></span></dd>
+            <dt>What would you like to find out?</dt><dd><span class="write-line" aria-hidden="true"></span></dd>
+          </dl>
+        </section>
+      </div>
+      <footer class="doc-footer"><span>Levelling Up: Engineering · Sheffield</span><span>Page 1 of 3</span></footer>
+    </section>
+    <section class="sheet" aria-labelledby="understand">
+      <header class="doc-header">
+        <div class="wordmark"><strong>Keeping the World Moving</strong><span>Can You Deliver? — The Electric Cargo Bike Challenge</span></div>
+        <span>Sheffield · Student investigation</span>
+      </header>
+      <div class="sheet-body stack">
+        <div>
+          <p class="section-label">02 · Understand the climb</p>
+          <h2 id="understand">How much power does the hill need?</h2>
+        </div>
+        <p>Immediately after delivery 6 in Peak District, the bike climbs <strong>1.35 km</strong> at <strong>9.5%</strong> with <strong>10 kg aboard</strong>. There is no delivery stop on the climb. Estimate the speed once it settles.</p>
+
+        <div class="split">
+          <table class="data-table">
+            <caption>Comparison configuration</caption>
+            <thead><tr><th scope="col">Item</th><th scope="col" class="numeric">Mass</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Compact chassis</th><td class="numeric">34 kg</td></tr>
+              <tr><th scope="row">200 Wh battery</th><td class="numeric">2.0 kg</td></tr>
+              <tr><th scope="row">Rider</th><td class="numeric">75 kg</td></tr>
+              <tr><th scope="row">Cargo aboard</th><td class="numeric">10 kg</td></tr>
+              <tr><th scope="row">Total mass, <var>m</var></th><td class="numeric"><strong>121 kg</strong></td></tr>
+            </tbody>
+          </table>
+          <figure class="diagram">
+            <svg viewBox="0 0 340 148" role="img" aria-labelledby="slope-title slope-description">
+              <title id="slope-title">Forces on the cargo bike</title>
+              <desc id="slope-description">The driving force points uphill, rolling resistance points downhill, weight acts vertically downward and the road reaction acts at right angles to the slope.</desc>
+              <defs><marker id="force-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#34284c"/></marker></defs>
+              <path d="M12 128 321 51" fill="none" stroke="#795ba8" stroke-width="3"/>
+              <g transform="translate(168 88) rotate(-14)" fill="none" stroke="#795ba8" stroke-width="2.5" stroke-linejoin="round">
+                <circle cx="-31" cy="-10" r="9"/><circle cx="31" cy="-10" r="9"/>
+                <path d="M-31-10-19-23-6-10-31-10m25 0 18-13h12l7 13m-53-13v-5m-5 0h12M10-23v-10h17v10m-14-10v-5h-8"/>
+              </g>
+              <g fill="none" stroke="#34284c" stroke-width="1.6" marker-end="url(#force-arrow)">
+                <path d="M194 56 263 39"/><path d="M130 73 65 89"/>
+                <path d="M172 75v56"/><path d="M155 60 147 27"/>
+              </g>
+              <g font-size="13"><text x="266" y="37">Drive</text><text x="13" y="70">Rolling resistance</text><text x="180" y="136">Weight</text><text x="94" y="19">Road reaction</text></g>
+            </svg>
+            <figcaption>Weight acts downwards. Its component along the road opposes the climb. Slope exaggerated.</figcaption>
+          </figure>
+        </div>
+
+        <section class="calculation">
+          <h3>Estimate the force opposing motion</h3>
+          <div class="split">
+            <div><span class="equation"><var>F</var><sub>hill</sub> ≈ <var>m</var> × <var>g</var> × <var>G</var></span><p><var>g</var> = 9.81 m/s². Use <var>G</var> = 0.095 for 9.5%.</p></div>
+            <div><span class="equation"><var>F</var><sub>rolling</sub> = <var>C</var><sub>rr</sub> × <var>m</var> × <var>g</var></span><p><var>C</var><sub>rr</sub> = 0.009, the rolling resistance coefficient.</p></div>
+          </div>
+          <p><span class="equation"><var>F</var><sub>total</sub> = <var>F</var><sub>hill</sub> + <var>F</var><sub>rolling</sub></span></p>
+          <span class="write-line" aria-hidden="true"></span>
+          <span class="write-line" aria-hidden="true"></span>
+        </section>
+
+        <section class="worked-example">
+          <h3>Try a steady 10 km/h</h3>
+          <p><strong>Worked conversion</strong> · 10 km/h ÷ 3.6 ≈ 2.78 m/s. Use <span class="equation"><var>P</var> = <var>F</var><sub>total</sub> × <var>v</var></span> to find the wheel power needed at that speed.</p>
+          <span class="write-line" aria-hidden="true"></span>
+        </section>
+
+        <section class="tight" aria-labelledby="power-prediction">
+          <h3 id="power-prediction">Compare power and predict speed</h3>
+          <p>The rider contributes <strong>95 W</strong> in the model. Add the rider and drive wheel powers. Which combinations can supply the required power at 10 km/h in this estimate? Predict the speed for each using <span class="equation"><var>v</var> = <var>P</var> ÷ <var>F</var><sub>total</sub></span>. Multiply m/s by 3.6 to get km/h.</p>
+          <table class="data-table">
+            <thead><tr><th scope="col">Drive</th><th scope="col">Modelled drive wheel power</th><th scope="col">Combined power (W)</th><th scope="col">Estimated speed (km/h)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Economy</th><td>140 W</td><td></td><td></td></tr>
+              <tr><th scope="row">Balanced</th><td>200 W</td><td></td><td></td></tr>
+              <tr><th scope="row">Performance</th><td>250 W</td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <aside class="note"><strong>Model assumptions.</strong> The drive figures are mechanical wheel powers. Electrical input is higher when the motor is supplying that power. This first estimate leaves out air resistance and torque limits. The simulator includes both, so its speeds can differ slightly.</aside>
+      </div>
+      <footer class="doc-footer"><span>Levelling Up: Engineering · Sheffield</span><span>Page 2 of 3</span></footer>
+    </section>
+    <section class="sheet" aria-labelledby="experiment">
+      <header class="doc-header">
+        <div class="wordmark"><strong>Keeping the World Moving</strong><span>Can You Deliver? — The Electric Cargo Bike Challenge</span></div>
+        <span>Sheffield · Student investigation</span>
+      </header>
+      <div class="sheet-body stack">
+        <div>
+          <p class="section-label">03 · Experiment and recommend</p>
+          <h2 id="experiment">Test your prediction</h2>
+        </div>
+        <section class="tight">
+          <p>In the simulator, select <strong>Sheffield</strong>. Start with Compact / Economy / 200 Wh. Change only the drive for runs 2 and 3, then change only the chassis for run 4. Before each run, predict what will change and why.</p>
+          <div class="prediction-grid">
+            <div><strong>Run 1</strong> · Your expected climb speed<span class="write-line" aria-hidden="true"></span></div>
+            <div><strong>Run 2</strong> · What changes with Balanced?<span class="write-line" aria-hidden="true"></span></div>
+            <div><strong>Run 3</strong> · What changes with Performance?<span class="write-line" aria-hidden="true"></span></div>
+            <div><strong>Run 4</strong> · What changes with Utility?<span class="write-line" aria-hidden="true"></span></div>
+          </div>
+          <p>After stop 6, watch the live speed on the highlighted climb. Slow playback or pause once the speed settles. Let the job finish before you record the time, energy and reserve from the results panel. Read the purchase price from the build panel.</p>
+        </section>
+        <table class="data-table results-table" role="table">
+            <caption>Record your simulator observations</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Run</th><th scope="col" role="columnheader">Chassis</th><th scope="col" role="columnheader">Drive</th><th scope="col" role="columnheader">Battery</th><th scope="col" role="columnheader">Climb speed<br>(km/h)</th><th scope="col" role="columnheader">Job time<br>(min, sec)</th><th scope="col" role="columnheader">Energy used<br>(Wh)</th><th scope="col" role="columnheader">Reserve<br>(Wh)</th><th scope="col" role="columnheader">Price<br>(£)</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th scope="row" role="rowheader">Run 1</th><td role="cell"><span class="cell-label" aria-hidden="true">Chassis</span>Compact</td><td role="cell"><span class="cell-label" aria-hidden="true">Drive</span>Economy</td><td role="cell"><span class="cell-label" aria-hidden="true">Battery</span>200 Wh</td><td role="cell"><span class="cell-label" aria-hidden="true">Climb speed (km/h)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Job time (min, sec)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Energy used (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Reserve (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Price (£)</span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Run 2</th><td role="cell"><span class="cell-label" aria-hidden="true">Chassis</span>Compact</td><td role="cell"><span class="cell-label" aria-hidden="true">Drive</span>Balanced</td><td role="cell"><span class="cell-label" aria-hidden="true">Battery</span>200 Wh</td><td role="cell"><span class="cell-label" aria-hidden="true">Climb speed (km/h)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Job time (min, sec)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Energy used (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Reserve (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Price (£)</span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Run 3</th><td role="cell"><span class="cell-label" aria-hidden="true">Chassis</span>Compact</td><td role="cell"><span class="cell-label" aria-hidden="true">Drive</span>Performance</td><td role="cell"><span class="cell-label" aria-hidden="true">Battery</span>200 Wh</td><td role="cell"><span class="cell-label" aria-hidden="true">Climb speed (km/h)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Job time (min, sec)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Energy used (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Reserve (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Price (£)</span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Run 4</th><td role="cell"><span class="cell-label" aria-hidden="true">Chassis</span>Utility</td><td role="cell"><span class="cell-label" aria-hidden="true">Drive</span>Performance</td><td role="cell"><span class="cell-label" aria-hidden="true">Battery</span>200 Wh</td><td role="cell"><span class="cell-label" aria-hidden="true">Climb speed (km/h)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Job time (min, sec)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Energy used (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Reserve (Wh)</span></td><td role="cell"><span class="cell-label" aria-hidden="true">Price (£)</span></td></tr>
+            </tbody>
+          </table>
+        <section>
+          <h3>Explain what happened</h3>
+          <ul class="prompt-points">
+            <li>Why did climbing speed change? Where did the results differ from your predictions?</li>
+            <li>Did the fastest climb give the fastest job? How might a heavier bike finish sooner?</li>
+            <li>When would a larger battery help? If you have time, change only the battery on one build and test your reasoning.</li>
+          </ul>
+          <span class="write-line" aria-hidden="true"></span>
+        </section>
+        <section class="prompt">
+          <h3>Recommend a bike for Sheffield</h3>
+          <dl class="prompt-list">
+            <dt>Our chosen bike</dt><dd><span class="write-line" aria-hidden="true"></span></dd>
+            <dt>Two pieces of numerical evidence</dt><dd><span class="write-line" aria-hidden="true"></span></dd>
+            <dt>A compromise we have accepted</dt><dd><span class="write-line" aria-hidden="true"></span></dd>
+            <dt>An alternative design we considered</dt><dd><span class="write-line" aria-hidden="true"></span></dd>
+          </dl>
+        </section>
+        <p class="note"><strong>Prepare a one-minute handover.</strong> Explain what makes this route demanding, which observation mattered most and what you would trade for a better result in Sheffield.</p>
+      </div>
+      <footer class="doc-footer"><span>Levelling Up: Engineering · Sheffield</span><span>Page 3 of 3</span></footer>
+    </section>
+  </main>
+</body>
+</html>

@@ -12,6 +12,12 @@ The delivery-ready draft still needs a two-hour presentation and facilitator not
 - Introduce **one company, one bike** after the pair investigations. Open **Fleet review** in the simulator. Save one build for comparison, then use the city rows to ask what each team gains or gives up under the alternative. Discuss standardisation benefits qualitatively.
 - Invite mentors to share examples from their own studies and projects. Introduce calculations through students’ observations and design choices.
 
+## Sheffield prototype check
+
+The [student activity](../student/sheffield.html) is designed for pairs with a near-peer mentor. Allow about 40 minutes. The three Compact runs isolate the drive, and the final run isolates the chassis.
+
+For 121 kg, the simplified estimate is 112.77 N of hill resistance plus 10.68 N rolling resistance, or 123.45 N. At 10 km/h (about 2.78 m/s), this requires about 343 W. The combined rider and drive powers are 235, 295 and 345 W, giving approximate speeds of 6.85, 8.60 and 10.06 km/h. The simulator predicts 6.78, 8.46 and 9.84 km/h. Ask what air resistance and the torque limit add to the model. With Utility / Performance / 200 Wh, the steady climb is slower at 8.90 km/h, but the single outing brings the job time down to 43 min 40 sec (43.67 min in the numerical reference). Students should gather their own simulator observations.
+
 ## Historical drafts for reference
 
 - [Original specialist facilitator guide](../../docs/archive/handover/reference/specialist_facilitator_guide.md)

@@ -1,0 +1,41 @@
+# Learning materials design system
+
+**Keeping the World Moving** is the project identity. **Can You Deliver? — The Electric Cargo Bike Challenge** identifies the simulator investigation. Design each brief around an engineering decision. Lead with the contract and the question, then use the smallest set of diagrams, calculations and evidence prompts that helps the group make that decision.
+
+## Typography and colour
+
+Use the stack in [tokens.css](styles/tokens.css). It starts with Inter if installed, then Segoe UI and system sans-serif. The browser uses local fonts. Use 11 pt body text, a short display heading for the city, and modest section headings. Keep numbers and units together where practical. Use tabular numerals in tables.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| Ink | `#34284c` | Primary text, equations and diagrams |
+| Muted | `#665f70` | Captions, metadata and supporting text |
+| Paper | `#fffefa` | Screen document surface |
+| Purple | `#795ba8` | Section labels, focus outlines and selected diagram features |
+| Lime | `#d9f274` | Small accents with ink text |
+| Scene | `#f5f1e8` | Panels, table heads and diagram backgrounds |
+| Line | `#e3ddd9` | Subtle panel and table borders |
+| Rule | `#aca0b5` | Writing rules |
+
+Keep ink or muted text on light surfaces. Use text labels, line weight or shape alongside colour for important distinctions. Use semantic headings and meaningful table headers. Give inline SVGs a title and a description when they convey evidence.
+
+## Components
+
+[learning.css](styles/learning.css) supports student and facilitator documents. Use the components that fit the activity.
+
+| Component | Convention |
+| --- | --- |
+| Page and furniture | A `.sheet` section with a `.doc-header`, `.sheet-body` and `.doc-footer`. Repeat the project identity and include a page number in the footer. |
+| Section and city | Use `.section-label` for a numbered step and `.city-panel` to orient the reader. |
+| Contract and objective | Use `.contract` for the job specification, `.objective` for the decision to make. |
+| Calculations and examples | Use `.calculation` for an estimate or comparison and `.worked-example` for a transferable step. Use `.equation` for short equations with adjacent definitions and units. |
+| Tables and figures | Use `.data-table` with column headings and units, adding `.results-table` when observations need writing space and narrow-screen layout. Use `.diagram` with a caption for route profiles and engineering sketches. |
+| Prompts and notes | Use `.prompt` for predictions and reflection. Add `.write-line` for handwriting and `.note` for assumptions or handover actions. A blank cell or rule is print writing space. |
+
+The [Sheffield HTML master](student/sheffield.html) shows the complete page structure. It uses static HTML, local styles and inline SVG. Keep external assets and scripts out of the masters so they open offline.
+
+## Print conventions
+
+Load [print.css](styles/print.css) with `media="print"`. It sets A4 portrait, 12 mm margins and an explicit break between sheets. Each screen sheet can grow with its content. On narrow screens the observation table becomes a set of labelled run records.
+
+Leave room for handwriting and keep tables and diagrams intact. Review every generated page at normal size. If content spills, revise the amount of content or spacing and rerender. PDF pagination is verified in Chromium. Locally installed font metrics can vary when someone prints from a different browser or operating system. The generated PDFs give facilitators a fixed layout for printing.

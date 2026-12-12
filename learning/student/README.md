@@ -1,10 +1,15 @@
 # Student materials
 
-Updated: 2 December 2026.
+Updated 12 December 2026.
 
 This is the home for current student resources for **Keeping the World Moving**, including the **Can You Deliver?** cargo-bike investigation.
 
-Current activities remain to be completed for the mid-December delivery-ready draft. The approved Sheffield investigation uses force and power to predict and explain steady speed on the sustained 9.5% climb with 10 kg aboard. Draft prompts using the [v0.16 worked inputs](../../docs/MODEL_NOTES.md#current-numerical-evidence). Introduce useful engineering calculations through experiments and design decisions, without foregrounding “maths” or “physics” in learner-facing language. Keep the experiment freely runnable.
+Start with the Sheffield prototype. It takes about 40 minutes for a pair with a near-peer mentor. The three pages cover the contract and predictions, the steady climbing estimate, and the simulator investigation and recommendation.
+
+- [Open the Sheffield HTML master](sheffield.html)
+- [Print the A4 activity](../output/student/sheffield.pdf)
+
+Edit the HTML master using the [shared design system](../DESIGN.md). From the repository root, run `npm run build:learning-pdfs` to regenerate the PDF. Keep the local styles with the HTML when sharing it offline.
 
 ## Delivery planning
 
@@ -17,7 +22,7 @@ Expect about six Year 12 students, preferably three pairs. All encounter Milton 
 3. Share findings in the facilitator-led **one company, one bike** discussion and justify your common bike specification across all four delivery jobs.
 4. Reflect on experimentation, sustainability, making the world better and engineering confidence, with authentic undergraduate mentor examples of the breadth of mechanical engineering.
 
-Milton Keynes and all three specialist cities are approved and playable. The student activities and integrated rehearsal remain outstanding.
+Milton Keynes and all three specialist cities are approved and playable. The other city activities and the integrated rehearsal remain outstanding.
 
 ## Historical drafts for reference
 
@@ -26,4 +31,4 @@ Milton Keynes and all three specialist cities are approved and playable. The stu
 - [Melbourne activity](../../docs/archive/handover/reference/melbourne_student_activity.md)
 - [London activity](../../docs/archive/handover/reference/london_student_activity.md)
 
-These archived drafts describe older scenarios and numbers. They are source material for future revision, not ready-to-deliver sheets for the current simulator. New-city details and revised activities still need agreement; the educational focuses above are now agreed.
+These archived drafts describe older scenarios and numbers. They are source material for future revision, not ready-to-deliver sheets for the current simulator. Use the approved city jobs and the teaching sequence above for new materials.

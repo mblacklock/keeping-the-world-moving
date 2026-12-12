@@ -1,0 +1,16 @@
+:root {
+  color-scheme: light;
+  --ink: #34284c;
+  --muted: #665f70;
+  --paper: #fffefa;
+  --purple: #795ba8;
+  --lime: #d9f274;
+  --scene: #f5f1e8;
+  --line: #e3ddd9;
+  --rule: #aca0b5;
+  --font: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --page-width: 210mm;
+  --page-height: 297mm;
+  --page-margin: 12mm;
+  --radius: 6px;
+}

@@ -1,0 +1,21 @@
+@page { size: A4 portrait; margin: 12mm; }
+body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.document { width: auto; max-width: none; margin: 0; }
+.sheet {
+  min-height: 272mm;
+  padding: 0;
+  outline: 0;
+  background: white;
+  break-inside: avoid;
+}
+.sheet + .sheet { margin-top: 0; break-before: page; }
+.data-table tr, .diagram, .calculation, .prompt, .note { break-inside: avoid; }
+thead { display: table-header-group; }
+a { color: inherit; }
+
+/* Preserve writing space by reducing gaps between blocks before reducing type. */
+.doc-header { margin-bottom: 12px; }
+.sheet-body { padding-bottom: 8px; }
+.stack > * + * { margin-top: 8px; }
+.tight > * + * { margin-top: 7px; }
+.city-panel { padding: 10px 13px; }
