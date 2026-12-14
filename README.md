@@ -19,7 +19,7 @@ The purpose is to develop engineering confidence, creativity, experimentation an
 
 ## Delivery milestone
 
-The mid-December 2026 milestone is a delivery-ready two-hour draft for about six Year 12 students, preferably three pairs. Everyone starts in Milton Keynes and each pair investigates one specialist city before the fleet challenge. The four city student activities are approved, subject to integrated rehearsal. The [25-minute shared-fleet group sheet](learning/student/shared-fleet.html) is ready for rehearsal with the simulator’s Fleet review. The presentation, facilitator notes, paper fallback and integrated rehearsal remain outstanding. See the [meeting decisions](docs/DECISIONS.md#imeche-meeting-decisions--23-november-2026) and [work list](TODO.md).
+The mid-December 2026 milestone is a delivery-ready two-hour draft for about six Year 12 students, preferably three pairs. Everyone starts in Milton Keynes and each pair investigates one specialist city before the fleet challenge. The four city student activities are approved, subject to integrated rehearsal. The [25-minute shared-fleet group sheet](learning/student/shared-fleet.html) is ready for rehearsal with the simulator’s Fleet review. The [two-hour presentation](learning/presentation/index.html) and [slide-level presenter notes](learning/presentation/PRESENTER_NOTES.md) are ready for rehearsal. The detailed facilitator guide, paper fallback and integrated rehearsal remain outstanding. See the [meeting decisions](docs/DECISIONS.md#imeche-meeting-decisions--23-november-2026) and [work list](TODO.md).
 
 ## Start here
 
@@ -39,6 +39,7 @@ README.md          Overall activity and starting point
 AGENTS.md          Instructions for project agents
 TODO.md            Prioritized outstanding work
 learning/
+  presentation/    Offline deck, presenter notes and visual assets
   student/         Student activity sheets and shared-fleet challenge
   facilitator/     Mentor guides and session plan (current drafting pending)
   paper/           Printable experimental evidence and future paper pack

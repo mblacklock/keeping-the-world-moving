@@ -5,9 +5,10 @@ Updated 14 December 2026. See [current status](docs/STATUS.md), [decisions](docs
 ## Delivery-ready draft by mid-December 2026
 
 - [ ] Confirm the delivery date and agree the two-hour running order, timing, pair assignments and transitions. Plan for about six Year 12 students, ideally three pairs. Everyone starts in Milton Keynes, then each pair investigates one specialist city.
-- [ ] Complete the two-hour presentation and facilitator notes, including timing, setup, instructions, expected outcomes, fallback and authentic near-peer mentoring prompts. Connect creativity, sustainability and making the world better throughout.
+- [x] Build the [two-hour presentation](learning/presentation/index.html) and [slide-level notes](learning/presentation/PRESENTER_NOTES.md), including five near-peer contributions.
+- [ ] Complete the detailed facilitator guide, including setup, expected outcomes, student support and instructions for the practical fallback.
 - [ ] Complete the practical paper fallback using the approved city activities and printable evidence.
-- [ ] Rehearse the complete session, including transitions, support during the four approved city activities, the [25-minute shared-fleet challenge](learning/student/shared-fleet.html) and the paper fallback. Check the intended classroom devices and accessibility needs. Confirm static hosting, standalone HTML or both for distribution.
+- [ ] Rehearse the complete session, including slide transitions, five near-peer contributions, support during the four approved city activities, the [25-minute shared-fleet challenge](learning/student/shared-fleet.html) and the paper fallback. Check the intended classroom devices and accessibility needs. Confirm static hosting, standalone HTML or both for distribution.
 
 ## Established baseline
 

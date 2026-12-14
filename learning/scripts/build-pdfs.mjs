@@ -4,11 +4,15 @@ import {tmpdir} from 'node:os';
 import {dirname, join, relative, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {promisify} from 'node:util';
-import {writeStudentRouteFigures} from './build-route-figures.mjs';
+import {writePresentationRouteFigures, writeStudentRouteFigures} from './build-route-figures.mjs';
 
 const run=promisify(execFile);
 const learning=new URL('../',import.meta.url);
-const documents=['student/sheffield', 'student/greater-manchester', 'student/london', 'student/milton-keynes', 'student/shared-fleet'];
+const presentationOnly=process.argv.includes('--presentation');
+const presentation={source:'presentation/index',output:'presentation/keeping-the-world-moving'};
+const studentDocuments=['student/sheffield', 'student/greater-manchester', 'student/london', 'student/milton-keynes', 'student/shared-fleet']
+  .map(document=>({source:document,output:document}));
+const documents=presentationOnly?[presentation]:[...studentDocuments,presentation];
 
 async function browserPath(){
   if(process.env.LEARNING_BROWSER){
@@ -38,13 +42,14 @@ async function browserPath(){
 }
 
 const browser=await browserPath();
-await writeStudentRouteFigures();
+if(!presentationOnly)await writeStudentRouteFigures();
+await writePresentationRouteFigures();
 const tempRoot=await realpath(tmpdir());
 const profile=await mkdtemp(join(tempRoot,'learning-pdf-'));
 try{
   for(const document of documents){
-    const source=new URL(document+'.html',learning);
-    const output=fileURLToPath(new URL('output/'+document+'.pdf',learning));
+    const source=new URL(document.source+'.html',learning);
+    const output=fileURLToPath(new URL('output/'+document.output+'.pdf',learning));
     const staged=join(profile,'print.pdf');
     await run(browser,[
       '--headless','--disable-gpu','--no-first-run','--no-pdf-header-footer',
@@ -54,7 +59,7 @@ try{
     await mkdir(dirname(output),{recursive:true});
     await copyFile(staged,output);
     await rm(staged);
-    console.log('Built learning/output/'+document+'.pdf');
+    console.log('Built learning/output/'+document.output+'.pdf');
   }
 }finally{
   const directory=await realpath(profile);

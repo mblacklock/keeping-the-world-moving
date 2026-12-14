@@ -7,7 +7,8 @@ Updated 14 December 2026.
 | Folder | Delivery work outstanding |
 |---|---|
 | [Student activities](student/README.md) | All four city activities approved, subject to integrated rehearsal. The shared-fleet sheet is ready for rehearsal. |
-| [Facilitator materials](facilitator/README.md) | Two-hour presentation, facilitator notes and near-peer prompts |
+| [Presentation](presentation/index.html) | 20-slide offline deck and slide-level notes ready for integrated rehearsal. |
+| [Facilitator materials](facilitator/README.md) | Detailed facilitator guide and delivery setup |
 | [Paper fallback](paper/README.md) | A complete practical activity, supported by the available v0.20 printable evidence |
 
 ## HTML masters and PDF outputs
@@ -25,7 +26,17 @@ Edit the HTML in the relevant learning folder. Use the [shared design system](DE
 - [Shared-fleet activity in the browser](student/shared-fleet.html)
 - [Shared-fleet activity for printing](output/student/shared-fleet.pdf)
 
-From the repository root, run `npm run build:learning-pdfs`. The builder uses installed Chrome, Chromium or Edge. Set `LEARNING_BROWSER` to the full path of the browser executable if it is installed in a custom location. No browser download or npm package install is required. Generated PDFs go to `learning/output/` under the same audience folder as the HTML. After editing, rebuild and check every page before distributing the PDFs.
+From the repository root, run `npm run build:learning-pdfs` to build the student PDFs and presentation. To rebuild the presentation alone, run `npm run build:learning-pdfs -- --presentation`. The builder uses installed Chrome, Chromium or Edge. Set `LEARNING_BROWSER` to the full path of the browser executable if it is installed in a custom location. No browser download or npm package install is required. Generated PDFs go to `learning/output/` under the same audience folder as the HTML. After editing, rebuild and check every page before distributing the PDFs.
+
+## Presenting offline
+
+Open [the presentation](presentation/index.html) in a browser from a local copy of `learning/`. Keep the `presentation/` and `styles/` directories together. Use the arrows or Page Up and Page Down to change slide, Home and End to jump, and **F** or the **Full screen** button to present. Open the simulator separately and keep it on Milton Keynes until the first delivery activity. Switch to Fleet review after the reveal.
+
+- [Widescreen presentation PDF](output/presentation/keeping-the-world-moving.pdf)
+- [Presenter notes and timings](presentation/PRESENTER_NOTES.md)
+- [Photo credits and asset sources](presentation/ASSETS.md)
+
+The PDF is 16:9 with one slide on each page. The slide-level notes are a separate document. The build refreshes the presentation route diagrams from the simulator. The dashboard images are static captures of the simulator.
 
 ## Guided discovery in every city
 

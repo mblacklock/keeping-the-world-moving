@@ -14,7 +14,7 @@ const labelPositions={
  c:[[126,61],[403,80]]
 };
 function routeLabels(route,job){
- if(route==='mk')return '';
+ if(!Object.hasOwn(labelPositions,route))return '';
  const districts=job.districts.map(({name},i)=>{
   const [x,y]=labelPositions[route][i];
   const lines=route==='b'?name.split(' '):[name];
@@ -46,7 +46,7 @@ function routeMap(route){
  const body=source.slice(source.indexOf('>')+1,-6)
   .replace(/\s*<g id="route-position">[\s\S]*?<\/g>/,'')
   .replace(/^\s*<rect width="\d+" height="\d+" fill="#f5f1e8"\/>/,'')
-  .replace(/<g fill="#(?:34284c|59417e)"[^>]*>\s*<text[\s\S]*?<\/g>/g,'')
+  .replace(/<g fill="#(?:34284c|59417e)"[^>]*>\s*<text[\s\S]*?<\/g>/g,original=>route==='a'?original:'')
   .replace(/<g class="stop-marker" data-stop-id="(\d+)" transform="translate\(([^ ]+) ([^ ]+)\)">([\s\S]*?)<\/g>/g,
    (marker,id,x,y,content)=>{
     const stop=stops[Number(id)],edge=edges[stop.edgeId];
@@ -112,5 +112,14 @@ export async function writeStudentRouteFigures(){
   const eol=html.includes('\r\n')?'\r\n':'\n';
   const next=figure(route).split('\n').map(line=>line.trim()?previous[1]+line.trimEnd():'').join(eol);
   if(next!==previous[0])await writeFile(file,html.replace(figurePattern,()=>next));
+ }
+}
+
+export async function writePresentationRouteFigures(){
+ const assets=new URL('../presentation/assets/',import.meta.url);
+ for(const [route,{slug}] of Object.entries(PLAYABLE_CITIES)){
+  const svg=routeMap(route).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif" fill="#34284c" ');
+  const lines=svg.split('\n').map(line=>line.trimEnd());
+  await writeFile(new URL(slug+'.svg',assets),lines.join('\n')+'\n');
  }
 }

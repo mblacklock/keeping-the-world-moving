@@ -71,7 +71,7 @@ Sheffield foregrounds drive capability on climbs, Greater Manchester chassis cap
 - Greater Manchester replaces Melbourne in the teaching plan. Its agreed focus is chassis capacity. The inherited Melbourne-derived job is archived. London foregrounds repeated acceleration. Battery reserve remains an observable outcome. Its inherited numerical job and client assumptions were provisional.
 - Greater Manchester became playable before the London scenario was approved. The [project brief](PROJECT_BRIEF.md#intended-story) records the session sequence.
 - Groups investigate one assigned expansion city. The facilitator introduces **one company, one bike** after those investigations. Different local priorities should create a real compromise with overlapping benefits and no predetermined winner. Discuss the practical benefits of standardising the fleet when revealing the [25-minute group challenge](../learning/student/shared-fleet.html). Students use their city evidence and Fleet review to negotiate a specification that completes all four jobs. Reflection uses authentic undergraduate experiences.
-- The fleet review screen is implemented. All four city activities are approved, subject to integrated rehearsal. The shared-fleet sheet is ready for rehearsal. The facilitator notes, presentation and paper fallback remain outstanding.
+- The fleet review screen is implemented. All four city activities are approved, subject to integrated rehearsal. The shared-fleet sheet is ready for rehearsal. The 20-slide presentation and slide-level presenter notes are ready for rehearsal. The detailed facilitator guide and paper fallback remain outstanding.
 
 ## Historical Route 0 numerical investigation
 

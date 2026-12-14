@@ -2,7 +2,7 @@
 
 Updated 14 December 2026.
 
-The delivery-ready draft still needs a two-hour presentation and facilitator notes covering timings, setup, expected outcomes, student support, authentic near-peer mentoring prompts and the paper fallback. The full session still needs an integrated rehearsal. See the [project brief](../../docs/PROJECT_BRIEF.md) and [work list](../../TODO.md).
+The [two-hour presentation](../presentation/index.html) and [slide-level presenter notes](../presentation/PRESENTER_NOTES.md) are ready for rehearsal. The detailed facilitator guide still needs setup, expected outcomes, student support and instructions for the paper fallback. The full session still needs an integrated rehearsal. See the [project brief](../../docs/PROJECT_BRIEF.md) and [work list](../../TODO.md).
 
 ## Facilitation priorities
 
