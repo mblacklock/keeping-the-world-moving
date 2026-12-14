@@ -6,7 +6,7 @@ Updated 14 December 2026.
 
 | Folder | Delivery work outstanding |
 |---|---|
-| [Student activities](student/README.md) | Sheffield approved, subject to integrated rehearsal. Greater Manchester and London drafts available. Milton Keynes pending. |
+| [Student activities](student/README.md) | Sheffield and London approved, subject to integrated rehearsal. Greater Manchester draft available. Milton Keynes pending. |
 | [Facilitator materials](facilitator/README.md) | Two-hour presentation, facilitator notes, near-peer prompts and the shared-fleet challenge |
 | [Paper fallback](paper/README.md) | A complete practical activity, supported by the available v0.20 printable evidence |
 

@@ -31,7 +31,7 @@ The [23 November 2026 meeting decisions](DECISIONS.md#imeche-meeting-decisions--
 
 The [Greater Manchester student activity](../learning/student/greater-manchester.html) is drafted and available as a [three-page A4 PDF](../learning/output/student/greater-manchester.pdf). It uses the current rolling-route results and the approved five-stage learning design. Review and integrated rehearsal are pending.
 
-The [London student activity](../learning/student/london.html) is drafted and available as a [three-page A4 PDF](../learning/output/student/london.pdf). It uses the current Soho and Covent Garden route and a simplified kinetic-energy estimate to inform student-designed tests. Review and integrated rehearsal are pending.
+The [London student activity](../learning/student/london.html) is approved, subject to integrated session rehearsal. It uses the current Soho and Covent Garden route and a simplified kinetic-energy estimate to inform student-designed tests. A [three-page A4 PDF](../learning/output/student/london.pdf) is available.
 
 ## Historical evidence
 

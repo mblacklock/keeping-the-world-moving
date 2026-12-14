@@ -33,7 +33,7 @@ Allow about 40 minutes for the [student activity](../student/greater-manchester.
 
 The work estimate uses half the starting load per outing. The values match a distance-weighted calculation for these two builds. Large does about 3.2% less rolling work by travelling less far, even though its rolling force is higher. Both jobs finish. The current rolling route draws more electrical energy on Large. Discuss the effects of air resistance, acceleration, time for the rider to contribute, motor efficiency and auxiliary power. The figures here use the [v0.20 city runs](../../docs/all-runs-v20.md). The [earlier investigation](../../docs/experiments/greater-manchester-investigation.md#teaching-calculation) used a flat access road and gives different electrical results.
 
-## London draft check
+## London activity check
 
 Allow about 40 minutes for the [student activity](../student/london.html). Let students choose their own simulator tests. The 200 Wh pack, Compact and Large chassis, and the two comparison speeds are inputs to the calculation. Treat the table as a mentor reference for discussing estimates after students have completed their own work.
 

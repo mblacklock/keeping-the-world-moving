@@ -14,7 +14,7 @@ The Greater Manchester draft uses the same five stages to investigate how carryi
 - [Open the Greater Manchester HTML master](greater-manchester.html)
 - [Print the Greater Manchester A4 activity](../output/student/greater-manchester.pdf)
 
-The London draft follows the same stages and uses kinetic energy to investigate frequent acceleration between deliveries.
+The London activity is approved, subject to integrated session rehearsal. It uses kinetic energy to investigate frequent acceleration between deliveries.
 
 - [Open the London HTML master](london.html)
 - [Print the London A4 activity](../output/student/london.pdf)
