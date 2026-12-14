@@ -33,6 +33,20 @@ Allow about 40 minutes for the [student activity](../student/greater-manchester.
 
 The work estimate uses half the starting load per outing. The values match a distance-weighted calculation for these two builds. Large does about 3.2% less rolling work by travelling less far, even though its rolling force is higher. Both jobs finish. The current rolling route draws more electrical energy on Large. Discuss the effects of air resistance, acceleration, time for the rider to contribute, motor efficiency and auxiliary power. The figures here use the [v0.20 city runs](../../docs/all-runs-v20.md). The [earlier investigation](../../docs/experiments/greater-manchester-investigation.md#teaching-calculation) used a flat access road and gives different electrical results.
 
+## London draft check
+
+Allow about 40 minutes for the [student activity](../student/london.html). Let students choose their own simulator tests. The 200 Wh pack, Compact and Large chassis, and the two comparison speeds are inputs to the calculation. Treat the table as a mentor reference for discussing estimates after students have completed their own work.
+
+| Quantity | Compact | Large |
+| --- | ---: | ---: |
+| Representative total mass | 121 kg | 163 kg |
+| Kinetic energy per launch at 15 km/h | 1.05 kJ | 1.41 kJ |
+| Kinetic energy per launch at 25 km/h | 2.92 kJ | 3.93 kJ |
+| Mechanical energy for 48 launches at 15 km/h | 50.42 kJ | 67.92 kJ |
+| Mechanical energy for 48 launches at 25 km/h | 140.05 kJ | 188.66 kJ |
+
+Use unrounded values to calculate the totals. For the same mass, increasing the target speed from 15 to 25 km/h multiplies the kinetic energy by about 2.78. Ask how that finding changes what the students choose to test. The [approved London model](../../docs/experiments/london-investigation.md#revised-distance-study) has a 25 km/h operating ceiling. Actual speeds and launch counts can differ from the simplified comparison. Mechanical energy gained during acceleration is one part of the job. Rider effort, drive losses, resistance and auxiliary consumption affect the battery reading.
+
 ## Historical drafts for reference
 
 - [Original specialist facilitator guide](../../docs/archive/handover/reference/specialist_facilitator_guide.md)

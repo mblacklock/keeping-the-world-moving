@@ -22,3 +22,4 @@ a { color: inherit; }
 .experiment-sheet .stack > * + * { margin-top: 6px; }
 .route-profile svg { max-height: 46mm; }
 .experiment-sheet .response-grid { row-gap: 3px; }
+.calculation-results th, .calculation-results td { padding-block: 3px; }

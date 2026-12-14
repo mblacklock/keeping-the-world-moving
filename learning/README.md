@@ -6,7 +6,7 @@ Updated 14 December 2026.
 
 | Folder | Delivery work outstanding |
 |---|---|
-| [Student activities](student/README.md) | Sheffield approved, subject to integrated rehearsal. Greater Manchester draft available. Milton Keynes and London pending. |
+| [Student activities](student/README.md) | Sheffield approved, subject to integrated rehearsal. Greater Manchester and London drafts available. Milton Keynes pending. |
 | [Facilitator materials](facilitator/README.md) | Two-hour presentation, facilitator notes, near-peer prompts and the shared-fleet challenge |
 | [Paper fallback](paper/README.md) | A complete practical activity, supported by the available v0.20 printable evidence |
 
@@ -18,6 +18,8 @@ Edit the HTML in the relevant learning folder. Use the [shared design system](DE
 - [Sheffield activity for printing](output/student/sheffield.pdf)
 - [Greater Manchester activity in the browser](student/greater-manchester.html)
 - [Greater Manchester activity for printing](output/student/greater-manchester.pdf)
+- [London activity in the browser](student/london.html)
+- [London activity for printing](output/student/london.pdf)
 
 From the repository root, run `npm run build:learning-pdfs`. The builder uses installed Chrome, Chromium or Edge. Set `LEARNING_BROWSER` to the full path of the browser executable if it is installed in a custom location. No browser download or npm package install is required. Generated PDFs go to `learning/output/` under the same audience folder as the HTML. After editing, rebuild and check every page before distributing the PDFs.
 
