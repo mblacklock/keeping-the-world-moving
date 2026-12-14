@@ -4,6 +4,11 @@ Updated 14 December 2026.
 
 This is the home for current student resources for **Keeping the World Moving**, including the **Can You Deliver?** cargo-bike investigation.
 
+Start with the Milton Keynes introductory draft. Allow about 25 minutes to explore a first build, compare a simple travel-time estimate with the recorded job time, and test a design change before choosing a bike to take to the next activity.
+
+- [Open the Milton Keynes HTML master](milton-keynes.html)
+- [Print the Milton Keynes A4 activity](../output/student/milton-keynes.pdf)
+
 The Sheffield activity is approved, subject to integrated session rehearsal. Allow about 40 minutes, with near-peer mentor support. The three pages move from the contract and free exploration to the required climbing calculation, then to two student-designed experiments and an evidence-based recommendation. The [guided discovery principles](../README.md#guided-discovery-in-every-city) apply to the other city activities too.
 
 - [Open the Sheffield HTML master](sheffield.html)
@@ -32,7 +37,7 @@ Confirm attendance and city assignments before delivery. Everyone starts in Milt
 3. Share findings in the facilitator-led **one company, one bike** discussion and justify your common bike specification across all four delivery jobs.
 4. Reflect on experimentation, sustainability, making the world better and engineering confidence, with authentic undergraduate mentor examples of the breadth of mechanical engineering.
 
-Milton Keynes and all three specialist cities are approved and playable. The Milton Keynes activity and the integrated rehearsal remain outstanding.
+Milton Keynes and all three specialist cities are approved and playable. Review of the Milton Keynes and Greater Manchester drafts and integrated rehearsal remain outstanding.
 
 ## Historical drafts for reference
 

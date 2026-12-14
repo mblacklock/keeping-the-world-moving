@@ -6,7 +6,7 @@ Updated 14 December 2026.
 
 | Folder | Delivery work outstanding |
 |---|---|
-| [Student activities](student/README.md) | Sheffield and London approved, subject to integrated rehearsal. Greater Manchester draft available. Milton Keynes pending. |
+| [Student activities](student/README.md) | Sheffield and London approved, subject to integrated rehearsal. Greater Manchester and Milton Keynes drafts available. |
 | [Facilitator materials](facilitator/README.md) | Two-hour presentation, facilitator notes, near-peer prompts and the shared-fleet challenge |
 | [Paper fallback](paper/README.md) | A complete practical activity, supported by the available v0.20 printable evidence |
 
@@ -14,6 +14,8 @@ Updated 14 December 2026.
 
 Edit the HTML in the relevant learning folder. Use the [shared design system](DESIGN.md) for layout, typography and print. Keep the HTML and its relative `styles/` folder together for offline use.
 
+- [Milton Keynes activity in the browser](student/milton-keynes.html)
+- [Milton Keynes activity for printing](output/student/milton-keynes.pdf)
 - [Sheffield activity in the browser](student/sheffield.html)
 - [Sheffield activity for printing](output/student/sheffield.pdf)
 - [Greater Manchester activity in the browser](student/greater-manchester.html)

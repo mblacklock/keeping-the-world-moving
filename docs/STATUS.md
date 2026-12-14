@@ -33,6 +33,8 @@ The [Greater Manchester student activity](../learning/student/greater-manchester
 
 The [London student activity](../learning/student/london.html) is approved, subject to integrated session rehearsal. It uses the current Soho and Covent Garden route and a simplified kinetic-energy estimate to inform student-designed tests. A [three-page A4 PDF](../learning/output/student/london.pdf) is available.
 
+The [Milton Keynes introductory activity](../learning/student/milton-keynes.html) is drafted and available as a [two-page A4 PDF](../learning/output/student/milton-keynes.pdf). It introduces the simulator and uses a constant-speed estimate to inform a student-designed test. Review and integrated rehearsal are pending.
+
 ## Historical evidence
 
 The [documentation index](README.md) links earlier model comparisons, the former Sheffield job and the previous battery catalogue. The original handover is preserved under [archive/handover/](archive/handover/). All 17 files were hash-verified during migration on 17 November 2026. The historical regression tests read the archived copy.

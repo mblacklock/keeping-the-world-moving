@@ -12,6 +12,12 @@ The delivery-ready draft still needs a two-hour presentation and facilitator not
 - Introduce **one company, one bike** after the city investigations. Open **Fleet review** in the simulator. Save one build for comparison, then use the city rows to ask what each city gains or gives up under the alternative. Discuss standardisation benefits qualitatively.
 - Invite mentors to share examples from their own studies and projects. Introduce calculations through students’ observations and design choices.
 
+## Milton Keynes draft check
+
+Use the [introductory activity](../student/milton-keynes.html) before the specialist investigations. Allow about 25 minutes. Let students choose their first bike and a question to test. Ask them to keep the recommended specification as a starting point for their next operating environment.
+
+The constant-speed estimate is **12 min**. With the unchanged Milton Keynes job in the v0.20 baseline, full job times across the 27 builds range from **20 min 5 sec to 22 min 11 sec**. Let students suggest what their estimate leaves out before you discuss the difference. Loading and deliveries account for 7 min 30 sec in every build. Acceleration and travelling below the operating ceiling also add time. The [Route 0 numerical reference](../../docs/experiments/milton-keynes-route-0-v19.md) records the service timings and the approved comparison.
+
 ## Sheffield prototype check
 
 The [student activity](../student/sheffield.html) takes about 40 minutes, with near-peer mentor support. Use the [guided discovery timings](../README.md#guided-discovery-in-every-city) flexibly. After free exploration, support students in completing the core calculation. Ask what they noticed, what they want to test and what evidence would change their recommendation. Let students choose their configurations. The calculation inputs describe a reference build.
