@@ -4,25 +4,32 @@ Updated 14 December 2026.
 
 This is the home for current student resources for **Keeping the World Moving**, including the **Can You Deliver?** cargo-bike investigation.
 
+All four city student activities are approved, subject to integrated session rehearsal.
+
 Start with the single-page Milton Keynes introduction. Allow about 25 minutes to try the simulator, compare a simple journey-time estimate with a run and choose a bike for the next city. Record the calculation and chosen components.
 
 - [Open the Milton Keynes HTML master](milton-keynes.html)
 - [Print the Milton Keynes A4 activity](../output/student/milton-keynes.pdf)
 
-The Sheffield activity is approved, subject to integrated session rehearsal. Allow about 40 minutes, with near-peer mentor support. The three pages move from the contract and free exploration to the required climbing calculation, then to two student-designed experiments and an evidence-based recommendation. The [guided discovery principles](../README.md#guided-discovery-in-every-city) apply to the other city activities too.
+Allow about 40 minutes for Sheffield, with near-peer mentor support. The three pages move from the contract and free exploration to the required climbing calculation, then to two student-designed experiments and an evidence-based recommendation. The [guided discovery principles](../README.md#guided-discovery-in-every-city) apply to the other city activities too.
 
 - [Open the Sheffield HTML master](sheffield.html)
 - [Print the A4 activity](../output/student/sheffield.pdf)
 
-The Greater Manchester draft uses the same five stages to investigate how carrying capacity affects depot outings, distance and rolling resistance work.
+The Greater Manchester activity uses the same five stages to investigate how carrying capacity affects depot outings, distance and rolling resistance work.
 
 - [Open the Greater Manchester HTML master](greater-manchester.html)
 - [Print the Greater Manchester A4 activity](../output/student/greater-manchester.pdf)
 
-The London activity is approved, subject to integrated session rehearsal. It uses kinetic energy to investigate frequent acceleration between deliveries.
+The London activity uses kinetic energy to investigate frequent acceleration between deliveries.
 
 - [Open the London HTML master](london.html)
 - [Print the London A4 activity](../output/student/london.pdf)
+
+After the city investigations, use one copy of **One company, one bike** for the whole group. Allow 25 minutes to share findings, compare builds in Fleet review and agree on a common bike.
+
+- [Open the shared-fleet HTML master](shared-fleet.html)
+- [Print the shared-fleet A4 activity](../output/student/shared-fleet.pdf)
 
 Edit the HTML master using the [shared design system](../DESIGN.md). From the repository root, run `npm run build:learning-pdfs` to regenerate the PDF. Keep the local styles with the HTML when sharing it offline.
 
@@ -37,7 +44,7 @@ Confirm attendance and city assignments before delivery. Everyone starts in Milt
 3. Share findings in the facilitator-led **one company, one bike** discussion and justify your common bike specification across all four delivery jobs.
 4. Reflect on experimentation, sustainability, making the world better and engineering confidence, with authentic undergraduate mentor examples of the breadth of mechanical engineering.
 
-Milton Keynes and all three specialist cities are approved and playable. Review of the Milton Keynes and Greater Manchester drafts and integrated rehearsal remain outstanding.
+The shared-fleet activity is ready for integrated session rehearsal.
 
 ## Historical drafts for reference
 

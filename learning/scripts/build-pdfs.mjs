@@ -8,7 +8,7 @@ import {writeStudentRouteFigures} from './build-route-figures.mjs';
 
 const run=promisify(execFile);
 const learning=new URL('../',import.meta.url);
-const documents=['student/sheffield', 'student/greater-manchester', 'student/london', 'student/milton-keynes'];
+const documents=['student/sheffield', 'student/greater-manchester', 'student/london', 'student/milton-keynes', 'student/shared-fleet'];
 
 async function browserPath(){
   if(process.env.LEARNING_BROWSER){

@@ -1,6 +1,6 @@
 # Facilitator materials
 
-Updated: 2 December 2026.
+Updated 14 December 2026.
 
 The delivery-ready draft still needs a two-hour presentation and facilitator notes covering timings, setup, expected outcomes, student support, authentic near-peer mentoring prompts and the paper fallback. The full session still needs an integrated rehearsal. See the [project brief](../../docs/PROJECT_BRIEF.md) and [work list](../../TODO.md).
 
@@ -9,16 +9,16 @@ The delivery-ready draft still needs a two-hour presentation and facilitator not
 - Confirm attendance and city assignments before delivery. Everyone starts in Milton Keynes, then investigates one specialist city individually or with others. Follow the [agreed teaching sequence](../README.md#teaching-sequence).
 - In Sheffield, support students in predicting and explaining steady climbing speed from force and power on the sustained 9.5% section with 10 kg aboard. Use the [v0.16 worked inputs](../../docs/MODEL_NOTES.md#current-numerical-evidence). The approved job has no minimum climbing speed, budget or deadline. A later client constraint can prompt discussion.
 - In Greater Manchester, compare delivery time, mechanical rolling work and electrical demand. Use the [approved worked comparison](../../docs/experiments/greater-manchester-investigation.md#teaching-calculation). London foregrounds repeated acceleration and kinetic energy in stop-start delivery. The [exploratory worked example](../../docs/experiments/london-investigation.md#teaching-calculation) compares mechanical and electrical energy. The [approved London route](../../docs/experiments/london-investigation.md#revised-distance-study) has 48 stops across Soho and Covent Garden.
-- Introduce **one company, one bike** after the city investigations. Open **Fleet review** in the simulator. Save one build for comparison, then use the city rows to ask what each city gains or gives up under the alternative. Discuss standardisation benefits qualitatively.
+- Reveal [**One company, one bike**](../student/shared-fleet.html) after the city investigations. Use one sheet for the whole group. Allow 2 minutes for the brief, 5 to share city findings, 5 to agree a starting bike, 10 to test and compare in **Fleet review**, and 3 to agree and justify a final design that completes all four jobs. Invite each city to contribute evidence. Ask which city gains or gives up the most with each change, and whether the group accepts that compromise. Keep writing brief and let the group choose which builds to test. The city investigations already provide the calculations.
 - Invite mentors to share examples from their own studies and projects. Introduce calculations through students’ observations and design choices.
 
-## Milton Keynes draft check
+## Milton Keynes mentor reference
 
 Use the [single-page introduction](../student/milton-keynes.html) before the specialist investigations. Allow 3 minutes for the job, 10 to build and explore, 5 for the journey-time comparison and 7 to keep exploring and choose a bike. Help learners get comfortable with the controls and give them freedom to switch components. Written work is limited to the calculation and the bike they choose as a starting point for the next city.
 
 The constant-speed estimate is **12 min**. With the unchanged Milton Keynes job in the v0.20 baseline, full job times across the 27 builds range from **20 min 5 sec to 22 min 11 sec**. Let students suggest what their estimate leaves out before you discuss the difference. Loading and deliveries account for 7 min 30 sec in every build. Acceleration and travelling below the operating ceiling also add time. The [Route 0 numerical reference](../../docs/experiments/milton-keynes-route-0-v19.md) records the service timings and the approved comparison.
 
-## Sheffield prototype check
+## Sheffield mentor reference
 
 The [student activity](../student/sheffield.html) takes about 40 minutes, with near-peer mentor support. Use the [guided discovery timings](../README.md#guided-discovery-in-every-city) flexibly. After free exploration, support students in completing the core calculation. Ask what they noticed, what they want to test and what evidence would change their recommendation. Let students choose their configurations. The calculation inputs describe a reference build.
 

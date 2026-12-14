@@ -1,6 +1,6 @@
 # Keeping the World Moving — project instructions
 
-Updated: 2 December 2026.
+Updated 14 December 2026.
 
 ## Start here
 
@@ -26,4 +26,4 @@ Read [README.md](README.md) for the repository and build, [STATUS.md](docs/STATU
 
 The delivery-ready two-hour draft is due in mid-December 2026. Plan for about six Year 12 students, ideally three pairs. Everyone starts in Milton Keynes, then each pair investigates one specialist city. Bring the findings together in the facilitator-led **one company, one bike** challenge before reflecting on creativity, sustainability, making the world better and engineering careers. Reveal the fleet challenge after the city investigations. Near-peer mentors use authentic experiences.
 
-The fleet review screen is implemented. Student activities, the presentation, facilitator notes, paper fallback and integrated rehearsal are outstanding. Introduce calculations through observable behaviour and design decisions. Keep progress and priorities in [STATUS.md](docs/STATUS.md) and [TODO.md](TODO.md), and teaching scope in the [project brief](docs/PROJECT_BRIEF.md).
+The four city student activities are approved, subject to integrated rehearsal. The 25-minute shared-fleet sheet is ready for rehearsal. Use one copy per group and lead a discussion drawing on evidence from the city investigations. The presentation, facilitator notes, paper fallback and integrated rehearsal are outstanding. Introduce calculations through observable behaviour and design decisions. Keep progress and priorities in [STATUS.md](docs/STATUS.md) and [TODO.md](TODO.md), and teaching scope in the [project brief](docs/PROJECT_BRIEF.md).

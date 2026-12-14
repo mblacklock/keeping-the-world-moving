@@ -6,8 +6,8 @@ Updated 14 December 2026.
 
 | Folder | Delivery work outstanding |
 |---|---|
-| [Student activities](student/README.md) | Sheffield and London approved, subject to integrated rehearsal. Greater Manchester and Milton Keynes drafts available. |
-| [Facilitator materials](facilitator/README.md) | Two-hour presentation, facilitator notes, near-peer prompts and the shared-fleet challenge |
+| [Student activities](student/README.md) | All four city activities approved, subject to integrated rehearsal. The shared-fleet sheet is ready for rehearsal. |
+| [Facilitator materials](facilitator/README.md) | Two-hour presentation, facilitator notes and near-peer prompts |
 | [Paper fallback](paper/README.md) | A complete practical activity, supported by the available v0.20 printable evidence |
 
 ## HTML masters and PDF outputs
@@ -22,6 +22,8 @@ Edit the HTML in the relevant learning folder. Use the [shared design system](DE
 - [Greater Manchester activity for printing](output/student/greater-manchester.pdf)
 - [London activity in the browser](student/london.html)
 - [London activity for printing](output/student/london.pdf)
+- [Shared-fleet activity in the browser](student/shared-fleet.html)
+- [Shared-fleet activity for printing](output/student/shared-fleet.pdf)
 
 From the repository root, run `npm run build:learning-pdfs`. The builder uses installed Chrome, Chromium or Edge. Set `LEARNING_BROWSER` to the full path of the browser executable if it is installed in a custom location. No browser download or npm package install is required. Generated PDFs go to `learning/output/` under the same audience folder as the HTML. After editing, rebuild and check every page before distributing the PDFs.
 
@@ -37,9 +39,9 @@ Use the Sheffield activity as the specialist prototype. For its roughly 40-minut
 
 1. Everyone starts in **Milton Keynes**. Use the [one-page introduction](student/milton-keynes.html) to get comfortable with the controls, compare a simple journey-time estimate with a run and choose a starting bike for the next city.
 2. Each student investigates one assigned specialist city. **Sheffield** foregrounds drive capability and uses force and power to predict and explain steady speed on the sustained 9.5% climb. **Greater Manchester** foregrounds chassis capacity through payload, distance and repeat trips. **London** foregrounds repeated acceleration, vehicle mass and kinetic energy.
-3. The facilitator introduces **one company, one bike**. Students share evidence and use **Fleet review** to justify a common specification for all four city jobs.
+3. The facilitator reveals [**One company, one bike**](student/shared-fleet.html) after the specialist investigations. Allow 25 minutes for the group to share evidence, negotiate and use **Fleet review** to justify a common specification that finishes all four jobs. Use one sheet per group. The city calculations supply the engineering analysis.
 4. Reflect on creativity, sustainability, making the world better and engineering careers through authentic undergraduate experiences.
 
-Milton Keynes and all three specialist cities are approved and playable. The integrated session and paper fallback still need rehearsal.
+The integrated session still needs rehearsal.
 
 The [project brief](../docs/PROJECT_BRIEF.md) sets the audience, delivery goal and resource responsibilities. The [work list](../TODO.md) tracks the mid-December draft. [Original teaching drafts](../docs/archive/handover/reference/) are preserved as historical material.

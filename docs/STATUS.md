@@ -21,19 +21,15 @@ All 36 automated tests passed. London matches the approved investigation for all
 
 [v0.20 printable results](../learning/paper/delivery-job-results-v20.html) cover all four approved cities. The complete paper fallback is pending.
 
-**One company, one bike** is playable from the existing navigation. It evaluates the selected bike immediately in all four cities and can retain one build for comparison during the session. Its 108 city results match the [approved common-bike investigation](experiments/fleet-investigation.md), including 15 fleet finishers. Chrome verified selection, incomplete outcomes, comparison and preserved city histories in the hosted and offline builds. The facilitation prompts and integrated rehearsal are pending.
+**One company, one bike** is playable from the existing navigation. It evaluates the selected bike immediately in all four cities and can retain one build for comparison during the session. Its 108 city results match the [approved common-bike investigation](experiments/fleet-investigation.md), including 15 fleet finishers. Chrome verified selection, incomplete outcomes, comparison and preserved city histories in the hosted and offline builds.
 
 ## Delivery-ready draft
 
-The [Sheffield student activity](../learning/student/sheffield.html) is approved, subject to integrated session rehearsal. It follows the [five-stage learning design](../learning/DESIGN.md#five-stage-approach) and is available as a [three-page A4 PDF](../learning/output/student/sheffield.pdf).
+All four city student activities are approved, subject to integrated session rehearsal. Print the [one-page Milton Keynes introduction](../learning/output/student/milton-keynes.pdf) and the three-page specialist activities for [Sheffield](../learning/output/student/sheffield.pdf), [Greater Manchester](../learning/output/student/greater-manchester.pdf) and [London](../learning/output/student/london.pdf).
 
-The [23 November 2026 meeting decisions](DECISIONS.md#imeche-meeting-decisions--23-november-2026) set the mid-December target and the preferred three-pair format. The exact delivery date remains to be confirmed. Complete the remaining student activities, two-hour presentation, facilitator notes, paper fallback and shared-fleet facilitation prompts. Rehearse the integrated session before delivery. See [TODO.md](../TODO.md) for the work list and the [project brief](PROJECT_BRIEF.md) for the learning sequence.
+The [shared-fleet activity](../learning/student/shared-fleet.html) is ready for rehearsal. The [single A4 sheet](../learning/output/student/shared-fleet.pdf) guides a 25-minute mentor-facilitated discussion. The group shares city evidence, compares builds in Fleet review and justifies a common specification that finishes all four jobs.
 
-The [Greater Manchester student activity](../learning/student/greater-manchester.html) is drafted and available as a [three-page A4 PDF](../learning/output/student/greater-manchester.pdf). It uses the current rolling-route results and the approved five-stage learning design. Review and integrated rehearsal are pending.
-
-The [London student activity](../learning/student/london.html) is approved, subject to integrated session rehearsal. It uses the current Soho and Covent Garden route and a simplified kinetic-energy estimate to inform student-designed tests. A [three-page A4 PDF](../learning/output/student/london.pdf) is available.
-
-The [Milton Keynes introductory activity](../learning/student/milton-keynes.html) is available as a [single-page A4 PDF](../learning/output/student/milton-keynes.pdf). It gives students 25 minutes to explore the simulator, compare a simple time estimate with a run and choose a bike to take into a specialist city. Review and integrated rehearsal are pending.
+The [23 November 2026 meeting decisions](DECISIONS.md#imeche-meeting-decisions--23-november-2026) set the mid-December target and the preferred three-pair format. The exact delivery date remains to be confirmed. Complete the two-hour presentation, facilitator notes and paper fallback, then rehearse the integrated session before delivery. See [TODO.md](../TODO.md) for remaining work.
 
 ## Historical evidence
 

@@ -1,6 +1,6 @@
 # Keeping the World Moving
 
-Updated: 2 December 2026. Project root: `C:\Backup Drive\Documents\django-apps\levelling_up`.
+Updated 14 December 2026. Project root: `C:\Backup Drive\Documents\django-apps\levelling_up`.
 
 **Keeping the World Moving** is the published IMechE activity within Levelling Up: Engineering. This repository brings together its simulator, student resources, facilitator guidance, paper fallback and development documentation. Repository name: `keeping-the-world-moving`.
 
@@ -14,12 +14,12 @@ The purpose is to develop engineering confidence, creativity, experimentation an
 2. **Sheffield — drive capability.** Use force and power to predict and explain steady climbing speed on the sustained 9.5% section.
 3. **Greater Manchester — chassis capacity.** Explore payload, distance and repeated depot trips.
 4. **London — stop-start performance.** Explore repeated acceleration, vehicle mass and kinetic energy.
-5. **One company, one bike.** Teams share evidence and agree on a common specification for all four city jobs, supported by the facilitator. Standardisation benefits may be discussed later; no economic calculation is implemented.
+5. **One company, one bike.** Teams share evidence and agree on a common specification for all four city jobs, supported by the facilitator. The group discusses how standardisation helps with purchasing, maintenance, spare parts and staff training.
 6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
 
 ## Delivery milestone
 
-The mid-December 2026 milestone is a delivery-ready two-hour draft for about six Year 12 students, preferably three pairs. Everyone starts in Milton Keynes and each pair investigates one specialist city before the fleet challenge. The simulator's fleet review is implemented. The student activities, presentation, facilitator notes, paper fallback and integrated rehearsal are outstanding. See the [meeting decisions](docs/DECISIONS.md#imeche-meeting-decisions--23-november-2026) and [work list](TODO.md).
+The mid-December 2026 milestone is a delivery-ready two-hour draft for about six Year 12 students, preferably three pairs. Everyone starts in Milton Keynes and each pair investigates one specialist city before the fleet challenge. The four city student activities are approved, subject to integrated rehearsal. The [25-minute shared-fleet group sheet](learning/student/shared-fleet.html) is ready for rehearsal with the simulator’s Fleet review. The presentation, facilitator notes, paper fallback and integrated rehearsal remain outstanding. See the [meeting decisions](docs/DECISIONS.md#imeche-meeting-decisions--23-november-2026) and [work list](TODO.md).
 
 ## Start here
 
@@ -39,7 +39,7 @@ README.md          Overall activity and starting point
 AGENTS.md          Instructions for project agents
 TODO.md            Prioritized outstanding work
 learning/
-  student/         Student activity sheets (current drafting pending)
+  student/         Student activity sheets and shared-fleet challenge
   facilitator/     Mentor guides and session plan (current drafting pending)
   paper/           Printable experimental evidence and future paper pack
 src/               Can You Deliver? simulator source

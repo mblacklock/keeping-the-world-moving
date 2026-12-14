@@ -14,6 +14,10 @@ In the specialist cities, the scenario defines the problem. Students explore the
 
 The core calculation is mandatory in each city activity. Give students the equations, variable definitions, units and relevant data. Leave numerical substitution, calculation and interpretation to students. Keep worked solutions and numerical substitutions in facilitator materials. Choose a calculation that explains one useful part of the job. Students should use the result to make a more informed test or design decision and weigh it alongside their simulator evidence. The estimate need only address the engineering question it was designed for.
 
+## Shared-fleet challenge
+
+Use one A4 sheet per group for a 25-minute, mentor-facilitated discussion. Students bring evidence from the specialist cities, choose an initial build, compare freely in Fleet review and negotiate a common specification that completes all four jobs. Keep writing to short notes and the group decision. Use the city calculations as evidence for the discussion.
+
 ## Typography and colour
 
 Use the stack in [tokens.css](styles/tokens.css). It starts with Inter if installed, then Segoe UI and system sans-serif. The browser uses local fonts. Use 11 pt body text, a short display heading for the city, and modest section headings. Keep numbers and units together where practical. Use tabular numerals in tables.
