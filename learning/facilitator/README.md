@@ -18,6 +18,21 @@ The [student activity](../student/sheffield.html) takes about 40 minutes, with n
 
 For 121 kg, the simplified estimate is 112.77 N of hill resistance plus 10.68 N rolling resistance, or 123.45 N. At 10 km/h (about 2.78 m/s), this requires about 343 W. The combined rider and drive powers are 235, 295 and 345 W, giving approximate speeds of 6.85, 8.60 and 10.06 km/h. The simulator predicts 6.78, 8.46 and 9.84 km/h. Ask what air resistance and the torque limit add to the model. With Utility / Performance / 200 Wh, the steady climb is slower at 8.90 km/h, but the single outing brings the job time down to 43 min 40 sec (43.67 min in the numerical reference). Students should gather their own simulator observations.
 
+## Greater Manchester draft check
+
+Allow about 40 minutes for the [student activity](../student/greater-manchester.html). Let students choose their own simulator builds. The required calculation compares only Compact and Large on Economy with the 350 Wh battery. Use the reference numbers below to support discussion after the students have made their own estimates.
+
+| Quantity | Compact | Large |
+| --- | ---: | ---: |
+| Depot outings | 3 | 1 |
+| Journey distance | 36 km | 24 km |
+| Representative mass | 124 kg | 180 kg |
+| Rolling resistance | 10.95 N | 15.89 N |
+| Work against rolling resistance | 394.13 kJ | 381.41 kJ |
+| Battery energy used in v0.20 | 132.34 Wh | 179.30 Wh |
+
+The work estimate uses half the starting load per outing. The values match a distance-weighted calculation for these two builds. Large does about 3.2% less rolling work by travelling less far, even though its rolling force is higher. Both jobs finish. The current rolling route draws more electrical energy on Large. Discuss the effects of air resistance, acceleration, time for the rider to contribute, motor efficiency and auxiliary power. The figures here use the [v0.20 city runs](../../docs/all-runs-v20.md). The [earlier investigation](../../docs/experiments/greater-manchester-investigation.md#teaching-calculation) used a flat access road and gives different electrical results.
+
 ## Historical drafts for reference
 
 - [Original specialist facilitator guide](../../docs/archive/handover/reference/specialist_facilitator_guide.md)

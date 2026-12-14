@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greater Manchester student investigation · Keeping the World Moving</title>
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/learning.css">
+  <link rel="stylesheet" href="../styles/print.css" media="print">
+</head>
+<body>
+  <main class="document">
+    <section class="sheet" aria-labelledby="the-contract">
+      <header class="doc-header">
+        <div class="wordmark"><strong>Keeping the World Moving</strong><span>Can You Deliver? — The Electric Cargo Bike Challenge</span></div>
+        <span>Greater Manchester · Student investigation</span>
+      </header>
+      <div class="sheet-body stack">
+        <div class="city-panel">
+          <p class="section-label">01 · Discover the challenge · About 3 min</p>
+          <h1 id="the-contract">Greater Manchester</h1>
+          <p class="lede">Can a bigger, heavier bike be a better delivery vehicle?</p>
+          <p class="metadata">Specialist city investigation · About 40 minutes · Undergraduate near-peer mentor support</p>
+          <p><strong>Your decision.</strong> Recommend a bike for Greater Manchester. Use what you discover on the route, your rolling-work estimate and your test results to justify your choice.</p>
+        </div>
+
+        <section class="contract tight">
+          <h3>The delivery job</h3>
+          <p>Deliver <strong>72 kg</strong> across Salford Quays, Ordsall and Trafford Wharfside. Each district is a separate <strong>6 km loop</strong> with <strong>six 4 kg deliveries</strong>, totalling <strong>24 kg</strong> per district.</p>
+          <p>Each outing starts and ends at the Castlefield depot, using the shared <strong>3 km access road each way</strong>. The terrain is predominantly flat with gentle elevation changes. The contract sets no purchase budget or delivery deadline.</p>
+        </section>
+
+        <figure class="diagram route-profile">
+          <svg viewBox="0 0 620 215" role="img" aria-labelledby="route-title route-description">
+            <title id="route-title">Greater Manchester delivery route schematic</title>
+            <desc id="route-description">A shared three kilometre road connects the Castlefield depot to a junction. Three independent delivery loops start and end at that junction, one per district.</desc>
+            <g fill="#e4e9d0" stroke="#34284c" stroke-width="3" stroke-linejoin="round">
+              <path d="M326 157C292 156 253 166 104 161C56 160 58 136 60 92C64 59 108 54 178 63C264 74 270 123 326 157Z"/>
+              <path d="M326 157C320 109 263 88 265 56C267 32 287 21 326 21C376 21 399 37 397 65C394 95 360 124 326 157Z"/>
+              <path d="M326 157C372 145 413 82 463 67C503 54 558 61 570 88C582 115 579 160 541 176C501 193 404 191 326 157Z"/>
+            </g>
+            <path d="M326 157C276 157 263 187 213 195" fill="none" stroke="#795ba8" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="326" cy="157" r="6" fill="#fffefa" stroke="#34284c" stroke-width="2"/>
+            <rect x="204" y="186" width="18" height="18" rx="3" fill="#d9f274" stroke="#34284c" stroke-width="2"/>
+            <g font-size="16" font-weight="700" text-anchor="middle">
+              <text x="159" y="111">Salford Quays</text><text x="159" y="131" font-size="13" font-weight="500">6 km loop</text>
+              <text x="330" y="56">Ordsall</text><text x="330" y="76" font-size="13" font-weight="500">6 km loop</text>
+              <text x="478" y="113">Trafford Wharfside</text><text x="478" y="133" font-size="13" font-weight="500">6 km loop</text>
+              <text x="195" y="200" text-anchor="end">Castlefield depot</text>
+              <text x="280" y="204" text-anchor="start" font-size="14">3 km each way</text>
+            </g>
+          </svg>
+          <figcaption>Schematic of the fictional simulator route. Loop shapes and positions are illustrative.</figcaption>
+        </figure>
+
+        <section class="prompt">
+          <h3>Predict before you test</h3>
+          <dl class="prompt-list response-grid">
+            <div class="full-response"><dt>Which component do you expect to matter most on this job? Why?</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>What do you expect to notice during the job?</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>What would you like to find out?</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+          </dl>
+        </section>
+
+        <section class="objective" aria-labelledby="explore">
+          <p class="section-label">02 · Explore · About 7 min</p>
+          <h3 id="explore">What surprises you?</h3>
+          <p>Select <strong>Greater Manchester</strong> and try bikes of your choice. Watch how a bike serves the districts and when it returns to the depot. What changes when you try different components? What would you like to understand?</p>
+          <span class="write-line" aria-hidden="true"></span>
+        </section>
+      </div>
+      <footer class="doc-footer"><span>Levelling Up: Engineering · Greater Manchester</span><span>Page 1 of 3</span></footer>
+    </section>
+    <section class="sheet" aria-labelledby="understand">
+      <header class="doc-header">
+        <div class="wordmark"><strong>Keeping the World Moving</strong><span>Can You Deliver? — The Electric Cargo Bike Challenge</span></div>
+        <span>Greater Manchester · Student investigation</span>
+      </header>
+      <div class="sheet-body stack">
+        <div>
+          <p class="section-label">03 · Understand the engineering · About 8 min</p>
+          <h2 id="understand">Could a heavier bike do less work?</h2>
+        </div>
+        <p>Estimate the mechanical work against rolling resistance for Compact and Large. Use the same <strong>Economy drive</strong> and <strong>350 Wh battery</strong> as reference inputs. Both builds can finish this job.</p>
+
+        <div class="split">
+          <table class="data-table">
+            <caption>Reference builds for the calculation</caption>
+            <thead><tr><th scope="col">Parameter</th><th scope="col">Compact</th><th scope="col">Large</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Chassis mass</th><td>34 kg</td><td>66 kg</td></tr>
+              <tr><th scope="row">Cargo capacity</th><td>28 kg</td><td>75 kg</td></tr>
+              <tr><th scope="row">Battery mass</th><td>3 kg</td><td>3 kg</td></tr>
+              <tr><th scope="row">Rider mass</th><td>75 kg</td><td>75 kg</td></tr>
+            </tbody>
+          </table>
+          <figure class="diagram">
+            <svg viewBox="0 0 340 125" role="img" aria-labelledby="work-title work-description">
+              <title id="work-title">Rolling resistance and distance travelled</title>
+              <desc id="work-description">The bike travels to the right. Rolling resistance points to the left, opposite the direction of travel.</desc>
+              <defs><marker id="work-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#34284c"/></marker></defs>
+              <path d="M12 86H327" stroke="#795ba8" stroke-width="2"/>
+              <g transform="translate(192 86)" fill="none" stroke="#795ba8" stroke-width="2.5" stroke-linejoin="round">
+                <circle cx="-31" cy="-10" r="9"/><circle cx="31" cy="-10" r="9"/>
+                <path d="M-31-10-19-23-6-10-31-10m25 0 18-13h12l7 13m-53-13v-5m-5 0h12M10-23v-10h17v10m-14-10v-5h-8"/>
+              </g>
+              <g stroke="#34284c" stroke-width="1.6" marker-end="url(#work-arrow)">
+                <path d="M151 65H48"/><path d="M100 106H290"/>
+              </g>
+              <g font-size="14"><text x="14" y="51">Rolling resistance, F</text><text x="195" y="121" text-anchor="middle">Distance travelled, d</text></g>
+            </svg>
+            <figcaption>Rolling resistance acts against the direction of travel.</figcaption>
+          </figure>
+        </div>
+
+        <section class="calculation tight">
+          <h3>From the delivery plan to mechanical work</h3>
+          <p>Serve whole districts on each outing. Use the capacity and route to work out how many outings each build needs and how far it travels. With evenly spaced deliveries, estimate the average cargo carried as <strong>half the starting cargo mass per outing</strong>. Include the bike, battery and rider in the representative mass.</p>
+          <div class="split">
+            <div><span class="equation"><var>F</var><sub>rolling</sub> = <var>C</var><sub>rr</sub> × <var>m</var> × <var>g</var></span><p><var>F</var><sub>rolling</sub> is force in newtons (N). <var>C</var><sub>rr</sub> = 0.009, <var>m</var> is representative mass in kg and <var>g</var> = 9.81 m/s².</p></div>
+            <div><span class="equation"><var>W</var> = <var>F</var> × <var>d</var></span><p><var>W</var> is work in joules (J), <var>F</var> is rolling resistance in N and <var>d</var> is distance in metres. Use 1 km = 1,000 m and 1 kJ = 1,000 J.</p></div>
+          </div>
+          <div aria-label="Space for your working"><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></div>
+          <table class="data-table">
+            <caption>Your estimates</caption>
+            <colgroup><col style="width: 48%"><col style="width: 26%"><col style="width: 26%"></colgroup>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Compact</th><th scope="col">Large</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Depot outings</th><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td></tr>
+              <tr><th scope="row">Total journey distance (km)</th><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td></tr>
+              <tr><th scope="row">Representative total mass (kg)</th><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td></tr>
+              <tr><th scope="row">Rolling resistance force (N)</th><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td></tr>
+              <tr><th scope="row">Work against rolling resistance (kJ)</th><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h3>What does the comparison tell you?</h3>
+          <p>How do mass and distance affect the work? How does your estimate help explain what you observed, and what would you test next?</p>
+          <span class="write-line" aria-hidden="true"></span>
+        </section>
+        <aside class="note"><strong>Scope of the estimate.</strong> This is mechanical work against rolling resistance only. The simulator’s battery reading also reflects air resistance, acceleration, gradient, rider effort, motor efficiency and auxiliary power.</aside>
+      </div>
+      <footer class="doc-footer"><span>Levelling Up: Engineering · Greater Manchester</span><span>Page 2 of 3</span></footer>
+    </section>
+    <section class="sheet experiment-sheet" aria-labelledby="experiment">
+      <header class="doc-header">
+        <div class="wordmark"><strong>Keeping the World Moving</strong><span>Can You Deliver? — The Electric Cargo Bike Challenge</span></div>
+        <span>Greater Manchester · Student investigation</span>
+      </header>
+      <div class="sheet-body stack">
+        <div>
+          <p class="section-label">04 · Experiment and improve · About 17 min</p>
+          <h2 id="experiment">Design your own tests</h2>
+        </div>
+        <p>Choose something you want to improve or understand. Pick a chassis, drive, battery or combination to investigate. Make a prediction, run the bike and use what you observe to decide what to test next.</p>
+        <p class="note">Use your rolling-work estimate to decide what to test. Choose measures that answer your question, such as depot outings, distance, job time, price, battery energy used or usable reserve.</p>
+        <section class="prompt" aria-labelledby="test-1">
+          <h3 id="test-1">Experiment 1</h3>
+          <dl class="prompt-list response-grid">
+            <div><dt>Configuration (chassis, drive, battery)</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>Question or goal</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div class="full-response"><dt>Prediction and reasoning</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>Observations (include numbers and units)</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>What you learned</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
+          </dl>
+        </section>
+        <section class="prompt" aria-labelledby="test-2">
+          <h3 id="test-2">Experiment 2</h3>
+          <dl class="prompt-list response-grid">
+            <div><dt>Configuration (chassis, drive, battery)</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>Question or goal</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div class="full-response"><dt>Prediction and reasoning</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>Observations (include numbers and units)</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>What you learned</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
+          </dl>
+        </section>
+        <section class="prompt">
+          <h3>Explain what happened</h3>
+          <p>What did your tests tell you about the whole job? How did the calculation influence what you tested or how you interpreted the result?</p>
+          <span class="write-line" aria-hidden="true"></span>
+        </section>
+        <section class="prompt">
+          <p class="section-label">05 · Recommend · About 5 min</p>
+          <h3>Recommend a bike for Greater Manchester</h3>
+          <dl class="prompt-list response-grid">
+            <div><dt>Chosen bike and why</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>Two pieces of numerical evidence</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>A compromise you accepted</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div><dt>An alternative you considered</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+          </dl>
+        </section>
+        <p class="note"><strong>One-minute handover.</strong> Share the route challenge, your strongest evidence and the trade-off you accept.</p>
+      </div>
+      <footer class="doc-footer"><span>Levelling Up: Engineering · Greater Manchester</span><span>Page 3 of 3</span></footer>
+    </section>
+  </main>
+</body>
+</html>

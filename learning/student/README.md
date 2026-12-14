@@ -1,6 +1,6 @@
 # Student materials
 
-Updated 12 December 2026.
+Updated 14 December 2026.
 
 This is the home for current student resources for **Keeping the World Moving**, including the **Can You Deliver?** cargo-bike investigation.
 
@@ -8,6 +8,11 @@ The Sheffield activity is approved, subject to integrated session rehearsal. All
 
 - [Open the Sheffield HTML master](sheffield.html)
 - [Print the A4 activity](../output/student/sheffield.pdf)
+
+The Greater Manchester draft uses the same five stages to investigate how carrying capacity affects depot outings, distance and rolling resistance work.
+
+- [Open the Greater Manchester HTML master](greater-manchester.html)
+- [Print the Greater Manchester A4 activity](../output/student/greater-manchester.pdf)
 
 Edit the HTML master using the [shared design system](../DESIGN.md). From the repository root, run `npm run build:learning-pdfs` to regenerate the PDF. Keep the local styles with the HTML when sharing it offline.
 
@@ -22,7 +27,7 @@ Confirm attendance and city assignments before delivery. Everyone starts in Milt
 3. Share findings in the facilitator-led **one company, one bike** discussion and justify your common bike specification across all four delivery jobs.
 4. Reflect on experimentation, sustainability, making the world better and engineering confidence, with authentic undergraduate mentor examples of the breadth of mechanical engineering.
 
-Milton Keynes and all three specialist cities are approved and playable. The other city activities and the integrated rehearsal remain outstanding.
+Milton Keynes and all three specialist cities are approved and playable. The Milton Keynes and London activities and the integrated rehearsal remain outstanding.
 
 ## Historical drafts for reference
 

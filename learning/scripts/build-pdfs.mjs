@@ -7,7 +7,7 @@ import {promisify} from 'node:util';
 
 const run=promisify(execFile);
 const learning=new URL('../',import.meta.url);
-const documents=['student/sheffield'];
+const documents=['student/sheffield', 'student/greater-manchester'];
 
 async function browserPath(){
   if(process.env.LEARNING_BROWSER){

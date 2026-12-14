@@ -8,7 +8,7 @@
 
 The scenario defines the problem. Students explore the simulator, use an engineering calculation to explain what they notice, then choose their own investigation questions and bike configurations. Their recommendation should draw on numerical evidence from their tests.
 
-The core calculation is mandatory in each city activity. Give students the equations, variable definitions, units and relevant data. Leave numerical substitution, calculation and interpretation to students. Keep worked solutions and numerical substitutions in facilitator materials.
+The core calculation is mandatory in each city activity. Give students the equations, variable definitions, units and relevant data. Leave numerical substitution, calculation and interpretation to students. Keep worked solutions and numerical substitutions in facilitator materials. Choose a calculation that explains one useful part of the job. Students should use the result to make a more informed test or design decision and weigh it alongside their simulator evidence. The estimate need only address the engineering question it was designed for.
 
 ## Typography and colour
 

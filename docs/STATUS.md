@@ -29,6 +29,8 @@ The [Sheffield student activity](../learning/student/sheffield.html) is approved
 
 The [23 November 2026 meeting decisions](DECISIONS.md#imeche-meeting-decisions--23-november-2026) set the mid-December target and the preferred three-pair format. The exact delivery date remains to be confirmed. Complete the remaining student activities, two-hour presentation, facilitator notes, paper fallback and shared-fleet facilitation prompts. Rehearse the integrated session before delivery. See [TODO.md](../TODO.md) for the work list and the [project brief](PROJECT_BRIEF.md) for the learning sequence.
 
+The [Greater Manchester student activity](../learning/student/greater-manchester.html) is drafted and available as a [three-page A4 PDF](../learning/output/student/greater-manchester.pdf). It uses the current rolling-route results and the approved five-stage learning design. Review and integrated rehearsal are pending.
+
 ## Historical evidence
 
 The [documentation index](README.md) links earlier model comparisons, the former Sheffield job and the previous battery catalogue. The original handover is preserved under [archive/handover/](archive/handover/). All 17 files were hash-verified during migration on 17 November 2026. The historical regression tests read the archived copy.
