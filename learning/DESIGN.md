@@ -2,6 +2,14 @@
 
 **Keeping the World Moving** is the project identity. **Can You Deliver? — The Electric Cargo Bike Challenge** identifies the simulator investigation. Design each brief around an engineering decision. Lead with the contract and the question, then use the smallest set of diagrams, calculations and evidence prompts that helps the group make that decision.
 
+## Five-stage approach
+
+**Discover → Explore → Understand → Experiment and improve → Recommend**
+
+The scenario defines the problem. Students explore the simulator, use an engineering calculation to explain what they notice, then choose their own investigation questions and bike configurations. Their recommendation should draw on numerical evidence from their tests.
+
+The core calculation is mandatory in each city activity. Give students the equations, variable definitions, units and relevant data. Leave numerical substitution, calculation and interpretation to students. Keep worked solutions and numerical substitutions in facilitator materials.
+
 ## Typography and colour
 
 Use the stack in [tokens.css](styles/tokens.css). It starts with Inter if installed, then Segoe UI and system sans-serif. The browser uses local fonts. Use 11 pt body text, a short display heading for the city, and modest section headings. Keep numbers and units together where practical. Use tabular numerals in tables.
@@ -28,7 +36,7 @@ Keep ink or muted text on light surfaces. Use text labels, line weight or shape 
 | Page and furniture | A `.sheet` section with a `.doc-header`, `.sheet-body` and `.doc-footer`. Repeat the project identity and include a page number in the footer. |
 | Section and city | Use `.section-label` for a numbered step and `.city-panel` to orient the reader. |
 | Contract and objective | Use `.contract` for the job specification, `.objective` for the decision to make. |
-| Calculations and examples | Use `.calculation` for an estimate or comparison and `.worked-example` for a transferable step. Use `.equation` for short equations with adjacent definitions and units. |
+| Calculations and examples | Use `.calculation` for an estimate or comparison. Reserve `.worked-example` for facilitator materials. Use `.equation` for short equations with adjacent definitions and units. |
 | Tables and figures | Use `.data-table` with column headings and units, adding `.results-table` when observations need writing space and narrow-screen layout. Use `.diagram` with a caption for route profiles and engineering sketches. |
 | Prompts and notes | Use `.prompt` for predictions and reflection. Add `.write-line` for handwriting and `.note` for assumptions or handover actions. A blank cell or rule is print writing space. |
 

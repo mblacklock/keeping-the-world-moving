@@ -1,6 +1,6 @@
 # Current progress
 
-Updated: 2 December 2026.
+Updated 14 December 2026.
 
 ## Settled simulator baseline
 
@@ -25,7 +25,9 @@ All 36 automated tests passed. London matches the approved investigation for all
 
 ## Delivery-ready draft
 
-The [23 November 2026 meeting decisions](DECISIONS.md#imeche-meeting-decisions--23-november-2026) set the mid-December target and the preferred three-pair format. The exact delivery date remains to be confirmed. Complete the student activities, two-hour presentation, facilitator notes, paper fallback and shared-fleet facilitation prompts. Rehearse the integrated session before delivery. See [TODO.md](../TODO.md) for the work list and the [project brief](PROJECT_BRIEF.md) for the learning sequence.
+The [Sheffield student activity](../learning/student/sheffield.html) is approved, subject to integrated session rehearsal. It follows the [five-stage learning design](../learning/DESIGN.md#five-stage-approach) and is available as a [three-page A4 PDF](../learning/output/student/sheffield.pdf).
+
+The [23 November 2026 meeting decisions](DECISIONS.md#imeche-meeting-decisions--23-november-2026) set the mid-December target and the preferred three-pair format. The exact delivery date remains to be confirmed. Complete the remaining student activities, two-hour presentation, facilitator notes, paper fallback and shared-fleet facilitation prompts. Rehearse the integrated session before delivery. See [TODO.md](../TODO.md) for the work list and the [project brief](PROJECT_BRIEF.md) for the learning sequence.
 
 ## Historical evidence
 

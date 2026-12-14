@@ -6,7 +6,7 @@ Updated 12 December 2026.
 
 | Folder | Delivery work outstanding |
 |---|---|
-| [Student activities](student/README.md) | Sheffield prototype available. Other city activities pending. |
+| [Student activities](student/README.md) | Sheffield approved, subject to integrated session rehearsal. Other city activities pending. |
 | [Facilitator materials](facilitator/README.md) | Two-hour presentation, facilitator notes, near-peer prompts and the shared-fleet challenge |
 | [Paper fallback](paper/README.md) | A complete practical activity, supported by the available v0.20 printable evidence |
 
