@@ -119,24 +119,17 @@ figcaption { color: var(--muted); font-size: 8.5pt; margin-top: 4px; }
   .results-table tbody th:nth-child(1) { grid-column: 1 / -1; width: auto; }
   .cell-label { display: block; font-size: 8pt; color: var(--muted); }
 }
-.route-figures {
+.route-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 8px 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
   align-items: center;
 }
-.route-figures > * { min-width: 0; }
-.route-figures .route-plan { max-height: 240px; }
-.route-map-elevation .route-figures { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-.route-key { list-style: none; margin: 0; padding: 0; font-size: 9.5pt; }
-.route-key li { margin: 2px 0; }
-.route-key li strong { margin-right: 3px; }
-.route-key-depot, .route-key-access { display: inline-block; margin-right: 3px; vertical-align: baseline; }
-.route-key-depot { border: 1px solid var(--ink); background: var(--lime); border-radius: 2px; width: .8em; height: .7em; }
-.route-key-access { border-bottom: 2px dashed var(--purple); width: .9em; vertical-align: middle; }
-.route-map-elevation .route-key { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 10px; font-size: 8.5pt; }
+.route-map .route-plan { max-height: 340px; }
+.route-map[data-route="mk"] figcaption { text-align: center; }
+.first-job-brief > p + p { margin-top: 8px; }
 .route-elevation > strong { display: block; font-size: 10pt; }
-@media screen and (max-width: 560px) {
-  .route-figures, .route-map-elevation .route-figures { grid-template-columns: minmax(0, 1fr); }
-  .route-figures .route-key { display: flex; flex-wrap: wrap; gap: 0 12px; }
+@media screen and (max-width: 650px) {
+  .route-intro { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .route-map .route-plan { max-height: 280px; }
 }

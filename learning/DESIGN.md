@@ -46,7 +46,7 @@ Keep ink or muted text on light surfaces. Use text labels, line weight or shape 
 
 The [Sheffield HTML master](student/sheffield.html) shows the complete page structure. It uses static HTML, local styles and inline SVG. Keep external assets and scripts out of the masters so they open offline.
 
-The PDF build regenerates the student route figures from the simulator map and elevation renderers. It retains their geometry and stop positions while applying print styling and a map key. Update the print styling in `learning/scripts/build-route-figures.mjs` and the shared styles. Keep the generated figures in the HTML masters so they open offline.
+The PDF build regenerates the student route figures from the simulator map and elevation renderers. It retains their geometry and stop positions while applying print styling and labels directly on the maps. Update the print styling in `learning/scripts/build-route-figures.mjs` and the shared styles. Keep the generated figures in the HTML masters so they open offline.
 
 ## Print conventions
 

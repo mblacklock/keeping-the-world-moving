@@ -20,8 +20,8 @@ a { color: inherit; }
 .tight > * + * { margin-top: 7px; }
 .city-panel { padding: 10px 13px; }
 .experiment-sheet .stack > * + * { margin-top: 6px; }
-.route-figures .route-plan { max-height: 51mm; }
-.route-map[data-route="b"] .route-plan { max-height: 56mm; }
-.route-map-elevation .route-figures .route-plan { max-height: 37mm; }
+.route-map .route-plan { max-height: 78mm; }
+.route-intro { gap: 12px; }
+.route-map[data-route="mk"] .route-plan { max-height: 59mm; }
 .experiment-sheet .response-grid { row-gap: 3px; }
-.calculation-results th, .calculation-results td { padding-block: 3px; }
+.calculation-results th, .calculation-results td { padding-block: 2px; }
