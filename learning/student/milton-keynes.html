@@ -17,19 +17,15 @@
       </header>
       <div class="sheet-body stack">
         <div class="city-panel">
-          <p class="section-label">01 · Discover the challenge · About 3 min</p>
           <h1 id="the-contract">Milton Keynes</h1>
-          <p class="lede">How would you design an electric cargo bike for a new delivery company?</p>
-          <p class="metadata">Introductory investigation · About 25 minutes · Undergraduate near-peer mentor support</p>
-          <p><strong>Your decision.</strong> Design a bike for your first delivery job. Test it, see how it performs and use the evidence to recommend a build.</p>
+          <p class="lede">Get to know your cargo bike</p>
+          <p class="metadata">Introductory activity · About 25 minutes</p>
         </div>
 
-        <section class="contract tight">
-          <h3>The delivery job</h3>
-          <p>Milton Keynes is known for its extensive network of cycle routes. Start at the depot and deliver <strong>24 kg</strong> in <strong>six 4 kg deliveries</strong>. The <strong>5 km</strong> loop returns to the depot. It is relatively flat with a gentle hill, and the maximum operating speed is <strong>25 km/h</strong>.</p>
-        </section>
-
-        <figure class="diagram route-profile">
+        <section class="tight" aria-labelledby="first-job">
+          <h2 id="first-job" class="section-label">01 · Your first delivery job · About 3 min</h2>
+          <p>Make <strong>six 4 kg deliveries</strong> on a <strong>5 km loop</strong> and return to the depot. The route is mostly flat, with a gentle hill and a maximum operating speed of <strong>25 km/h</strong>.</p>
+          <figure class="diagram route-profile">
           <svg viewBox="0 0 620 177" role="img" aria-labelledby="route-title route-description">
             <title id="route-title">Milton Keynes delivery loop</title>
             <desc id="route-description">One closed route from the depot, passing six numbered delivery stops and returning to the depot.</desc>
@@ -46,80 +42,33 @@
           </svg>
           <figcaption>Fictional route inspired by the Milton Keynes cycle network. Numbers show the order of delivery.</figcaption>
         </figure>
-
-        <section class="tight">
-          <h3>Three design choices</h3>
-          <table class="data-table">
-            <thead><tr><th scope="col">Chassis</th><th scope="col">Drive</th><th scope="col">Battery</th></tr></thead>
-            <tbody><tr><td>Mass, carrying capacity and purchase price</td><td>Power and purchase price</td><td>Energy capacity, mass and purchase price</td></tr></tbody>
-          </table>
-        </section>
-
-        <section class="prompt">
-          <h3>Predict before you test</h3>
-          <p>Which design choices might matter on this route, and why?</p>
-          <span class="write-line" aria-hidden="true"></span>
+          <p>Choose a <strong>chassis</strong> to carry the cargo, a <strong>drive</strong> to help power the bike, and a <strong>battery</strong> to store energy. You can see the specifications and prices in the simulator.</p>
         </section>
 
         <section class="objective" aria-labelledby="explore">
-          <p class="section-label">02 · Explore · About 7 min</p>
-          <h3 id="explore">What surprises you?</h3>
-          <p>Select <strong>Milton Keynes</strong> in <em>Can You Deliver?</em> Choose a chassis, drive and battery, then select <strong>Run delivery</strong>. Record the first build and its whole job time. Try another build if you have time. What changed?</p>
-          <dl class="prompt-list response-grid">
-            <div><dt>First build (chassis, drive, battery)</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>Observed job time</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div class="full-response"><dt>What surprised you?</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-          </dl>
+          <h2 id="explore" class="section-label">02 · Build and explore · About 10 min</h2>
+          <p>Open <em>Can You Deliver?</em>, select <strong>Milton Keynes</strong> and build a bike. Select <strong>Run delivery</strong>. Try the playback speed and pause controls, then look at the results. Change any component you like and run the job again to see what changes.</p>
         </section>
-      </div>
-      <footer class="doc-footer"><span>Levelling Up: Engineering · Milton Keynes</span><span>Page 1 of 2</span></footer>
-    </section>
-    <section class="sheet" aria-labelledby="understand">
-      <header class="doc-header">
-        <div class="wordmark"><strong>Keeping the World Moving</strong><span>Can You Deliver? — The Electric Cargo Bike Challenge</span></div>
-        <span>Milton Keynes · Student investigation</span>
-      </header>
-      <div class="sheet-body stack">
-        <div>
-          <p class="section-label">03 · Understand the engineering · About 5 min</p>
-          <h2 id="understand">How long should the delivery job take?</h2>
-        </div>
-        <section class="calculation">
-          <h3>Estimate and compare</h3>
-          <p>Calculate how long it would take to travel the <strong>5 km</strong> route at a constant <strong>25 km/h</strong>.</p>
+
+        <section class="calculation" aria-labelledby="understand">
+          <h2 id="understand" class="section-label">03 · A little engineering · About 5 min</h2>
+          <p>Estimate how long it would take to travel <strong>5 km at a constant 25 km/h</strong>.</p>
           <p><span class="equation"><var>t</var> = <var>d</var> ÷ <var>v</var></span> · <var>t</var> is time in hours, <var>d</var> is distance in kilometres and <var>v</var> is speed in kilometres per hour. Multiply hours by 60 to get minutes.</p>
-          <dl class="prompt-list response-grid">
-            <div><dt>Working and estimated time</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>Observed job time and difference</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div class="full-response"><dt>What does your estimate include? What might explain the difference?</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-          </dl>
+          <span class="write-line" aria-hidden="true"></span>
+          <span class="write-line" aria-hidden="true"></span>
+          <p>Compare your estimate with a whole job time from the simulator. Discuss what might explain the difference.</p>
         </section>
 
-        <section class="prompt" aria-labelledby="experiment">
-          <p class="section-label">04 · Experiment and improve · About 7 min</p>
-          <h3 id="experiment">Design your own test</h3>
-          <p>Use your estimate and observations to decide what you want to improve or understand. Choose a build and predict what will happen. Look for evidence in job time, purchase price, energy used or battery reserve.</p>
-          <dl class="prompt-list response-grid">
-            <div><dt>Configuration (chassis, drive, battery)</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>Question or goal</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div class="full-response"><dt>Prediction and reasoning</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>Observations (include numbers and units)</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>What you learned</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
-          </dl>
+        <section class="prompt tight" aria-labelledby="choose">
+          <h2 id="choose" class="section-label">04 · Choose your bike · About 7 min</h2>
+          <p>Keep trying different builds. When you’re ready, choose a bike to take into the next city. You’ll be able to change it there.</p>
+          <table class="data-table" aria-label="Your chosen bike">
+            <thead><tr><th scope="col">Chassis</th><th scope="col">Drive</th><th scope="col">Battery</th></tr></thead>
+            <tbody><tr><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td></tr></tbody>
+          </table>
         </section>
-
-        <section class="prompt" aria-labelledby="recommend">
-          <p class="section-label">05 · Recommend · About 3 min</p>
-          <h3 id="recommend">Recommend a bike for Milton Keynes</h3>
-          <dl class="prompt-list response-grid">
-            <div class="full-response"><dt>Chosen chassis, drive and battery</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>Why you chose it (include numerical evidence)</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>A compromise you accepted</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
-          </dl>
-        </section>
-        <p class="note"><strong>Next activity.</strong> Take this design into a new operating environment and see how it performs.</p>
       </div>
-      <footer class="doc-footer"><span>Levelling Up: Engineering · Milton Keynes</span><span>Page 2 of 2</span></footer>
+      <footer class="doc-footer"><span>Levelling Up: Engineering · Milton Keynes</span><span>Page 1 of 1</span></footer>
     </section>
   </main>
 </body>

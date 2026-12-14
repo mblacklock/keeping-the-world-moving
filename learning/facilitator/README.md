@@ -14,7 +14,7 @@ The delivery-ready draft still needs a two-hour presentation and facilitator not
 
 ## Milton Keynes draft check
 
-Use the [introductory activity](../student/milton-keynes.html) before the specialist investigations. Allow about 25 minutes. Let students choose their first bike and a question to test. Ask them to keep the recommended specification as a starting point for their next operating environment.
+Use the [single-page introduction](../student/milton-keynes.html) before the specialist investigations. Allow 3 minutes for the job, 10 to build and explore, 5 for the journey-time comparison and 7 to keep exploring and choose a bike. Help learners get comfortable with the controls and give them freedom to switch components. Written work is limited to the calculation and the bike they choose as a starting point for the next city.
 
 The constant-speed estimate is **12 min**. With the unchanged Milton Keynes job in the v0.20 baseline, full job times across the 27 builds range from **20 min 5 sec to 22 min 11 sec**. Let students suggest what their estimate leaves out before you discuss the difference. Loading and deliveries account for 7 min 30 sec in every build. Acceleration and travelling below the operating ceiling also add time. The [Route 0 numerical reference](../../docs/experiments/milton-keynes-route-0-v19.md) records the service timings and the approved comparison.
 

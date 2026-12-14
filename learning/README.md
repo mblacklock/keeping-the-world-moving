@@ -29,13 +29,13 @@ From the repository root, run `npm run build:learning-pdfs`. The builder uses in
 
 **The scenario defines the problem. The students define the investigation. Engineering helps them understand the results.**
 
-Structure each city activity so students discover the challenge, explore the simulator, complete a core engineering calculation, design and run their own tests, then recommend a design using numerical evidence. Give students control of their builds and experimental questions. The calculation is required. Provide equations, definitions, units and reference inputs so students can do the substitution, arithmetic and interpretation themselves. Keep worked answers in facilitator materials.
+Structure each specialist city activity so students discover the challenge, explore the simulator, complete a core engineering calculation, design and run their own tests, then recommend a design using numerical evidence. Give students control of their builds and experimental questions. The calculation is required. Provide equations, definitions, units and reference inputs so students can do the substitution, arithmetic and interpretation themselves. Keep worked answers in facilitator materials.
 
-Use the Sheffield activity as the prototype. For its roughly 40-minute specialist session, allow about 3 minutes to discover, 7 to explore, 8 for the calculation, 17 to experiment and improve, and 5 to recommend. Adjust timings as needed. Students may investigate a city individually or with others, with undergraduate near-peer support.
+Use the Sheffield activity as the specialist prototype. For its roughly 40-minute specialist session, allow about 3 minutes to discover, 7 to explore, 8 for the calculation, 17 to experiment and improve, and 5 to recommend. Adjust timings as needed. Students may investigate a city individually or with others, with undergraduate near-peer support.
 
 ## Teaching sequence
 
-1. Everyone starts in **Milton Keynes**. Choose components, run the short job, observe trade-offs and improve the design.
+1. Everyone starts in **Milton Keynes**. Use the [one-page introduction](student/milton-keynes.html) to get comfortable with the controls, compare a simple journey-time estimate with a run and choose a starting bike for the next city.
 2. Each student investigates one assigned specialist city. **Sheffield** foregrounds drive capability and uses force and power to predict and explain steady speed on the sustained 9.5% climb. **Greater Manchester** foregrounds chassis capacity through payload, distance and repeat trips. **London** foregrounds repeated acceleration, vehicle mass and kinetic energy.
 3. The facilitator introduces **one company, one bike**. Students share evidence and use **Fleet review** to justify a common specification for all four city jobs.
 4. Reflect on creativity, sustainability, making the world better and engineering careers through authentic undergraduate experiences.

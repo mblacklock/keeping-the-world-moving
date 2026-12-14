@@ -33,7 +33,7 @@ The [Greater Manchester student activity](../learning/student/greater-manchester
 
 The [London student activity](../learning/student/london.html) is approved, subject to integrated session rehearsal. It uses the current Soho and Covent Garden route and a simplified kinetic-energy estimate to inform student-designed tests. A [three-page A4 PDF](../learning/output/student/london.pdf) is available.
 
-The [Milton Keynes introductory activity](../learning/student/milton-keynes.html) is drafted and available as a [two-page A4 PDF](../learning/output/student/milton-keynes.pdf). It introduces the simulator and uses a constant-speed estimate to inform a student-designed test. Review and integrated rehearsal are pending.
+The [Milton Keynes introductory activity](../learning/student/milton-keynes.html) is available as a [single-page A4 PDF](../learning/output/student/milton-keynes.pdf). It gives students 25 minutes to explore the simulator, compare a simple time estimate with a run and choose a bike to take into a specialist city. Review and integrated rehearsal are pending.
 
 ## Historical evidence
 

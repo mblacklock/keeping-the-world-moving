@@ -4,7 +4,7 @@ Updated 14 December 2026.
 
 This is the home for current student resources for **Keeping the World Moving**, including the **Can You Deliver?** cargo-bike investigation.
 
-Start with the Milton Keynes introductory draft. Allow about 25 minutes to explore a first build, compare a simple travel-time estimate with the recorded job time, and test a design change before choosing a bike to take to the next activity.
+Start with the single-page Milton Keynes introduction. Allow about 25 minutes to try the simulator, compare a simple journey-time estimate with a run and choose a bike for the next city. Record the calculation and chosen components.
 
 - [Open the Milton Keynes HTML master](milton-keynes.html)
 - [Print the Milton Keynes A4 activity](../output/student/milton-keynes.pdf)
@@ -32,7 +32,7 @@ Confirm attendance and city assignments before delivery. Everyone starts in Milt
 
 ## Agreed learner journey
 
-1. Launch in **Milton Keynes (Route 0)**: choose components intuitively, run a short forgiving fictional delivery round, observe trade-offs and improve the design. The fictional route is inspired by the Redway network. Deliver 24 kg across six stops on the 5 km loop with one gentle rise and descent.
+1. Launch in **Milton Keynes (Route 0)**: try the controls and several builds on a short, forgiving fictional delivery round. The fictional route is inspired by the Redway network. Deliver 24 kg across six stops on the 5 km loop with one gentle rise and descent.
 2. Investigate **one assigned expansion city**: drive capability in Sheffield, chassis capacity in Greater Manchester, or repeated acceleration and kinetic energy in London. Useful calculations should support meaningful design decisions.
 3. Share findings in the facilitator-led **one company, one bike** discussion and justify your common bike specification across all four delivery jobs.
 4. Reflect on experimentation, sustainability, making the world better and engineering confidence, with authentic undergraduate mentor examples of the breadth of mechanical engineering.

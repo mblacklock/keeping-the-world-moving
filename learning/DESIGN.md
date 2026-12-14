@@ -2,11 +2,15 @@
 
 **Keeping the World Moving** is the project identity. **Can You Deliver? — The Electric Cargo Bike Challenge** identifies the simulator investigation. Design each brief around an engineering decision. Lead with the contract and the question, then use the smallest set of diagrams, calculations and evidence prompts that helps the group make that decision.
 
+## Milton Keynes introduction
+
+Keep the first activity low-pressure and easy to start. Use one A4 page and four stages over 25 minutes. Introduce the job (3 min), build and explore (10 min), compare a journey-time calculation with a run (5 min), then choose a bike to take to the next city (7 min). Students record their calculation and component choices. Let them develop confidence with the simulator before asking for a formal investigation or justification in a specialist city.
+
 ## Five-stage approach
 
 **Discover → Explore → Understand → Experiment and improve → Recommend**
 
-The scenario defines the problem. Students explore the simulator, use an engineering calculation to explain what they notice, then choose their own investigation questions and bike configurations. Their recommendation should draw on numerical evidence from their tests.
+In the specialist cities, the scenario defines the problem. Students explore the simulator, use an engineering calculation to explain what they notice, then choose their own investigation questions and bike configurations. Their recommendation should draw on numerical evidence from their tests.
 
 The core calculation is mandatory in each city activity. Give students the equations, variable definitions, units and relevant data. Leave numerical substitution, calculation and interpretation to students. Keep worked solutions and numerical substitutions in facilitator materials. Choose a calculation that explains one useful part of the job. Students should use the result to make a more informed test or design decision and weigh it alongside their simulator evidence. The estimate need only address the engineering question it was designed for.
 
