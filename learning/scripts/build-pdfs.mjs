@@ -4,6 +4,7 @@ import {tmpdir} from 'node:os';
 import {dirname, join, relative, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {promisify} from 'node:util';
+import {writeStudentRouteFigures} from './build-route-figures.mjs';
 
 const run=promisify(execFile);
 const learning=new URL('../',import.meta.url);
@@ -37,6 +38,7 @@ async function browserPath(){
 }
 
 const browser=await browserPath();
+await writeStudentRouteFigures();
 const tempRoot=await realpath(tmpdir());
 const profile=await mkdtemp(join(tempRoot,'learning-pdf-'));
 try{
