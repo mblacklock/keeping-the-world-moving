@@ -18,7 +18,7 @@ Allow **120 minutes**. Before students arrive, open the [offline presentation](i
 | 2. Engineering is everywhere | 3 min | Let students spot what these devices have in common. Ask who uses one of them and what problem it solves. |
 | 3. What do engineers actually do? | 3 min | Ask which of the six activities they already do. Invite a familiar example of changing an idea after a test. |
 | 4. Can we deliver things differently? | 3 min | Ask what makes deliveries difficult in a busy street. Invite students to compare what a bike and other vehicles could carry, where they could stop and what each job needs. Treat sustainability as a design question. |
-| 5. Can You Deliver? | 2 min | Brief the new engineering team. Hand out the Milton Keynes sheet. Keep later cities and the fleet decision for their reveals. |
+| 5. Can You Deliver? | 2 min | Brief the new engineering team. Reducing reliance on vans is the company’s aim. Ask what the group would need to find out to judge whether a bike is a good fit for a delivery job. Hand out the Milton Keynes sheet. Keep later cities and the fleet decision for their reveals. |
 | 6. Why I chose engineering | 3 min | **Near-peer 1.** Share what drew you to engineering and one way studying it differed from your expectations. Take a question and move to the first contract. |
 
 ## Milton Keynes · 25 min
@@ -54,7 +54,7 @@ Allow about 3 minutes for discovery and 7 for exploration, then 8 for understand
 |---|---:|---|
 | 17. You’ve been doing engineering | 3 min | Ask students to connect an action on this slide to a concrete moment in their own work. Invite different examples. |
 | 18. What would you invent? | 4 min | Give quiet thinking time first. Ask who benefits from an idea and what it might change about resources or people’s lives. |
-| 19. Where could engineering take you? | 3 min | Invite students to connect a skill they used today to a sector on screen. Ask which application they would like to find out more about. |
+| 19. Where could engineering take you? | 3 min | Invite students to connect a skill they used today to a task on screen. The photos show engineers, technicians and students doing technical work. Ask which application they would like to find out more about. |
 | 20. Your ideas could make a difference | 5 min | **Near-peer 5.** Ask which careers surprised them. Make room for questions about routes into engineering and what university life is like. |
 
 The five near-peer slots sit within the timings above. Prepare brief examples from your own experience so there is time for students to respond.
