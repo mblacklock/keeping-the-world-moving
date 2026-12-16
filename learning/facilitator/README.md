@@ -2,7 +2,7 @@
 
 Updated 14 December 2026.
 
-The [two-hour presentation](../presentation/index.html) and [slide-level presenter notes](../presentation/PRESENTER_NOTES.md) are ready for rehearsal. The detailed facilitator guide still needs setup, expected outcomes, student support and instructions for the paper fallback. The full session still needs an integrated rehearsal. See the [project brief](../../docs/PROJECT_BRIEF.md) and [work list](../../TODO.md).
+The [two-hour presentation](../presentation/index.html) is approved, subject to integrated session rehearsal. Use the [slide-level presenter notes](../presentation/PRESENTER_NOTES.md) for timings and prompts. The detailed facilitator guide still needs setup, expected outcomes, student support and instructions for the paper fallback. The full session still needs an integrated rehearsal. See the [project brief](../../docs/PROJECT_BRIEF.md) and [work list](../../TODO.md).
 
 ## Facilitation priorities
 

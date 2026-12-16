@@ -1,6 +1,6 @@
 # Current progress
 
-Updated 14 December 2026.
+Updated 16 December 2026.
 
 ## Settled simulator baseline
 
@@ -29,7 +29,7 @@ All four city student activities are approved, subject to integrated session reh
 
 The [shared-fleet activity](../learning/student/shared-fleet.html) is ready for rehearsal. The [single A4 sheet](../learning/output/student/shared-fleet.pdf) guides a 25-minute mentor-facilitated discussion. The group shares city evidence, compares builds in Fleet review and justifies a common specification that finishes all four jobs.
 
-The [20-slide offline presentation](../learning/presentation/index.html), [widescreen PDF](../learning/output/presentation/keeping-the-world-moving.pdf) and [slide-level presenter notes](../learning/presentation/PRESENTER_NOTES.md) cover the 120-minute session, with protected time for five near-peer contributions. They are ready for integrated rehearsal.
+The [20-slide offline presentation](../learning/presentation/index.html), [widescreen PDF](../learning/output/presentation/keeping-the-world-moving.pdf) and [slide-level presenter notes](../learning/presentation/PRESENTER_NOTES.md) cover the 120-minute session, with protected time for five near-peer contributions. The presentation is approved, subject to integrated session rehearsal.
 
 The [23 November 2026 meeting decisions](DECISIONS.md#imeche-meeting-decisions--23-november-2026) set the mid-December target and the preferred three-pair format. The exact delivery date remains to be confirmed. Complete the detailed facilitator guide and paper fallback, then rehearse the integrated session before delivery. See [TODO.md](../TODO.md) for remaining work.
 

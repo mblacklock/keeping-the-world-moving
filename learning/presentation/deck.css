@@ -64,7 +64,7 @@ body { margin: 0; background: var(--ink); color: var(--ink); font-family: var(--
 .photo img[src$="/work-robotics.jpg"] { object-position: center 43%; }
 .photo img[src$="/work-transport.jpg"] { object-position: center 57%; }
 .photo img[src$="/work-manufacturing.jpg"] { object-position: center 52%; }
-.photo img[src$="/engineer.jpg"] { object-position: 47% center; }
+.photo img[src$="/engineer.jpg"] { object-position: 27% center; }
 .activities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75cqw 2.6cqw; padding: 0; list-style: none; }
 .activities li { display: grid; gap: .45cqw; border-top: .18cqw solid currentColor; padding-top: .65cqw; }
 .activities strong { font-size: 3.25cqw; }

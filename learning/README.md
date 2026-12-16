@@ -7,7 +7,7 @@ Updated 14 December 2026.
 | Folder | Delivery work outstanding |
 |---|---|
 | [Student activities](student/README.md) | All four city activities approved, subject to integrated rehearsal. The shared-fleet sheet is ready for rehearsal. |
-| [Presentation](presentation/index.html) | 20-slide offline deck and slide-level notes ready for integrated rehearsal. |
+| [Presentation](presentation/index.html) | 20-slide offline deck approved, subject to integrated session rehearsal. Slide-level presenter notes are available. |
 | [Facilitator materials](facilitator/README.md) | Detailed facilitator guide and delivery setup |
 | [Paper fallback](paper/README.md) | A complete practical activity, supported by the available v0.20 printable evidence |
 

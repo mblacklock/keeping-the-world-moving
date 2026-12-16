@@ -19,7 +19,7 @@ Keep this register with the HTML deck and PDF when sharing them. Each photograph
 | `work-sport.jpg` | 19 | [Female mechanics repairing a bicycle indoors](https://www.pexels.com/photo/female-mechanics-repairing-a-bicycle-indoors-34185192/) · Speak Media Uganda | [Pexels License][pexels] |
 | `work-transport.jpg` | 19 | [Female Engineer using Laptop Inside a Car](https://www.pexels.com/photo/female-engineer-using-laptop-inside-a-car-3862622/) · ThisIsEngineering | [Pexels License][pexels] |
 | `work-manufacturing.jpg` | 19 | [A Woman Watching a Cutter Machine](https://www.pexels.com/photo/a-woman-watching-a-cutter-machine-9241704/) · Mikhail Nilov | [Pexels License][pexels] |
-| `engineer.jpg` | 20 | [Women in Plaid Dress Shirts Working Together in a Workshop](https://www.pexels.com/photo/women-in-plaid-dress-shirts-working-together-in-a-workshop-8447894/) · Los Muertos Crew | [Pexels License][pexels] |
+| `engineer.jpg` | 20 | [Engineers in Workshop](https://www.pexels.com/photo/engineers-in-workshop-3861960/) · ThisIsEngineering | [Pexels License][pexels] |
 
 [pexels]: https://www.pexels.com/license/
 
