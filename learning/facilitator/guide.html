@@ -17,6 +17,12 @@
     .facilitator-guide .live .data-table :is(th, td) { padding: 7px 9px; }
     .facilitator-guide .sheet-body > h3 { margin-bottom: 0; }
     .facilitator-guide .sheet-body > h3 + * { margin-top: 5px; }
+    @media print {
+      .facilitator-guide .sheet[aria-labelledby="reference-launch"] { line-height: 1.2; }
+      .facilitator-guide .sheet[aria-labelledby="reference-launch"] .stack > * + * { margin-top: 4px; }
+      .facilitator-guide .sheet[aria-labelledby="reference-launch"] .tight > * + * { margin-top: 4px; }
+      .facilitator-guide .sheet[aria-labelledby="reference-launch"] .data-table :is(th, td) { padding-block: 2px; }
+    }
   </style>
 </head>
 <body>
@@ -154,12 +160,6 @@
 <tr><th scope="row">Performance</th><td>345</td><td>10.06</td><td>9.84</td><td>44 min 23 sec</td></tr></tbody></table>
 </section>
 <aside class="note"><strong>Interpretation.</strong> The calculation simplifies the forces and omits air drag and torque limits. Ask how the speed predictions could inform the next experiment or a design choice. Students could compare drives at fixed chassis and battery, pausing well into the highlighted climb. A hill-start or stall claim needs gearing and low-speed rider data.</aside>
-<section class="tight"><h3>Shared assumptions and discussion limits</h3>
-<ul class="prompt-points">
-<li><strong>Energy and power.</strong> 95 W is assumed rider wheel power. Motor wheel power is mechanical. Estimated electrical draw includes 80% drive efficiency and 6 W auxiliaries, including during stops. 1 Wh = 3.6 kJ. Matching units alone does not make launch energy equal whole-job electricity.</li>
-<li><strong>Reserve.</strong> Usable capacity is 85% of nominal. Charge carries across outings with no depot recharge. Each city in Fleet review starts fully charged. A full job includes returning to the depot.</li>
-<li><strong>Scope.</strong> Routes and service times are illustrative. Traffic, weather, fatigue, battery ageing and braking distance are outside the model. All four jobs use the 25 km/h operating ceiling. Motor assistance has a separate 25 km/h cutoff.</li>
-</ul></section>
 <p>Contingency pack · <a href="../paper/contingency-pack.html#mk">Milton Keynes results (p. 2)</a> · <a href="../paper/contingency-pack.html#a">Sheffield results (p. 3)</a></p>
       </div>
       <footer class="doc-footer"><span>Levelling Up: Engineering · Engineering reference</span><span>Page 6 of 8</span></footer>
@@ -233,6 +233,12 @@
 <p><strong>Why the choice depends on priorities.</strong> The study supplies no job frequencies, weights or minimum reserve target. Nine builds are non-dominated on price, city times and energy. With reserve included, all 16 offer a trade-off. Ask which trade-off the group accepts and why.</p>
 </section>
 <p>Contingency pack · <a href="../paper/contingency-pack.html#c">London results (p. 5)</a> · <a href="../paper/contingency-pack.html#fleet">Fleet comparison (p. 6)</a></p>
+<section class="tight"><h3>Shared assumptions and discussion limits</h3>
+<ul class="prompt-points">
+<li><strong>Energy and power.</strong> 95 W is assumed rider wheel power. Motor wheel power is mechanical. Estimated electrical draw includes 80% drive efficiency and 6 W auxiliaries, including during stops. 1 Wh = 3.6 kJ. Matching units alone does not make launch energy equal whole-job electricity.</li>
+<li><strong>Reserve.</strong> Usable capacity is 85% of nominal. Charge carries across outings with no depot recharge. Each city in Fleet review starts fully charged. A full job includes returning to the depot.</li>
+<li><strong>Scope.</strong> Routes and service times are illustrative. Traffic, weather, fatigue, battery ageing and braking distance are outside the model. All four jobs use the 25 km/h operating ceiling. Motor assistance has a separate 25 km/h cutoff.</li>
+</ul></section>
       </div>
       <footer class="doc-footer"><span>Levelling Up: Engineering · Engineering reference</span><span>Page 8 of 8</span></footer>
     </section>
