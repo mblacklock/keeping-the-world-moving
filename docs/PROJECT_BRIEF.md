@@ -4,7 +4,7 @@ Updated: 20 December 2026. Current progress is in `STATUS.md`; settled decisions
 
 ## Purpose
 
-The published IMechE activity is **Keeping the World Moving**, within Levelling Up: Engineering: an approximately two-hour outreach session for Year 12/A-level students, particularly girls and non-binary students considering engineering. Undergraduate near-peer mentors support small groups in person, online or hybrid. The activity should present engineering as creative, collaborative, socially useful and accessible.
+The published IMechE activity is **Keeping the World Moving**, within Levelling Up: Engineering: an approximately two-hour outreach session for Year 12/A-level students, particularly girls and non-binary students considering engineering. Undergraduate near-peer mentors facilitate small groups in person, online or hybrid. The activity should present engineering as creative, collaborative, socially useful and accessible.
 
 The working challenge within the activity is **Can You Deliver? — The Electric Cargo Bike Challenge**. Learners design a bike, observe its delivery job, interpret what happens, and improve or justify their design. The overall purpose is engineering confidence, creativity, experimentation and meaningful design decisions. Keep useful engineering calculations, introducing them through what students observe and need to decide. Avoid foregrounding “maths” and “physics” in student-facing language. Browser operation and a matching printable fallback are requirements; physical fabrication and learner installation are not required. The repository contains both simulator source and [learning materials](../learning/README.md).
 
@@ -45,7 +45,7 @@ Sheffield is playable. A lighter chassis climbs faster and consumes less on like
 
 Greater Manchester’s approved job makes productivity and repeat journeys observable. Students compare rolling force and rolling work for Compact and Large using Economy / 350 Wh. The [full mechanical energy balance](experiments/manchester-access-25kmh-investigation.md) remains supplementary mentor knowledge and route evidence. The three 4 km delivery loops retain 72 kg and 18 stops, with 2 km depot access each way. London’s 48-drop job uses frequent acceleration to make vehicle performance observable. Students use kinetic energy and combined rider and motor wheel power to estimate acceleration times for Utility / 200 Wh, including total time for 48 accelerations. The [London investigation](experiments/london-investigation.md#revised-distance-study) provides model evidence to distinguish estimated acceleration time from whole-job time savings. See [status](STATUS.md) for the baseline.
 
-The common specification should involve meaningful compromises supported by engineering evidence. Local preferences may overlap; do not predetermine one winning component for each city. The fleet results demonstrate the available engineering trade-offs. The group decision still needs integrated rehearsal.
+The common specification should involve meaningful compromises supported by engineering evidence. Local preferences may overlap; do not predetermine one winning component for each city. The fleet results demonstrate the available engineering trade-offs. An authentic near-peer conversation about disagreement and reaching a decision takes place immediately before the group agrees its common bike. The group decision still needs integrated rehearsal.
 
 ## Separate responsibilities
 

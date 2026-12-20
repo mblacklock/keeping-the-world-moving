@@ -7,7 +7,7 @@ Updated 20 December 2026.
 | Folder | Delivery work outstanding |
 |---|---|
 | [Student activities](student/README.md) | All five student activities approved, subject to integrated rehearsal. |
-| [Standalone presentation](output/presentation/keeping-the-world-moving.html) | 21-slide offline deck approved, subject to integrated session rehearsal. Slide-level presenter notes are available. |
+| [Standalone presentation](output/presentation/keeping-the-world-moving.html) | 22-slide offline deck approved, subject to integrated session rehearsal. Slide-level presenter notes are available. |
 | [Facilitator materials](facilitator/README.md) | Facilitator guide synchronised with commit `2e1d6d5f`, ready for independent review before integrated rehearsal. |
 | [Simulator contingency pack](paper/README.md) | Mentor lookup tables for use with the existing student activities. Ready for integrated rehearsal. |
 
@@ -45,14 +45,14 @@ The optional PDF is 16:9 with one slide on each page. It is printed from the gen
 
 Structure each specialist city activity so students discover the challenge, explore the simulator, complete a core engineering calculation, design and run their own tests, then recommend a design using numerical evidence. Give students control of their builds and experimental questions. Present job requirements and reference calculation inputs without revealing component-specific outcomes. Students may run as many tests as they like and record two meaningful investigations with numerical evidence before recommending a bike and explaining their compromises. The calculation is required. Provide equations, definitions, units and reference inputs so students can do the substitution, arithmetic and interpretation themselves. Keep worked answers in facilitator materials.
 
-Use the Sheffield activity as the specialist prototype. For its roughly 40-minute specialist session, allow about 3 minutes to discover, 7 to explore, 8 for the calculation, 17 to experiment and improve, and 5 to recommend. Adjust timings as needed. Students may investigate a city individually or with others, with undergraduate near-peer support.
+Use the Sheffield activity as the specialist prototype. For its roughly 40-minute specialist session, allow about 3 minutes to discover, 7 to explore, 8 for the calculation, 17 to experiment and improve, and 5 to recommend. Treat timings as flexible guidance, protecting time for calculations and experiments. Students may investigate a city individually or with others, with the undergraduate near-peer mentor facilitating the session.
 
 ## Teaching sequence
 
 1. Everyone starts in **Milton Keynes**. Use the [one-page introduction](student/milton-keynes.html) to get comfortable with the controls, compare a constant-speed mathematical prediction with the simulated whole-job time, discuss the assumptions behind the calculation and choose a preferred bike for the job according to their own priorities.
 2. Each student investigates one assigned specialist city. **Sheffield** foregrounds drive capability and uses force and power to predict and explain steady speed on the sustained 9.5% climb. **Greater Manchester** foregrounds chassis capacity through payload, distance and repeat trips, using rolling resistance and mechanical work for Compact and Large (Economy / 350 Wh). **London** foregrounds repeated acceleration and uses kinetic energy and combined wheel power to estimate acceleration times to 25 km/h for all three drives (Utility / 200 Wh), including 48 accelerations.
-3. The facilitator reveals [**One company, one bike**](student/shared-fleet.html) after the specialist investigations. Allow 25 minutes for the group to share evidence, negotiate and use **Fleet review** to justify a common specification that finishes all four jobs. Use one sheet per group. The city calculations supply the engineering analysis.
-4. Reflect on creativity, sustainability, making the world better and engineering careers through authentic undergraduate experiences.
+3. The facilitator reveals [**One company, one bike**](student/shared-fleet.html) after the specialist investigations. Allow 25 minutes for the group to share evidence, negotiate and use **Fleet review** to justify a common specification that finishes all four jobs. Use one sheet per group. The city calculations supply the engineering analysis. The mentor shares a collaboration example on slide 17 before the final group decision on slide 18.
+4. Reflect on creativity, sustainability, making the world better and engineering careers. End with a closing discussion and Q&A about studying engineering, university life and the facilitator’s project experiences.
 
 The integrated session still needs rehearsal.
 
