@@ -8,7 +8,7 @@ Updated 20 December 2026. See [current status](docs/STATUS.md), [decisions](docs
 - [x] Build the [two-hour standalone presentation](learning/output/presentation/keeping-the-world-moving.html) and [slide-level notes](learning/presentation/PRESENTER_NOTES.md), including four near-peer conversations plus a closing discussion and Q&A within the 120-minute session.
 - [x] Draft the [facilitator guide](learning/facilitator/guide.html), including setup, expected outcomes, student support and technical contingencies.
 - [x] Synchronise the facilitator guide and active documentation with the five approved student activities in commit `2e1d6d5f`.
-- [x] Synchronise the 22-slide presentation and facilitator materials, including the dedicated near-peer conversation on collaboration before the final fleet decision.
+- [x] Synchronise the 22-slide presentation and facilitator materials, including the dedicated near-peer conversation on collaboration after the final fleet decision.
 - [ ] Independently review the facilitator guide before integrated rehearsal.
 - [x] Generate the [simulator contingency pack](learning/paper/README.md) and add mentor instructions to the facilitator guide.
 - [ ] Rehearse the complete session, including slide transitions, four near-peer conversations and closing Q&A, support during the four approved city activities, the approved [25-minute shared-fleet challenge](learning/student/shared-fleet.html) and the paper fallback. Check the intended classroom devices and accessibility needs. Confirm static hosting, standalone HTML or both for distribution.

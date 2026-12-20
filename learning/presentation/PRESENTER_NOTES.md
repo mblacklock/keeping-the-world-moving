@@ -46,9 +46,9 @@ Allow about 3 minutes for discovery and 7 for exploration, then about 8 for unde
 |---|---:|---|
 | 14. One company, one bike | 2 min | Reveal the fleet decision and distribute one shared sheet. Explain that completion includes returning to the depot. Ask what it would be like to buy, maintain or train staff on several designs. |
 | 15. Design together | 10 min | Hear the city reports and agree on a starting specification. Ask which evidence points in different directions. |
-| 16. Does your design work everywhere? | About 8 min | **Hold this slide** while students use Fleet review, or project their live comparison. Let them choose alternatives. Ask what each city gains or gives up and where battery reserve may affect their decision. |
-| 17. Making decisions together | About 5 min shared with slide 18 | **Near-peer 4.** Share an authentic example of a disagreement within your engineering team. Explain how listening, weighing evidence and negotiating helped the team decide. Invite students to apply this to their fleet decision. |
-| 18. Agree on your final design | Within the decision time | Give the group time to settle on a build that completes all four jobs, explain its reasons and name its largest compromise. |
+| 16. Does your design work everywhere? | About 10 min | **Hold this slide** while students use Fleet review, or project their live comparison. Let them choose alternatives. Ask what each city gains or gives up and where battery reserve may affect their decision. |
+| 17. Agree on your final design | About 3 min shared with slide 18 | Give the group time to agree on a build that completes all four jobs, justify it with their collective evidence and identify the most important compromise. |
+| 18. Making decisions together | After the students have agreed | **Near-peer 4.** Share a brief, authentic example of disagreement within your engineering team and how you reached a decision. Invite students to reflect on similarities with their own collaboration and negotiation. Connect their experience to engineering practice before moving to slide 19. |
 
 ## Reflection and careers · 15 min
 
