@@ -94,7 +94,7 @@ function sheffieldProfile(){
 function figure(route){
  if(route==='a')return `<figure class="diagram route-elevation" data-route="a">
  ${sheffieldProfile()}
- <figcaption>Elevation for one outing. Compact repeats the depot access road.</figcaption>
+ <figcaption>Elevation profile with the sustained 9.5% climb highlighted.</figcaption>
 </figure>`;
 
  return `<figure class="diagram route-map" data-route="${route}">

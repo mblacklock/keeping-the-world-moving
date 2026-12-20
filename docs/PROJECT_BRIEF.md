@@ -60,7 +60,7 @@ No equations, written-answer fields, compulsory calculations, grading or educati
 
 ## Approved Sheffield investigation
 
-The Sheffield calculation uses the sustained 9.5% climb to predict and explain steady climbing speed from force and power. Students can compare that prediction with the simulator at a constant 10 kg payload.
+The required eight-minute Sheffield calculation uses the sustained 9.5% climb to calculate total resisting force and predict steady climbing speeds for the three drives from combined rider and motor wheel power. Students can use the predictions to inform their own experiments or design decisions, comparing with the simulator at a constant 10 kg payload.
 
 Sheffield has no imposed budget or delivery deadline. Purchase price, time, climbing speed, energy and reserve are evidence. A facilitator can later introduce a client constraint to prompt reconsideration.
 
