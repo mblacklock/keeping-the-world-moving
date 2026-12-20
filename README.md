@@ -12,7 +12,7 @@ The purpose is to develop engineering confidence, creativity, experimentation an
 
 1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. The approved 5 km loop is now playable.
 2. **Sheffield — drive capability.** Use force and power to predict and explain steady climbing speed on the sustained 9.5% section.
-3. **Greater Manchester — chassis capacity.** Explore payload, distance and repeated depot trips.
+3. **Greater Manchester — chassis capacity.** Explore payload, distance and repeated depot trips through a mechanical energy-balance calculation.
 4. **London — stop-start performance.** Explore repeated acceleration, vehicle mass and kinetic energy.
 5. **One company, one bike.** Teams share evidence and agree on a common specification for all four city jobs, supported by the facilitator. The group discusses how standardisation helps with purchasing, maintenance, spare parts and staff training.
 6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
@@ -82,9 +82,9 @@ Both outputs come from the same editable source. Do not maintain distribution fi
 - **Milton Keynes** starts the app on a fictional 5 km loop with six 4 kg drops and one outing for every chassis. The seven legs are equal. Grades build to a short 2% climb and then ease through a multi-stage descent. The speed cap is 25 km/h and the job has no budget or deadline. All 27 builds finish and match the v0.19 [numerical reference](docs/experiments/milton-keynes-route-0-v19.md).
 - Choose **Sheffield** with the City selector. The chosen bike follows you. Switching stops the run and restores the new job's starting state. Completed attempts and CSV exports belong to their city and last for the browser session.
 
-- **Greater Manchester** compares chassis capacity on a 72 kg job through Salford Quays, Ordsall and Trafford Wharfside loops. The shared 3 km canal route from Castlefield makes repeat trips visible. Compact, Utility and Large run 36, 30 and 24 km respectively. [Approved investigation](docs/experiments/greater-manchester-investigation.md) · [v0.19 results](docs/all-runs-v19.md)
+- **Greater Manchester** compares chassis capacity on a 72 kg job through Salford Quays, Ordsall and Trafford Wharfside loops. Each district loop is 4 km. The shared 2 km canal route from Castlefield makes repeat trips visible. Compact, Utility and Large run 24, 20 and 16 km respectively. [Current v0.22 results](docs/all-runs-v22.md) · [Approved Manchester route and energy calculation](docs/experiments/manchester-access-25kmh-investigation.md).
 
-- **London** is a 40 kg job with 48 drops across two fictional 6 km loops in Soho and Covent Garden. The flat 100 m depot access repeats for Compact. The route uses the shared 25 km/h operating ceiling. [Approved investigation](docs/experiments/london-investigation.md#revised-distance-study) · [v0.20 results](docs/all-runs-v20.md)
+- **London** is a 40 kg job with 48 drops across two fictional 6 km loops in Soho and Covent Garden. The flat 100 m depot access repeats for Compact. All four cities use the shared 25 km/h operating ceiling with a separately modelled 25 km/h assistance cutoff. [Approved investigation](docs/experiments/london-investigation.md#revised-distance-study) · [Current v0.22 results](docs/all-runs-v22.md)
 
 On desktop the dashboard shows the build, playback and two latest results together. On smaller screens the panels stack and scroll with the page.
 
@@ -92,7 +92,7 @@ On desktop the dashboard shows the build, playback and two latest results togeth
 
 Choose **Fleet review** in the navigation to open **One company, one bike**. Your selected components carry over. The table immediately shows price per bike, completed jobs and the results for each city. Use **Save for comparison** to retain one build while testing another. The saved build and city results are kept for the browser session.
 
-When a battery runs out, the table shows time before stop, cargo delivered and actual travel alongside planned distance, projected full-job demand and the energy shortfall. A complete job includes returning to the depot. The [approved fleet investigation](docs/experiments/fleet-investigation.md) explains the trade-offs.
+When a battery runs out, the table shows time before stop, cargo delivered and actual travel alongside planned distance, projected full-job demand and the energy shortfall. A complete job includes returning to the depot. The [current v0.22 fleet results](docs/experiments/fleet-results-v22.md) and [previous investigation](docs/experiments/fleet-investigation.md) explain the trade-offs.
 
 ## Current Sheffield experience
 
@@ -100,7 +100,7 @@ When a battery runs out, the table shows time before stop, cargo delivered and a
 - The rolling route gains 229.25 m in total. The sustained 1.35 km climb at 9.5% carries 10 kg throughout.
 - Compact takes two outings and travels 10.3 km. Utility and Large take one outing and travel 9.9 km. Only the flat 200 m depot access repeats for reloading.
 - Cargo unloads at individual deliveries. Loading takes time, and battery charge carries across depot visits.
-- Three chassis, Economy/Balanced/Performance drives and 125/200/350 Wh batteries: 27 builds. Twenty-two finish. The 125 Wh pack finishes with all Compact builds and Utility / Economy. All builds finish with the 200 and 350 Wh packs.
+- Three chassis, Economy/Balanced/Performance drives and 125/200/350 Wh batteries: 27 builds. Twenty-one finish. The 125 Wh pack finishes with Compact / Economy, Compact / Balanced and Utility / Economy. All builds finish with the 200 and 350 Wh packs.
 - Rounded schematic plan map, current terrain/bike and job elevation profile share one playback sample. Stops and marker positions follow the same curved geometry. The helmeted rider has longer hair.
 - Run, pause/resume, replay and accelerate to 480×; compare the latest two attempts and export CSV. Refreshing clears session history; backgrounding the tab pauses playback.
 - Component cost and total purchase price, time, climbing speed, energy and reserve remain visible. No Sheffield budget/deadline verdict, automatic recommended build, grading or calculation gates.
@@ -133,7 +133,7 @@ node scripts/run-sheffield-combos.mjs
 node scripts/investigate-milton-keynes.mjs
 ```
 
-These regenerate the current [v0.20 numerical results](docs/all-runs-v20.md), regression fixtures, [printable tables](learning/paper/delivery-job-results-v20.html) and [engineering review](docs/ENGINEERING_REVIEW.md). Review any numerical change before accepting a new baseline. The [documentation index](docs/README.md) links historical results and archived routes.
+These regenerate the current [v0.22 numerical results](docs/all-runs-v22.md), printable engineering tables, regression fixtures and [engineering review](docs/ENGINEERING_REVIEW-v22.md). Regenerate fleet results with `node scripts/investigate-fleet.mjs` and the learning PDFs with `npm run build:learning-pdfs`. Review any numerical change before accepting a new baseline. The [documentation index](docs/README.md) links historical results and archived routes.
 
 ## Handover folder
 

@@ -10,4 +10,4 @@ The four city tables contain 108 results, including the steady speed on the Shef
 
 From the repository root, run `npm run build:learning-pdfs -- --paper` to regenerate both files directly from the current simulator model. Run `node learning/scripts/build-contingency-pack.mjs` for the HTML alone. Keep the HTML with the shared learning styles for offline use.
 
-The [v0.20 engineering tables](delivery-job-results-v20.html) retain full-job projections, including projected demand where the battery runs out. See the [documentation index](../../docs/README.md) for other numerical references and the historical handover.
+The [v0.22 engineering tables](delivery-job-results-v22.html) retain full-job projections, including projected demand where the battery runs out. See the [documentation index](../../docs/README.md) for other numerical references and the historical handover.

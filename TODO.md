@@ -13,4 +13,7 @@ Updated 14 December 2026. See [current status](docs/STATUS.md), [decisions](docs
 
 ## Established baseline
 
-All four simulator cities are approved and playable. The [Greater Manchester investigation](docs/experiments/greater-manchester-investigation.md) provides the basis for student prompts about delivery productivity, force and work. The shared simulator uses v0.14 acceleration physics and approved Catalogue B (125 / 200 / 350 Wh, 85% usable). The [v0.20 results](docs/all-runs-v20.md) include the approved London route, which matches its [stop-start investigation](docs/experiments/london-investigation.md#revised-distance-study). Earlier routes, catalogues and models are retained in the [historical evidence](docs/README.md#historical-source-material).
+- [x] Apply the shared 25 km/h operating ceiling (separate assistance cutoff retained).
+- [x] Implement the approved 4 km districts / 2 km access route and update energy-balance learning materials and printable evidence.
+
+All four simulator cities are approved and playable. The [approved Greater Manchester investigation](docs/experiments/manchester-access-25kmh-investigation.md) provides the basis for the mechanical energy balance and student-led tests. The shared simulator uses v0.14 acceleration physics and approved Catalogue B (125 / 200 / 350 Wh, 85% usable). The [v0.22 results](docs/all-runs-v22.md) include the approved London route, which matches its [stop-start investigation](docs/experiments/london-investigation.md#revised-distance-study). Earlier routes, catalogues and models are retained in the [historical evidence](docs/README.md#historical-source-material).

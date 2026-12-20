@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {CHASSIS,DRIVES} from '../src/data/scenario.js';
 import {JOBS,jobEdges} from '../src/data/jobs.js';
-import {deliveryStops} from '../src/model/delivery.js';
+import {allDeliveryResults,deliveryStops} from '../src/model/delivery.js';
 import {runExperiment,sampleExperiment} from '../src/model/playback.js';
 import {manchesterMapMarkup,planPoint,elevationPoint,sceneMarkup} from '../src/ui/route.js';
 import {PLAYABLE_CITIES} from '../src/ui/cities.js';
@@ -9,15 +11,22 @@ import {evaluate} from '../scripts/investigate-greater-manchester.mjs';
 
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
 
-test('Manchester’s rolling terrain preserve capacity trade-offs from the original investigation',()=>{
- const study=evaluate(3);
+test('Manchester capacity trade-offs under the uniform ceiling',()=>{
+ const historicalStudy=evaluate(3);
+ assert.equal(historicalStudy.filter(row=>row.finished).length,15);
+ const study=allDeliveryResults(['b']);
+ const [header,...rows]=readFileSync(new URL('../docs/experiments/manchester-access-25kmh-results.csv',import.meta.url),'utf8').trim().split(/\r?\n/);
+ const columns=header.split(',');
+ const approved=rows.map(row=>Object.fromEntries(row.split(',').map((value,i)=>[columns[i],value])))
+  .filter(row=>row.accessKm==='2'&&row.districtKm==='4'&&row.terrain==='fixedGrades');
+ assert.equal(approved.length,27);
  assert.equal(study.length,27);
- assert.equal(study.filter(row=>row.finished).length,15);
- assert.deepEqual(study.filter(row=>row.finished).reduce((counts,row)=>{
+ assert.equal(study.filter(row=>row.checks.battery).length,16);
+ assert.deepEqual(study.filter(row=>row.checks.battery).reduce((counts,row)=>{
   counts[row.battery]=(counts[row.battery]??0)+1;
   return counts;
- },{}),{200:6,350:9});
- assert.equal(JOBS.b.access.km,3);
+ },{}),{200:7,350:9});
+ assert.equal(JOBS.b.access.km,2);
  close(JOBS.b.access.grade,.001);
  assert.equal(JOBS.b.deadline,null);
  assert.equal(JOBS.b.budget,null);
@@ -25,13 +34,24 @@ test('Manchester’s rolling terrain preserve capacity trade-offs from the origi
  for(const row of study){
   const experiment=runExperiment(row.chassis,row.drive,row.battery,'b');
   const r=experiment.result,observed=sampleExperiment(experiment,experiment.end);
-  assert.equal(r.price,row.price);
-  assert.equal(r.tripCount,row.outings);
-  assert.equal(r.checks.battery,row.finished);
+  const historical=historicalStudy.find(build=>build.chassis===r.chassis&&build.drive===r.drive&&build.battery===r.battery);
+  assert.ok(historical);
+  assert.equal(r.price,historical.price);
+  assert.equal(r.tripCount,historical.outings);
+  assert.equal(r.checks.battery,row.checks.battery);
   assert.equal(r.stopCount,18);
   assert.equal(r.jobKg,72);
-  close(r.distanceKm,row.distance);
-  assert.equal(observed.kind==='complete',row.finished);
+  close(r.distanceKm,historical.distance*2/3);
+  assert.equal(observed.kind==='complete',row.checks.battery);
+  const reference=approved.find(build=>build.chassis===CHASSIS[r.chassis].name&&build.drive===DRIVES[r.drive].name&&Number(build.batteryWh)===Number(r.battery));
+  assert.ok(reference);
+  close(r.minutes,Number(reference.projectedMinutes));
+  close(r.energyWh,Number(reference.projectedWh));
+  close(r.slowestKmh,Number(reference.slowestKmh));
+  close(observed.distance,Number(reference.observedKm));
+  close(observed.energy,Number(reference.observedWh));
+  close(observed.seconds/60,Number(reference.observedMinutes));
+  assert.equal(observed.kind==='complete',reference.complete==='true');
  }
 });
 
@@ -39,7 +59,7 @@ test('Manchester map and profile track six Compact access journeys and all 18 de
  const experiment=runExperiment('compact','economy',350,'b');
  const access=experiment.events.filter(e=>e.kind==='moving' && ['access','access-back'].includes(e.edgeId));
  assert.equal(access.length,6);
- assert.equal(access.reduce((sum,e)=>sum+e.km,0),18);
+ assert.equal(access.reduce((sum,e)=>sum+e.km,0),12);
  const junction=planPoint('access',1,'b');
  for(const {edges} of JOBS.b.districts){
   for(const p of [planPoint(edges[0].id,0,'b'),planPoint(edges.at(-1).id,1,'b')]){
@@ -66,11 +86,11 @@ test('Manchester map and profile track six Compact access journeys and all 18 de
 
 test('Manchester distributes elevation changes across the districts and returns to depot level',()=>{
  const result=runExperiment('large','economy',350,'b').result;
- close(elevationPoint(3,result).elevation,3);
- for(const [start,peak] of [[3,9],[9,11],[15,11]]){
-  const elevations=Array.from({length:7},(_,i)=>elevationPoint(start+i,result).elevation);
-  close(elevations[0],3);
-  close(elevations.at(-1),3);
+ close(elevationPoint(2,result).elevation,2);
+ for(const [start,peak] of [[2,6],[6,22/3],[10,22/3]]){
+  const elevations=Array.from({length:7},(_,i)=>elevationPoint(start+i*2/3,result).elevation);
+  close(elevations[0],2);
+  close(elevations.at(-1),2);
   close(Math.max(...elevations),peak);
   assert.ok(elevations.slice(1,-1).every((height,i)=>Math.abs(height-elevations[i])>1e-8));
  }

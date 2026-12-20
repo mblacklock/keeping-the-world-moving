@@ -1,3 +1,5 @@
+import {SPEED_POLICY} from './scenario.js';
+
 // Districts share an access road. An outing serves whole districts in a fixed order.
 export const JOB_TIMING={loadSetupSeconds:120,loadSecondsPerKg:2,deliverySetupSeconds:28,unloadSecondsPerKg:4,auxWatts:6};
 // Illustrative packs for these delivery jobs, separate from archived components.
@@ -9,20 +11,20 @@ export const JOB_BATTERIES={
 };
 function city(city,accessKm,accessGrade,deadline,districts,budget=3400){
  return {version:'0.11-hill-order',city,deadline,budget,
-  access:{id:'access',from:'depot',to:'junction',km:accessKm,grade:accessGrade,limit:22,loads:[]},districts};
+  access:{id:'access',from:'depot',to:'junction',km:accessKm,grade:accessGrade,limit:SPEED_POLICY.maxKmh,loads:[]},districts};
 }
 function rollingDistrict(id,name,legs){
  return {id,name,edges:legs.map(([km,riseMetres,deliveryAtEnd=false],i)=>({
   id:`${id}-rolling-${i+1}`,from:i===0?'junction':`${id}-node-${i}`,
   to:i===legs.length-1?'junction':`${id}-node-${i+1}`,
-  km,grade:riseMetres/(km*1000),limit:riseMetres<0?25:22,loads:deliveryAtEnd?[5]:[],deliveryAtEnd
+  km,grade:riseMetres/(km*1000),limit:SPEED_POLICY.maxKmh,loads:deliveryAtEnd?[5]:[],deliveryAtEnd
  }))};
 }
 function manchesterDistrict(id,name,grades){
  return {id,name,edges:grades.map((grade,i)=>({
   id:`gm-${id}-${i+1}`,from:i===0?'junction':`gm-${id}-${i}`,
   to:i===grades.length-1?'junction':`gm-${id}-${i+1}`,
-  km:1,grade,limit:21,loads:[4]
+  km:4/6,grade,limit:SPEED_POLICY.maxKmh,loads:[4]
  }))};
 }
 export function londonDistrict(id,name,km,stops,limit,grades){
@@ -52,22 +54,22 @@ export const JOBS={
    [.55,21,true],[.35,-7,true],[1.35,128.25],[.45,16,true],[.50,-49],[.20,18],[.35,-34,true],[.55,-56],[.45,-37.25]
   ])
  ],null),version:'sheffield-40kg-rolling-v2'},
- b:{...city('Greater Manchester',3,.001,null,[
+ b:{...city('Greater Manchester',2,.001,null,[
   manchesterDistrict('salford','Salford Quays',[.002,-.0005,.002,.0025,-.002,-.004]),
   manchesterDistrict('bury','Ordsall',[.001,.002,.005,-.001,-.003,-.004]),
   manchesterDistrict('oldham','Trafford Wharfside',[.004,.003,-.001,.002,-.002,-.006])
- ],null),version:'greater-manchester-72kg-rolling'},
+ ],null),version:'greater-manchester-72kg-rolling-v2'},
  c:{version:'london-40kg-stop-start',city:'London',deadline:null,budget:null,
-  access:{id:'access',from:'depot',to:'junction',km:.1,grade:0,limit:25,loads:[]},
+  access:{id:'access',from:'depot',to:'junction',km:.1,grade:0,limit:SPEED_POLICY.maxKmh,loads:[]},
   districts:[
-   londonDistrict('soho','Soho',6,24,25,[.0015,.0025,0,-.001,-.003]),
-   londonDistrict('covent-garden','Covent Garden',6,24,25,[.002,-.0015,.003,-.0025,-.001])
+   londonDistrict('soho','Soho',6,24,SPEED_POLICY.maxKmh,[.0015,.0025,0,-.001,-.003]),
+   londonDistrict('covent-garden','Covent Garden',6,24,SPEED_POLICY.maxKmh,[.002,-.0015,.003,-.0025,-.001])
   ]
  },
  mk:{version:'1.2-milton-keynes',city:'Milton Keynes',deadline:null,budget:null,districts:[
   {id:'loop',name:'Milton Keynes loop',edges:[.003,.02,.004,-.005,-.012,-.007,-.003].map((grade,i)=>({
    id:`mk-leg-${i+1}`,from:i===0?'depot':`mk-stop-${i}`,to:i===6?'depot':`mk-stop-${i+1}`,
-   km:5/7,grade,limit:25,loads:i===6?[]:[4],deliveryAtEnd:i!==6
+   km:5/7,grade,limit:SPEED_POLICY.maxKmh,loads:i===6?[]:[4],deliveryAtEnd:i!==6
   }))}
  ]}
 };

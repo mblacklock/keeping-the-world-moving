@@ -19,12 +19,17 @@
         <div class="city-panel">
           <p class="section-label">01 · Discover the challenge · About 3 min</p>
           <h1 id="the-contract">London</h1>
-          <p class="lede">How do you design a delivery bike for a city where you’re constantly stopping and starting?</p>
-          <p class="metadata">Specialist city investigation · About 40 minutes · Undergraduate near-peer mentor support</p>
+          <p class="lede">How do you design a delivery bike for frequent stops?</p>
           <p><strong>Your decision.</strong> Recommend a bike for London. Use what you discover between stops, your energy estimate and your test results to justify your choice.</p>
         </div>
 
         <div class="route-intro">
+          <section class="contract tight">
+            <h3>The delivery job</h3>
+            <p>Deliver <strong>40 kg</strong> across Soho and Covent Garden. Each district has a <strong>6 km loop</strong> with <strong>24 deliveries</strong>, making <strong>48 stops</strong> in all.</p>
+            <p>Each outing uses a shared <strong>100 m depot access road each way</strong>. The route is predominantly flat, with a maximum operating speed of <strong>25 km/h</strong>.</p>
+            <p>Customers expect rapid deliveries. Consider costs and energy use too. Complete all deliveries and return to the depot.</p>
+          </section>
           <figure class="diagram route-map" data-route="c">
            <svg class="route-plan" viewBox="0 0 540 545" role="img" aria-label="London delivery route from the depot, showing 48 stops">
           <g fill="none" stroke="#e7e1e9" stroke-width="5" opacity=".85">
@@ -56,26 +61,35 @@
           </svg>
 
           </figure>
-          <section class="contract tight">
-            <h3>The delivery job</h3>
-            <p>Deliver <strong>40 kg</strong> across Soho and Covent Garden. Each district has a <strong>6 km loop</strong> with <strong>24 deliveries</strong>, making <strong>48 stops</strong> in all.</p>
-            <p>Each outing uses the shared <strong>100 m depot access road each way</strong>. The route is predominantly flat, with a maximum operating speed of <strong>25 km/h</strong>. Customers expect rapid deliveries, so completing the job quickly is particularly important. However, the company must also consider vehicle cost and energy consumption.</p>
-          </section>
         </div>
 
         <section class="prompt">
           <h3>Predict before you test</h3>
           <dl class="prompt-list response-grid">
-            <div class="full-response"><dt>Which component do you expect to matter most on this job? Why?</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>What do you expect to notice between stops?</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>What would you like to find out?</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
+            <div class="full-response">
+              <dt>What do you think will be the biggest challenge with so many deliveries?</dt>
+              <dd>
+                <span class="write-line" aria-hidden="true"></span>
+                <span class="write-line" aria-hidden="true"></span>
+              </dd>
+            </div>
+            <div class="full-response">
+              <dt>Which components do you expect to matter most? Why?</dt>
+              <dd>
+                <span class="write-line" aria-hidden="true"></span>
+                <span class="write-line" aria-hidden="true"></span>
+              </dd>
+            </div>
           </dl>
         </section>
 
         <section class="objective" aria-labelledby="explore">
           <p class="section-label">02 · Explore · About 7 min</p>
           <h3 id="explore">What surprises you?</h3>
-          <p>Select <strong>London</strong> and try bikes of your choice. Watch how quickly a bike speeds up between stops and how fast it gets. Compare job time and battery energy used. What would you like to understand?</p>
+          <p>Select <strong>London</strong> and try bikes of your choice.
+            Watch how the bikes behave between delivery stops.
+            What did you discover? Was anything different from what you expected?
+            What would you like to understand?</p>
           <span class="write-line" aria-hidden="true"></span>
           <span class="write-line" aria-hidden="true"></span>
         </section>
@@ -90,9 +104,9 @@
       <div class="sheet-body stack">
         <div>
           <p class="section-label">03 · Understand the engineering · About 8 min</p>
-          <h2 id="understand">How much energy does repeated acceleration require?</h2>
+          <h2 id="understand">How much energy do repeated starts need?</h2>
         </div>
-        <p>Each time a bike accelerates, it gains <strong>kinetic energy</strong>. When it brakes, this energy is converted into heat. Repeated stopping and starting therefore requires additional energy.</p>
+        <p>Every time a bike accelerates from rest it gains <strong>kinetic energy</strong>. Estimate the energy needed for repeated accelerations using Compact and Large. Complete this calculation before designing your tests. Ask your mentor for help if needed.</p>
         <div class="split">
           <table class="data-table">
             <caption>Reference builds with a 200 Wh battery</caption>
@@ -123,9 +137,9 @@
 
         <section class="calculation tight">
           <h3>Estimate the energy for both builds</h3>
-          <p>The bike starts loaded and unloads evenly as it goes. Use half the starting cargo per outing to estimate the average carried. Add the cargo, chassis, battery and rider to get the total mass.</p>
+          <p>The cargo gets lighter as deliveries are made. Use the representative cargo mass in the table, adding the chassis, battery and rider to find each total mass. Assume <strong>48 accelerations from rest to 25 km/h</strong>, the route’s operating speed limit.</p>
           <div class="split">
-            <div><span class="equation"><var>E</var><sub>k</sub> = ½<var>m</var><var>v</var>²</span><p><var>E</var><sub>k</sub> is kinetic energy in joules (J), <var>m</var> is mass in kg and <var>v</var> is speed in m/s. Divide km/h by 3.6 to get m/s.</p></div>
+            <div><span class="equation"><math display="inline" displaystyle="true" style="font-weight: bold;"><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math></span><p><var>E</var><sub>k</sub> is kinetic energy in joules (J), <var>m</var> is mass in kg and <var>v</var> is speed in m/s. Divide km/h by 3.6 to get m/s.</p></div>
             <div><span class="equation"><var>E</var><sub>total</sub> = <var>n</var> × <var>E</var><sub>k</sub></span><p><var>E</var><sub>total</sub> is total energy in J and <var>n</var> is the number of launches. Use 1 kJ = 1,000 J.</p></div>
           </div>
           <div class="split" aria-label="Space for your working">
@@ -133,25 +147,24 @@
             <div><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></div>
           </div>
           <table class="data-table calculation-results">
-            <caption>Your estimates</caption>
+            <caption>Your calculations</caption>
             <colgroup><col style="width: 54%"><col style="width: 23%"><col style="width: 23%"></colgroup>
             <thead><tr><th scope="col">Quantity</th><th scope="col">Compact</th><th scope="col">Large</th></tr></thead>
             <tbody>
               <tr><th scope="row">Representative total mass (kg)</th><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td></tr>
-              <tr><th scope="row">Energy per acceleration at 15 km/h (kJ)</th><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td></tr>
-              <tr><th scope="row">Energy per acceleration at 25 km/h (kJ)</th><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td></tr>
-              <tr><th scope="row">Total for 48 accelerations at 15 km/h (kJ)</th><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td></tr>
-              <tr><th scope="row">Total for 48 accelerations at 25 km/h (kJ)</th><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td></tr>
+              <tr><th scope="row">Energy per acceleration (kJ)</th><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td></tr>
+              <tr><th scope="row">Total for 48 accelerations (kJ)</th><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td></tr>
             </tbody>
           </table>
         </section>
 
-        <section>
-          <h3>What does the comparison tell you?</h3>
-          <p>How do mass and speed affect the estimate? Use what you noticed between stops to decide what to test next.</p>
+        <p>This estimates mechanical energy for delivery starts. Actual speeds may be lower, and battery energy includes other effects.</p>
+        <section class="prompt" aria-labelledby="apply-calculation">
+          <h3 id="apply-calculation">Putting your calculation to work</h3>
+          <p>How could you use these estimates to inform your next experiment or design decision?</p>
+          <span class="write-line" aria-hidden="true"></span>
           <span class="write-line" aria-hidden="true"></span>
         </section>
-        <aside class="note"><strong>Scope of the estimate.</strong> Assume 48 launches from rest to each speed, excluding depot launches. These speeds cannot be set in the simulator or guaranteed between stops. This is mechanical energy for acceleration. Battery use also reflects rider effort, motor efficiency, air and rolling resistance, and auxiliary power.</aside>
       </div>
       <footer class="doc-footer"><span>Levelling Up: Engineering · London</span><span>Page 2 of 3</span></footer>
     </section>
@@ -165,41 +178,40 @@
           <p class="section-label">04 · Experiment and improve · About 17 min</p>
           <h2 id="experiment">Design your own tests</h2>
         </div>
-        <p>Choose something you want to improve or understand. Pick a chassis, drive, battery or combination to investigate. Make a prediction, run the bike and use what you observe to decide what to test next.</p>
-        <p class="note">Use your energy estimate to decide what to test. Consider how mass and drive power affect acceleration. Choose evidence that answers your question, such as job time, battery energy used, usable reserve or price.</p>
+        <p>Run as many tests as you like and let your discoveries guide you. Record two investigations that helped you understand the problem or improve your design. Each can compare several bike configurations.</p>
         <section class="prompt" aria-labelledby="test-1">
-          <h3 id="test-1">Experiment 1</h3>
-          <dl class="prompt-list response-grid">
-            <div><dt>Configuration (chassis, drive, battery)</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>Question or goal</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div class="full-response"><dt>Prediction and reasoning</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>Observations (include numbers and units)</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>What you learned</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
+          <h3 id="test-1">Investigation 1</h3>
+          <dl class="prompt-list">
+            <dt>What did you investigate?</dt>
+            <dd><span class="write-line" aria-hidden="true"></span></dd>
+            <dt>What did you discover? Include numerical evidence.</dt>
+            <dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd>
           </dl>
         </section>
         <section class="prompt" aria-labelledby="test-2">
-          <h3 id="test-2">Experiment 2</h3>
-          <dl class="prompt-list response-grid">
-            <div><dt>Configuration (chassis, drive, battery)</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>Question or goal</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div class="full-response"><dt>Prediction and reasoning</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>Observations (include numbers and units)</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>What you learned</dt><dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd></div>
+          <h3 id="test-2">Investigation 2</h3>
+          <dl class="prompt-list">
+            <dt>What did you investigate?</dt>
+            <dd><span class="write-line" aria-hidden="true"></span></dd>
+            <dt>What did you discover? Include numerical evidence.</dt>
+            <dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd>
           </dl>
         </section>
         <section class="prompt">
-          <h3>Explain what happened</h3>
-          <p>What did your tests tell you about the whole job? How did the calculation influence what you tested or how you interpreted the result?</p>
+          <h3>Using your calculation</h3>
+          <p>How did the engineering calculation influence what you investigated or how you interpreted your results?</p>
           <span class="write-line" aria-hidden="true"></span>
         </section>
         <section class="prompt">
           <p class="section-label">05 · Recommend · About 5 min</p>
           <h3>Recommend a bike for London</h3>
-          <dl class="prompt-list response-grid">
-            <div><dt>Chosen bike and why</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>Two pieces of numerical evidence</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>A compromise you accepted</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
-            <div><dt>An alternative you considered</dt><dd><span class="write-line" aria-hidden="true"></span></dd></div>
+          <dl class="prompt-list">
+            <dt>Which bike would you recommend and why?</dt>
+            <dd><span class="write-line" aria-hidden="true"></span></dd>
+            <dt>What evidence supports your recommendation?</dt>
+            <dd><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></dd>
+            <dt>What compromises have you accepted?</dt>
+            <dd><span class="write-line" aria-hidden="true"></span></dd>
           </dl>
         </section>
         <p class="note"><strong>One-minute handover.</strong> Share the route challenge, your strongest evidence and the trade-off you accept.</p>

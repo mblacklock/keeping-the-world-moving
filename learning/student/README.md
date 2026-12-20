@@ -11,17 +11,17 @@ Start with the single-page Milton Keynes introduction. Allow about 13 minutes to
 - [Open the Milton Keynes HTML master](milton-keynes.html)
 - [Print the Milton Keynes A4 activity](../output/student/milton-keynes.pdf)
 
-Allow about 40 minutes for Sheffield, with near-peer mentor support. The three pages move from the contract and free exploration to the required eight-minute calculation of resisting force and predicted steady climbing speeds for the three drives, then to two student-designed experiments and an evidence-based recommendation. The [guided discovery principles](../README.md#guided-discovery-in-every-city) apply to the other city activities too.
+Allow about 40 minutes for Sheffield, with near-peer mentor support. The three pages move from the contract and free exploration to the required eight-minute calculation of resisting force and predicted steady climbing speeds for the three drives, then to open-ended testing, with a record of two useful student-led investigations, and an evidence-based recommendation. The [guided discovery principles](../README.md#guided-discovery-in-every-city) apply to the other city activities too.
 
 - [Open the Sheffield HTML master](sheffield.html)
 - [Print the A4 activity](../output/student/sheffield.pdf)
 
-The Greater Manchester activity uses the same five stages to investigate how carrying capacity affects depot outings, distance and rolling resistance work.
+The three-page Greater Manchester activity follows the same 40-minute sequence. Students estimate battery energy using total distance, representative mass, rolling and aerodynamic resistance, rider work and motor efficiency for two reference builds, then choose their own investigations and recommendation.
 
 - [Open the Greater Manchester HTML master](greater-manchester.html)
 - [Print the Greater Manchester A4 activity](../output/student/greater-manchester.pdf)
 
-The London activity uses kinetic energy to investigate frequent acceleration between deliveries.
+The three-page London activity follows the same 40-minute sequence. Students estimate mechanical kinetic energy for 48 accelerations to the route’s operating speed limit for two reference builds, then choose their own investigations and recommendation.
 
 - [Open the London HTML master](london.html)
 - [Print the London A4 activity](../output/student/london.pdf)

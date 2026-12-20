@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JOB_BATTERIES,JOBS,jobEdges,baseDistance,SPECIALIST_JOB_IDS} from '../src/data/jobs.js';
-import {CHASSIS} from '../src/data/scenario.js';
+import {CHASSIS,SPEED_POLICY} from '../src/data/scenario.js';
 import {allDeliveryResults,simulateDeliveryJob,planDeliveries,deliveryStops} from '../src/model/delivery.js';
 import {runExperiment,sampleExperiment} from '../src/model/playback.js';
 import {planPoint,elevationPoint} from '../src/ui/route.js';
@@ -68,6 +68,10 @@ test('rounded district turns have continuous headings and the access route rever
   close(forward.x,reverse.x);close(forward.y,reverse.y);
  }
 });
+test('all four playable jobs use the common operating ceiling',()=>{
+ assert.deepEqual(SPEED_POLICY,{maxKmh:25,assistCutoffKmh:25});
+ for(const route of Object.keys(JOBS))for(const edge of jobEdges(route))assert.equal(edge.limit,SPEED_POLICY.maxKmh);
+});
 test('time, cargo, distance and energy are conserved in all 81 branch jobs',()=>{
  for(const r of allDeliveryResults(SPECIALIST_JOB_IDS)){
   const exp=runExperiment(r.chassis,r.drive,r.battery,r.route),moves=exp.events.filter(e=>e.kind==='moving'),deliveries=exp.events.filter(e=>e.kind==='delivery');
@@ -99,9 +103,14 @@ test('current and archived delivery jobs match their numerical baselines',()=>{
  const records=rows.map(row=>Object.fromEntries(header.map((k,i)=>[k,row[i]])));assert.equal(records.length,81);
  for(const r of results){const expected=records.find(e=>e.route===r.route&&e.chassis===r.chassis&&e.drive===r.drive&&e.battery===String(r.battery));assert.ok(expected);for(const key of ['price','tripCount','distanceKm','extraAccessKm','jobKg','minutes','energyWh','reserveWh','slowestKmh'])close(r[key],Number(expected[key]),key);}
  };
- verify(20,allDeliveryResults(SPECIALIST_JOB_IDS));
+ verify(22,allDeliveryResults(SPECIALIST_JOB_IDS));
  const {a:sheffield,b:manchester,c:london}=JOBS;
  try{
+  JOBS.b=JSON.parse(readFileSync(new URL('../docs/archive/greater-manchester-v21-job.json',import.meta.url),'utf8'));
+  verify(21,allDeliveryResults(SPECIALIST_JOB_IDS));
+  JOBS.a=JSON.parse(readFileSync(new URL('../docs/archive/sheffield-v20-job.json',import.meta.url),'utf8'));
+  JOBS.b=JSON.parse(readFileSync(new URL('../docs/archive/greater-manchester-v20-job.json',import.meta.url),'utf8'));
+  verify(20,allDeliveryResults(SPECIALIST_JOB_IDS));
   JOBS.c=JSON.parse(readFileSync(new URL('../docs/archive/london-provisional-job.json',import.meta.url),'utf8'));
   verify(19,allDeliveryResults(SPECIALIST_JOB_IDS));
   JOBS.a=JSON.parse(readFileSync(new URL('../docs/archive/sheffield-rolling-v18-job.json',import.meta.url),'utf8'));
@@ -125,7 +134,7 @@ test('battery choices allow completing designs and observable capacity failures'
  });
  const results=allDeliveryResults(SPECIALIST_JOB_IDS);
  const sheffield=results.filter(r=>r.route==='a');
- assert.deepEqual(Object.keys(JOB_BATTERIES).map(wh=>sheffield.filter(r=>r.battery===wh&&r.checks.battery).length),[4,9,9]);
+ assert.deepEqual(Object.keys(JOB_BATTERIES).map(wh=>sheffield.filter(r=>r.battery===wh&&r.checks.battery).length),[3,9,9]);
  for(const r of results)close(r.usableWh,JOB_BATTERIES[r.battery].wh*.85);
  for(const route of SPECIALIST_JOB_IDS){
   const rs=results.filter(r=>r.route===route);

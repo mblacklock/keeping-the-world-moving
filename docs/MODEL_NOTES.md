@@ -1,6 +1,6 @@
 # Current model and maths notes
 
-Updated: 2 December 2026. Current numerical baseline v0.20 uses v0.14 physics. See [status](STATUS.md) for delivery progress and [decisions](DECISIONS.md) for the record of approved and superseded approaches.
+Updated: 20 December 2026. Current numerical baseline v0.22 uses v0.14 physics. See [status](STATUS.md) for delivery progress and [decisions](DECISIONS.md) for the record of approved and superseded approaches.
 
 ## Scope and authority
 
@@ -46,7 +46,7 @@ Hillsborough adds 46 m and Peak District adds 183.25 m of cumulative ascent. The
 
 ## Greater Manchester job and geometry
 
-The approved 72 kg job uses three 6 km loops in the Salford Quays, Ordsall and Trafford Wharfside delivery areas. Each loop has six 4 kg drops, a 21 km/h limit and grades between −0.6% and +0.5%. Salford Quays rolls gently, Ordsall builds to a longer stepped rise and descent, and Trafford Wharfside has two rises with a shallow dip between them. Each district returns to junction elevation. The 3 km canal-side access road rises 3 m outbound, falls 3 m inbound and has a 22 km/h limit. Compact takes three outings for 36 km, Utility two for 30 km, and Large one for 24 km. There is no budget or deadline. The [original investigation](experiments/greater-manchester-investigation.md) explains how distance, payload and rider work affect energy. See [v0.19 results](all-runs-v19.md) for the rolling route.
+The approved 72 kg job uses three 4 km loops in the Salford Quays, Ordsall and Trafford Wharfside delivery areas. Each loop has six 4 kg drops, the shared 25 km/h ceiling and grades between −0.6% and +0.5%. Salford Quays rolls gently, Ordsall builds to a longer stepped rise and descent, and Trafford Wharfside has two rises with a shallow dip between them. Each district returns to junction elevation. The 2 km canal-side access road rises 2 m outbound, falls 2 m inbound and uses the shared 25 km/h ceiling. Compact takes three outings for 24 km, Utility two for 20 km, and Large one for 16 km. There is no budget or deadline. The [approved investigation](experiments/manchester-access-25kmh-investigation.md) develops the mechanical energy balance including rolling and drag work, moving time, rider contribution, motor efficiency and auxiliary power. Its supplied flat cruise speeds are 6.9 and 6.1 m/s for Compact and Large with Economy / 350 Wh. See [v0.22 results](all-runs-v22.md).
 
 ## London delivery job
 
@@ -62,7 +62,7 @@ The two fictional 6 km loops each have 24 drops of 5/6 kg, with 40 kg across the
 - Usable charge is 85% of nominal. Exhaustion stops observed playback; projected full-job demand is kept distinct from observed time, distance, energy and delivered cargo.
 - Loading and service figures are illustrative assumptions, not operator observations.
 
-The company operating ceiling is 25 km/h, with lower edge caps. It is a scenario policy, not a universal safe speed. Assistance cutoff is separately modelled at 25 km/h. The legal/operational distinction and original source references are preserved in `MODEL_NOTES_v05.md`. Descents assume rider braking to hold the cap. Brake temperature, stopping distance, traffic, weather, fatigue and degraded batteries are not simulated.
+All four current delivery jobs use the company operating ceiling of 25 km/h. The solver still supports lower limits for archived experiments or explicitly modelled local restrictions. It is a scenario policy, not a universal safe speed. Assistance cutoff is separately modelled at 25 km/h. The legal/operational distinction and original source references are preserved in `MODEL_NOTES_v05.md`. Descents assume rider braking to hold the cap. Brake temperature, stopping distance, traffic, weather, fatigue and degraded batteries are not simulated.
 
 ## Steady operation at the assistance cutoff
 
@@ -90,13 +90,13 @@ The plan is schematic and not to scale. Roads are cubic curves. Delivery markers
 
 ## Current numerical evidence
 
-Under the v0.16 catalogue, 22 of 27 Sheffield builds finish. The 125 Wh pack finishes all Compact builds and Utility / Economy. The 200 Wh and 350 Wh packs each finish every build. Milton Keynes finishes all 27 builds. Greater Manchester and London also use this approved catalogue.
+Under the v0.16 catalogue, 21 of 27 Sheffield builds finish. The 125 Wh pack finishes Compact / Economy, Compact / Balanced and Utility / Economy. The 200 Wh and 350 Wh packs each finish every build. Milton Keynes finishes all 27 builds. Greater Manchester completes with seven 200 Wh and nine 350 Wh builds; London has 19 finishers. Sixteen common builds finish all jobs.
 
 | Compact with 200 Wh | Price | Job time | Demand | Reserve | Steady speed at 9.5% |
 |---|---:|---:|---:|---:|---:|
-| Economy | £1,755 | 51.79 min | 85.70 Wh | 84.30 Wh | 6.78 km/h |
-| Balanced | £1,935 | 47.31 min | 97.87 Wh | 72.13 Wh | 8.46 km/h |
-| Performance | £2,185 | 44.96 min | 104.67 Wh | 65.33 Wh | 9.84 km/h |
+| Economy | £1,755 | 51.60 min | 87.34 Wh | 82.66 Wh | 6.78 km/h |
+| Balanced | £1,935 | 46.96 min | 100.48 Wh | 69.52 Wh | 8.46 km/h |
+| Performance | £2,185 | 44.38 min | 108.73 Wh | 61.27 Wh | 9.84 km/h |
 
 On the steady teaching climb, this configuration has 121.0 kg total mass including 10 kg of cargo. The model gives 112.77 N of gravitational resistance and 10.68 N of rolling resistance. The rider supplies 95 W and the modelled motors supply 140, 200 or 250 W respectively. Utility climbs more slowly than Compact with the same drive and pack. Utility / Performance finishes sooner because it takes one outing.
 
@@ -106,7 +106,7 @@ A v0.11 order experiment compared A/B/C with A/C/B while holding the job and com
 
 ## Regeneration, checks and historical references
 
-- `node scripts/generate-results.mjs`: current baseline in `tests/fixtures/` and matching printable results in `learning/paper/delivery-job-results-v20.html`.
+- `node scripts/generate-results.mjs`: current v0.22 baseline in `tests/fixtures/` and matching printable engineering tables.
 - `node scripts/review-designs.mjs`: current numerical audit for the specialist cities.
 - `node scripts/export-run-table.mjs`: all-job tables, including observed and projected fields in CSV.
 - `node scripts/run-sheffield-combos.mjs`: Sheffield-only 27-build report/CSV.

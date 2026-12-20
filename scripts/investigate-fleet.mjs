@@ -6,7 +6,7 @@ import {runExperiment, sampleExperiment} from '../src/model/playback.js';
 import {formatJobDuration} from '../src/ui/duration.js';
 
 const cities=['mk', ...SPECIALIST_JOB_IDS];
-const reportUrl=new URL('../docs/experiments/fleet-results.md', import.meta.url);
+const reportUrl=new URL('../docs/experiments/fleet-results-v22.md', import.meta.url);
 const epsilon=1e-8;
 
 async function readReference(path){
@@ -16,7 +16,7 @@ async function readReference(path){
 }
 
 const [specialistReference, mkReference]=await Promise.all([
- readReference('../tests/fixtures/delivery_job_results_v20.csv'),
+ readReference('../tests/fixtures/delivery_job_results_v22.csv'),
  readReference('../docs/experiments/milton-keynes-route-0-results-v19.csv')
 ]);
 
@@ -127,7 +127,7 @@ const gapTable=table(['Build','Price','Worst reserve (Wh)',...cities.map(city=>J
  })
 ]));
 
-await writeFile(reportUrl,`# Common-bike numerical results — v0.20
+await writeFile(reportUrl,`# Common-bike numerical results — v0.22
 
 Reproduce from the project root with \`node scripts/investigate-fleet.mjs\`. The script checks all 108 runs against the approved specialist fixtures and the unchanged Milton Keynes reference. Each city starts with the same selected specification and a fresh charge. Times are rounded to whole seconds for display. Energy and distance are rounded separately after the calculation.
 

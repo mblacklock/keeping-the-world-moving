@@ -9,7 +9,7 @@ import {JOB_BATTERIES} from '../src/data/jobs.js';
 import {PLAYABLE_CITIES} from '../src/ui/cities.js';
 
 const fleetCities=Object.keys(PLAYABLE_CITIES);
-const approved=readFileSync(new URL('../docs/experiments/fleet-results.md',import.meta.url),'utf8').replaceAll('\r\n','\n');
+const approved=readFileSync(new URL('../docs/experiments/fleet-results-v22.md',import.meta.url),'utf8').replaceAll('\r\n','\n');
 function approvedRows(heading){
  const section=approved.split(`\n## ${heading}\n`)[1].split('\n## ')[0];
  return section.split(/\r?\n/).filter(line=>/^\| F\d+ \|/.test(line)).map(line=>line.split('|').slice(1,-1).map(cell=>cell.trim()));
@@ -46,36 +46,41 @@ test('all 108 mode results match the approved fleet investigation',()=>{
   if(fleet.completed===4)allComplete++;
  }
  assert.equal(checked,27);
- assert.equal(allComplete,15);
+ assert.equal(allComplete,16);
 });
 
 test('fleet comparison labels actual and projected outcomes even after all cargo is delivered',()=>{
- const selection={chassis:'utility',drive:'hill',battery:200};
+ const selection={chassis:'utility',drive:'hill',battery:350};
  const saved=evaluateFleet(selection,fleetCities);
- Object.assign(selection,{chassis:'large',drive:'economy'});
+ Object.assign(selection,{chassis:'large',drive:'balanced',battery:200});
  const current=evaluateFleet(selection,fleetCities);
- assert.deepEqual(saved.selection,{chassis:'utility',drive:'hill',battery:200});
+ assert.deepEqual(saved.selection,{chassis:'utility',drive:'hill',battery:350});
  const single=fleetMarkup(current);
  assert.equal((single.match(/data-city=/g)||[]).length,4);
  assert.doesNotMatch(single,/Saved build/);
  const comparison=fleetMarkup(current,saved);
  assert.equal((comparison.match(/data-city=/g)||[]).length,8);
- assert.match(comparison,/£2,605/);
- assert.match(comparison,/£2,555/);
+ assert.match(comparison,/£2,785/);
+ assert.match(comparison,/£2,650/);
  assert.match(comparison,/3 \/ 4/);
  assert.match(comparison,/4 \/ 4/);
  const manchester=comparison.match(/data-city="b">([\s\S]+?)<\/tbody>/)[1];
  const [failed,complete]=manchester.split('</tr>');
  assert.match(failed,/Battery exhausted/);
  assert.match(failed,/72 \/ 72 kg delivered/);
- assert.match(failed,/85 min 36 sec/);
+ assert.match(failed,/60 min 7 sec/);
  assert.match(failed,/Time before stop/);
  assert.match(failed,/170.00 Wh/);
  assert.match(failed,/0.00 Wh/);
- assert.match(failed,/22.59 \/ 24.00 km/);
- assert.match(failed,/Projected demand 178.71 Wh/);
- assert.match(failed,/Projected shortfall 8.71 Wh/);
+ assert.match(failed,/15.71 \/ 16.00 km/);
+ assert.match(failed,/Projected demand 172.62 Wh/);
+ assert.match(failed,/Projected shortfall 2.62 Wh/);
  assert.match(complete,/Saved build/);
  assert.match(complete,/Job complete/);
  assert.doesNotMatch(complete,/Time before stop|Projected shortfall/);
+ const londonIncomplete=evaluateFleet({chassis:'compact',drive:'balanced',battery:125},fleetCities);
+ const london=fleetMarkup(londonIncomplete).match(/data-city="c">([\s\S]+?)<\/tbody>/)[1];
+ assert.match(london,/Battery exhausted/);
+ assert.match(london,/40 \/ 40 kg delivered/);
+ assert.match(london,/Time before stop/);
 });

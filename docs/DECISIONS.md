@@ -2,6 +2,14 @@
 
 Updated 14 December 2026. This record distinguishes current decisions from superseded approaches. See [status](STATUS.md) for the implemented baseline and [TODO](../TODO.md) for outstanding work.
 
+## 25 km/h operating ceiling — 20 December 2026
+
+Approved and implemented for all four active city jobs. Motor assistance retains its separate 25 km/h cutoff. Lower inherited Sheffield and Manchester edge limits are removed. The [v0.21 evidence](all-runs-v21.md) preserves the speed-only baseline with prior route geometry.
+
+## Greater Manchester proportional route — 20 December 2026
+
+Approved and implemented at v0.22: three 4 km districts, 2 km access each way, unchanged gradients, 72 kg and 18 deliveries. Use the [approved access and mechanical energy investigation](experiments/manchester-access-25kmh-investigation.md). The student calculation compares controlled Economy / 350 Wh builds using supplied achievable cruise speeds and drag forces. Sixteen common specifications complete every city. The [v0.21 Manchester job](archive/greater-manchester-v21-job.json) and its numerical evidence are historical. The catalogue, shared speed policy and physics remain unchanged.
+
 ## Title and repository organization
 
 - The overall published IMechE activity is **Keeping the World Moving**. **Can You Deliver?** is the cargo-bike challenge/simulator within it.
@@ -105,7 +113,7 @@ Use Hillsborough and Peak District as two rolling delivery loops. The 1.35 km, 9
 
 Use 125 Wh (1.4 kg, £130), 200 Wh (2.0 kg, £175) and 350 Wh (3.0 kg, £270), with 85% usable capacity. The 200 Wh pack is preselected for the first experiment. The [catalogue investigation](experiments/battery-catalogue-investigation.md) shows why the smallest pack comfortably covers Milton Keynes and why chassis and drive matter at that capacity in Sheffield. This is the agreed battery baseline for Greater Manchester and London development.
 
-### Adopt the 3 km Greater Manchester route (1 December 2026)
+### Historical 3 km Greater Manchester route (1 December 2026; superseded at v0.22)
 
 Enable the approved 72 kg job. The Salford Quays, Ordsall and Trafford Wharfside loops retain the investigated distances, grades and drop positions. Each outing travels the 3 km access road in both directions. Use force and distance to explain mechanical work and compare it with time and electrical demand. The larger chassis can finish sooner while drawing more battery energy. Keep the [inherited job](archive/greater-manchester-provisional-job.json) as historical evidence. See the [approved investigation](experiments/greater-manchester-investigation.md).
 

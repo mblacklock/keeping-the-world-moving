@@ -283,7 +283,7 @@ export function manchesterMapMarkup(){
   <text x="105" y="585" font-size="16">CASTLEFIELD HUB</text>
  </g>
  <g fill="#59417e" font-family="system-ui" font-size="15" font-weight="700">
-  <text x="304" y="525">Canal route · 3 km each way</text>
+  <text x="304" y="525">Canal route · ${JOBS.b.access.km} km each way</text>
   <text id="manchester-access-journeys" x="304" y="547" font-size="14" font-weight="500"></text>
  </g>
  <circle cx="${manchesterJunction.x}" cy="${manchesterJunction.y}" r="6" fill="#fffefa" stroke="#34284c" stroke-width="2"/>
