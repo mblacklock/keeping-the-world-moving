@@ -30,7 +30,7 @@ Prioritise a complete, integrated learning experience over excessive refinement 
 
 ## Intended story
 
-1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. The approved fictional loop is now playable.
+1. **Milton Keynes — accessible startup activity.** Choose components and run a short, forgiving fictional delivery round. Compare a constant-speed journey-time prediction with experimental evidence, then select a bike according to student-defined priorities. The specialist cities develop the use of calculations to inform design decisions. The Redway network inspires the setting; no actual street route is implied. The approved fictional loop is now playable.
 2. **Sheffield — drive capability.** Investigate steady climbing speed on the rolling Sheffield route.
 3. **Greater Manchester — chassis capacity.** Explore cargo capacity, distance and repeated depot trips.
 4. **London — stop-start performance.** Explore repeated acceleration, vehicle mass and kinetic energy.

@@ -49,7 +49,7 @@ Use the Sheffield activity as the specialist prototype. For its roughly 40-minut
 
 ## Teaching sequence
 
-1. Everyone starts in **Milton Keynes**. Use the [one-page introduction](student/milton-keynes.html) to get comfortable with the controls, compare a simple journey-time estimate with a run and choose a preferred bike for the Milton Keynes job.
+1. Everyone starts in **Milton Keynes**. Use the [one-page introduction](student/milton-keynes.html) to get comfortable with the controls, compare a constant-speed mathematical prediction with the simulated whole-job time, discuss the assumptions behind the calculation and choose a preferred bike for the job according to their own priorities.
 2. Each student investigates one assigned specialist city. **Sheffield** foregrounds drive capability and uses force and power to predict and explain steady speed on the sustained 9.5% climb. **Greater Manchester** foregrounds chassis capacity through payload, distance and repeat trips. **London** foregrounds repeated acceleration, vehicle mass and kinetic energy.
 3. The facilitator reveals [**One company, one bike**](student/shared-fleet.html) after the specialist investigations. Allow 25 minutes for the group to share evidence, negotiate and use **Fleet review** to justify a common specification that finishes all four jobs. Use one sheet per group. The city calculations supply the engineering analysis.
 4. Reflect on creativity, sustainability, making the world better and engineering careers through authentic undergraduate experiences.

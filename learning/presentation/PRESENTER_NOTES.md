@@ -25,9 +25,9 @@ Allow **120 minutes**. Before students arrive, open the [standalone offline pres
 
 | Slide | Time | Cue |
 |---|---:|---|
-| 7. Your first delivery job | 2 min | Introduce Milton Keynes as a planned city. Use the Enmore Gate photograph to illustrate how Redways are largely separated from main roads. Ask how this might help a cycle delivery, then point out the depot and six deliveries on the fictional simulator route. Set the purpose as getting confident with the simulator. |
+| 7. Your first delivery job | 2 min | Introduce Milton Keynes as a planned city. Use the Enmore Gate photograph to illustrate how Redways are largely separated from main roads. Ask how this might help a cycle delivery, then point out the depot and six deliveries on the fictional simulator route. Set the purpose as getting confident with the simulator. The first 13 minutes cover the introduction and Build and explore. |
 | 8. Build your bike | 1 min | Use the slide screenshot to point out the component cards and Run delivery. Let students operate their own simulator. |
-| 9. Explore your design | 20 min | **Hold this slide.** Give students 10 minutes to explore and 5 to estimate journey time and compare with a run. Use the next 5 to keep experimenting and choose their preferred bike for Milton Keynes. Ask what matters most to them when choosing and what could account for the difference between estimated and observed time. |
+| 9. Explore your design | 20 min | **Hold this slide.** Give students 10 more minutes to build and explore. Allow 5 minutes for Calculation and experiment: predict the time for 5 km at a constant 25 km/h, then compare with the simulated whole-job time. Ask why the results differ and what the calculation assumes. Give students time to discover the reasons from their observations. Use the next 5 minutes for Choose your bike. Let students keep experimenting and decide what matters most to them. |
 | 10. From an idea to a design | 2 min | **Near-peer 2.** Use the final 2 minutes of the sheet’s choose-your-bike block to tell a short, real story about a first design that missed expectations. Explain the evidence that led to a change. Invite one student to connect that to something they changed. |
 
 ## Specialist cities · 40 min
@@ -35,7 +35,7 @@ Allow **120 minutes**. Before students arrive, open the [standalone offline pres
 | Slide | Time | Cue |
 |---|---:|---|
 | 11. Your company is expanding | 39 min total | **Hold this slide.** Use the real city photographs to invite observations about how delivery environments differ. Assign one city per pair where possible and hand out its activity sheet with the route map. Let teams decide what matters and what to investigate. Use the sequence to show their progress. Give an early time check and leave time for a recommendation. Show slides 12 and 13 just before the calculation, then return here. |
-| 12. Engineering makes design more informed | About 15 sec | Connect students’ observations to understanding, prediction and testing. Pose the question about maths and physics. |
+| 12. Design beyond trial and error | About 15 sec | Connect the Milton Keynes prediction and experiment to using maths and physics to inform design decisions in the specialist cities. Pose the question on the slide. |
 | 13. Using engineering to make decisions | About 45 sec | **Near-peer 3.** Share one short, authentic project example. Explain how a calculation or engineering principle influenced your design. Invite students to apply that connection to their own calculation. |
 
 Allow about 3 minutes for discovery and 7 for exploration, then 8 for understanding (about one minute for slides 12 and 13 together and seven minutes for student calculations), 17 for experimentation and 5 for recommendations. Ask each team to bring one finding with evidence to the next section.

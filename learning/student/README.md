@@ -6,7 +6,7 @@ This is the home for current student resources for **Keeping the World Moving**,
 
 All four city student activities are approved, subject to integrated session rehearsal.
 
-Start with the single-page Milton Keynes introduction. Allow about 25 minutes to try the simulator, compare a simple journey-time estimate with a run and choose a preferred bike for the Milton Keynes job. Record the calculation and chosen components.
+Start with the single-page Milton Keynes introduction. Allow about 13 minutes to build and explore (including the job introduction), 5 minutes to compare a mathematical journey-time prediction with an experimental result and 7 minutes to choose a preferred bike for the Milton Keynes job. Record the calculation, comparison and chosen components.
 
 - [Open the Milton Keynes HTML master](milton-keynes.html)
 - [Print the Milton Keynes A4 activity](../output/student/milton-keynes.pdf)

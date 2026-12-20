@@ -4,7 +4,7 @@
 
 ## Milton Keynes introduction
 
-Keep the first activity low-pressure and easy to start. Use one A4 page and four stages over 25 minutes. Introduce the job (3 min), build and explore (10 min), compare a journey-time calculation with a run (5 min), then choose a preferred design for the Milton Keynes job (7 min). Students decide what matters to them and record their calculation and component choices. Let them develop confidence with the simulator before asking for a formal investigation or justification in a specialist city.
+Keep the first activity low-pressure and easy to start. Use one A4 page, with an unnumbered job introduction followed by three stages over 25 minutes. Build and explore (13 min, including the job introduction), Calculation and experiment (5 min) and Choose your bike (7 min). Students calculate a predicted journey time for 5 km at a constant 25 km/h, compare it with simulated whole-job time and discover why the results differ and what assumptions the calculation makes. Students decide what matters to them and record their calculation, comparison and component choices. In the specialist cities, build on the relationship between prediction and experimental evidence by using calculations to inform design decisions.
 
 ## Five-stage approach
 
@@ -12,7 +12,7 @@ Keep the first activity low-pressure and easy to start. Use one A4 page and four
 
 In the specialist cities, the scenario defines the problem. Students explore the simulator, use an engineering calculation to explain what they notice, then choose their own investigation questions and bike configurations. Their recommendation should draw on numerical evidence from their tests.
 
-The core calculation is mandatory in each city activity. Give students the equations, variable definitions, units and relevant data. Leave numerical substitution, calculation and interpretation to students. Keep worked solutions and numerical substitutions in facilitator materials. Choose a calculation that explains one useful part of the job. Students should use the result to make a more informed test or design decision and weigh it alongside their simulator evidence. The estimate need only address the engineering question it was designed for.
+The core calculation is mandatory in each specialist city activity. Give students the equations, variable definitions, units and relevant data. Leave numerical substitution, calculation and interpretation to students. Keep worked solutions and numerical substitutions in facilitator materials. Choose a calculation that explains one useful part of the job. Students should use the result to make a more informed test or design decision and weigh it alongside their simulator evidence. The estimate need only address the engineering question it was designed for.
 
 ## Shared-fleet challenge
 
@@ -44,7 +44,7 @@ Keep ink or muted text on light surfaces. Use text labels, line weight or shape 
 | Page and furniture | A `.sheet` section with a `.doc-header`, `.sheet-body` and `.doc-footer`. Repeat the project identity and include a page number in the footer. |
 | Section and city | Use `.section-label` for a numbered step and `.city-panel` to orient the reader. |
 | Contract and objective | Use `.contract` for the job specification, `.objective` for the decision to make. |
-| Calculations and examples | Use `.calculation` for an estimate or comparison. Reserve `.worked-example` for facilitator materials. Use `.equation` for short equations with adjacent definitions and units. |
+| Calculations and examples | Use `.calculation` for an estimate or comparison. Reserve `.worked-example` for facilitator materials. Use `.equation` for short equations with adjacent definitions and units. Use native MathML for the stacked fraction in the Milton Keynes calculation. |
 | Tables and figures | Use `.data-table` with column headings and units, adding `.results-table` when observations need writing space and narrow-screen layout. Use `.diagram` with a caption for route profiles and engineering sketches. |
 | Prompts and notes | Use `.prompt` for predictions and reflection. Add `.write-line` for handwriting and `.note` for assumptions or handover actions. A blank cell or rule is print writing space. |
 
