@@ -20,7 +20,7 @@
           <p class="section-label">01 · Discover the challenge · About 3 min</p>
           <h1 id="the-contract">Greater Manchester</h1>
           <p class="lede">How can a cargo bike serve a city spread over several districts?</p>
-          <p><strong>Your decision.</strong> Recommend a bike for Greater Manchester. Use what you discover on the route, your battery-energy estimate and your test results to justify your choice.</p>
+          <p><strong>Your decision.</strong> Recommend a bike for Greater Manchester. Use what you discover on the route, your engineering calculations and your test results to justify your choice.</p>
         </div>
 
         <div class="route-intro">
@@ -95,71 +95,188 @@
       <div class="sheet-body stack">
         <div>
           <p class="section-label">03 · Understand the engineering · About 8 min</p>
-          <h2 id="understand">How much battery energy does each bike need?</h2>
+          <h2 id="understand">How much work is needed to overcome rolling resistance?</h2>
         </div>
-        <p>Compare Compact and Large with the <strong>Economy drive</strong> and <strong>350 Wh battery</strong>. Work in pairs, one bike each, and compare your estimates before designing your tests. Ask your mentor for help if needed.</p>
+
+        <p>As a bike travels along a road, its tyres deform, creating a force that opposes motion called <strong>rolling resistance</strong>.</p>
+
+        <p>Compare the Compact and Large chassis using the <strong>Economy drive</strong> and <strong>350 Wh battery</strong>. Estimate the work needed to overcome rolling resistance when completing all deliveries with each bike. Complete this calculation before designing your tests. Ask your mentor for help if needed.</p>
         <div class="split">
           <table class="data-table">
             <caption>Reference builds for the calculation</caption>
-            <thead><tr><th scope="col">Parameter</th><th scope="col">Compact</th><th scope="col">Large</th></tr></thead>
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Compact</th>
+                <th scope="col">Large</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr><th scope="row">Chassis mass (kg)</th><td>34</td><td>66</td></tr>
-              <tr><th scope="row">Cargo capacity (kg)</th><td>28</td><td>75</td></tr>
-              <tr><th scope="row">Reference cruise speed, <var>v</var> (m/s)</th><td>6.9</td><td>6.1</td></tr>
-              <tr><th scope="row">Drag force, <var>F</var><sub>d</sub> (N)</th><td>18.1</td><td>21.2</td></tr>
-              <tr><th scope="row">Auxiliary energy, <var>E</var><sub>aux</sub> (Wh)</th><td>8.1</td><td>6.2</td></tr>
+              <tr>
+                <th scope="row">Chassis mass (kg)</th>
+                <td>34</td>
+                <td>66</td>
+              </tr>
+              <tr>
+                <th scope="row">Cargo capacity (kg)</th>
+                <td>28</td>
+                <td>75</td>
+              </tr>
+              <tr>
+                <th scope="row">Battery mass (kg)</th>
+                <td>3</td>
+                <td>3</td>
+              </tr>
+              <tr>
+                <th scope="row">Rider mass (kg)</th>
+                <td>75</td>
+                <td>75</td>
+              </tr>
             </tbody>
           </table>
+
           <figure class="diagram">
             <svg viewBox="0 0 340 125" role="img" aria-labelledby="work-title work-description">
-              <title id="work-title">Resisting forces and distance travelled</title>
-              <desc id="work-description">The bike travels to the right. Rolling resistance and aerodynamic drag act to the left, opposite the direction of travel.</desc>
-              <defs><marker id="work-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#34284c"/></marker></defs>
+              <title id="work-title">Rolling resistance and distance travelled</title>
+              <desc id="work-description">The bike travels to the right. Rolling resistance acts to the left, opposite the direction of travel.</desc>
+              <defs>
+                <marker id="work-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0 0 8 4 0 8Z" fill="#34284c"/>
+                </marker>
+              </defs>
               <path d="M12 86H327" stroke="#795ba8" stroke-width="2"/>
               <g transform="translate(192 86)" fill="none" stroke="#795ba8" stroke-width="2.5" stroke-linejoin="round">
-                <circle cx="-31" cy="-10" r="9"/><circle cx="31" cy="-10" r="9"/>
+                <circle cx="-31" cy="-10" r="9"/>
+                <circle cx="31" cy="-10" r="9"/>
                 <path d="M-31-10-19-23-6-10-31-10m25 0 18-13h12l7 13m-53-13v-5m-5 0h12M10-23v-10h17v10m-14-10v-5h-8"/>
               </g>
               <g stroke="#34284c" stroke-width="1.6" marker-end="url(#work-arrow)">
-                <path d="M151 65H48"/><path d="M100 106H290"/>
+                <path d="M151 65H48"/>
+                <path d="M100 106H290"/>
               </g>
-              <g font-size="14"><text x="14" y="51">Rolling resistance + drag</text><text x="195" y="121" text-anchor="middle">Distance travelled, d</text></g>
+              <g font-size="14">
+                <text x="14" y="51">Rolling resistance</text>
+                <text x="195" y="121" text-anchor="middle">Distance travelled, d</text>
+              </g>
             </svg>
-            <figcaption>Level-road estimate. The simulator also models gradients and acceleration.</figcaption>
+            <figcaption>Work must be done to overcome rolling resistance as the bike travels along the road.</figcaption>
           </figure>
         </div>
 
         <section class="calculation tight">
-          <h3>Estimate total battery energy</h3>
-          <p>Use page 1 and cargo capacity to calculate distance <var>d</var> in metres, serving whole districts per outing. Estimate mass <var>m</var> (kg) from chassis, 3 kg battery, 75 kg rider and half the starting cargo per outing.</p>
+          <h3>Estimate the work against rolling resistance</h3>
+
+          <ol class="prompt-points">
+            <li>Use page 1 and chassis capacity to find the number of outings and total distance travelled. Serve whole districts.</li>
+            <li>Estimate the average cargo mass as half the starting cargo mass per outing.</li>
+            <li>Add the chassis, battery, rider and average cargo mass to find the representative total mass.</li>
+            <li>Calculate the rolling resistance for each bike.</li>
+            <li>Calculate the work needed to overcome rolling resistance over the total journey distance.</li>
+          </ol>
+
           <div class="split">
-            <div><span class="equation"><var>F</var><sub>rr</sub> = <var>C</var><sub>rr</sub> × <var>m</var> × <var>g</var></span><p>Rolling force <var>F</var><sub>rr</sub> in N, rolling coefficient <var>C</var><sub>rr</sub> = 0.009, <var>g</var> = 9.81 m/s².</p></div>
-            <div><span class="equation"><var>W</var> = (<var>F</var><sub>rr</sub> + <var>F</var><sub>d</sub>) × <var>d</var></span><p>Total resisting work <var>W</var> in J.</p></div>
-            <div><span class="equation"><math display="inline" displaystyle="true"><mi>t</mi><mo>=</mo><mfrac><mi>d</mi><mi>v</mi></mfrac></math></span><p>Moving time <var>t</var> in seconds.</p></div>
-            <div><span class="equation"><var>W</var><sub>r</sub> = 95 × <var>t</var></span><p>Rider work <var>W</var><sub>r</sub> in J; rider power is 95 W.</p></div>
+            <div>
+              <span class="equation">
+                <math display="inline" displaystyle="true" style="font-weight: bold;">
+                  <msub><mi>F</mi><mi>rr</mi></msub>
+                  <mo>=</mo>
+                  <msub><mi>C</mi><mi>rr</mi></msub>
+                  <mo>×</mo><mi>m</mi>
+                  <mo>×</mo><mi>g</mi>
+                </math>
+              </span>
+              <p>
+                <var>F</var><sub>rr</sub> is the rolling resistance in newtons (N),
+                <var>C</var><sub>rr</sub> = 0.009 is the coefficient of rolling resistance,
+                <var>m</var> is mass in kg and
+                <var>g</var> = 9.81 m/s².
+              </p>
+            </div>
+
+            <div>
+              <span class="equation">
+                <math display="inline" displaystyle="true" style="font-weight: bold;">
+                  <mi>W</mi>
+                  <mo>=</mo>
+                  <msub><mi>F</mi><mi>rr</mi></msub>
+                  <mo>×</mo><mi>d</mi>
+                </math>
+              </span>
+              <p>
+                <var>W</var> is the mechanical work done against rolling resistance
+                in joules (J) and <var>d</var> is the total distance travelled in metres (m).
+              </p>
+            </div>
           </div>
-          <p><span class="equation"><math display="inline" displaystyle="true"><mi>E</mi><mo>=</mo><mfrac><mrow><mi>W</mi><mo>−</mo><msub><mi>W</mi><mi>r</mi></msub></mrow><mrow><mn>0.8</mn><mo>×</mo><mn>3600</mn></mrow></mfrac><mo>+</mo><msub><mi>E</mi><mtext>aux</mtext></msub></math></span> · Estimated battery energy <var>E</var> in Wh. Motor efficiency is 80%, 1 Wh = 3,600 J. Auxiliary energy covers 6 W throughout the estimated job.</p>
+
           <div class="split" aria-label="Space for your working">
-            <span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span>
+            <div>
+              <p><strong>Compact workings</strong></p>
+              <span class="write-line" aria-hidden="true"></span>
+              <span class="write-line" aria-hidden="true"></span>
+            </div>
+            <div>
+              <p><strong>Large workings</strong></p>
+              <span class="write-line" aria-hidden="true"></span>
+              <span class="write-line" aria-hidden="true"></span>
+            </div>
           </div>
+
           <table class="data-table calculation-results">
             <caption>Your calculations</caption>
-            <colgroup><col style="width: 50%"><col style="width: 25%"><col style="width: 25%"></colgroup>
-            <thead><tr><th scope="col">Quantity</th><th scope="col">Compact</th><th scope="col">Large</th></tr></thead>
+            <colgroup>
+              <col style="width: 50%">
+              <col style="width: 25%">
+              <col style="width: 25%">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Quantity</th>
+                <th scope="col">Compact</th>
+                <th scope="col">Large</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr><th scope="row">Journey distance (m)</th><td></td><td></td></tr>
-              <tr><th scope="row">Representative mass (kg)</th><td></td><td></td></tr>
-              <tr><th scope="row">Rolling force (N)</th><td></td><td></td></tr>
-              <tr><th scope="row">Resisting work (J)</th><td></td><td></td></tr>
-              <tr><th scope="row">Moving time (s)</th><td></td><td></td></tr>
-              <tr><th scope="row">Rider work (J)</th><td></td><td></td></tr>
-              <tr><th scope="row">Estimated battery energy (Wh)</th><td></td><td></td></tr>
+              <tr>
+                <th scope="row">Number of outings</th>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">Total journey distance (m)</th>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">Average cargo mass (kg)</th>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">Representative total mass (kg)</th>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">Rolling resistance (N)</th>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">Work against rolling resistance (J)</th>
+                <td></td>
+                <td></td>
+              </tr>
             </tbody>
           </table>
         </section>
+
+        <p>This estimate considers only the work done against rolling resistance. It assumes a level road and a representative average cargo mass.</p>
+
         <section class="prompt" aria-labelledby="apply-calculation">
           <h3 id="apply-calculation">Putting your calculation to work</h3>
-          <p>How could these estimates inform your next experiment or decision about chassis, drive or battery?</p>
+          <p>What other factors might affect the energy required to complete the deliveries? How could you use your calculations to inform your next experiment or design decision?</p>
+          <span class="write-line" aria-hidden="true"></span>
           <span class="write-line" aria-hidden="true"></span>
         </section>
       </div>

@@ -185,15 +185,15 @@
 <tr><th scope="row">Resisting work (J)</th><td>(10.95 + 18.1) × 24,000 ≈ 697,151</td><td>(15.89 + 21.2) × 16,000 ≈ 593,475</td></tr>
 <tr><th scope="row">Moving time (s)</th><td>24,000 ÷ 6.9 ≈ 3,478</td><td>16,000 ÷ 6.1 ≈ 2,623</td></tr>
 <tr><th scope="row">Rider work (J)</th><td>95 × 3,478 ≈ 330,435</td><td>95 × 2,623 ≈ 249,180</td></tr>
-<tr><th scope="row">Battery estimate (Wh)</th><td>(697,151 − 330,435) ÷ (0.8 × 3,600) + 8.1 ≈ <strong>135.43</strong></td><td>(593,475 − 249,180) ÷ (0.8 × 3,600) + 6.2 ≈ <strong>125.75</strong></td></tr>
+<tr><th scope="row">Battery estimate (Wh)</th><td>(697,151 − 330,435) ÷ (0.8 × 3,600) ≈ <strong>127.33</strong></td><td>(593,475 − 249,180) ÷ (0.8 × 3,600) ≈ <strong>119.55</strong></td></tr>
 <tr><th scope="row">Simulated energy (Wh)</th><td>149.59</td><td>140.86</td></tr>
 <tr><th scope="row">Simulated job time</th><td>82 min 39 sec</td><td>64 min 52 sec</td></tr>
 <tr><th scope="row">Usable reserve (Wh)</th><td>147.91</td><td>156.64</td></tr></tbody></table>
-<p>Keep unrounded intermediate values. Auxiliary energy is 6 W × (moving seconds + service seconds) ÷ 3,600. Service times are 1,350 and 1,110 s. The full-precision investigation gives 135.21 and 125.74 Wh, close to the worksheet estimates.</p>
+<p>Keep unrounded intermediate values. The full-precision investigation estimates 127.16 and 119.52 Wh for the motor. The simulator also accounts for a 6 W electrical load throughout the job.</p>
 </section>
-<p><strong>Interpretation.</strong> Both reference speeds are achievable on level ground at representative mass. Actual speed and load vary. Large needs less work over the shorter route despite higher forces, and the rider contributes less because travelling time is shorter. Both estimates omit acceleration and gradient work, so they underpredict absolute demand. Let students test their predictions and investigate other builds.</p>
+<p><strong>Interpretation.</strong> Both reference speeds are achievable on level ground at representative mass. Actual speed and load vary. Large needs less work over the shorter route despite higher forces, and the rider contributes less because travelling time is shorter. Both estimates simplify acceleration and gradient work and omit the additional electrical load, so they underpredict absolute demand. Let students test their predictions and investigate other builds.</p>
 <p><strong>Read an incomplete job.</strong> Large / Balanced / 200 Wh needs 172.62 Wh, exceeding 170 Wh usable by 2.62 Wh. It delivers all 72 kg but stops after 15.71 of 16 km at 60 min 7 sec. Completion requires returning to the depot.</p>
-<aside class="note"><strong>Mentor timing.</strong> Pair students, one build each. Allow seven minutes for distance/mass, forces/work, moving time/rider work and battery estimate, then compare and plan an experiment. Check the rounded inputs before offering results.</aside>
+<aside class="note"><strong>Mentor timing.</strong> Allow seven minutes for distance/mass, forces/work, moving time/rider work and battery estimate, then compare and plan an experiment. Support students with the calculation as needed. Check the rounded inputs before offering results.</aside>
 <p><a href="../../docs/experiments/manchester-access-25kmh-investigation.md#5-mechanical-energy-balance--compact-and-large-economy--350-wh">Energy-balance investigation</a> · <a href="../../docs/all-runs-v22.md">Current city results</a></p>
       </div>
       <footer class="doc-footer"><span>Levelling Up: Engineering · Engineering reference</span><span>Page 7 of 8</span></footer>

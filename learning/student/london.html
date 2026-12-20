@@ -20,14 +20,14 @@
           <p class="section-label">01 · Discover the challenge · About 3 min</p>
           <h1 id="the-contract">London</h1>
           <p class="lede">How do you design a delivery bike for frequent stops?</p>
-          <p><strong>Your decision.</strong> Recommend a bike for London. Use what you discover between stops, your energy estimate and your test results to justify your choice.</p>
+          <p><strong>Your decision.</strong> Recommend a bike for London. Use what you discover between stops, your engineering calculations and your test results to justify your choice.</p>
         </div>
 
         <div class="route-intro">
           <section class="contract tight">
             <h3>The delivery job</h3>
             <p>Deliver <strong>40 kg</strong> across Soho and Covent Garden. Each district has a <strong>6 km loop</strong> with <strong>24 deliveries</strong>, making <strong>48 stops</strong> in all.</p>
-            <p>Each outing uses a shared <strong>100 m depot access road each way</strong>. The route is predominantly flat, with a maximum operating speed of <strong>25 km/h</strong>.</p>
+            <p>Each outing uses a shared <strong>100 m depot access road each way</strong>. The route is predominantly flat. Electric motor assistance cuts out at <strong>25 km/h</strong>. Although the bike can travel faster, this is a reasonable upper estimate of its cruising speed on level roads when carrying cargo.</p>
             <p>Customers expect rapid deliveries. Consider costs and energy use too. Complete all deliveries and return to the depot.</p>
           </section>
           <figure class="diagram route-map" data-route="c">
@@ -104,64 +104,159 @@
       <div class="sheet-body stack">
         <div>
           <p class="section-label">03 · Understand the engineering · About 8 min</p>
-          <h2 id="understand">How much energy do repeated starts need?</h2>
+          <h2 id="understand">How quickly can your cargo bike accelerate?</h2>
         </div>
-        <p>Every time a bike accelerates from rest it gains <strong>kinetic energy</strong>. Estimate the energy needed for repeated accelerations using Compact and Large. Complete this calculation before designing your tests. Ask your mentor for help if needed.</p>
+        <p>Every time a bike accelerates from rest it gains <strong>kinetic energy</strong>. On a route with frequent stops, the bike must repeatedly accelerate back to its cruising speed.</p>
+
+        <p>Compare the <strong>Economy</strong>, <strong>Balanced</strong> and <strong>Performance</strong> drives using the reference bike. Estimate the time needed to accelerate from rest to <strong>25 km/h</strong> for each drive. Complete this calculation before designing your tests. Ask your mentor for help if needed.</p>
         <div class="split">
           <table class="data-table">
-            <caption>Reference builds with a 200 Wh battery</caption>
-            <thead><tr><th scope="col">Parameter</th><th scope="col">Compact</th><th scope="col">Large</th></tr></thead>
+            <caption>Reference build: Utility with a 200 Wh battery</caption>
+            <thead>
+              <tr><th scope="col">Parameter</th><th scope="col">Value</th></tr>
+            </thead>
             <tbody>
-              <tr><th scope="row">Chassis mass</th><td>34 kg</td><td>66 kg</td></tr>
-              <tr><th scope="row">Battery mass</th><td>2 kg</td><td>2 kg</td></tr>
-              <tr><th scope="row">Rider mass</th><td>75 kg</td><td>75 kg</td></tr>
-              <tr><th scope="row">Representative cargo mass</th><td>10 kg</td><td>20 kg</td></tr>
+              <tr><th scope="row">Chassis mass</th><td>47 kg</td></tr>
+              <tr><th scope="row">Battery mass</th><td>2 kg</td></tr>
+              <tr><th scope="row">Rider mass</th><td>75 kg</td></tr>
+              <tr><th scope="row">Starting cargo mass</th><td>40 kg</td></tr>
             </tbody>
           </table>
+
           <figure class="diagram">
             <svg viewBox="0 0 340 114" role="img" aria-labelledby="motion-title motion-description">
               <title id="motion-title">From rest to moving</title>
-              <desc id="motion-description">A stationary cargo bike accelerates to a speed v and gains kinetic energy. The same process repeats after a stop.</desc>
-              <defs><marker id="motion-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#34284c"/></marker></defs>
+              <desc id="motion-description">A stationary cargo bike accelerates to a speed v over a time t.</desc>
+              <defs>
+                <marker id="motion-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0 0 8 4 0 8Z" fill="#34284c"/>
+                </marker>
+              </defs>
               <path d="M14 78H326" stroke="#795ba8" stroke-width="2"/>
               <g fill="none" stroke-width="2.5" stroke-linejoin="round">
-                <g transform="translate(76 78)" stroke="#766982"><circle cx="-31" cy="-10" r="9"/><circle cx="31" cy="-10" r="9"/><path d="M-31-10-19-23-6-10-31-10m25 0 18-13h12l7 13m-53-13v-5m-5 0h12M10-23v-10h17v10m-14-10v-5h-8"/></g>
-                <g transform="translate(265 78)" stroke="#795ba8"><circle cx="-31" cy="-10" r="9"/><circle cx="31" cy="-10" r="9"/><path d="M-31-10-19-23-6-10-31-10m25 0 18-13h12l7 13m-53-13v-5m-5 0h12M10-23v-10h17v10m-14-10v-5h-8"/></g>
+                <g transform="translate(76 78)" stroke="#766982">
+                  <circle cx="-31" cy="-10" r="9"/>
+                  <circle cx="31" cy="-10" r="9"/>
+                  <path d="M-31-10-19-23-6-10-31-10m25 0 18-13h12l7 13m-53-13v-5m-5 0h12M10-23v-10h17v10m-14-10v-5h-8"/>
+                </g>
+                <g transform="translate(265 78)" stroke="#795ba8">
+                  <circle cx="-31" cy="-10" r="9"/>
+                  <circle cx="31" cy="-10" r="9"/>
+                  <path d="M-31-10-19-23-6-10-31-10m25 0 18-13h12l7 13m-53-13v-5m-5 0h12M10-23v-10h17v10m-14-10v-5h-8"/>
+                </g>
               </g>
               <path d="M123 54H211" stroke="#34284c" stroke-width="1.8" marker-end="url(#motion-arrow)"/>
-              <g font-size="14" text-anchor="middle"><text x="76" y="101">At rest</text><text x="167" y="41">Accelerate</text><text x="265" y="101">Moving at speed v</text></g>
+              <g font-size="14" text-anchor="middle">
+                <text x="76" y="101">At rest</text>
+                <text x="167" y="30">Accelerate</text>
+                <text x="167" y="45">Time t</text>
+                <text x="265" y="101">Moving at speed v</text>
+              </g>
             </svg>
-            <figcaption>Each launch adds kinetic energy.</figcaption>
+            <figcaption>Power determines how quickly energy is transferred.</figcaption>
           </figure>
         </div>
 
         <section class="calculation tight">
-          <h3>Estimate the energy for both builds</h3>
-          <p>The cargo gets lighter as deliveries are made. Use the representative cargo mass in the table, adding the chassis, battery and rider to find each total mass. Assume <strong>48 accelerations from rest to 25 km/h</strong>, the route’s operating speed limit.</p>
+          <h3>Estimate the acceleration time</h3>
+
+          <ol>
+            <li>Estimate the average cargo mass as half the starting cargo mass.</li>
+            <li>Add the chassis, battery, rider and average cargo mass to find the representative total mass.</li>
+            <li>Calculate the kinetic energy at 25 km/h, the speed at which electric motor assistance cuts out.</li>
+            <li>Estimate the acceleration time for each drive, using the combined power of the motor and rider.</li>
+            <li>Estimate the total time spent accelerating over 48 delivery stops.</li>
+          </ol>
+
           <div class="split">
-            <div><span class="equation"><math display="inline" displaystyle="true" style="font-weight: bold;"><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math></span><p><var>E</var><sub>k</sub> is kinetic energy in joules (J), <var>m</var> is mass in kg and <var>v</var> is speed in m/s. Divide km/h by 3.6 to get m/s.</p></div>
-            <div><span class="equation"><var>E</var><sub>total</sub> = <var>n</var> × <var>E</var><sub>k</sub></span><p><var>E</var><sub>total</sub> is total energy in J and <var>n</var> is the number of launches. Use 1 kJ = 1,000 J.</p></div>
+            <div>
+              <span class="equation">
+                <math display="inline" displaystyle="true" style="font-weight: bold;">
+                  <msub><mi>E</mi><mi>k</mi></msub>
+                  <mo>=</mo>
+                  <mfrac><mn>1</mn><mn>2</mn></mfrac>
+                  <mi>m</mi><msup><mi>v</mi><mn>2</mn></msup>
+                </math>
+              </span>
+              <p><var>E</var><sub>k</sub> is kinetic energy in joules (J), <var>m</var> is mass in kg and <var>v</var> is speed in m/s. Divide km/h by 3.6 to get m/s.</p>
+            </div>
+
+            <div>
+              <span class="equation">
+                <math display="inline" displaystyle="true" style="font-weight: bold;">
+                  <mi>t</mi><mo>=</mo>
+                  <mfrac>
+                    <msub><mi>E</mi><mi>k</mi></msub>
+                    <mi>P</mi>
+                  </mfrac>
+                </math>
+              </span>
+              <p><var>t</var> is acceleration time in seconds and <var>P</var> is the combined mechanical power of the motor and rider in watts (W).</p>
+            </div>
           </div>
+
           <div class="split" aria-label="Space for your working">
-            <div><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></div>
-            <div><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span><span class="write-line" aria-hidden="true"></span></div>
+            <div>
+              <p><strong>Representative total mass (kg)</strong></p>
+              <span class="write-line" aria-hidden="true"></span>
+              <span class="write-line" aria-hidden="true"></span>
+            </div>
+            <div>
+              <p><strong>Kinetic energy at 25 km/h (J)</strong></p>
+              <span class="write-line" aria-hidden="true"></span>
+              <span class="write-line" aria-hidden="true"></span>
+            </div>
           </div>
+
           <table class="data-table calculation-results">
             <caption>Your calculations</caption>
-            <colgroup><col style="width: 54%"><col style="width: 23%"><col style="width: 23%"></colgroup>
-            <thead><tr><th scope="col">Quantity</th><th scope="col">Compact</th><th scope="col">Large</th></tr></thead>
+            <colgroup>
+              <col style="width: 46%">
+              <col style="width: 18%">
+              <col style="width: 18%">
+              <col style="width: 18%">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Quantity</th>
+                <th scope="col">Economy</th>
+                <th scope="col">Balanced</th>
+                <th scope="col">Performance</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr><th scope="row">Representative total mass (kg)</th><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td></tr>
-              <tr><th scope="row">Energy per acceleration (kJ)</th><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td></tr>
-              <tr><th scope="row">Total for 48 accelerations (kJ)</th><td><span class="write-line" aria-hidden="true"></span></td><td><span class="write-line" aria-hidden="true"></span></td></tr>
+              <tr>
+                <th scope="row">Drive cost (£)</th>
+                <td>330</td>
+                <td>510</td>
+                <td>760</td>
+              </tr>
+              <tr>
+                <th scope="row">Combined motor and rider power (W)</th>
+                <td>140 + 95 = 235</td>
+                <td>200 + 95 = 295</td>
+                <td>250 + 95 = 345</td>
+              </tr>              <tr>
+                <th scope="row">Acceleration time (s)</th>
+                <td><span class="write-line" aria-hidden="true"></span></td>
+                <td><span class="write-line" aria-hidden="true"></span></td>
+                <td><span class="write-line" aria-hidden="true"></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Total time for 48 accelerations (min)</th>
+                <td><span class="write-line" aria-hidden="true"></span></td>
+                <td><span class="write-line" aria-hidden="true"></span></td>
+                <td><span class="write-line" aria-hidden="true"></span></td>
+              </tr>
             </tbody>
           </table>
         </section>
 
-        <p>This estimates mechanical energy for delivery starts. Actual speeds may be lower, and battery energy includes other effects.</p>
+        <p>This estimate assumes constant mechanical power and neglects resistance during acceleration. Actual acceleration times and speeds may differ. Time spent accelerating is only one part of the total journey time.</p>
+
         <section class="prompt" aria-labelledby="apply-calculation">
           <h3 id="apply-calculation">Putting your calculation to work</h3>
-          <p>How could you use these estimates to inform your next experiment or design decision?</p>
+          <p>What other factors might affect how quickly the bike accelerates? How could you use your calculations to inform your next experiment or design decision?</p>
           <span class="write-line" aria-hidden="true"></span>
           <span class="write-line" aria-hidden="true"></span>
         </section>
