@@ -134,6 +134,18 @@ $('components').addEventListener('change',e=>{
 });
 $('run').addEventListener('click',start);$('replay').addEventListener('click',start);$('pause').addEventListener('click',()=>{playing=!playing;lastFrame=null;render();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;lastFrame=null;render();}});
+document.addEventListener('keydown',async event=>{
+ if(event.defaultPrevented||event.repeat||event.altKey||event.ctrlKey||event.metaKey)return;
+ if(event.key!=='f'&&event.key!=='F')return;
+ if(!document.fullscreenEnabled)return;
+ event.preventDefault();
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else await document.documentElement.requestFullscreen();
+ }catch(error){
+  console.warn('Full screen unavailable',error);
+ }
+});
 function frame(now){if(playing&&experiment){if(lastFrame!==null)elapsed=Math.min(experiment.end,elapsed+Math.min((now-lastFrame)/1000,.25)*Number($('rate').value));lastFrame=now;render();}else lastFrame=null;requestAnimationFrame(frame);}
 function renderResults(){
  const history=cityHistory[route],city=JOBS[route].city;

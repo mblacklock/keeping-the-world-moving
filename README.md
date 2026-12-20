@@ -86,7 +86,7 @@ Both outputs come from the same editable source. Do not maintain distribution fi
 
 - **London** is a 40 kg job with 48 drops across two fictional 6 km loops in Soho and Covent Garden. The flat 100 m depot access repeats for Compact. All four cities use the shared 25 km/h operating ceiling with a separately modelled 25 km/h assistance cutoff. [Approved investigation](docs/experiments/london-investigation.md#revised-distance-study) · [Current v0.22 results](docs/all-runs-v22.md)
 
-On desktop the dashboard shows the build, playback and two latest results together. On smaller screens the panels stack and scroll with the page.
+On desktop the dashboard shows the build, playback and two latest results together. On smaller screens the panels stack and scroll with the page. Press F to enter or exit full screen in either city experiments or Fleet review.
 
 ## Fleet review
 
