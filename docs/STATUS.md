@@ -19,7 +19,7 @@ The Sheffield hill-start and stall enquiry has been superseded. Starting capabil
 
 All 36 automated tests passed. London matches the approved investigation for all 27 builds. Milton Keynes, Sheffield and Greater Manchester match their existing numerical baselines. Chrome verified the hosted and offline standalone builds, including all 27 London runs, separate histories and CSV exports, component persistence and run reset on city switches. The owner reviewed the Sheffield interaction. Learner delivery and checks on institution-managed devices are still pending. Hosting and distribution are undecided.
 
-[v0.20 printable results](../learning/paper/delivery-job-results-v20.html) cover all four approved cities. The complete paper fallback is pending.
+The [simulator contingency pack](../learning/paper/README.md) provides a component catalogue, 108 city results, Sheffield climbing speeds and a shared-fleet comparison. Mentors use it with the existing worksheets and calculations, revealing results for configurations students choose. Battery-exhausted rows use the observed playback endpoint.
 
 **One company, one bike** is playable from the existing navigation. It evaluates the selected bike immediately in all four cities and can retain one build for comparison during the session. Its 108 city results match the [approved common-bike investigation](experiments/fleet-investigation.md), including 15 fleet finishers. Chrome verified selection, incomplete outcomes, comparison and preserved city histories in the hosted and offline builds.
 
@@ -29,9 +29,11 @@ All four city student activities are approved, subject to integrated session reh
 
 The [shared-fleet activity](../learning/student/shared-fleet.html) is ready for rehearsal. The [single A4 sheet](../learning/output/student/shared-fleet.pdf) guides a 25-minute mentor-facilitated discussion. The group shares city evidence, compares builds in Fleet review and justifies a common specification that finishes all four jobs.
 
-The [20-slide offline presentation](../learning/presentation/index.html), [widescreen PDF](../learning/output/presentation/keeping-the-world-moving.pdf) and [slide-level presenter notes](../learning/presentation/PRESENTER_NOTES.md) cover the 120-minute session, with protected time for five near-peer contributions. The presentation is approved, subject to integrated session rehearsal.
+The [21-slide standalone presentation](../learning/output/presentation/keeping-the-world-moving.html), [optional widescreen PDF backup](../learning/output/presentation/keeping-the-world-moving.pdf) and [slide-level presenter notes](../learning/presentation/PRESENTER_NOTES.md) cover the 120-minute session, with protected time for five near-peer contributions. The presentation is approved, subject to integrated session rehearsal.
 
-The [23 November 2026 meeting decisions](DECISIONS.md#imeche-meeting-decisions--23-november-2026) set the mid-December target and the preferred three-pair format. The exact delivery date remains to be confirmed. Complete the detailed facilitator guide and paper fallback, then rehearse the integrated session before delivery. See [TODO.md](../TODO.md) for remaining work.
+Chrome verified the standalone presentation from a directory containing only its HTML file, with network access disabled. All 23 images loaded, and slide navigation, full-screen mode and embedded credits worked offline.
+
+The [23 November 2026 meeting decisions](DECISIONS.md#imeche-meeting-decisions--23-november-2026) set the mid-December target and the preferred three-pair format. The exact delivery date remains to be confirmed. The [facilitator guide](../learning/facilitator/guide.html) and [print PDF](../learning/output/facilitator/guide.pdf) are available for review. The guide preserves eight minutes for the specialist calculation, including a one-minute intervention on slides 12 and 13, and summarises the fleet investigation in its mentor-only reference. Rehearse the integrated session, including the contingency pack, before delivery. See [TODO.md](../TODO.md) for remaining work.
 
 ## Historical evidence
 

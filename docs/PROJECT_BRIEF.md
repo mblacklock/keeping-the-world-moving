@@ -54,7 +54,7 @@ The common specification should involve meaningful compromises supported by engi
 | Simulator | Select components, run/replay the experiment, observe behaviour and results, compare and export evidence |
 | Student activity | Short useful estimates/calculations, predictions, interpretations and justified recommendations |
 | Facilitator guide | Discussion, assumptions, genuine mentor experiences and later client constraints |
-| Paper fallback | Same components and model outcomes, available as printed experimental evidence |
+| [Simulator contingency pack](../learning/paper/README.md) | Mentors reveal model outcomes for the builds students choose. Use the existing worksheets and calculations. |
 
 No equations, written-answer fields, compulsory calculations, grading or educational script inside the simulator. No automatic recommended build. No stereotyped design cues or fabricated mentor/student feedback.
 

@@ -5,9 +5,10 @@ Updated 14 December 2026. See [current status](docs/STATUS.md), [decisions](docs
 ## Delivery-ready draft by mid-December 2026
 
 - [ ] Confirm the delivery date and agree the two-hour running order, timing, pair assignments and transitions. Plan for about six Year 12 students, ideally three pairs. Everyone starts in Milton Keynes, then each pair investigates one specialist city.
-- [x] Build the [two-hour presentation](learning/presentation/index.html) and [slide-level notes](learning/presentation/PRESENTER_NOTES.md), including five near-peer contributions.
-- [ ] Complete the detailed facilitator guide, including setup, expected outcomes, student support and instructions for the practical fallback.
-- [ ] Complete the practical paper fallback using the approved city activities and printable evidence.
+- [x] Build the [two-hour standalone presentation](learning/output/presentation/keeping-the-world-moving.html) and [slide-level notes](learning/presentation/PRESENTER_NOTES.md), including five near-peer contributions.
+- [x] Draft the [facilitator guide](learning/facilitator/guide.html), including setup, expected outcomes, student support and technical contingencies.
+- [ ] Review the facilitator guide during integrated rehearsal.
+- [x] Generate the [simulator contingency pack](learning/paper/README.md) and add mentor instructions to the facilitator guide.
 - [ ] Rehearse the complete session, including slide transitions, five near-peer contributions, support during the four approved city activities, the [25-minute shared-fleet challenge](learning/student/shared-fleet.html) and the paper fallback. Check the intended classroom devices and accessibility needs. Confirm static hosting, standalone HTML or both for distribution.
 
 ## Established baseline

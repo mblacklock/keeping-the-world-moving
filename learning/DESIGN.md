@@ -4,7 +4,7 @@
 
 ## Milton Keynes introduction
 
-Keep the first activity low-pressure and easy to start. Use one A4 page and four stages over 25 minutes. Introduce the job (3 min), build and explore (10 min), compare a journey-time calculation with a run (5 min), then choose a bike to take to the next city (7 min). Students record their calculation and component choices. Let them develop confidence with the simulator before asking for a formal investigation or justification in a specialist city.
+Keep the first activity low-pressure and easy to start. Use one A4 page and four stages over 25 minutes. Introduce the job (3 min), build and explore (10 min), compare a journey-time calculation with a run (5 min), then choose a preferred design for the Milton Keynes job (7 min). Students decide what matters to them and record their calculation and component choices. Let them develop confidence with the simulator before asking for a formal investigation or justification in a specialist city.
 
 ## Five-stage approach
 

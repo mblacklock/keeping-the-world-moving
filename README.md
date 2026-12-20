@@ -19,7 +19,7 @@ The purpose is to develop engineering confidence, creativity, experimentation an
 
 ## Delivery milestone
 
-The mid-December 2026 milestone is a delivery-ready two-hour draft for about six Year 12 students, preferably three pairs. Everyone starts in Milton Keynes and each pair investigates one specialist city before the fleet challenge. The four city student activities are approved, subject to integrated rehearsal. The [25-minute shared-fleet group sheet](learning/student/shared-fleet.html) is ready for rehearsal with the simulator’s Fleet review. The [two-hour presentation](learning/presentation/index.html) and [slide-level presenter notes](learning/presentation/PRESENTER_NOTES.md) are available. The presentation is approved, subject to integrated session rehearsal. The detailed facilitator guide, paper fallback and integrated rehearsal remain outstanding. See the [meeting decisions](docs/DECISIONS.md#imeche-meeting-decisions--23-november-2026) and [work list](TODO.md).
+The mid-December 2026 milestone is a delivery-ready two-hour draft for about six Year 12 students, preferably three pairs. Everyone starts in Milton Keynes and each pair investigates one specialist city before the fleet challenge. The four city student activities are approved, subject to integrated rehearsal. The [25-minute shared-fleet group sheet](learning/student/shared-fleet.html) is ready for rehearsal with the simulator’s Fleet review. The [standalone two-hour presentation](learning/output/presentation/keeping-the-world-moving.html) and [slide-level presenter notes](learning/presentation/PRESENTER_NOTES.md) are available. The standalone HTML is the primary delivery format, with a [widescreen PDF](learning/output/presentation/keeping-the-world-moving.pdf) as an optional backup. The presentation is approved, subject to integrated session rehearsal. The [facilitator guide](learning/facilitator/guide.html) is available for review. The [printable contingency pack](learning/paper/README.md) lets mentors reveal simulator results for student-selected builds using the existing worksheets and calculations. Integrated rehearsal is pending. See the [meeting decisions](docs/DECISIONS.md#imeche-meeting-decisions--23-november-2026) and [work list](TODO.md).
 
 ## Start here
 
@@ -41,8 +41,8 @@ TODO.md            Prioritized outstanding work
 learning/
   presentation/    Offline deck, presenter notes and visual assets
   student/         Student activity sheets and shared-fleet challenge
-  facilitator/     Mentor guides and session plan (current drafting pending)
-  paper/           Printable experimental evidence and future paper pack
+  facilitator/     Facilitator guide and mentor references
+  paper/           Simulator contingency pack and printable engineering evidence
 src/               Can You Deliver? simulator source
 tests/             Model, geometry, regression and build checks
 scripts/           Serve, test-support, build and result generators

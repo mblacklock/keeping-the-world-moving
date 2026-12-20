@@ -1,27 +1,13 @@
-# Printable experiment resources
+# Simulator contingency pack
 
-Updated: 2 December 2026.
+- [Open the pack in the browser](contingency-pack.html)
+- [Print the six-page A4 pack](../output/paper/contingency-pack.pdf)
+- [Facilitator instructions](../facilitator/guide.html#contingencies)
 
-## Current model-generated evidence
+Use the existing [student sheets and calculations](../student/README.md). Share the component catalogue and keep the result pages with the mentor. When students request a run, give them the result for their chosen city, chassis, drive and battery. At the usual fleet reveal, look up their chosen build across all four cities.
 
-[Delivery job result tables — v0.20](delivery-job-results-v20.html) cover the four playable jobs. Open the HTML in a browser and print it.
+The four city tables contain 108 results, including the steady speed on the Sheffield teaching climb. Completed rows include the depot return. Battery-exhausted rows show observed playback readings at the point the battery ran out. The fleet table gives all 27 builds' outcomes and usable reserves by city, with detailed readings in the city tables.
 
-These result tables are experimental evidence, not a completed student worksheet or approved paper lesson. Negative reserve means the battery runs out: full-job time and energy then describe a projection, while the simulator's observed run ends earlier. Sheffield has no fixed budget or deadline.
+From the repository root, run `npm run build:learning-pdfs -- --paper` to regenerate both files directly from the current simulator model. Run `node learning/scripts/build-contingency-pack.mjs` for the HTML alone. Keep the HTML with the shared learning styles for offline use.
 
-Regenerate the numerical baseline and matching printable tables together from the repository root:
-
-```powershell
-node scripts/generate-results.mjs
-```
-
-The generator writes the current paper file into this directory and numerical fixtures into `tests/fixtures/`. Do not edit generated HTML manually. Raw run exports and the technical audit remain in `docs/`.
-
-## Mid-December practical fallback requirement
-
-The delivery-ready draft needs a practical fallback that supports Milton Keynes, one assigned specialist city per pair, evidence sharing and the final common-bike decision without the interactive simulator. Expect approximately six Year 12 students in three pairs, adaptable after trial delivery. The tables supply experimental evidence. The complete paper activity is outstanding.
-
-Plan clear facilitator instructions, student tasks and usable evidence for the fallback, and rehearse it with the complete session. Keep calculations tied to experimentation and design choices, avoiding “maths” and “physics” as student-facing headlines. See the [Notion project plan](https://app.notion.com/p/421bfb2f7762815ebbd4eef6da98057a).
-
-## Historical resources
-
-The [original handover reference folder](../../docs/archive/handover/reference/) contains the older paper fallback and city-result resources alongside the provisional activity sheets. They do not match the current job definitions and must be revised before use. Keep the archive intact for provenance.
+The [v0.20 engineering tables](delivery-job-results-v20.html) retain full-job projections, including projected demand where the battery runs out. See the [documentation index](../../docs/README.md) for other numerical references and the historical handover.

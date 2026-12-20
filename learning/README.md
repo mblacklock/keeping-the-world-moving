@@ -7,13 +7,13 @@ Updated 14 December 2026.
 | Folder | Delivery work outstanding |
 |---|---|
 | [Student activities](student/README.md) | All four city activities approved, subject to integrated rehearsal. The shared-fleet sheet is ready for rehearsal. |
-| [Presentation](presentation/index.html) | 20-slide offline deck approved, subject to integrated session rehearsal. Slide-level presenter notes are available. |
-| [Facilitator materials](facilitator/README.md) | Detailed facilitator guide and delivery setup |
-| [Paper fallback](paper/README.md) | A complete practical activity, supported by the available v0.20 printable evidence |
+| [Standalone presentation](output/presentation/keeping-the-world-moving.html) | 21-slide offline deck approved, subject to integrated session rehearsal. Slide-level presenter notes are available. |
+| [Facilitator materials](facilitator/README.md) | Facilitator guide available for review and integrated rehearsal. |
+| [Simulator contingency pack](paper/README.md) | Mentor lookup tables for use with the existing student activities. Ready for integrated rehearsal. |
 
 ## HTML masters and PDF outputs
 
-Edit the HTML in the relevant learning folder. Use the [shared design system](DESIGN.md) for layout, typography and print. Keep the HTML and its relative `styles/` folder together for offline use.
+Edit the student, facilitator and [presentation HTML master](presentation/index.html) in the relevant learning folder. The standalone presentation and contingency pack HTML are generated. Use the [shared design system](DESIGN.md) for layout, typography and print.
 
 - [Milton Keynes activity in the browser](student/milton-keynes.html)
 - [Milton Keynes activity for printing](output/student/milton-keynes.pdf)
@@ -26,17 +26,18 @@ Edit the HTML in the relevant learning folder. Use the [shared design system](DE
 - [Shared-fleet activity in the browser](student/shared-fleet.html)
 - [Shared-fleet activity for printing](output/student/shared-fleet.pdf)
 
-From the repository root, run `npm run build:learning-pdfs` to build the student PDFs and presentation. To rebuild the presentation alone, run `npm run build:learning-pdfs -- --presentation`. The builder uses installed Chrome, Chromium or Edge. Set `LEARNING_BROWSER` to the full path of the browser executable if it is installed in a custom location. No browser download or npm package install is required. Generated PDFs go to `learning/output/` under the same audience folder as the HTML. After editing, rebuild and check every page before distributing the PDFs.
+From the repository root, run `npm run build:learning-pdfs` to build the student PDFs, standalone presentation and its PDF, facilitator guide and contingency pack. To regenerate both presentation formats from the same editable source, run `npm run build:learning-pdfs -- --presentation`. For the guide alone, run `npm run build:learning-pdfs -- --facilitator`. To regenerate the contingency pack HTML and PDF, run `npm run build:learning-pdfs -- --paper`. The builder uses installed Chrome, Chromium or Edge. Set `LEARNING_BROWSER` to the full path of the browser executable if it is installed in a custom location. No browser download or npm package install is required. Generated files go to `learning/output/`. After editing, rebuild and check the outputs before distributing them.
 
 ## Presenting offline
 
-Open [the presentation](presentation/index.html) in a browser from a local copy of `learning/`. Keep the `presentation/` and `styles/` directories together. Use the arrows or Page Up and Page Down to change slide, Home and End to jump, and **F** or the **Full screen** button to present. Open the simulator separately and keep it on Milton Keynes until the first delivery activity. Switch to Fleet review after the reveal.
+Open [keeping-the-world-moving.html](output/presentation/keeping-the-world-moving.html) in a browser as the primary presentation. It contains all images, styles, slide controls and image credits and can be copied by itself to a classroom computer or USB drive. Use the arrows or Page Up and Page Down to change slide, Home and End to jump, and **F** or the **Full screen** button to present. Select **Credits** to read the embedded asset register. Open the simulator separately and keep it on Milton Keynes until the first delivery activity. Switch to Fleet review after the reveal.
 
-- [Widescreen presentation PDF](output/presentation/keeping-the-world-moving.pdf)
+- [Widescreen presentation PDF (optional backup)](output/presentation/keeping-the-world-moving.pdf)
+- [Editable presentation master](presentation/index.html)
 - [Presenter notes and timings](presentation/PRESENTER_NOTES.md)
 - [Photo credits and asset sources](presentation/ASSETS.md)
 
-The PDF is 16:9 with one slide on each page. The slide-level notes are a separate document. The build refreshes the presentation route diagrams from the simulator. The dashboard images are static captures of the simulator.
+The optional PDF is 16:9 with one slide on each page. It is printed from the generated standalone HTML during the same build. The slide-level notes are a separate document. The build refreshes the presentation route diagrams from the simulator. The dashboard images are static captures of the simulator.
 
 ## Guided discovery in every city
 
@@ -48,7 +49,7 @@ Use the Sheffield activity as the specialist prototype. For its roughly 40-minut
 
 ## Teaching sequence
 
-1. Everyone starts in **Milton Keynes**. Use the [one-page introduction](student/milton-keynes.html) to get comfortable with the controls, compare a simple journey-time estimate with a run and choose a starting bike for the next city.
+1. Everyone starts in **Milton Keynes**. Use the [one-page introduction](student/milton-keynes.html) to get comfortable with the controls, compare a simple journey-time estimate with a run and choose a preferred bike for the Milton Keynes job.
 2. Each student investigates one assigned specialist city. **Sheffield** foregrounds drive capability and uses force and power to predict and explain steady speed on the sustained 9.5% climb. **Greater Manchester** foregrounds chassis capacity through payload, distance and repeat trips. **London** foregrounds repeated acceleration, vehicle mass and kinetic energy.
 3. The facilitator reveals [**One company, one bike**](student/shared-fleet.html) after the specialist investigations. Allow 25 minutes for the group to share evidence, negotiate and use **Fleet review** to justify a common specification that finishes all four jobs. Use one sheet per group. The city calculations supply the engineering analysis.
 4. Reflect on creativity, sustainability, making the world better and engineering careers through authentic undergraduate experiences.

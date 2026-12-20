@@ -18,7 +18,8 @@ Updated: 2 December 2026.
 - [`sheffield-all-combos-v19.md`](sheffield-all-combos-v19.md) / matching CSV: 27 Sheffield configurations.
 - [`all-runs-v20.md`](all-runs-v20.md) / matching CSV: current specialist-city runs, with London checked against its [frozen investigation](../tests/fixtures/london-approved-investigation.csv).
 - [Greater Manchester investigation](experiments/greater-manchester-investigation.md): approved 3 km case and comparison against three other access lengths.
-- [`delivery-job-results-v20.html`](../learning/paper/delivery-job-results-v20.html): printable results for all four playable cities, under `learning/paper/`.
+- [Simulator contingency pack](../learning/paper/README.md) for mentor lookup of observed results in all four cities and the fleet challenge.
+- [v0.20 engineering tables](../learning/paper/delivery-job-results-v20.html) with full-job projections for all four cities.
 
 These are model outputs, not a record of every manually clicked browser attempt. For a battery-exhausted run, full-job time/energy describe a projection; the CSV also provides observed stopping outcomes. The v0.20 evidence uses the v0.16 components and v0.14 physics. The [Milton Keynes reference](experiments/milton-keynes-route-0-v19.md) covers its 27 builds. The [before/after review](experiments/drive-efficiency-v13.md) links the retained v0.12 evidence.
 

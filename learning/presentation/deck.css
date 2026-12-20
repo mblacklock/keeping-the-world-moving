@@ -21,6 +21,7 @@ body { margin: 0; background: var(--ink); color: var(--ink); font-family: var(--
 .slide :is(h1, h2, h3) { line-height: 1.03; text-wrap: balance; }
 .slide h1 { font-size: 6.1cqw; letter-spacing: -.065em; }
 .slide h2 { font-size: 4.3cqw; letter-spacing: -.045em; }
+.slide #s4 { font-size: 3.7cqw; white-space: nowrap; }
 .slide h3 { font-size: 2.35cqw; letter-spacing: -.02em; }
 .slide .stage { font-size: 1.32cqw; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: #62458d; }
 .slide .number { position: absolute; bottom: 1.55cqw; right: 2.5cqw; font-size: 1.3cqw; font-variant-numeric: tabular-nums; color: inherit; z-index: 2; }
@@ -51,6 +52,10 @@ body { margin: 0; background: var(--ink); color: var(--ink); font-family: var(--
 .photo-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .photo-grid .photo img { height: 13.2cqw; }
 .photo-pair .photo img { height: 23cqw; }
+.delivery-problems { width: 76cqw; align-self: center; grid-template-columns: 3fr 2fr; }
+.delivery-problems .photo img { height: 24cqw; }
+.delivery-problems .photo img[src$="/beijing-traffic-jam.jpg"] { object-position: center 43%; }
+.delivery-problems .photo img[src$="/stoney-street-delivery-access.jpg"] { object-position: center 75%; }
 .careers .photo img { height: 12.4cqw; }
 .careers figcaption span { display: block; font-size: 1.2cqw; font-weight: 400; margin-top: .25cqw; }
 .photo img[src$="/bicycle.jpg"] { object-position: center 56%; }
@@ -77,12 +82,18 @@ body { margin: 0; background: var(--ink); color: var(--ink); font-family: var(--
 .metrics { display: flex; gap: 2cqw; padding: 0; list-style: none; font-size: 1.55cqw; }
 .metrics li { border-top: .16cqw solid var(--purple); padding-top: .5cqw; }
 .metrics strong { display: block; font-size: 3.7cqw; line-height: 1.08; }
+.city-intro { gap: 1.2cqw; }
+.city-intro-heading { display: grid; gap: .35cqw; }
+.city-intro .split { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.city-intro .photo img { height: 26cqw; }
+.city-intro .map { height: 25cqw; }
+.city-intro-job { display: grid; justify-items: center; gap: .5cqw; }
 .steps { display: flex; flex-wrap: wrap; align-items: center; gap: .7cqw 1cqw; padding: 0; list-style: none; font-size: 1.64cqw; font-weight: 720; }
 .steps li + li::before { content: "→"; margin-right: 1cqw; color: var(--purple); }
 .dark .steps li + li::before { color: var(--lime); }
 .city-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3cqw; }
 .city-grid article { display: grid; gap: .6cqw; padding: 1.2cqw; background: var(--paper); }
-.city-grid img { display: block; width: 100%; height: 17cqw; object-fit: contain; }
+.city-grid img { display: block; width: 100%; height: 20cqw; object-fit: cover; }
 .city-grid p { font-size: 1.55cqw; }
 .how-to { gap: 1.05cqw; padding-block: 2.65cqw 3.7cqw; }
 .demo { position: relative; align-self: center; flex-shrink: 0; }
