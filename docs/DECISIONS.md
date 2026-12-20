@@ -8,7 +8,7 @@ Approved and implemented for all four active city jobs. Motor assistance retains
 
 ## Greater Manchester proportional route — 20 December 2026
 
-Approved and implemented at v0.22: three 4 km districts, 2 km access each way, unchanged gradients, 72 kg and 18 deliveries. Use the [approved access and mechanical energy investigation](experiments/manchester-access-25kmh-investigation.md). The investigation includes a full mechanical energy balance using achievable cruise speeds and drag forces. As of commit `2e1d6d5f`, the student calculation compares only rolling resistance and rolling work for Compact and Large with Economy / 350 Wh. The full balance remains supplementary mentor knowledge. Sixteen common specifications complete every city. The [v0.21 Manchester job](archive/greater-manchester-v21-job.json) and its numerical evidence are historical. The catalogue, shared speed policy and physics remain unchanged.
+Approved and implemented at v0.22: three 4 km districts, 2 km access each way, unchanged gradients, 72 kg and 18 deliveries. Use the [approved access and mechanical energy investigation](experiments/manchester-access-25kmh-investigation.md). The investigation includes a full mechanical energy balance using achievable cruise speeds and drag forces. As of commit `2e1d6d5f`, the student calculation compares only rolling resistance and rolling work for Compact and Large with Economy / 350 Wh. The full balance remains in the internal investigation record. Sixteen common specifications complete every city. The [v0.21 Manchester job](archive/greater-manchester-v21-job.json) and its numerical evidence are historical. The catalogue, shared speed policy and physics remain unchanged.
 
 ## Title and repository organization
 

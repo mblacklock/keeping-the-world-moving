@@ -25,7 +25,7 @@ The [simulator contingency pack](../learning/paper/README.md) provides a compone
 
 ## Delivery-ready draft
 
-Learning resources and printable numerical evidence use the v0.22 baseline. The facilitator guide and active documentation are synchronised with the approved activities in commit `2e1d6d5f`. The full Manchester energy balance is supplementary mentor knowledge.
+Learning resources and printable numerical evidence use the v0.22 baseline. The facilitator guide and active documentation are synchronised with the approved activities in commit `2e1d6d5f`. The facilitator guide uses the rolling-work calculation and simulator comparisons. The earlier full Manchester energy balance remains in the internal investigation.
 
 All five student activities (Milton Keynes, Sheffield, Greater Manchester, London and shared fleet) are approved, subject to integrated rehearsal. Print the [one-page Milton Keynes introduction](../learning/output/student/milton-keynes.pdf) and the three-page specialist activities for [Sheffield](../learning/output/student/sheffield.pdf), [Greater Manchester](../learning/output/student/greater-manchester.pdf) and [London](../learning/output/student/london.pdf).
 
