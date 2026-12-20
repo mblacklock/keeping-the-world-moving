@@ -25,3 +25,23 @@ a { color: inherit; }
 .route-map[data-route="mk"] .route-plan { max-height: 59mm; }
 .experiment-sheet .response-grid { row-gap: 3px; }
 .calculation-results th, .calculation-results td { padding-block: 2px; }
+
+/* Keep the approved specialist calculations and their writing space on one sheet. */
+.sheet[aria-labelledby="understand"] { line-height: 1.22; }
+.sheet[aria-labelledby="understand"] h2 { font-size: 20pt; }
+.sheet[aria-labelledby="understand"] .doc-header { margin-bottom: 8px; }
+.sheet[aria-labelledby="understand"] .sheet-body { padding-bottom: 5px; }
+.sheet[aria-labelledby="understand"] .stack > * + * { margin-top: 5px; }
+.sheet[aria-labelledby="understand"] .tight > * + * { margin-top: 4px; }
+.sheet[aria-labelledby="understand"] :is(.calculation, .prompt, .diagram) { padding-block: 5px; }
+.sheet[aria-labelledby="understand"] ol { margin-block: 4px; }
+.sheet[aria-labelledby="understand"] .data-table :is(th, td) { padding-block: 3px; }
+.sheet[aria-labelledby="understand"] .calculation-results :is(th, td) { padding-block: 2px; }
+
+/* The two expanded mentor references retain their original page assignments. */
+.facilitator-guide .sheet:is([aria-labelledby="reference-work"], [aria-labelledby="reference-launch"]) {
+  line-height: 1.25;
+}
+.facilitator-guide .sheet:is([aria-labelledby="reference-work"], [aria-labelledby="reference-launch"]) .stack > * + * { margin-top: 6px; }
+.facilitator-guide .sheet:is([aria-labelledby="reference-work"], [aria-labelledby="reference-launch"]) .tight > * + * { margin-top: 5px; }
+.facilitator-guide .sheet:is([aria-labelledby="reference-work"], [aria-labelledby="reference-launch"]) .data-table :is(th, td) { padding-block: 3px; }

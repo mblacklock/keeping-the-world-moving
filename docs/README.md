@@ -17,7 +17,7 @@ Updated: 20 December 2026.
 
 - [`sheffield-all-combos-v22.md`](sheffield-all-combos-v22.md) / matching CSV: 27 Sheffield configurations.
 - [`all-runs-v22.md`](all-runs-v22.md) / matching CSV: current specialist-city runs, with London checked against its [frozen investigation](../tests/fixtures/london-approved-investigation.csv).
-- [Manchester 25 km/h access-length investigation](experiments/manchester-access-25kmh-investigation.md): approved route and mechanical energy balance. The [original lower-cap investigation](experiments/greater-manchester-investigation.md) is historical.
+- [Manchester 25 km/h access-length investigation](experiments/manchester-access-25kmh-investigation.md): approved route evidence and supplementary mentor mechanical energy balance. The [original lower-cap investigation](experiments/greater-manchester-investigation.md) is historical.
 - [Simulator contingency pack](../learning/paper/README.md) for mentor lookup of observed results in all four cities and the fleet challenge.
 - [v0.22 engineering tables](../learning/paper/delivery-job-results-v22.html) provide the current printable results.
 

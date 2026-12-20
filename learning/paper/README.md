@@ -4,7 +4,7 @@
 - [Print the six-page A4 pack](../output/paper/contingency-pack.pdf)
 - [Facilitator instructions](../facilitator/guide.html#contingencies)
 
-Use the existing [student sheets and calculations](../student/README.md). Share the component catalogue and keep the result pages with the mentor. When students request a run, give them the result for their chosen city, chassis, drive and battery. At the usual fleet reveal, look up their chosen build across all four cities.
+Use the five approved [student sheets and calculations](../student/README.md). Share the component catalogue and keep the result pages with the mentor. When students request a run, give them the result for their chosen city, chassis, drive and battery. At the usual fleet reveal, look up their chosen build across all four cities.
 
 The four city tables contain 108 results, including the steady speed on the Sheffield teaching climb. Completed rows include the depot return. Battery-exhausted rows show observed playback readings at the point the battery ran out. The fleet table gives all 27 builds' outcomes and usable reserves by city, with detailed readings in the city tables.
 

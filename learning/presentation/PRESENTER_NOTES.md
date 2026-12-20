@@ -1,6 +1,6 @@
 # Presenter notes
 
-Allow **120 minutes**. Before students arrive, open the [standalone offline presentation](../output/presentation/keeping-the-world-moving.html) and the simulator separately. Have the approved activity sheets ready. Keep the shared-fleet sheet out of sight until slide 14. Plan for three specialist pairs where attendance allows. Assign the three cities so their perspectives are represented in the final discussion.
+Allow **120 minutes**. Before students arrive, open the [standalone offline presentation](../output/presentation/keeping-the-world-moving.html) and the simulator separately. Have all five approved student activity sheets ready. Keep the shared-fleet sheet out of sight until slide 14. Plan for three specialist pairs where attendance allows. Assign the three cities so their perspectives are represented in the final discussion.
 
 | Part | Slides | Minutes | Elapsed time |
 |---|---|---:|---:|
@@ -38,7 +38,7 @@ Allow **120 minutes**. Before students arrive, open the [standalone offline pres
 | 12. Design beyond trial and error | About 15 sec | Connect the Milton Keynes prediction and experiment to using maths and physics to inform design decisions in the specialist cities. Pose the question on the slide. |
 | 13. Using engineering to make decisions | About 45 sec | **Near-peer 3.** Share one short, authentic project example. Explain how a calculation or engineering principle influenced your design. Invite students to apply that connection to their own calculation. |
 
-Allow about 3 minutes for discovery and 7 for exploration, then 8 for understanding (about one minute for slides 12 and 13 together and seven minutes for student calculations), 17 for experimentation and 5 for recommendations. Invite teams to run as many tests as they like and record two investigations that helped them understand the problem or improve their design. Ask each team to bring one finding with evidence to the next section.
+Allow about 3 minutes for discovery and 7 for exploration, then 8 for understanding (about one minute for slides 12 and 13 together and seven minutes for student calculations), 17 for experimentation and 5 for recommendations. The calculations predict Sheffield climbing speed from force and power, Greater Manchester rolling work from mass and distance (Compact and Large, Economy / 350 Wh), and London acceleration time from kinetic energy and wheel power (Utility / 200 Wh, three drives, 48 accelerations). Invite teams to run as many tests as they like and record two investigations that helped them understand the problem or improve their design. Ask each team to bring one finding with evidence to the next section.
 
 ## Shared-fleet challenge · 25 min
 

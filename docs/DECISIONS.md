@@ -1,6 +1,6 @@
 # Current decisions
 
-Updated 14 December 2026. This record distinguishes current decisions from superseded approaches. See [status](STATUS.md) for the implemented baseline and [TODO](../TODO.md) for outstanding work.
+Updated 20 December 2026. This record distinguishes current decisions from superseded approaches. See [status](STATUS.md) for the implemented baseline and [TODO](../TODO.md) for outstanding work.
 
 ## 25 km/h operating ceiling — 20 December 2026
 
@@ -8,7 +8,7 @@ Approved and implemented for all four active city jobs. Motor assistance retains
 
 ## Greater Manchester proportional route — 20 December 2026
 
-Approved and implemented at v0.22: three 4 km districts, 2 km access each way, unchanged gradients, 72 kg and 18 deliveries. Use the [approved access and mechanical energy investigation](experiments/manchester-access-25kmh-investigation.md). The student calculation compares controlled Economy / 350 Wh builds using supplied achievable cruise speeds and drag forces. Sixteen common specifications complete every city. The [v0.21 Manchester job](archive/greater-manchester-v21-job.json) and its numerical evidence are historical. The catalogue, shared speed policy and physics remain unchanged.
+Approved and implemented at v0.22: three 4 km districts, 2 km access each way, unchanged gradients, 72 kg and 18 deliveries. Use the [approved access and mechanical energy investigation](experiments/manchester-access-25kmh-investigation.md). The investigation includes a full mechanical energy balance using achievable cruise speeds and drag forces. As of commit `2e1d6d5f`, the student calculation compares only rolling resistance and rolling work for Compact and Large with Economy / 350 Wh. The full balance remains supplementary mentor knowledge. Sixteen common specifications complete every city. The [v0.21 Manchester job](archive/greater-manchester-v21-job.json) and its numerical evidence are historical. The catalogue, shared speed policy and physics remain unchanged.
 
 ## Title and repository organization
 
@@ -79,7 +79,7 @@ Sheffield foregrounds drive capability on climbs, Greater Manchester chassis cap
 - Greater Manchester replaces Melbourne in the teaching plan. Its agreed focus is chassis capacity. The inherited Melbourne-derived job is archived. London foregrounds repeated acceleration. Battery reserve remains an observable outcome. Its inherited numerical job and client assumptions were provisional.
 - Greater Manchester became playable before the London scenario was approved. The [project brief](PROJECT_BRIEF.md#intended-story) records the session sequence.
 - Groups investigate one assigned expansion city. The facilitator introduces **one company, one bike** after those investigations. Different local priorities should create a real compromise with overlapping benefits and no predetermined winner. Discuss the practical benefits of standardising the fleet when revealing the [25-minute group challenge](../learning/student/shared-fleet.html). Students use their city evidence and Fleet review to negotiate a specification that completes all four jobs. Reflection uses authentic undergraduate experiences.
-- The fleet review screen is implemented. All four city activities are approved, subject to integrated rehearsal. The shared-fleet sheet is ready for rehearsal. The 21-slide presentation is approved, subject to integrated session rehearsal. Its standalone HTML is the primary delivery format, generated alongside an optional PDF backup from the editable deck. The facilitator guide is available for review. The [contingency pack](../learning/paper/README.md) uses the existing student worksheets and calculations. Mentors reveal model-generated outcomes for student-selected configurations and use the shared-fleet table after the usual reveal. Integrated rehearsal is pending.
+- The fleet review screen is implemented. All five student activities (Milton Keynes, Sheffield, Greater Manchester, London and shared fleet) are approved, subject to integrated rehearsal. The 21-slide presentation is approved, subject to integrated session rehearsal. Its standalone HTML is the primary delivery format, generated alongside an optional PDF backup from the editable deck. The facilitator guide is synchronised and ready for independent review before integrated rehearsal. The [contingency pack](../learning/paper/README.md) uses the existing student worksheets and calculations. Mentors reveal model-generated outcomes for student-selected configurations and use the shared-fleet table after the usual reveal. Integrated rehearsal is pending.
 
 ## Historical Route 0 numerical investigation
 
@@ -127,7 +127,7 @@ Milton Keynes keeps a 2% climb within a broader rise and a stepped descent. Shef
 
 ### Adopt the 12 km London route (2 December 2026)
 
-Enable the two fictional 6 km loops in Soho and Covent Garden. Each district has 24 drops and 20 kg of cargo. Keep the investigated rolling grades, 100 m of flat depot access each way and the shared 25 km/h operating ceiling. Compact takes two outings for 12.4 km. Utility and Large take one outing for 12.2 km. Use repeated acceleration, vehicle mass and kinetic energy in the student investigation. Keep the route introduction neutral about component choices. See the [approved investigation](experiments/london-investigation.md#revised-distance-study), [v0.20 results](all-runs-v20.md) and [archived provisional job](archive/london-provisional-job.json).
+Enable the two fictional 6 km loops in Soho and Covent Garden. Each district has 24 drops and 20 kg of cargo. Keep the investigated rolling grades, 100 m of flat depot access each way and the shared 25 km/h operating ceiling. Compact takes two outings for 12.4 km. Utility and Large take one outing for 12.2 km. The approved student investigation in commit `2e1d6d5f` uses Utility / 200 Wh to estimate kinetic energy and acceleration time to 25 km/h across all three drives, including 48 accelerations. Keep the route introduction neutral about component choices. See the [approved investigation](experiments/london-investigation.md#revised-distance-study), [v0.20 results](all-runs-v20.md) and [archived provisional job](archive/london-provisional-job.json).
 
 ### Implement fleet review
 

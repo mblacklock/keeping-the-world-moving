@@ -80,8 +80,8 @@
 <tr><th scope="row">Experiment and improve</th><td>17</td><td>Ask what the calculation suggests testing. Let students run as many tests as they like and record two useful investigations with numerical evidence. An investigation may compare several builds.</td></tr>
 <tr><th scope="row">Recommend</th><td>5</td><td>Ask which bike they recommend, what evidence supports it and what compromises they accept. Prepare a one-minute handover.</td></tr></tbody></table>
 <section class="tight"><h3>What to listen for · Mentor reference</h3><table class="data-table"><thead><tr><th scope="col">City</th><th scope="col">Likely discovery</th><th scope="col">Question to unlock it</th></tr></thead><tbody><tr><th scope="row">Sheffield</th><td>More wheel power can sustain a faster climb. A larger chassis can climb more slowly yet complete the whole job sooner by combining outings.</td><td>What happens on the 9.5% section after stop 6? Which result changes when you compare the whole job?</td></tr>
-<tr><th scope="row">Greater Manchester</th><td>Higher capacity reduces repeated depot travel. Greater resisting forces and less rider time can accompany lower total battery energy.</td><td>How far does each build travel to and from the depot? How do resisting work and rider contribution change?</td></tr>
-<tr><th scope="row">London</th><td>Speed has a squared effect on launch energy. Repeated starts can add up, but changing the drive can affect both acceleration and steady speed.</td><td>Keep the chassis and pack fixed. What changes between stops and what stays fixed about the delivery job?</td></tr></tbody></table></section>
+<tr><th scope="row">Greater Manchester</th><td>Higher capacity reduces repeated depot travel. A heavier bike has greater rolling resistance but can do less rolling work over a shorter distance.</td><td>How far does each build travel? How do mass and distance affect rolling work?</td></tr>
+<tr><th scope="row">London</th><td>More wheel power can shorten acceleration time. Repeated starts add up, and changing the drive can also affect steady speed.</td><td>Keep the chassis and pack fixed. What changes between stops and what stays fixed about the delivery job?</td></tr></tbody></table></section>
 <aside class="note"><strong>Keep tests student-led.</strong> Provide reference inputs when needed and let teams discover the outcomes. For a controlled comparison, suggest holding two components fixed. Let students also investigate combinations of changes where useful.</aside>
       </div>
       <footer class="doc-footer"><span>Levelling Up: Engineering · Live delivery</span><span>Page 3 of 8</span></footer>
@@ -173,27 +173,34 @@
       <div class="sheet-body stack">
         <div class="city-panel">
           <p class="section-label">Engineering reference · Mentor copy</p>
-          <h2 id="reference-work">Mechanical energy and delivery distance</h2>
+          <h2 id="reference-work">Rolling resistance and delivery distance</h2>
         </div>
 <p>Greater Manchester delivers 72 kg in three 24 kg districts with 4 km loops and 2 km access each way. Compact takes three outings, covering 3 × (4 + 2 × 2) = 24 km. Large takes one, covering 3 × 4 + 2 × 2 = 16 km. Utility takes two and covers 20 km. Let students derive these distances from the route and capacity.</p>
 <section class="worked-example tight">
 <h3>Greater Manchester · Compact and Large, Economy / 350 Wh</h3>
-<p>Compact starts each outing with 24 kg, Large with 72 kg. With half the starting load, total representative masses are 34 + 3 + 75 + 12 = 124 kg and 66 + 3 + 75 + 36 = 180 kg. The reference speeds follow the flat-road balance <var>P</var> = <var>v</var>(<var>F</var><sub>rr</sub> + <var>F</var><sub>d</sub>) ≤ 235 W. At 6.9 and 6.1 m/s the wheel power required is 200.29 and 226.24 W. Drag values follow from ½ρ<var>C</var><sub>d</sub><var>A</var><var>v</var>² and are rounded to one decimal on the sheet.</p>
+<p>Compact starts each outing with 24 kg, Large with 72 kg. Use half the starting cargo as representative average cargo. On level ground, <var>F</var><sub>rr</sub> = 0.009 × <var>m</var> × 9.81 and rolling work <var>W</var> = <var>F</var><sub>rr</sub> × <var>d</var>.</p>
 <table class="data-table"><thead><tr><th scope="col">Calculation</th><th scope="col">Compact</th><th scope="col">Large</th></tr></thead><tbody>
+<tr><th scope="row">Outings</th><td>3</td><td>1</td></tr>
 <tr><th scope="row">Distance (m)</th><td>24,000</td><td>16,000</td></tr>
-<tr><th scope="row">Rolling force (N)</th><td>0.009 × 124 × 9.81 = 10.95</td><td>0.009 × 180 × 9.81 = 15.89</td></tr>
-<tr><th scope="row">Resisting work (J)</th><td>(10.95 + 18.1) × 24,000 ≈ 697,151</td><td>(15.89 + 21.2) × 16,000 ≈ 593,475</td></tr>
-<tr><th scope="row">Moving time (s)</th><td>24,000 ÷ 6.9 ≈ 3,478</td><td>16,000 ÷ 6.1 ≈ 2,623</td></tr>
-<tr><th scope="row">Rider work (J)</th><td>95 × 3,478 ≈ 330,435</td><td>95 × 2,623 ≈ 249,180</td></tr>
-<tr><th scope="row">Battery estimate (Wh)</th><td>(697,151 − 330,435) ÷ (0.8 × 3,600) ≈ <strong>127.33</strong></td><td>(593,475 − 249,180) ÷ (0.8 × 3,600) ≈ <strong>119.55</strong></td></tr>
-<tr><th scope="row">Simulated energy (Wh)</th><td>149.59</td><td>140.86</td></tr>
-<tr><th scope="row">Simulated job time</th><td>82 min 39 sec</td><td>64 min 52 sec</td></tr>
-<tr><th scope="row">Usable reserve (Wh)</th><td>147.91</td><td>156.64</td></tr></tbody></table>
-<p>Keep unrounded intermediate values. The full-precision investigation estimates 127.16 and 119.52 Wh for the motor. The simulator also accounts for a 6 W electrical load throughout the job.</p>
+<tr><th scope="row">Average cargo (kg)</th><td>24 ÷ 2 = 12</td><td>72 ÷ 2 = 36</td></tr>
+<tr><th scope="row">Representative mass (kg)</th><td>34 + 3 + 75 + 12 = 124</td><td>66 + 3 + 75 + 36 = 180</td></tr>
+<tr><th scope="row">Rolling force (N)</th><td>0.009 × 124 × 9.81 ≈ 10.95</td><td>0.009 × 180 × 9.81 ≈ 15.89</td></tr>
+<tr><th scope="row">Rolling work (J)</th><td>10.94796 × 24,000 ≈ <strong>262,751</strong></td><td>15.8922 × 16,000 ≈ <strong>254,275</strong></td></tr></tbody></table>
+<p><strong>Interpretation.</strong> Large has about 45% higher rolling force but travels one-third less distance, so rolling work is about 3.2% lower. Use unrounded forces in the work calculation. The estimate assumes level ground and representative mass. Ask what other factors affect energy demand and how students could test their ideas.</p>
 </section>
-<p><strong>Interpretation.</strong> Both reference speeds are achievable on level ground at representative mass. Actual speed and load vary. Large needs less work over the shorter route despite higher forces, and the rider contributes less because travelling time is shorter. Both estimates simplify acceleration and gradient work and omit the additional electrical load, so they underpredict absolute demand. Let students test their predictions and investigate other builds.</p>
+<section class="tight"><h3>Supplementary mentor knowledge · Full energy balance</h3>
+<p>The earlier investigation uses achievable flat cruise speeds of 6.9 and 6.1 m/s for Compact and Large, giving drag forces of 18.08 and 21.20 N. Add drag work to rolling work for total resisting work, then subtract rider work (95 W × moving time) to estimate motor mechanical work. Divide by 80% efficiency and 3,600 J/Wh, then add 6 W auxiliary demand over moving and service time to estimate battery consumption.</p>
+<table class="data-table"><thead><tr><th scope="col">Supplementary estimate</th><th scope="col">Compact</th><th scope="col">Large</th></tr></thead><tbody>
+<tr><th scope="row">Total resisting / rider work (kJ)</th><td>696.67 / 330.43</td><td>593.41 / 249.18</td></tr>
+<tr><th scope="row">Motor mechanical work (kJ)</th><td>366.23</td><td>344.23</td></tr>
+<tr><th scope="row">Motor / auxiliary electricity (Wh)</th><td>127.16 / 8.05</td><td>119.52 / 6.22</td></tr>
+<tr><th scope="row">Estimated battery energy (Wh)</th><td>135.21</td><td>125.74</td></tr>
+<tr><th scope="row">Simulated energy / reserve (Wh)</th><td>149.59 / 147.91</td><td>140.86 / 156.64</td></tr>
+<tr><th scope="row">Simulated job time</th><td>82 min 39 sec</td><td>64 min 52 sec</td></tr></tbody></table>
+<p>Rolling work is mechanical energy shared by the rider and motor. Battery consumption also depends on drag, gradients, acceleration, rider input, efficiency and auxiliaries. Actual mass and speed vary along the route.</p>
+</section>
 <p><strong>Read an incomplete job.</strong> Large / Balanced / 200 Wh needs 172.62 Wh, exceeding 170 Wh usable by 2.62 Wh. It delivers all 72 kg but stops after 15.71 of 16 km at 60 min 7 sec. Completion requires returning to the depot.</p>
-<aside class="note"><strong>Mentor timing.</strong> Allow seven minutes for distance/mass, forces/work, moving time/rider work and battery estimate, then compare and plan an experiment. Support students with the calculation as needed. Check the rounded inputs before offering results.</aside>
+<aside class="note"><strong>Mentor timing.</strong> Allow seven minutes for distance, mass, rolling force and work, followed by interpretation and planning a test. The full energy balance is optional mentor background.</aside>
 <p><a href="../../docs/experiments/manchester-access-25kmh-investigation.md#5-mechanical-energy-balance--compact-and-large-economy--350-wh">Energy-balance investigation</a> · <a href="../../docs/all-runs-v22.md">Current city results</a></p>
       </div>
       <footer class="doc-footer"><span>Levelling Up: Engineering · Engineering reference</span><span>Page 7 of 8</span></footer>
@@ -209,14 +216,16 @@
           <h2 id="reference-launch">Repeated starts and fleet evidence</h2>
         </div>
 <section class="worked-example tight">
-<h3>London · Estimate the energy of launches</h3>
-<p>For Compact and Large with 200 Wh, representative masses are 34 + 2 + 75 + 10 = <strong>121 kg</strong> and 66 + 2 + 75 + 20 = <strong>163 kg</strong>. Representative cargo is half the starting load per outing. Convert the 25 km/h operating ceiling to 25 ÷ 3.6 ≈ 6.94 m/s. For Compact, ½ × 121 × (25 ÷ 3.6)² ≈ 2.92 kJ. Multiply the unrounded kinetic energy by 48 to give 140.05 kJ. Repeat for Large.</p>
-<table class="data-table"><thead><tr><th scope="col">Mechanical kinetic energy</th><th scope="col">Compact</th><th scope="col">Large</th></tr></thead><tbody><tr><th scope="row">Per acceleration at 25 km/h</th><td>2.92 kJ</td><td>3.93 kJ</td></tr>
-<tr><th scope="row">48 accelerations at 25 km/h</th><td>140.05 kJ</td><td>188.66 kJ</td></tr></tbody></table>
-<p>The estimate models 48 equal launches to the operating ceiling and excludes extra depot launches. Actual speed and payload vary. It can take the whole distance between stops to accelerate, and the bike can settle below the ceiling. Braking recovers no energy in the model. Ask what changes if students use a speed observed between stops. Speed has a squared effect on kinetic energy. The estimate excludes drag, rolling resistance and auxiliary demand, and the rider and motor share the mechanical work.</p>
+<h3>London · Estimate acceleration time, Utility / 200 Wh</h3>
+<p>Average cargo is 40 ÷ 2 = 20 kg, so representative mass is 47 + 2 + 75 + 20 = <strong>144 kg</strong>. At 25 km/h (25 ÷ 3.6 ≈ 6.94 m/s), kinetic energy <var>E</var><sub>k</sub> = ½ × 144 × (25 ÷ 3.6)² ≈ <strong>3,472 J</strong>. Estimate acceleration time as <var>t</var> = <var>E</var><sub>k</sub> ÷ <var>P</var>, using combined mechanical wheel power. Multiply unrounded times by 48 and divide by 60 for minutes.</p>
+<table class="data-table"><thead><tr><th scope="col">Quantity</th><th scope="col">Economy</th><th scope="col">Balanced</th><th scope="col">Performance</th></tr></thead><tbody>
+<tr><th scope="row">Combined power (W)</th><td>140 + 95 = 235</td><td>200 + 95 = 295</td><td>250 + 95 = 345</td></tr>
+<tr><th scope="row">Acceleration time (s)</th><td>14.78</td><td>11.77</td><td>10.06</td></tr>
+<tr><th scope="row">48 accelerations (min)</th><td>11.82</td><td>9.42</td><td>8.05</td></tr></tbody></table>
+<p>Performance takes about 3.77 fewer estimated minutes accelerating than Economy. Whole-job time also includes distance covered while accelerating, cruising, loading and deliveries. This calculation assumes constant wheel power, 48 launches to the ceiling and no resistance. Actual payload, torque-limited power, gradients and speed vary. Short legs may end before the target is reached. Braking recovers no energy in the model.</p>
 </section>
 <section class="tight"><h3>What to compare in the simulator</h3>
-<p>On Economy / 200 Wh, Compact finishes in <strong>68 min 8 sec, 99.29 Wh</strong> and Large in <strong>70 min 6 sec, 120.32 Wh</strong>. These differ in mass and outings. To isolate the drive, use Utility / 200 Wh. Performance finishes in 64 min with 34.13 Wh reserve, saving about 3 min 40 sec over Economy. The investigation attributes about 2 min 54 sec of this to reduced acceleration overhead. The rest reflects the change in target-speed travel time.</p></section>
+<p>With Utility / 200 Wh, Economy finishes in 67 min 40 sec (58.02 Wh reserve), Balanced in about 65 min 4 sec (39.60 Wh) and Performance in 64 min (34.13 Wh). Performance saves about 3 min 40 sec over Economy. The investigation attributes about 2 min 54 sec to reduced acceleration overhead, with the rest reflecting target-speed travel time. Overhead measures extra time relative to travelling at the target speed. On Economy / 200 Wh, Compact finishes in 68 min 8 sec, 99.29 Wh and Large in 70 min 6 sec, 120.32 Wh. Mass and outings both differ.</p></section>
 <section class="tight" aria-labelledby="reference-fleet">
 <h3 id="reference-fleet">Fleet design space · Mentor only</h3>
 <p><strong>16 of 27</strong> builds finish all four jobs. Greater Manchester leaves the least usable reserve among finishers. At 125 Wh none qualify. At 200 Wh all three drives qualify on Compact and Utility, along with Large / Economy. At 350 Wh all three drives qualify on every chassis. Reserve below is the lowest across the four jobs.</p>

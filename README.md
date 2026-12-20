@@ -1,6 +1,6 @@
 # Keeping the World Moving
 
-Updated 14 December 2026. Project root: `C:\Backup Drive\Documents\django-apps\levelling_up`.
+Updated 20 December 2026. Project root: `C:\Backup Drive\Documents\django-apps\levelling_up`.
 
 **Keeping the World Moving** is the published IMechE activity within Levelling Up: Engineering. This repository brings together its simulator, student resources, facilitator guidance, paper fallback and development documentation. Repository name: `keeping-the-world-moving`.
 
@@ -10,16 +10,16 @@ Updated 14 December 2026. Project root: `C:\Backup Drive\Documents\django-apps\l
 
 The purpose is to develop engineering confidence, creativity, experimentation and meaningful decisions. Introduce useful calculations through testing and design choices, without foregrounding “maths” or “physics” in learner-facing language.
 
-1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. The Redway network inspires the setting; no actual street route is implied. The approved 5 km loop is now playable.
+1. **Milton Keynes — accessible startup activity.** Choose components, run a short, forgiving fictional delivery round, observe trade-offs and improve the design. Compare the constant-speed journey-time prediction for 5 km at 25 km/h with simulated whole-job time. The Redway network inspires the setting; no actual street route is implied. The approved 5 km loop is now playable.
 2. **Sheffield — drive capability.** Use force and power to predict and explain steady climbing speed on the sustained 9.5% section.
-3. **Greater Manchester — chassis capacity.** Explore payload, distance and repeated depot trips through a mechanical energy-balance calculation.
-4. **London — stop-start performance.** Explore repeated acceleration, vehicle mass and kinetic energy.
+3. **Greater Manchester — chassis capacity.** Explore payload, distance and repeated depot trips by estimating rolling resistance and mechanical work for Compact and Large with Economy / 350 Wh.
+4. **London — stop-start performance.** Estimate kinetic energy and time to accelerate to 25 km/h for all three drives with Utility / 200 Wh, including 48 accelerations.
 5. **One company, one bike.** Teams share evidence and agree on a common specification for all four city jobs, supported by the facilitator. The group discusses how standardisation helps with purchasing, maintenance, spare parts and staff training.
 6. **Reflection, sustainability and engineering careers.** Connect design choices to creativity, sustainability and making the world better. Undergraduate mentors share authentic experiences showing mechanical engineering's breadth.
 
 ## Delivery milestone
 
-The mid-December 2026 milestone is a delivery-ready two-hour draft for about six Year 12 students, preferably three pairs. Everyone starts in Milton Keynes and each pair investigates one specialist city before the fleet challenge. The four city student activities are approved, subject to integrated rehearsal. The [25-minute shared-fleet group sheet](learning/student/shared-fleet.html) is ready for rehearsal with the simulator’s Fleet review. The [standalone two-hour presentation](learning/output/presentation/keeping-the-world-moving.html) and [slide-level presenter notes](learning/presentation/PRESENTER_NOTES.md) are available. The standalone HTML is the primary delivery format, with a [widescreen PDF](learning/output/presentation/keeping-the-world-moving.pdf) as an optional backup. The presentation is approved, subject to integrated session rehearsal. The [facilitator guide](learning/facilitator/guide.html) is available for review. The [printable contingency pack](learning/paper/README.md) lets mentors reveal simulator results for student-selected builds using the existing worksheets and calculations. Integrated rehearsal is pending. See the [meeting decisions](docs/DECISIONS.md#imeche-meeting-decisions--23-november-2026) and [work list](TODO.md).
+The mid-December 2026 milestone is a delivery-ready two-hour draft for about six Year 12 students, preferably three pairs. Everyone starts in Milton Keynes and each pair investigates one specialist city before the fleet challenge. All five student activities (Milton Keynes, Sheffield, Greater Manchester, London and shared fleet) are approved, subject to integrated rehearsal. Use the [25-minute shared-fleet group sheet](learning/student/shared-fleet.html) with the simulator’s Fleet review. The [standalone two-hour presentation](learning/output/presentation/keeping-the-world-moving.html) and [slide-level presenter notes](learning/presentation/PRESENTER_NOTES.md) are available. The standalone HTML is the primary delivery format, with a [widescreen PDF](learning/output/presentation/keeping-the-world-moving.pdf) as an optional backup. The presentation is approved, subject to integrated session rehearsal. The [facilitator guide](learning/facilitator/guide.html) is synchronised with the approved activities in commit `2e1d6d5f` and ready for independent review before rehearsal. The [printable contingency pack](learning/paper/README.md) lets mentors reveal simulator results for student-selected builds using the existing worksheets and calculations. Integrated rehearsal is pending. See the [meeting decisions](docs/DECISIONS.md#imeche-meeting-decisions--23-november-2026) and [work list](TODO.md).
 
 ## Start here
 
@@ -82,7 +82,7 @@ Both outputs come from the same editable source. Do not maintain distribution fi
 - **Milton Keynes** starts the app on a fictional 5 km loop with six 4 kg drops and one outing for every chassis. The seven legs are equal. Grades build to a short 2% climb and then ease through a multi-stage descent. The speed cap is 25 km/h and the job has no budget or deadline. All 27 builds finish and match the v0.19 [numerical reference](docs/experiments/milton-keynes-route-0-v19.md).
 - Choose **Sheffield** with the City selector. The chosen bike follows you. Switching stops the run and restores the new job's starting state. Completed attempts and CSV exports belong to their city and last for the browser session.
 
-- **Greater Manchester** compares chassis capacity on a 72 kg job through Salford Quays, Ordsall and Trafford Wharfside loops. Each district loop is 4 km. The shared 2 km canal route from Castlefield makes repeat trips visible. Compact, Utility and Large run 24, 20 and 16 km respectively. [Current v0.22 results](docs/all-runs-v22.md) · [Approved Manchester route and energy calculation](docs/experiments/manchester-access-25kmh-investigation.md).
+- **Greater Manchester** compares chassis capacity on a 72 kg job through Salford Quays, Ordsall and Trafford Wharfside loops. Each district loop is 4 km. The shared 2 km canal route from Castlefield makes repeat trips visible. Compact, Utility and Large run 24, 20 and 16 km respectively. [Current v0.22 results](docs/all-runs-v22.md) · [Approved Manchester route and supplementary energy-balance investigation](docs/experiments/manchester-access-25kmh-investigation.md).
 
 - **London** is a 40 kg job with 48 drops across two fictional 6 km loops in Soho and Covent Garden. The flat 100 m depot access repeats for Compact. All four cities use the shared 25 km/h operating ceiling with a separately modelled 25 km/h assistance cutoff. [Approved investigation](docs/experiments/london-investigation.md#revised-distance-study) · [Current v0.22 results](docs/all-runs-v22.md)
 
@@ -139,4 +139,4 @@ These regenerate the current [v0.22 numerical results](docs/all-runs-v22.md), pr
 
 The original root handover folder has been removed. All 17 files are preserved under `docs/archive/handover/`, hash-verified against `docs/archive/handover-manifest.csv`, and the regression tests read that archived copy. Keep the archive: the original teaching resources and numerical references have not been discarded.
 
-The [delivery priorities](TODO.md) are to complete the integrated teaching pack, then rehearse the session including fleet review.
+The [delivery priorities](TODO.md) are independent review of the facilitator guide followed by integrated rehearsal, including fleet review.

@@ -1,12 +1,12 @@
 # Student materials
 
-Updated 14 December 2026.
+Updated 20 December 2026.
 
 This is the home for current student resources for **Keeping the World Moving**, including the **Can You Deliver?** cargo-bike investigation.
 
-All four city student activities are approved, subject to integrated session rehearsal.
+All five student activities (Milton Keynes, Sheffield, Greater Manchester, London and shared fleet) are approved, subject to integrated rehearsal. The approved HTML masters are recorded in commit `2e1d6d5f`.
 
-Start with the single-page Milton Keynes introduction. Allow about 13 minutes to build and explore (including the job introduction), 5 minutes to compare a mathematical journey-time prediction with an experimental result and 7 minutes to choose a preferred bike for the Milton Keynes job. Record the calculation, comparison and chosen components.
+Start with the single-page Milton Keynes introduction. Allow about 13 minutes to build and explore (including the job introduction), 5 minutes to compare the journey-time prediction for 5 km at a constant 25 km/h with simulated whole-job time and 7 minutes to choose a preferred bike for the Milton Keynes job. Record the calculation, comparison and chosen components.
 
 - [Open the Milton Keynes HTML master](milton-keynes.html)
 - [Print the Milton Keynes A4 activity](../output/student/milton-keynes.pdf)
@@ -16,12 +16,12 @@ Allow about 40 minutes for Sheffield, with near-peer mentor support. The three p
 - [Open the Sheffield HTML master](sheffield.html)
 - [Print the A4 activity](../output/student/sheffield.pdf)
 
-The three-page Greater Manchester activity follows the same 40-minute sequence. Students estimate battery energy using total distance, representative mass, rolling and aerodynamic resistance, rider work and motor efficiency for two reference builds, then choose their own investigations and recommendation.
+The three-page Greater Manchester activity follows the same 40-minute sequence. Students estimate rolling resistance and mechanical work from total distance and representative mass for Compact and Large with Economy / 350 Wh, then choose their own investigations and recommendation.
 
 - [Open the Greater Manchester HTML master](greater-manchester.html)
 - [Print the Greater Manchester A4 activity](../output/student/greater-manchester.pdf)
 
-The three-page London activity follows the same 40-minute sequence. Students estimate mechanical kinetic energy for 48 accelerations to the route’s operating speed limit for two reference builds, then choose their own investigations and recommendation.
+The three-page London activity follows the same 40-minute sequence. Students calculate representative mass and kinetic energy at 25 km/h for Utility / 200 Wh, then estimate acceleration time using combined rider and motor power for all three drives, including total time for 48 accelerations, then choose their own investigations and recommendation.
 
 - [Open the London HTML master](london.html)
 - [Print the London A4 activity](../output/student/london.pdf)
@@ -40,11 +40,11 @@ Confirm attendance and city assignments before delivery. Everyone starts in Milt
 ## Agreed learner journey
 
 1. Launch in **Milton Keynes (Route 0)**: try the controls and several builds on a short, forgiving fictional delivery round. The fictional route is inspired by the Redway network. Deliver 24 kg across six stops on the 5 km loop with one gentle rise and descent.
-2. Investigate **one assigned expansion city**: drive capability in Sheffield, chassis capacity in Greater Manchester, or repeated acceleration and kinetic energy in London. Useful calculations should support meaningful design decisions.
+2. Investigate **one assigned expansion city**: drive capability in Sheffield, chassis capacity in Greater Manchester, or acceleration time and drive power in London. Useful calculations should support meaningful design decisions.
 3. Share findings in the facilitator-led **one company, one bike** discussion and justify your common bike specification across all four delivery jobs.
 4. Reflect on experimentation, sustainability, making the world better and engineering confidence, with authentic undergraduate mentor examples of the breadth of mechanical engineering.
 
-The shared-fleet activity is ready for integrated session rehearsal.
+The facilitator guide is ready for independent review before integrated session rehearsal.
 
 ## Historical drafts for reference
 

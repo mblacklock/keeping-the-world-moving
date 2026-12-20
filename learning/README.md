@@ -1,14 +1,14 @@
 # Keeping the World Moving — learning materials
 
-Updated 14 December 2026.
+Updated 20 December 2026.
 
 **Can You Deliver?** is the experimental simulator for this IMechE activity. The presentation, written reasoning and discussion prompts belong in the teaching pack.
 
 | Folder | Delivery work outstanding |
 |---|---|
-| [Student activities](student/README.md) | All four city activities approved, subject to integrated rehearsal. The shared-fleet sheet is ready for rehearsal. |
+| [Student activities](student/README.md) | All five student activities approved, subject to integrated rehearsal. |
 | [Standalone presentation](output/presentation/keeping-the-world-moving.html) | 21-slide offline deck approved, subject to integrated session rehearsal. Slide-level presenter notes are available. |
-| [Facilitator materials](facilitator/README.md) | Facilitator guide available for review and integrated rehearsal. |
+| [Facilitator materials](facilitator/README.md) | Facilitator guide synchronised with commit `2e1d6d5f`, ready for independent review before integrated rehearsal. |
 | [Simulator contingency pack](paper/README.md) | Mentor lookup tables for use with the existing student activities. Ready for integrated rehearsal. |
 
 ## HTML masters and PDF outputs
@@ -50,7 +50,7 @@ Use the Sheffield activity as the specialist prototype. For its roughly 40-minut
 ## Teaching sequence
 
 1. Everyone starts in **Milton Keynes**. Use the [one-page introduction](student/milton-keynes.html) to get comfortable with the controls, compare a constant-speed mathematical prediction with the simulated whole-job time, discuss the assumptions behind the calculation and choose a preferred bike for the job according to their own priorities.
-2. Each student investigates one assigned specialist city. **Sheffield** foregrounds drive capability and uses force and power to predict and explain steady speed on the sustained 9.5% climb. **Greater Manchester** foregrounds chassis capacity through payload, distance and repeat trips, using a mechanical energy-balance calculation. **London** foregrounds repeated acceleration, vehicle mass and kinetic energy.
+2. Each student investigates one assigned specialist city. **Sheffield** foregrounds drive capability and uses force and power to predict and explain steady speed on the sustained 9.5% climb. **Greater Manchester** foregrounds chassis capacity through payload, distance and repeat trips, using rolling resistance and mechanical work for Compact and Large (Economy / 350 Wh). **London** foregrounds repeated acceleration and uses kinetic energy and combined wheel power to estimate acceleration times to 25 km/h for all three drives (Utility / 200 Wh), including 48 accelerations.
 3. The facilitator reveals [**One company, one bike**](student/shared-fleet.html) after the specialist investigations. Allow 25 minutes for the group to share evidence, negotiate and use **Fleet review** to justify a common specification that finishes all four jobs. Use one sheet per group. The city calculations supply the engineering analysis.
 4. Reflect on creativity, sustainability, making the world better and engineering careers through authentic undergraduate experiences.
 
