@@ -7,6 +7,7 @@ import { PLAYABLE_CITIES } from './ui/cities.js';
 import { formatJobClock, formatJobDuration } from './ui/duration.js';
 import { evaluateFleet } from './model/fleet.js';
 import { fleetMarkup, formatPrice } from './ui/fleet.js';
+import { resultCardMarkup } from './ui/results.js';
 const $=id=>document.getElementById(id);
 let selection={chassis:'compact',drive:'economy',battery:200},previewExperiment,experiment=null,elapsed=0,playing=false,lastFrame=null,recorded=false;
 const cityIds=Object.keys(PLAYABLE_CITIES);
@@ -155,7 +156,7 @@ function renderResults(){
   $('results').innerHTML=`<p class="empty">Your ${city} runs will appear here. Change one component, run again and compare.</p>`;
   return;
  }
- $('results').innerHTML=`<div class="comparison">${history.slice(0,2).map((r,i)=>`<article class="result-card"><div class="result-title"><span class="eyebrow">RUN ${String(r.number).padStart(2,'0')}${i===0?' / LATEST':''}</span><span class="tag">${r.finished?'Job complete':'Battery exhausted'}</span></div><h3>${CHASSIS[r.chassis].name} · ${DRIVES[r.drive].name}</h3><p class="result-spec">${r.battery} Wh · ${formatPrice(r.price)} · ${r.tripCount} planned trip${r.tripCount===1?"":"s"} / ${r.distanceKm.toFixed(1)} km${r.extraAccessKm?` / +${r.extraAccessKm.toFixed(1)} km depot travel`:''}</p><div class="result-numbers"><div><strong class="job-duration">${formatJobDuration(r.observedSeconds)}</strong><span>${r.finished?'whole job time':'time before stop'}</span></div><div><strong>${r.observedEnergyWh.toFixed(0)}<small>Wh</small></strong><span>energy used</span></div><div><strong>${Math.max(0,r.usableWh-r.observedEnergyWh).toFixed(0)}<small>Wh</small></strong><span>usable reserve</span></div><div><strong>${r.slowestKmh.toFixed(1)}<small>km/h</small></strong><span>${r.finished?"slowest cruising speed":"slowest planned cruise"}</span></div></div><p class="observation">${r.finished?`${r.jobKg.toFixed(0)} kg delivered in ${r.tripCount} trip${r.tripCount===1?"":"s"}. `:`${formatCargo(r.deliveredKg)} / ${r.jobKg.toFixed(0)} kg delivered. Stopped on trip ${r.observedTrip} at ${r.observedDistanceKm.toFixed(2)} km. Full-job demand ${r.energyWh.toFixed(0)} Wh.`}</p></article>`).join('')}${history.length===1?'<div class="compare-prompt"><span aria-hidden="true">↔</span><h3>Compare another build</h3><p>Your next result will sit beside this one.</p></div>':''}</div><p class="results-foot">${history.length} attempt${history.length===1?"":"s"} in CSV · history lasts for this session</p>`;
+ $('results').innerHTML=`<div class="comparison">${history.slice(0,2).map((r,i)=>resultCardMarkup(r,i===0,formatCargo)).join('')}${history.length===1?'<div class="compare-prompt"><span aria-hidden="true">↔</span><h3>Compare another build</h3><p>Your next result will sit beside this one.</p></div>':''}</div><p class="results-foot">${history.length} attempt${history.length===1?"":"s"} in CSV · history lasts for this session</p>`;
 }
 $('export').addEventListener('click',()=>{
  const history=cityHistory[route];
