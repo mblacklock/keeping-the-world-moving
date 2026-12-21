@@ -55,9 +55,9 @@ export const JOBS={
   ])
  ],null),version:'sheffield-40kg-rolling-v2'},
  b:{...city('Greater Manchester',2,.001,null,[
-  manchesterDistrict('salford','Salford Quays',[.002,-.0005,.002,.0025,-.002,-.004]),
-  manchesterDistrict('bury','Ordsall',[.001,.002,.005,-.001,-.003,-.004]),
-  manchesterDistrict('oldham','Trafford Wharfside',[.004,.003,-.001,.002,-.002,-.006])
+  manchesterDistrict('salford','Old Trafford',[.002,-.0005,.002,.0025,-.002,-.004]),
+  manchesterDistrict('bury','Northern Quarter',[.001,.002,.005,-.001,-.003,-.004]),
+  manchesterDistrict('oldham','Salford Quays',[.004,.003,-.001,.002,-.002,-.006])
  ],null),version:'greater-manchester-72kg-rolling-v2'},
  c:{version:'london-40kg-stop-start',city:'London',deadline:null,budget:null,
   access:{id:'access',from:'depot',to:'junction',km:.1,grade:0,limit:SPEED_POLICY.maxKmh,loads:[]},

@@ -55,6 +55,25 @@ test('Manchester capacity trade-offs under the uniform ceiling',()=>{
  }
 });
 
+test('rehearsal titles and Manchester district labels follow the existing route order',()=>{
+ assert.deepEqual(Object.values(PLAYABLE_CITIES).map(city=>city.title),[
+  'Your first delivery contract','Big hills. <em>Bigger decisions.</em>',
+  'Three districts. <em>One delivery challenge.</em>','Big city. <em>Big pressure to deliver.</em>'
+ ]);
+ const names=['Old Trafford','Northern Quarter','Salford Quays'];
+ assert.deepEqual(JOBS.b.districts.map(d=>d.name),names);
+ const markup=manchesterMapMarkup();
+ assert.match(markup,/aria-label="Delivery loops in Old Trafford, Northern Quarter and Salford Quays\./);
+ assert.doesNotMatch(markup,/Ordsall|Trafford Wharfside/i);
+ const deliveries=runExperiment('compact','economy',350,'b').events.filter(e=>e.kind==='delivery');
+ assert.deepEqual(deliveries.map(e=>e.districtName),names.flatMap(name=>Array(6).fill(name)));
+ names.forEach((name,i)=>{
+  assert.ok(markup.includes(`>${name.toUpperCase()}<tspan`));
+  assert.ok(markup.includes(`<title>${name} · Delivery ${i*6+1} · 4 kg</title>`));
+  assert.ok(PLAYABLE_CITIES.b.description.includes(name));
+ });
+});
+
 test('Manchester map and profile track six Compact access journeys and all 18 deliveries',()=>{
  const experiment=runExperiment('compact','economy',350,'b');
  const access=experiment.events.filter(e=>e.kind==='moving' && ['access','access-back'].includes(e.edgeId));

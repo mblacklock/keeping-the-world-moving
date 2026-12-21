@@ -16,12 +16,12 @@ export const PLAYABLE_CITIES={
   heading:'Two districts. Rolling hills.',map:sheffieldMapMarkup,terrain:sheffieldTerrain
  },
  b:{
-  slug:'greater-manchester',title:'The waterfront delivery job',
-  description:'Collect your cargo at Castlefield and deliver it across three districts.',
+  slug:'greater-manchester',title:'Three districts. <em>One delivery challenge.</em>',
+  description:'Collect your cargo at Castlefield and deliver it to Old Trafford, the Northern Quarter and Salford Quays.',
   heading:'Castlefield Delivery Hub',map:manchesterMapMarkup,terrain:manchesterTerrain
  },
  c:{
-  slug:'london',title:'The city delivery round',
+  slug:'london',title:'Big city. <em>Big pressure to deliver.</em>',
   description:'Run a rapid delivery service across Soho and Covent Garden.',
   heading:'Central London Depot',map:londonMapMarkup,terrain:londonTerrain,cargoDecimals:1
  }

@@ -38,31 +38,32 @@ const miltonLoop=[
 ];
 const manchesterJunction={x:270,y:356},manchesterDepot={x:105,y:545};
 const manchesterAccess=[manchesterDepot,{x:201,y:530},{x:251,y:488},manchesterJunction];
-const salfordCorner={x:56,y:337},salfordFarEnd={x:42,y:232},salfordTop={x:105,y:184},salfordTurn={x:171,y:223};
-const ordsallWest={x:204,y:110},ordsallTop={x:291,y:42},ordsallEast={x:477,y:107},ordsallTurn={x:369,y:165};
-const wharfsideEntry={x:350,y:308},wharfsideTop={x:449,y:270},wharfsideBend={x:507,y:314},wharfsideSouth={x:448,y:451};
+const oldTraffordCorner={x:56,y:337},oldTraffordFarEnd={x:42,y:232},oldTraffordTop={x:105,y:184},oldTraffordTurn={x:171,y:223};
+const northernQuarterWest={x:204,y:110},northernQuarterTop={x:291,y:42},northernQuarterEast={x:477,y:107},northernQuarterTurn={x:369,y:165};
+const salfordQuaysEntry={x:350,y:308},salfordQuaysTop={x:449,y:270},salfordQuaysBend={x:507,y:314},salfordQuaysSouth={x:448,y:451};
+// Stable route IDs link each existing loop to its district in JOBS.b.
 const manchesterLoops={
  salford:[
-  [manchesterJunction,{x:211,y:368},{x:77,y:366},salfordCorner],
-  [salfordCorner,{x:40,y:315},{x:42,y:276},salfordFarEnd],
-  [salfordFarEnd,{x:42,y:192},{x:69,y:181},salfordTop],
-  [salfordTop,{x:141,y:187},{x:151,y:204},salfordTurn],
-  [salfordTurn,{x:212,y:262},{x:217,y:344},manchesterJunction]
+  [manchesterJunction,{x:211,y:368},{x:77,y:366},oldTraffordCorner],
+  [oldTraffordCorner,{x:40,y:315},{x:42,y:276},oldTraffordFarEnd],
+  [oldTraffordFarEnd,{x:42,y:192},{x:69,y:181},oldTraffordTop],
+  [oldTraffordTop,{x:141,y:187},{x:151,y:204},oldTraffordTurn],
+  [oldTraffordTurn,{x:212,y:262},{x:217,y:344},manchesterJunction]
  ],
  bury:[
-  [manchesterJunction,{x:259,y:255},{x:198,y:177},ordsallWest],
-  [ordsallWest,{x:208,y:65},{x:247,y:42},ordsallTop],
-  [ordsallTop,{x:350,y:42},{x:487,y:41},ordsallEast],
-  [ordsallEast,{x:469,y:155},{x:421,y:158},ordsallTurn],
-  [ordsallTurn,{x:312,y:173},{x:296,y:281},manchesterJunction]
+  [manchesterJunction,{x:259,y:255},{x:198,y:177},northernQuarterWest],
+  [northernQuarterWest,{x:208,y:65},{x:247,y:42},northernQuarterTop],
+  [northernQuarterTop,{x:350,y:42},{x:487,y:41},northernQuarterEast],
+  [northernQuarterEast,{x:469,y:155},{x:421,y:158},northernQuarterTurn],
+  [northernQuarterTurn,{x:312,y:173},{x:296,y:281},manchesterJunction]
  ],
  oldham:[
-  [manchesterJunction,{x:308,y:355},{x:328,y:328},wharfsideEntry],
-  [wharfsideEntry,{x:373,y:287},{x:410,y:269},wharfsideTop],
-  [wharfsideTop,{x:489,y:271},{x:507,y:283},wharfsideBend],
-  [wharfsideBend,{x:507,y:350},{x:482,y:371},{x:482,y:405}],
-  [{x:482,y:405},{x:482,y:433},{x:477,y:451},wharfsideSouth],
-  [wharfsideSouth,{x:399,y:451},{x:307,y:436},manchesterJunction]
+  [manchesterJunction,{x:308,y:355},{x:328,y:328},salfordQuaysEntry],
+  [salfordQuaysEntry,{x:373,y:287},{x:410,y:269},salfordQuaysTop],
+  [salfordQuaysTop,{x:489,y:271},{x:507,y:283},salfordQuaysBend],
+  [salfordQuaysBend,{x:507,y:350},{x:482,y:371},{x:482,y:405}],
+  [{x:482,y:405},{x:482,y:433},{x:477,y:451},salfordQuaysSouth],
+  [salfordQuaysSouth,{x:399,y:451},{x:307,y:436},manchesterJunction]
  ]
 };
 const londonJunction={x:270,y:406},londonDepot={x:270,y:492};
@@ -257,19 +258,21 @@ function svgRoadPath(curves){
 }
 
 export function manchesterMapMarkup(){
+ const districts=JOBS.b.districts;
+ const [west,north,east]=districts.map(d=>d.name);
  const loops=Object.entries(manchesterLoops).map(([id,curves])=>{
   const path=svgRoadPath(curves);
   return `<g data-map-edge="${id}"><path d="${path}" fill="none" stroke="#34284c" stroke-width="9"/>
   <path d="${path}" fill="none" stroke="#f6edb0" stroke-width="1.5" stroke-dasharray="4 8"/></g>`;
  }).join('');
- const edgeLengths=Object.fromEntries(JOBS.b.districts.flatMap(d=>d.edges).map(edge=>[edge.id,edge.km]));
+ const edgeLengths=Object.fromEntries(districts.flatMap(d=>d.edges).map(edge=>[edge.id,edge.km]));
  const markers=deliveryStops('b').map(stop=>{
   const p=planPoint(stop.edgeId,stop.km/edgeLengths[stop.edgeId],'b');
-  return `<g class="stop-marker" data-stop-id="${stop.id}" transform="translate(${p.x} ${p.y})"><circle r="8.5" fill="#fffefa" stroke="#795ba8" stroke-width="2"/><text y="3" text-anchor="middle" fill="#34284c" font-size="9.5" font-weight="700">${stop.id+1}</text><title>Delivery ${stop.id+1} · 4 kg</title></g>`;
+  return `<g class="stop-marker" data-stop-id="${stop.id}" transform="translate(${p.x} ${p.y})"><circle r="8.5" fill="#fffefa" stroke="#795ba8" stroke-width="2"/><text y="3" text-anchor="middle" fill="#34284c" font-size="9.5" font-weight="700">${stop.id+1}</text><title>${districts.find(d=>d.id===stop.district).name} · Delivery ${stop.id+1} · 4 kg</title></g>`;
  }).join('');
  const access=svgRoadPath([manchesterAccess]);
  return `<section class="route-view"><div class="view-label"><span>DELIVERY ROUTES</span><span>18 STOPS</span></div>
- <svg class="delivery-map" viewBox="0 0 540 600" role="img" aria-label="Delivery loops in Salford Quays, Ordsall and Trafford Wharfside. Each outing uses the shared canal route from Castlefield and back.">
+ <svg class="delivery-map" viewBox="0 0 540 600" role="img" aria-label="Delivery loops in ${west}, ${north} and ${east}. Each outing uses the shared canal route from Castlefield and back.">
  <rect width="540" height="600" fill="#f5f1e8"/>
  <g fill="#e7e1e9"><rect x="66" y="222" width="41" height="24" rx="5"/><rect x="81" y="302" width="42" height="20" rx="4"/><rect x="250" y="75" width="35" height="20" rx="4"/><rect x="405" y="89" width="23" height="24" rx="4"/><rect x="430" y="295" width="32" height="19" rx="4"/><rect x="405" y="413" width="37" height="17" rx="4"/></g>
  <path d="M0 552C44 568 96 555 146 560C223 563 277 513 295 457C315 434 361 475 426 480C468 483 506 465 540 451" fill="none" stroke="#d8e5e0" stroke-width="18"/>
@@ -277,9 +280,9 @@ export function manchesterMapMarkup(){
  <path d="${access}" fill="none" stroke="#fff1a9" stroke-width="2.5" stroke-dasharray="5 8"/></g>
  ${loops}${markers}
  <g fill="#34284c" font-family="system-ui" font-size="19" font-weight="700" text-anchor="middle">
-  <text x="120" y="260" font-size="16">SALFORD QUAYS<tspan x="120" dy="20" font-size="14">24 kg · 6 stops</tspan></text>
-  <text x="338" y="101">ORDSALL<tspan x="338" dy="20" font-size="14">24 kg · 6 stops</tspan></text>
-  <text x="412" y="348" font-size="16">TRAFFORD<tspan x="412" dy="17">WHARFSIDE</tspan><tspan x="412" dy="19" font-size="14">24 kg · 6 stops</tspan></text>
+  <text x="120" y="260" font-size="16">${west.toUpperCase()}<tspan x="120" dy="20" font-size="14">24 kg · 6 stops</tspan></text>
+  <text x="338" y="101" font-size="16">${north.toUpperCase()}<tspan x="338" dy="20" font-size="14">24 kg · 6 stops</tspan></text>
+  <text x="412" y="356" font-size="16">${east.toUpperCase()}<tspan x="412" dy="20" font-size="14">24 kg · 6 stops</tspan></text>
   <text x="105" y="585" font-size="16">CASTLEFIELD HUB</text>
  </g>
  <g fill="#59417e" font-family="system-ui" font-size="15" font-weight="700">
