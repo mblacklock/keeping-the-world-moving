@@ -273,6 +273,31 @@ legend { font-size: 12px; font-weight: 750; padding: 0; margin-bottom: 3px; }
   .results { contain: size; overflow-y: auto; }
   .results>.panel-heading { flex-wrap: wrap; position: sticky; top: 0; z-index: 1; background: var(--paper); }
 }
+@media (min-width: 1160px) and (max-height: 980px) {
+  .workspace:not(.is-fleet) {
+    grid-template-columns: clamp(225px, 19vw, 290px) minmax(0, 1fr) clamp(294px, 24.5vw, 340px);
+  }
+  .results>.panel-heading { padding-inline: 7px; gap: 4px; }
+  .results>.panel-heading h2 { font-size: 15px; }
+  .results>.panel-heading button { font-size: 11px; min-height: 27px; padding: 4px; }
+  .result-history { margin: 3px 7px; }
+  .result-history summary { padding-block: 5px; }
+  .comparison-note { margin: 3px 8px 0; }
+  .comparison { padding: 3px 7px; gap: 4px; }
+  .result-card { padding: 3px 7px; }
+  .result-title .eyebrow { letter-spacing: .5px; }
+  .result-title .tag { padding-block: 2px; }
+  .result-pin { min-height: 21px; padding-block: 1px; }
+  .result-card h3 { margin: 0; font-size: 14px; line-height: 1.2; }
+  .result-price { margin: 0; }
+  .result-price strong { font-size: 17px; }
+  .result-numbers { grid-template-columns: 1fr; gap: 0; margin-top: 2px; }
+  .result-numbers>div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 5px; }
+  .result-numbers>div>span:not(.result-delta) { order: -1; margin: 0; flex: 1 1 auto; }
+  .result-numbers strong, .result-numbers .job-duration { font-size: 13px; line-height: 1.2; }
+  .result-numbers .result-delta { margin: 0; }
+  .result-secondary { margin-top: 2px; padding-top: 2px; gap: 0 8px; }
+}
 @media (min-width: 1160px) and (max-height: 820px) {
   .intro { padding-block: 6px; }
   .intro>div:first-child { max-width: 78%; }
