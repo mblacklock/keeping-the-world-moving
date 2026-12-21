@@ -19,7 +19,7 @@ function resultDifferences(r,reference){
  return {
   price:signedDifference(r.price-reference.price,formatPrice),
   time:r.finished===reference.finished?signedDifference(seconds,formatJobDuration):'Time not comparable',
-  battery:signedDifference(batteryRemaining(r)-batteryRemaining(reference),value=>`${value} pp`),
+  battery:signedDifference(batteryRemaining(r)-batteryRemaining(reference),value=>`${value}%`),
   distance:signedDifference(distance,value=>`${(value/100).toFixed(2)} km`)
  };
 }
@@ -68,7 +68,7 @@ export function cityResultsMarkup(history,state,formatCargo){
    </li>`).join('')}
   </ol>
  </details>
- ${reference?`<p class="comparison-note">Differences vs run ${runNumber(reference)} · pp = percentage points</p>`:''}
+ ${reference?`<p class="comparison-note">Differences vs run ${runNumber(reference)}</p>`:''}
  <div class="comparison">
   ${comparison.map(r=>resultCardMarkup(r,r===latest,formatCargo,reference)).join('')}
   ${history.length===1?'<div class="compare-prompt"><span aria-hidden="true">↔</span><h3>Compare another build</h3><p>Your next result will sit alongside this one.</p></div>':''}
