@@ -19,11 +19,12 @@ function manchesterCard(chassis,drive,battery){
 test('city result card shows the full build, price and four observed principal metrics',()=>{
  const card=manchesterCard('compact','economy',200);
  assert.match(card,/<h3>Compact · Economy · 200 Wh<\/h3>/);
- assert.match(card,/<strong>£1,755<\/strong><span>Purchase price/);
+ assert.match(card,/<strong>£1,755<\/strong><\/p>/);
+ assert.doesNotMatch(card,/Purchase price/);
  assert.match(card,/Job complete/);
  assert.match(card,/82 min 37 sec<\/strong><span>Total job time/);
  assert.match(card,/12<small>%<\/small><\/strong><span>Battery remaining/);
- assert.match(card,/24\.00<small>km<\/small><\/strong><span>Distance travelled/);
+ assert.match(card,/24\.0<small>km<\/small><\/strong><span>Distance travelled/);
  assert.match(card,/3<\/strong><span>Depot outings/);
  assert.match(card,/Energy consumed <b>149 Wh<\/b>/);
  assert.doesNotMatch(card,/slowest|planned|Full-job demand/i);
@@ -34,15 +35,15 @@ test('city result cards show actual partial outcomes at battery exhaustion',()=>
  assert.match(card,/Battery exhausted/);
  assert.match(card,/60 min 23 sec<\/strong><span>Time before stop/);
  assert.match(card,/0<small>%<\/small><\/strong><span>Battery remaining/);
- assert.match(card,/17\.00<small>km<\/small><\/strong><span>Distance travelled/);
+ assert.match(card,/17\.0<small>km<\/small><\/strong><span>Distance travelled/);
  assert.match(card,/3<\/strong><span>Depot outings started/);
  assert.match(card,/Energy consumed <b>106 Wh<\/b>/);
  assert.match(card,/48 \/ 72 kg delivered/);
- assert.doesNotMatch(card,/24\.00|Full-job demand|slowest/i);
+ assert.doesNotMatch(card,/24\.0|Full-job demand|slowest/i);
  const returning=manchesterCard('large','balanced',200);
  assert.match(returning,/Battery exhausted/);
  assert.match(returning,/72 \/ 72 kg delivered/);
- assert.match(returning,/15\.71<small>km/);
+ assert.match(returning,/15\.7<small>km/);
 });
 
 test('comparison retains the reference, latest run and retrieved runs without duplicates',()=>{
@@ -83,21 +84,34 @@ test('comparison differences are signed and based on the displayed observed valu
  const incomplete=manchesterResult('compact','economy',125,2);
  const failed=resultCardMarkup(incomplete,true,formatCargo,reference);
  assert.match(failed,/−£45/);
- assert.match(failed,/−12%/);
- assert.match(failed,/−7\.00 km/);
+ assert.match(failed,/0<small>%<\/small> <span class="result-delta">\(−12\)<\/span><\/strong><span>Battery remaining/);
+ assert.match(failed,/−7\.0 km/);
  assert.match(failed,/Time not comparable/);
  assert.doesNotMatch(failed,/[+−]\d+ min \d+ sec/);
  const reverse=resultCardMarkup(reference,false,formatCargo,incomplete);
  assert.match(reverse,/\+£45/);
- assert.match(reverse,/\+12%/);
- assert.match(reverse,/\+7\.00 km/);
+ assert.match(reverse,/12<small>%<\/small> <span class="result-delta">\(\+12\)<\/span><\/strong><span>Battery remaining/);
+ assert.match(reverse,/\+7\.0 km/);
  assert.match(reverse,/Time not comparable/);
  const sameOutcome=resultCardMarkup({...reference,number:3,observedSeconds:reference.observedSeconds+61},true,formatCargo,reference);
  assert.match(sameOutcome,/\+1 min 1 sec/);
- assert.match(sameOutcome,/class="result-delta">£0<\/span>/);
- assert.match(sameOutcome,/class="result-delta">0%<\/span>/);
- assert.match(sameOutcome,/class="result-delta">0\.00 km<\/span>/);
+ assert.equal((sameOutcome.match(/class="result-delta"/g)||[]).length,1);
  const stoppedAgain=resultCardMarkup({...incomplete,number:4,observedSeconds:incomplete.observedSeconds-65},true,formatCargo,incomplete);
  assert.match(stoppedAgain,/−1 min 5 sec/);
  assert.match(stoppedAgain,/Time before stop/);
+});
+test('differences below the displayed precision are omitted and short durations use seconds',()=>{
+ const reference=manchesterResult('compact','economy',200,1);
+ const equivalent={...reference,number:2,price:reference.price+.1,
+  observedSeconds:reference.observedSeconds+.1,observedEnergyWh:reference.observedEnergyWh+.01,
+  observedDistanceKm:reference.observedDistanceKm+.04};
+ assert.doesNotMatch(resultCardMarkup(equivalent,true,formatCargo,reference),/result-delta/);
+ const later=resultCardMarkup({...reference,number:3,observedSeconds:reference.observedSeconds+1},true,formatCargo,reference);
+ assert.match(later,/<span class="result-delta">\+1 sec<\/span>/);
+ assert.doesNotMatch(later,/\+0 min/);
+ const earlier=resultCardMarkup({...reference,number:4,observedSeconds:reference.observedSeconds-1},true,formatCargo,reference);
+ assert.match(earlier,/<span class="result-delta">−1 sec<\/span>/);
+ const charged={...reference,number:5,observedEnergyWh:reference.usableWh*.25};
+ const baseline={...reference,observedEnergyWh:reference.usableWh*.39};
+ assert.match(resultCardMarkup(charged,true,formatCargo,baseline),/75<small>%<\/small> <span class="result-delta">\(\+14\)<\/span>/);
 });

@@ -5,22 +5,24 @@ import {formatPrice} from './fleet.js';
 const runNumber=r=>String(r.number).padStart(2,'0');
 const buildName=r=>`${CHASSIS[r.chassis].name} · ${DRIVES[r.drive].name} · ${r.battery} Wh`;
 const batteryRemaining=r=>Math.round(Math.max(0,1-r.observedEnergyWh/r.usableWh)*100);
+const displayDistance=r=>r.observedDistanceKm.toFixed(1);
 const outcome=r=>r.finished?'Job complete':'Battery exhausted';
 
 function signedDifference(value,format){
- const sign=value>0?'+':value<0?'−':'';
+ if(value===0)return '';
+ const sign=value>0?'+':'−';
  return sign+format(Math.abs(value));
 }
 
 function resultDifferences(r,reference){
  if(!reference||r.number===reference.number)return {};
  const seconds=Math.round(r.observedSeconds)-Math.round(reference.observedSeconds);
- const distance=Math.round(r.observedDistanceKm*100)-Math.round(reference.observedDistanceKm*100);
+ const distance=Math.round((Number(displayDistance(r))-Number(displayDistance(reference)))*10);
  return {
-  price:signedDifference(r.price-reference.price,formatPrice),
-  time:r.finished===reference.finished?signedDifference(seconds,formatJobDuration):'Time not comparable',
-  battery:signedDifference(batteryRemaining(r)-batteryRemaining(reference),value=>`${value}%`),
-  distance:signedDifference(distance,value=>`${(value/100).toFixed(2)} km`)
+  price:signedDifference(Math.round(r.price)-Math.round(reference.price),formatPrice),
+  time:r.finished===reference.finished?signedDifference(seconds,value=>value<60?`${value} sec`:formatJobDuration(value)):'Time not comparable',
+  battery:signedDifference(batteryRemaining(r)-batteryRemaining(reference),String),
+  distance:signedDifference(distance,value=>`${(value/10).toFixed(1)} km`)
  };
 }
 
@@ -35,11 +37,11 @@ export function resultCardMarkup(r,latest,formatCargo,reference){
    <button type="button" class="result-pin" data-result-action="pin" data-run="${r.number}" aria-label="${pinned?'Unpin':'Pin'} run ${runNumber(r)}${pinned?'':' as reference'}">${pinned?'Unpin':'Pin'}</button>
   </div>
   <h3>${buildName(r)}</h3>
-  <p class="result-price"><strong>${formatPrice(r.price)}</strong><span>Purchase price</span>${deltaMarkup(difference.price)}</p>
+  <p class="result-price"><strong>${formatPrice(r.price)}</strong>${deltaMarkup(difference.price)}</p>
   <div class="result-numbers">
    <div><strong class="job-duration">${formatJobDuration(r.observedSeconds)}</strong><span>${r.finished?'Total job time':'Time before stop'}</span>${deltaMarkup(difference.time)}</div>
-   <div><strong>${batteryRemaining(r)}<small>%</small></strong><span>Battery remaining</span>${deltaMarkup(difference.battery)}</div>
-   <div><strong>${r.observedDistanceKm.toFixed(2)}<small>km</small></strong><span>Distance travelled</span>${deltaMarkup(difference.distance)}</div>
+   <div><strong class="result-battery">${batteryRemaining(r)}<small>%</small>${difference.battery?' '+deltaMarkup(`(${difference.battery})`):''}</strong><span>Battery remaining</span></div>
+   <div><strong>${displayDistance(r)}<small>km</small></strong><span>Distance travelled</span>${deltaMarkup(difference.distance)}</div>
    <div><strong>${r.observedTrip}</strong><span>${r.finished?'Depot outings':'Depot outings started'}</span></div>
   </div>
   <div class="result-secondary">

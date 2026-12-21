@@ -227,14 +227,15 @@ legend { font-size: 12px; font-weight: 750; padding: 0; margin-bottom: 3px; }
 .result-exhausted { color: #844336; background: #f8ede8; }
 .result-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; margin: 4px 0 0; }
 .result-price strong { font-size: 19px; line-height: 1.15; }
-.result-price span { font-size: 11px; color: var(--muted); }
 .result-numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin-top: 6px; font-variant-numeric: tabular-nums; }
 .result-numbers strong { display: block; font-size: 17px; font-weight: 650; line-height: 1.15; white-space: nowrap; }
 .result-numbers .job-duration { font-size: 15px; white-space: normal; }
 .result-numbers small { font-size: 11px; margin-left: 2px; color: var(--muted); font-weight: 450; }
 .result-numbers span { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; line-height: 1.25; }
-.result-secondary { display: flex; flex-wrap: wrap; gap: 3px 12px; font-size: 11px; color: var(--muted); line-height: 1.35; border-top: 1px solid var(--line); padding-top: 4px; margin-top: 6px; }
-.result-price .result-delta, .result-numbers .result-delta { font-size: 11px; font-weight: 650; color: var(--muted); }
+.result-secondary { display: flex; flex-wrap: wrap; gap: 3px 12px; font-size: 11px; color: var(--muted); line-height: 1.35; margin-top: 6px; }
+.result-price .result-delta, .result-numbers .result-delta { font-size: 11px; font-weight: 650; color: #736c7b; }
+.result-numbers .result-battery small { margin-left: 0; }
+.result-numbers .result-battery .result-delta { display: inline; margin: 0; }
 .result-history { margin: 3px 9px 5px; border: 1px solid var(--line); border-radius: 8px; }
 .result-history summary { cursor: pointer; padding: 7px 8px; font-size: 12px; font-weight: 650; }
 .result-history summary span { font-size: 11px; font-weight: 450; color: var(--muted); margin-left: 4px; }
@@ -296,7 +297,7 @@ legend { font-size: 12px; font-weight: 750; padding: 0; margin-bottom: 3px; }
   .result-numbers>div>span:not(.result-delta) { order: -1; margin: 0; flex: 1 1 auto; }
   .result-numbers strong, .result-numbers .job-duration { font-size: 13px; line-height: 1.2; }
   .result-numbers .result-delta { margin: 0; }
-  .result-secondary { margin-top: 2px; padding-top: 2px; gap: 0 8px; }
+  .result-secondary { margin-top: 2px; gap: 0 8px; }
 }
 @media (min-width: 1160px) and (max-height: 820px) {
   .intro { padding-block: 6px; }
