@@ -22,7 +22,8 @@ function resultDifferences(r,reference){
   price:signedDifference(Math.round(r.price)-Math.round(reference.price),formatPrice),
   time:r.finished===reference.finished?signedDifference(seconds,value=>value<60?`${value} sec`:formatJobDuration(value)):'Time not comparable',
   battery:signedDifference(batteryRemaining(r)-batteryRemaining(reference),String),
-  distance:signedDifference(distance,value=>`${(value/10).toFixed(1)} km`)
+  distance:signedDifference(distance,value=>`${(value/10).toFixed(1)} km`),
+  energy:signedDifference(Math.round(r.observedEnergyWh)-Math.round(reference.observedEnergyWh),value=>`${value} Wh`)
  };
 }
 
@@ -45,7 +46,7 @@ export function resultCardMarkup(r,latest,formatCargo,reference){
    <div><strong>${r.observedTrip}</strong><span>${r.finished?'Depot outings':'Depot outings started'}</span></div>
   </div>
   <div class="result-secondary">
-   <span>Energy consumed <b>${r.observedEnergyWh.toFixed(0)} Wh</b></span>
+   <span class="result-energy"><span>Energy consumed</span><span class="result-energy-value"><b>${r.observedEnergyWh.toFixed(0)} Wh</b>${difference.energy?' '+deltaMarkup(difference.energy):''}</span></span>
    ${r.finished?'':`<span>${formatCargo(r.deliveredKg)} / ${r.jobKg.toFixed(0)} kg delivered</span>`}
   </div>
  </article>`;

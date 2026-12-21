@@ -26,7 +26,7 @@ test('city result card shows the full build, price and four observed principal m
  assert.match(card,/12<small>%<\/small><\/strong><span>Battery remaining/);
  assert.match(card,/24\.0<small>km<\/small><\/strong><span>Distance travelled/);
  assert.match(card,/3<\/strong><span>Depot outings/);
- assert.match(card,/Energy consumed <b>149 Wh<\/b>/);
+ assert.match(card,/Energy consumed<\/span><span class="result-energy-value"><b>149 Wh<\/b>/);
  assert.doesNotMatch(card,/slowest|planned|Full-job demand/i);
 });
 
@@ -37,7 +37,7 @@ test('city result cards show actual partial outcomes at battery exhaustion',()=>
  assert.match(card,/0<small>%<\/small><\/strong><span>Battery remaining/);
  assert.match(card,/17\.0<small>km<\/small><\/strong><span>Distance travelled/);
  assert.match(card,/3<\/strong><span>Depot outings started/);
- assert.match(card,/Energy consumed <b>106 Wh<\/b>/);
+ assert.match(card,/Energy consumed<\/span><span class="result-energy-value"><b>106 Wh<\/b>/);
  assert.match(card,/48 \/ 72 kg delivered/);
  assert.doesNotMatch(card,/24\.0|Full-job demand|slowest/i);
  const returning=manchesterCard('large','balanced',200);
@@ -84,12 +84,14 @@ test('comparison differences are signed and based on the displayed observed valu
  const incomplete=manchesterResult('compact','economy',125,2);
  const failed=resultCardMarkup(incomplete,true,formatCargo,reference);
  assert.match(failed,/−£45/);
+ assert.match(failed,/<b>106 Wh<\/b> <span class="result-delta">−43 Wh<\/span>/);
  assert.match(failed,/0<small>%<\/small> <span class="result-delta">\(−12\)<\/span><\/strong><span>Battery remaining/);
  assert.match(failed,/−7\.0 km/);
  assert.match(failed,/Time not comparable/);
  assert.doesNotMatch(failed,/[+−]\d+ min \d+ sec/);
  const reverse=resultCardMarkup(reference,false,formatCargo,incomplete);
  assert.match(reverse,/\+£45/);
+ assert.match(reverse,/<b>149 Wh<\/b> <span class="result-delta">\+43 Wh<\/span>/);
  assert.match(reverse,/12<small>%<\/small> <span class="result-delta">\(\+12\)<\/span><\/strong><span>Battery remaining/);
  assert.match(reverse,/\+7\.0 km/);
  assert.match(reverse,/Time not comparable/);
