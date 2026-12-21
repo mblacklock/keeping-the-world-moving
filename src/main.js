@@ -155,7 +155,7 @@ function renderResults(){
  $('export').disabled=history.length===0;
  $('city-results').scrollTop=0;
  if(!history.length){
-  $('results').innerHTML=`<p class="empty">Your ${city} runs will appear here. Change one component, run again and compare.</p>`;
+  $('results').innerHTML=`<p class="empty">Your ${city} runs will appear here. Change your build, run again and compare.</p>`;
   return;
  }
  $('results').innerHTML=cityResultsMarkup(history,cityComparisons[route],formatCargo);
