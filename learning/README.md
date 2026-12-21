@@ -6,10 +6,10 @@ Updated 20 December 2026.
 
 | Folder | Delivery work outstanding |
 |---|---|
-| [Student activities](student/README.md) | All five student activities approved, subject to integrated rehearsal. |
-| [Standalone presentation](output/presentation/keeping-the-world-moving.html) | 22-slide offline deck approved, subject to integrated session rehearsal. Slide-level presenter notes are available. |
-| [Facilitator materials](facilitator/README.md) | Facilitator guide synchronised with commit `2e1d6d5f`, ready for independent review before integrated rehearsal. |
-| [Simulator contingency pack](paper/README.md) | Mentor lookup tables for use with the existing student activities. Ready for integrated rehearsal. |
+| [Student activities](student/README.md) | All five student activities approved and synchronised for post-rehearsal review. |
+| [Standalone presentation](output/presentation/keeping-the-world-moving.html) | 22-slide offline deck refreshed after rehearsal. Slide-level presenter notes are available. |
+| [Facilitator materials](facilitator/README.md) | Facilitator guide synchronised with the approved activities and post-rehearsal simulator. |
+| [Simulator contingency pack](paper/README.md) | Mentor lookup tables for use with the existing student activities. Regenerated for post-rehearsal review. |
 
 ## HTML masters and PDF outputs
 
@@ -43,7 +43,7 @@ The optional PDF is 16:9 with one slide on each page. It is printed from the gen
 
 **The scenario defines the problem. The students define the investigation. Engineering helps them understand the results.**
 
-Structure each specialist city activity so students discover the challenge, explore the simulator, complete a core engineering calculation, design and run their own tests, then recommend a design using numerical evidence. Give students control of their builds and experimental questions. Present job requirements and reference calculation inputs without revealing component-specific outcomes. Students may run as many tests as they like and record two meaningful investigations with numerical evidence before recommending a bike and explaining their compromises. The calculation is required. Provide equations, definitions, units and reference inputs so students can do the substitution, arithmetic and interpretation themselves. Keep worked answers in facilitator materials.
+Structure each specialist city activity so students discover the challenge, explore the simulator, complete a core engineering calculation, design and run their own tests, then recommend a design using numerical evidence. Give students control of their builds and experimental questions. Present job requirements and reference calculation inputs without revealing component-specific outcomes. Students may run as many tests as they like and record two meaningful investigations with numerical evidence before recommending a bike and explaining their compromises. They can compare up to three results, retrieve experiments from history and pin a preferred design to reference in the wider group discussion. The calculation is required. Provide equations, definitions, units and reference inputs so students can do the substitution, arithmetic and interpretation themselves. Keep worked answers in facilitator materials.
 
 Use the Sheffield activity as the specialist prototype. For its roughly 40-minute specialist session, allow about 3 minutes to discover, 7 to explore, 8 for the calculation, 17 to experiment and improve, and 5 to recommend. Treat timings as flexible guidance, protecting time for calculations and experiments. Students may investigate a city individually or with others, with the undergraduate near-peer mentor facilitating the session.
 
@@ -54,6 +54,6 @@ Use the Sheffield activity as the specialist prototype. For its roughly 40-minut
 3. The facilitator reveals [**One company, one bike**](student/shared-fleet.html) after the specialist investigations. Allow 25 minutes for the group to share evidence, negotiate and use **Fleet review** to justify a common specification that finishes all four jobs. Use one copy for the whole group. The city calculations supply the engineering analysis. The group agrees its final design on slide 17. The mentor then shares a collaboration example on slide 18 and invites students to relate it to their own experience.
 4. Reflect on creativity, sustainability, making the world better and engineering careers. End with a closing discussion and Q&A about studying engineering, university life and the facilitator’s project experiences.
 
-The integrated session still needs rehearsal.
+The post-rehearsal resources are synchronised for review before distribution.
 
 The [project brief](../docs/PROJECT_BRIEF.md) sets the audience, delivery goal and resource responsibilities. The [work list](../TODO.md) tracks the mid-December draft. [Original teaching drafts](../docs/archive/handover/reference/) are preserved as historical material.

@@ -19,7 +19,7 @@ The purpose is to develop engineering confidence, creativity, experimentation an
 
 ## Delivery milestone
 
-The mid-December 2026 milestone is a delivery-ready two-hour draft for about six Year 12 students, preferably three pairs. Everyone starts in Milton Keynes and each pair investigates one specialist city before the fleet challenge. All five student activities (Milton Keynes, Sheffield, Greater Manchester, London and shared fleet) are approved, subject to integrated rehearsal. Use the [25-minute shared-fleet group sheet](learning/student/shared-fleet.html) with the simulator’s Fleet review. The [22-slide standalone two-hour presentation](learning/output/presentation/keeping-the-world-moving.html) and [slide-level presenter notes](learning/presentation/PRESENTER_NOTES.md) are available. The standalone HTML is the primary delivery format, with a [widescreen PDF](learning/output/presentation/keeping-the-world-moving.pdf) as an optional backup. The presentation is approved, subject to integrated session rehearsal. The [facilitator guide](learning/facilitator/guide.html) is synchronised with the approved activities in commit `2e1d6d5f` and ready for independent review before rehearsal. The [printable contingency pack](learning/paper/README.md) lets mentors reveal simulator results for student-selected builds using the existing worksheets and calculations. Integrated rehearsal is pending. See the [meeting decisions](docs/DECISIONS.md#imeche-meeting-decisions--23-november-2026) and [work list](TODO.md).
+The mid-December 2026 milestone is a delivery-ready two-hour draft for about six Year 12 students, preferably three pairs. Everyone starts in Milton Keynes and each pair investigates one specialist city before the fleet challenge. All five student activities (Milton Keynes, Sheffield, Greater Manchester, London and shared fleet) are approved and synchronised with the post-rehearsal simulator. Use the [25-minute shared-fleet group sheet](learning/student/shared-fleet.html) with the simulator’s Fleet review. The [22-slide standalone two-hour presentation](learning/output/presentation/keeping-the-world-moving.html) and [slide-level presenter notes](learning/presentation/PRESENTER_NOTES.md) are available. The standalone HTML is the primary delivery format, with a [widescreen PDF](learning/output/presentation/keeping-the-world-moving.pdf) as an optional backup. The presentation has been refreshed with the current simulator screenshots. The [facilitator guide](learning/facilitator/guide.html) is synchronised with the approved activities and post-rehearsal simulator changes. The [printable contingency pack](learning/paper/README.md) lets mentors reveal simulator results for student-selected builds using the existing worksheets and calculations. The post-rehearsal release is ready for review before distribution. See the [meeting decisions](docs/DECISIONS.md#imeche-meeting-decisions--23-november-2026) and [work list](TODO.md).
 
 ## Start here
 
@@ -90,7 +90,7 @@ This rebuilds the simulator and all learning outputs from their editable sources
 
 The archive contains the launch page, standalone presentation and simulator, student PDFs, facilitator guide in HTML and PDF, and printable contingency pack. The release builder embeds the facilitator guide styles and resolves its resource links to the package layout, including links to the relevant contingency PDF pages. It also prints the release guide with resource labels for paper use, avoiding machine-specific file links in the PDF. Use the HTML guide for clickable resource links. The generated folder and ZIP are ignored by Git.
 
-Extract the complete named folder and open `START HERE.html` in a browser. It links to each resource and explains what to open and print. The package is for review and rehearsal, with integrated session validation still pending.
+Extract the complete named folder and open `START HERE.html` in a browser. It links to each resource and explains what to open and print. The post-rehearsal package is for final review and classroom-device checks before distribution.
 
 ## Playable cities
 
@@ -101,7 +101,7 @@ Extract the complete named folder and open `START HERE.html` in a browser. It li
 
 - **London** is a 40 kg job with 48 drops across two fictional 6 km loops in Soho and Covent Garden. The flat 100 m depot access repeats for Compact. All four cities use the shared 25 km/h operating ceiling with a separately modelled 25 km/h assistance cutoff. [Approved investigation](docs/experiments/london-investigation.md#revised-distance-study) · [Current v0.22 results](docs/all-runs-v22.md)
 
-On desktop the dashboard shows the build, playback and two latest results together. On smaller screens the panels stack and scroll with the page. Press F to enter or exit full screen in either city experiments or Fleet review.
+On desktop the dashboard shows the build, playback and up to three results together. Students can retrieve earlier attempts from Experiment history and pin a reference design for each city. On smaller screens the panels stack and scroll with the page. Press F to enter or exit full screen in either city experiments or Fleet review.
 
 ## Fleet review
 
@@ -117,8 +117,8 @@ When a battery runs out, the table shows time before stop, cargo delivered and a
 - Cargo unloads at individual deliveries. Loading takes time, and battery charge carries across depot visits.
 - Three chassis, Economy/Balanced/Performance drives and 125/200/350 Wh batteries: 27 builds. Twenty-one finish. The 125 Wh pack finishes with Compact / Economy, Compact / Balanced and Utility / Economy. All builds finish with the 200 and 350 Wh packs.
 - Rounded schematic plan map, current terrain/bike and job elevation profile share one playback sample. Stops and marker positions follow the same curved geometry. The helmeted rider has longer hair.
-- Run, pause/resume, replay and accelerate to 480×; compare the latest two attempts and export CSV. Refreshing clears session history; backgrounding the tab pauses playback.
-- Component cost and total purchase price, time, climbing speed, energy and reserve remain visible. No Sheffield budget/deadline verdict, automatic recommended build, grading or calculation gates.
+- Run, pause/resume, replay and accelerate to 480×; compare up to three attempts, retrieve previous experiments, pin a reference design and export CSV. Refreshing clears session history and references; backgrounding the tab pauses playback.
+- Component cost, total purchase price, time, battery remaining, distance, outings and energy consumed are visible. Climbing speed is shown during playback and retained in the CSV. No Sheffield budget/deadline verdict, automatic recommended build, grading or calculation gates.
 
 The model is an illustrative approximation, not commercial vehicle calibration or certification. Existing automated checks establish implementation consistency, not complete physical or educational validation.
 

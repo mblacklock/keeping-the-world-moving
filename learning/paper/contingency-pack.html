@@ -13,6 +13,7 @@
     .lookup td, .lookup th { text-align: center; }
     .lookup th:first-child, .lookup td:nth-child(2) { text-align: left; }
     .lookup tr:nth-child(3n + 1) > * { border-top-color: var(--rule); }
+    .battery-reserve { white-space: nowrap; }
     @media print { .lookup th, .lookup td { padding-block: 3px; } }
   </style>
 </head>
@@ -73,37 +74,37 @@
       <div class="sheet-body stack">
         <div class="city-panel"><p class="section-label">City results · Mentor copy</p><h2 id="mk">Milton Keynes</h2></div>
 
-<p class="note"><strong>Complete</strong> includes returning to the depot. <strong>Battery exhausted</strong> gives the readings when the bike stopped, including the actual distance and cargo delivered. Outings for these runs show started/planned.</p>
+<p class="note"><strong>Complete</strong> includes returning to the depot. <strong>Battery exhausted</strong> gives actual readings at the stop (outings started/planned). Reserve is usable battery remaining in % and Wh. City cards round energy used to whole Wh and distance to 0.1 km.</p>
 <table class="data-table lookup">
-  <thead><tr><th scope="col">Chassis</th><th scope="col">Drive</th><th scope="col">Pack<br>(Wh)</th><th scope="col">Price</th><th scope="col">Outcome</th><th scope="col">Time<br>(min:sec)</th><th scope="col">Used<br>(Wh)</th><th scope="col">Reserve<br>(Wh)</th><th scope="col">Outings</th><th scope="col">Distance<br>(km)</th><th scope="col">Delivered<br>(kg)</th></tr></thead>
+  <thead><tr><th scope="col">Chassis</th><th scope="col">Drive</th><th scope="col">Pack<br>(Wh)</th><th scope="col">Price</th><th scope="col">Outcome</th><th scope="col">Time<br>(min:sec)</th><th scope="col">Used<br>(Wh)</th><th scope="col">Reserve<br>(% / Wh)</th><th scope="col">Outings</th><th scope="col">Distance<br>(km)</th><th scope="col">Delivered<br>(kg)</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Compact</th><td>Economy</td><td>125</td><td>£1,710</td><td>Complete</td><td>20:55</td><td>29.69</td><td>76.56</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Compact</th><td>Economy</td><td>200</td><td>£1,755</td><td>Complete</td><td>20:56</td><td>29.75</td><td>140.25</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Compact</th><td>Economy</td><td>350</td><td>£1,850</td><td>Complete</td><td>20:57</td><td>29.85</td><td>267.65</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Compact</th><td>Balanced</td><td>125</td><td>£1,890</td><td>Complete</td><td>20:22</td><td>32.39</td><td>73.86</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Compact</th><td>Balanced</td><td>200</td><td>£1,935</td><td>Complete</td><td>20:22</td><td>32.49</td><td>137.51</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Compact</th><td>Balanced</td><td>350</td><td>£2,030</td><td>Complete</td><td>20:23</td><td>32.63</td><td>264.87</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Compact</th><td>Performance</td><td>125</td><td>£2,140</td><td>Complete</td><td>20:05</td><td>33.94</td><td>72.31</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Compact</th><td>Performance</td><td>200</td><td>£2,185</td><td>Complete</td><td>20:06</td><td>34.04</td><td>135.96</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Compact</th><td>Performance</td><td>350</td><td>£2,280</td><td>Complete</td><td>20:06</td><td>34.19</td><td>263.31</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Utility</th><td>Economy</td><td>125</td><td>£2,080</td><td>Complete</td><td>21:24</td><td>34.76</td><td>71.49</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Utility</th><td>Economy</td><td>200</td><td>£2,125</td><td>Complete</td><td>21:24</td><td>34.81</td><td>135.19</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Utility</th><td>Economy</td><td>350</td><td>£2,220</td><td>Complete</td><td>21:26</td><td>34.91</td><td>262.59</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Utility</th><td>Balanced</td><td>125</td><td>£2,260</td><td>Complete</td><td>20:36</td><td>39.45</td><td>66.80</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Utility</th><td>Balanced</td><td>200</td><td>£2,305</td><td>Complete</td><td>20:37</td><td>39.53</td><td>130.47</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Utility</th><td>Balanced</td><td>350</td><td>£2,400</td><td>Complete</td><td>20:37</td><td>39.68</td><td>257.82</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Utility</th><td>Performance</td><td>125</td><td>£2,510</td><td>Complete</td><td>20:17</td><td>41.24</td><td>65.01</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Utility</th><td>Performance</td><td>200</td><td>£2,555</td><td>Complete</td><td>20:17</td><td>41.34</td><td>128.66</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Utility</th><td>Performance</td><td>350</td><td>£2,650</td><td>Complete</td><td>20:18</td><td>41.50</td><td>256.00</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Large</th><td>Economy</td><td>125</td><td>£2,560</td><td>Complete</td><td>22:09</td><td>41.80</td><td>64.45</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Large</th><td>Economy</td><td>200</td><td>£2,605</td><td>Complete</td><td>22:10</td><td>41.85</td><td>128.15</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Large</th><td>Economy</td><td>350</td><td>£2,700</td><td>Complete</td><td>22:11</td><td>41.92</td><td>255.58</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Large</th><td>Balanced</td><td>125</td><td>£2,740</td><td>Complete</td><td>21:06</td><td>48.49</td><td>57.76</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Large</th><td>Balanced</td><td>200</td><td>£2,785</td><td>Complete</td><td>21:07</td><td>48.55</td><td>121.45</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Large</th><td>Balanced</td><td>350</td><td>£2,880</td><td>Complete</td><td>21:08</td><td>48.65</td><td>248.85</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Large</th><td>Performance</td><td>125</td><td>£2,990</td><td>Complete</td><td>20:35</td><td>52.26</td><td>53.99</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Large</th><td>Performance</td><td>200</td><td>£3,035</td><td>Complete</td><td>20:35</td><td>52.34</td><td>117.66</td><td>1</td><td>5.00</td><td>24</td></tr>
-    <tr><th scope="row">Large</th><td>Performance</td><td>350</td><td>£3,130</td><td>Complete</td><td>20:36</td><td>52.48</td><td>245.02</td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Compact</th><td>Economy</td><td>125</td><td>£1,710</td><td>Complete</td><td>20:55</td><td>29.69</td><td><span class="battery-reserve">72%/76.56</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Compact</th><td>Economy</td><td>200</td><td>£1,755</td><td>Complete</td><td>20:56</td><td>29.75</td><td><span class="battery-reserve">83%/140.25</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Compact</th><td>Economy</td><td>350</td><td>£1,850</td><td>Complete</td><td>20:57</td><td>29.85</td><td><span class="battery-reserve">90%/267.65</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Compact</th><td>Balanced</td><td>125</td><td>£1,890</td><td>Complete</td><td>20:22</td><td>32.39</td><td><span class="battery-reserve">70%/73.86</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Compact</th><td>Balanced</td><td>200</td><td>£1,935</td><td>Complete</td><td>20:22</td><td>32.49</td><td><span class="battery-reserve">81%/137.51</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Compact</th><td>Balanced</td><td>350</td><td>£2,030</td><td>Complete</td><td>20:23</td><td>32.63</td><td><span class="battery-reserve">89%/264.87</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Compact</th><td>Performance</td><td>125</td><td>£2,140</td><td>Complete</td><td>20:05</td><td>33.94</td><td><span class="battery-reserve">68%/72.31</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Compact</th><td>Performance</td><td>200</td><td>£2,185</td><td>Complete</td><td>20:06</td><td>34.04</td><td><span class="battery-reserve">80%/135.96</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Compact</th><td>Performance</td><td>350</td><td>£2,280</td><td>Complete</td><td>20:06</td><td>34.19</td><td><span class="battery-reserve">89%/263.31</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Utility</th><td>Economy</td><td>125</td><td>£2,080</td><td>Complete</td><td>21:24</td><td>34.76</td><td><span class="battery-reserve">67%/71.49</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Utility</th><td>Economy</td><td>200</td><td>£2,125</td><td>Complete</td><td>21:24</td><td>34.81</td><td><span class="battery-reserve">80%/135.19</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Utility</th><td>Economy</td><td>350</td><td>£2,220</td><td>Complete</td><td>21:26</td><td>34.91</td><td><span class="battery-reserve">88%/262.59</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Utility</th><td>Balanced</td><td>125</td><td>£2,260</td><td>Complete</td><td>20:36</td><td>39.45</td><td><span class="battery-reserve">63%/66.80</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Utility</th><td>Balanced</td><td>200</td><td>£2,305</td><td>Complete</td><td>20:37</td><td>39.53</td><td><span class="battery-reserve">77%/130.47</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Utility</th><td>Balanced</td><td>350</td><td>£2,400</td><td>Complete</td><td>20:37</td><td>39.68</td><td><span class="battery-reserve">87%/257.82</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Utility</th><td>Performance</td><td>125</td><td>£2,510</td><td>Complete</td><td>20:17</td><td>41.24</td><td><span class="battery-reserve">61%/65.01</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Utility</th><td>Performance</td><td>200</td><td>£2,555</td><td>Complete</td><td>20:17</td><td>41.34</td><td><span class="battery-reserve">76%/128.66</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Utility</th><td>Performance</td><td>350</td><td>£2,650</td><td>Complete</td><td>20:18</td><td>41.50</td><td><span class="battery-reserve">86%/256.00</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Large</th><td>Economy</td><td>125</td><td>£2,560</td><td>Complete</td><td>22:09</td><td>41.80</td><td><span class="battery-reserve">61%/64.45</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Large</th><td>Economy</td><td>200</td><td>£2,605</td><td>Complete</td><td>22:10</td><td>41.85</td><td><span class="battery-reserve">75%/128.15</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Large</th><td>Economy</td><td>350</td><td>£2,700</td><td>Complete</td><td>22:11</td><td>41.92</td><td><span class="battery-reserve">86%/255.58</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Large</th><td>Balanced</td><td>125</td><td>£2,740</td><td>Complete</td><td>21:06</td><td>48.49</td><td><span class="battery-reserve">54%/57.76</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Large</th><td>Balanced</td><td>200</td><td>£2,785</td><td>Complete</td><td>21:07</td><td>48.55</td><td><span class="battery-reserve">71%/121.45</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Large</th><td>Balanced</td><td>350</td><td>£2,880</td><td>Complete</td><td>21:08</td><td>48.65</td><td><span class="battery-reserve">84%/248.85</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Large</th><td>Performance</td><td>125</td><td>£2,990</td><td>Complete</td><td>20:35</td><td>52.26</td><td><span class="battery-reserve">51%/53.99</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Large</th><td>Performance</td><td>200</td><td>£3,035</td><td>Complete</td><td>20:35</td><td>52.34</td><td><span class="battery-reserve">69%/117.66</span></td><td>1</td><td>5.00</td><td>24</td></tr>
+    <tr><th scope="row">Large</th><td>Performance</td><td>350</td><td>£3,130</td><td>Complete</td><td>20:36</td><td>52.48</td><td><span class="battery-reserve">82%/245.02</span></td><td>1</td><td>5.00</td><td>24</td></tr>
   </tbody>
 </table>
       </div>
@@ -117,37 +118,37 @@
       <div class="sheet-body stack">
         <div class="city-panel"><p class="section-label">City results · Mentor copy</p><h2 id="a">Sheffield</h2></div>
 
-<p class="note"><strong>Complete</strong> includes returning to the depot. <strong>Battery exhausted</strong> gives the readings when the bike stopped, including the actual distance and cargo delivered. Outings for these runs show started/planned. Climb speed is the steady reading on the 1.35 km, 9.5% climb after stop 6 with 10 kg aboard. A dash means the reading was unavailable before the run ended.</p>
+<p class="note"><strong>Complete</strong> includes returning to the depot. <strong>Battery exhausted</strong> gives actual readings at the stop (outings started/planned). Reserve is usable battery remaining in % and Wh. City cards round energy used to whole Wh and distance to 0.1 km. Climb speed is the steady reading on the 1.35 km, 9.5% climb after stop 6 with 10 kg aboard. A dash means the reading was unavailable before the run ended.</p>
 <table class="data-table lookup">
-  <thead><tr><th scope="col">Chassis</th><th scope="col">Drive</th><th scope="col">Pack<br>(Wh)</th><th scope="col">Price</th><th scope="col">Outcome</th><th scope="col">Time<br>(min:sec)</th><th scope="col">Used<br>(Wh)</th><th scope="col">Reserve<br>(Wh)</th><th scope="col">Outings</th><th scope="col">Distance<br>(km)</th><th scope="col">Delivered<br>(kg)</th><th scope="col">Climb<br>(km/h)</th></tr></thead>
+  <thead><tr><th scope="col">Chassis</th><th scope="col">Drive</th><th scope="col">Pack<br>(Wh)</th><th scope="col">Price</th><th scope="col">Outcome</th><th scope="col">Time<br>(min:sec)</th><th scope="col">Used<br>(Wh)</th><th scope="col">Reserve<br>(% / Wh)</th><th scope="col">Outings</th><th scope="col">Distance<br>(km)</th><th scope="col">Delivered<br>(kg)</th><th scope="col">Climb<br>(km/h)</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Compact</th><td>Economy</td><td>125</td><td>£1,710</td><td>Complete</td><td>51:30</td><td>87.00</td><td>19.25</td><td>2</td><td>10.30</td><td>40</td><td>6.81</td></tr>
-    <tr><th scope="row">Compact</th><td>Economy</td><td>200</td><td>£1,755</td><td>Complete</td><td>51:36</td><td>87.34</td><td>82.66</td><td>2</td><td>10.30</td><td>40</td><td>6.78</td></tr>
-    <tr><th scope="row">Compact</th><td>Economy</td><td>350</td><td>£1,850</td><td>Complete</td><td>51:46</td><td>87.91</td><td>209.59</td><td>2</td><td>10.30</td><td>40</td><td>6.73</td></tr>
-    <tr><th scope="row">Compact</th><td>Balanced</td><td>125</td><td>£1,890</td><td>Complete</td><td>46:53</td><td>100.09</td><td>6.16</td><td>2</td><td>10.30</td><td>40</td><td>8.50</td></tr>
-    <tr><th scope="row">Compact</th><td>Balanced</td><td>200</td><td>£1,935</td><td>Complete</td><td>46:58</td><td>100.48</td><td>69.52</td><td>2</td><td>10.30</td><td>40</td><td>8.46</td></tr>
-    <tr><th scope="row">Compact</th><td>Balanced</td><td>350</td><td>£2,030</td><td>Complete</td><td>47:06</td><td>101.09</td><td>196.41</td><td>2</td><td>10.30</td><td>40</td><td>8.39</td></tr>
-    <tr><th scope="row">Compact</th><td>Performance</td><td>125</td><td>£2,140</td><td><strong>Battery exhausted</strong></td><td>39:42</td><td>106.25</td><td>0.00</td><td>2/2</td><td>8.75</td><td>35</td><td>9.88</td></tr>
-    <tr><th scope="row">Compact</th><td>Performance</td><td>200</td><td>£2,185</td><td>Complete</td><td>44:23</td><td>108.73</td><td>61.27</td><td>2</td><td>10.30</td><td>40</td><td>9.84</td></tr>
-    <tr><th scope="row">Compact</th><td>Performance</td><td>350</td><td>£2,280</td><td>Complete</td><td>44:29</td><td>109.41</td><td>188.09</td><td>2</td><td>10.30</td><td>40</td><td>9.76</td></tr>
-    <tr><th scope="row">Utility</th><td>Economy</td><td>125</td><td>£2,080</td><td>Complete</td><td>51:42</td><td>95.17</td><td>11.08</td><td>1</td><td>9.90</td><td>40</td><td>6.16</td></tr>
-    <tr><th scope="row">Utility</th><td>Economy</td><td>200</td><td>£2,125</td><td>Complete</td><td>51:48</td><td>95.51</td><td>74.49</td><td>1</td><td>9.90</td><td>40</td><td>6.13</td></tr>
-    <tr><th scope="row">Utility</th><td>Economy</td><td>350</td><td>£2,220</td><td>Complete</td><td>51:59</td><td>96.03</td><td>201.47</td><td>1</td><td>9.90</td><td>40</td><td>6.09</td></tr>
-    <tr><th scope="row">Utility</th><td>Balanced</td><td>125</td><td>£2,260</td><td><strong>Battery exhausted</strong></td><td>41:33</td><td>106.25</td><td>0.00</td><td>1/1</td><td>8.31</td><td>35</td><td>7.69</td></tr>
-    <tr><th scope="row">Utility</th><td>Balanced</td><td>200</td><td>£2,305</td><td>Complete</td><td>46:30</td><td>109.99</td><td>60.01</td><td>1</td><td>9.90</td><td>40</td><td>7.65</td></tr>
-    <tr><th scope="row">Utility</th><td>Balanced</td><td>350</td><td>£2,400</td><td>Complete</td><td>46:39</td><td>110.57</td><td>186.93</td><td>1</td><td>9.90</td><td>40</td><td>7.60</td></tr>
-    <tr><th scope="row">Utility</th><td>Performance</td><td>125</td><td>£2,510</td><td><strong>Battery exhausted</strong></td><td>34:57</td><td>106.25</td><td>0.00</td><td>1/1</td><td>7.48</td><td>30</td><td>8.94</td></tr>
-    <tr><th scope="row">Utility</th><td>Performance</td><td>200</td><td>£2,555</td><td>Complete</td><td>43:31</td><td>119.20</td><td>50.80</td><td>1</td><td>9.90</td><td>40</td><td>8.90</td></tr>
-    <tr><th scope="row">Utility</th><td>Performance</td><td>350</td><td>£2,650</td><td>Complete</td><td>43:38</td><td>119.81</td><td>177.69</td><td>1</td><td>9.90</td><td>40</td><td>8.84</td></tr>
-    <tr><th scope="row">Large</th><td>Economy</td><td>125</td><td>£2,560</td><td><strong>Battery exhausted</strong></td><td>50:39</td><td>106.25</td><td>0.00</td><td>1/1</td><td>8.34</td><td>35</td><td>5.40</td></tr>
-    <tr><th scope="row">Large</th><td>Economy</td><td>200</td><td>£2,605</td><td>Complete</td><td>55:33</td><td>109.38</td><td>60.62</td><td>1</td><td>9.90</td><td>40</td><td>5.38</td></tr>
-    <tr><th scope="row">Large</th><td>Economy</td><td>350</td><td>£2,700</td><td>Complete</td><td>55:44</td><td>109.89</td><td>187.61</td><td>1</td><td>9.90</td><td>40</td><td>5.34</td></tr>
-    <tr><th scope="row">Large</th><td>Balanced</td><td>125</td><td>£2,740</td><td><strong>Battery exhausted</strong></td><td>38:58</td><td>106.25</td><td>0.00</td><td>1/1</td><td>7.19</td><td>30</td><td>6.74</td></tr>
-    <tr><th scope="row">Large</th><td>Balanced</td><td>200</td><td>£2,785</td><td>Complete</td><td>49:29</td><td>125.86</td><td>44.14</td><td>1</td><td>9.90</td><td>40</td><td>6.72</td></tr>
-    <tr><th scope="row">Large</th><td>Balanced</td><td>350</td><td>£2,880</td><td>Complete</td><td>49:37</td><td>126.45</td><td>171.05</td><td>1</td><td>9.90</td><td>40</td><td>6.68</td></tr>
-    <tr><th scope="row">Large</th><td>Performance</td><td>125</td><td>£2,990</td><td><strong>Battery exhausted</strong></td><td>34:23</td><td>106.25</td><td>0.00</td><td>1/1</td><td>6.97</td><td>30</td><td>7.85</td></tr>
-    <tr><th scope="row">Large</th><td>Performance</td><td>200</td><td>£3,035</td><td>Complete</td><td>46:04</td><td>136.23</td><td>33.77</td><td>1</td><td>9.90</td><td>40</td><td>7.82</td></tr>
-    <tr><th scope="row">Large</th><td>Performance</td><td>350</td><td>£3,130</td><td>Complete</td><td>46:11</td><td>136.85</td><td>160.65</td><td>1</td><td>9.90</td><td>40</td><td>7.77</td></tr>
+    <tr><th scope="row">Compact</th><td>Economy</td><td>125</td><td>£1,710</td><td>Complete</td><td>51:30</td><td>87.00</td><td><span class="battery-reserve">18%/19.25</span></td><td>2</td><td>10.30</td><td>40</td><td>6.81</td></tr>
+    <tr><th scope="row">Compact</th><td>Economy</td><td>200</td><td>£1,755</td><td>Complete</td><td>51:36</td><td>87.34</td><td><span class="battery-reserve">49%/82.66</span></td><td>2</td><td>10.30</td><td>40</td><td>6.78</td></tr>
+    <tr><th scope="row">Compact</th><td>Economy</td><td>350</td><td>£1,850</td><td>Complete</td><td>51:46</td><td>87.91</td><td><span class="battery-reserve">70%/209.59</span></td><td>2</td><td>10.30</td><td>40</td><td>6.73</td></tr>
+    <tr><th scope="row">Compact</th><td>Balanced</td><td>125</td><td>£1,890</td><td>Complete</td><td>46:53</td><td>100.09</td><td><span class="battery-reserve">6%/6.16</span></td><td>2</td><td>10.30</td><td>40</td><td>8.50</td></tr>
+    <tr><th scope="row">Compact</th><td>Balanced</td><td>200</td><td>£1,935</td><td>Complete</td><td>46:58</td><td>100.48</td><td><span class="battery-reserve">41%/69.52</span></td><td>2</td><td>10.30</td><td>40</td><td>8.46</td></tr>
+    <tr><th scope="row">Compact</th><td>Balanced</td><td>350</td><td>£2,030</td><td>Complete</td><td>47:06</td><td>101.09</td><td><span class="battery-reserve">66%/196.41</span></td><td>2</td><td>10.30</td><td>40</td><td>8.39</td></tr>
+    <tr><th scope="row">Compact</th><td>Performance</td><td>125</td><td>£2,140</td><td><strong>Battery exhausted</strong></td><td>39:42</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>2/2</td><td>8.75</td><td>35</td><td>9.88</td></tr>
+    <tr><th scope="row">Compact</th><td>Performance</td><td>200</td><td>£2,185</td><td>Complete</td><td>44:23</td><td>108.73</td><td><span class="battery-reserve">36%/61.27</span></td><td>2</td><td>10.30</td><td>40</td><td>9.84</td></tr>
+    <tr><th scope="row">Compact</th><td>Performance</td><td>350</td><td>£2,280</td><td>Complete</td><td>44:29</td><td>109.41</td><td><span class="battery-reserve">63%/188.09</span></td><td>2</td><td>10.30</td><td>40</td><td>9.76</td></tr>
+    <tr><th scope="row">Utility</th><td>Economy</td><td>125</td><td>£2,080</td><td>Complete</td><td>51:42</td><td>95.17</td><td><span class="battery-reserve">10%/11.08</span></td><td>1</td><td>9.90</td><td>40</td><td>6.16</td></tr>
+    <tr><th scope="row">Utility</th><td>Economy</td><td>200</td><td>£2,125</td><td>Complete</td><td>51:48</td><td>95.51</td><td><span class="battery-reserve">44%/74.49</span></td><td>1</td><td>9.90</td><td>40</td><td>6.13</td></tr>
+    <tr><th scope="row">Utility</th><td>Economy</td><td>350</td><td>£2,220</td><td>Complete</td><td>51:59</td><td>96.03</td><td><span class="battery-reserve">68%/201.47</span></td><td>1</td><td>9.90</td><td>40</td><td>6.09</td></tr>
+    <tr><th scope="row">Utility</th><td>Balanced</td><td>125</td><td>£2,260</td><td><strong>Battery exhausted</strong></td><td>41:33</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>1/1</td><td>8.31</td><td>35</td><td>7.69</td></tr>
+    <tr><th scope="row">Utility</th><td>Balanced</td><td>200</td><td>£2,305</td><td>Complete</td><td>46:30</td><td>109.99</td><td><span class="battery-reserve">35%/60.01</span></td><td>1</td><td>9.90</td><td>40</td><td>7.65</td></tr>
+    <tr><th scope="row">Utility</th><td>Balanced</td><td>350</td><td>£2,400</td><td>Complete</td><td>46:39</td><td>110.57</td><td><span class="battery-reserve">63%/186.93</span></td><td>1</td><td>9.90</td><td>40</td><td>7.60</td></tr>
+    <tr><th scope="row">Utility</th><td>Performance</td><td>125</td><td>£2,510</td><td><strong>Battery exhausted</strong></td><td>34:57</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>1/1</td><td>7.48</td><td>30</td><td>8.94</td></tr>
+    <tr><th scope="row">Utility</th><td>Performance</td><td>200</td><td>£2,555</td><td>Complete</td><td>43:31</td><td>119.20</td><td><span class="battery-reserve">30%/50.80</span></td><td>1</td><td>9.90</td><td>40</td><td>8.90</td></tr>
+    <tr><th scope="row">Utility</th><td>Performance</td><td>350</td><td>£2,650</td><td>Complete</td><td>43:38</td><td>119.81</td><td><span class="battery-reserve">60%/177.69</span></td><td>1</td><td>9.90</td><td>40</td><td>8.84</td></tr>
+    <tr><th scope="row">Large</th><td>Economy</td><td>125</td><td>£2,560</td><td><strong>Battery exhausted</strong></td><td>50:39</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>1/1</td><td>8.34</td><td>35</td><td>5.40</td></tr>
+    <tr><th scope="row">Large</th><td>Economy</td><td>200</td><td>£2,605</td><td>Complete</td><td>55:33</td><td>109.38</td><td><span class="battery-reserve">36%/60.62</span></td><td>1</td><td>9.90</td><td>40</td><td>5.38</td></tr>
+    <tr><th scope="row">Large</th><td>Economy</td><td>350</td><td>£2,700</td><td>Complete</td><td>55:44</td><td>109.89</td><td><span class="battery-reserve">63%/187.61</span></td><td>1</td><td>9.90</td><td>40</td><td>5.34</td></tr>
+    <tr><th scope="row">Large</th><td>Balanced</td><td>125</td><td>£2,740</td><td><strong>Battery exhausted</strong></td><td>38:58</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>1/1</td><td>7.19</td><td>30</td><td>6.74</td></tr>
+    <tr><th scope="row">Large</th><td>Balanced</td><td>200</td><td>£2,785</td><td>Complete</td><td>49:29</td><td>125.86</td><td><span class="battery-reserve">26%/44.14</span></td><td>1</td><td>9.90</td><td>40</td><td>6.72</td></tr>
+    <tr><th scope="row">Large</th><td>Balanced</td><td>350</td><td>£2,880</td><td>Complete</td><td>49:37</td><td>126.45</td><td><span class="battery-reserve">57%/171.05</span></td><td>1</td><td>9.90</td><td>40</td><td>6.68</td></tr>
+    <tr><th scope="row">Large</th><td>Performance</td><td>125</td><td>£2,990</td><td><strong>Battery exhausted</strong></td><td>34:23</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>1/1</td><td>6.97</td><td>30</td><td>7.85</td></tr>
+    <tr><th scope="row">Large</th><td>Performance</td><td>200</td><td>£3,035</td><td>Complete</td><td>46:04</td><td>136.23</td><td><span class="battery-reserve">20%/33.77</span></td><td>1</td><td>9.90</td><td>40</td><td>7.82</td></tr>
+    <tr><th scope="row">Large</th><td>Performance</td><td>350</td><td>£3,130</td><td>Complete</td><td>46:11</td><td>136.85</td><td><span class="battery-reserve">54%/160.65</span></td><td>1</td><td>9.90</td><td>40</td><td>7.77</td></tr>
   </tbody>
 </table>
       </div>
@@ -161,37 +162,37 @@
       <div class="sheet-body stack">
         <div class="city-panel"><p class="section-label">City results · Mentor copy</p><h2 id="b">Greater Manchester</h2></div>
 
-<p class="note"><strong>Complete</strong> includes returning to the depot. <strong>Battery exhausted</strong> gives the readings when the bike stopped, including the actual distance and cargo delivered. Outings for these runs show started/planned.</p>
+<p class="note"><strong>Complete</strong> includes returning to the depot. <strong>Battery exhausted</strong> gives actual readings at the stop (outings started/planned). Reserve is usable battery remaining in % and Wh. City cards round energy used to whole Wh and distance to 0.1 km.</p>
 <table class="data-table lookup">
-  <thead><tr><th scope="col">Chassis</th><th scope="col">Drive</th><th scope="col">Pack<br>(Wh)</th><th scope="col">Price</th><th scope="col">Outcome</th><th scope="col">Time<br>(min:sec)</th><th scope="col">Used<br>(Wh)</th><th scope="col">Reserve<br>(Wh)</th><th scope="col">Outings</th><th scope="col">Distance<br>(km)</th><th scope="col">Delivered<br>(kg)</th></tr></thead>
+  <thead><tr><th scope="col">Chassis</th><th scope="col">Drive</th><th scope="col">Pack<br>(Wh)</th><th scope="col">Price</th><th scope="col">Outcome</th><th scope="col">Time<br>(min:sec)</th><th scope="col">Used<br>(Wh)</th><th scope="col">Reserve<br>(% / Wh)</th><th scope="col">Outings</th><th scope="col">Distance<br>(km)</th><th scope="col">Delivered<br>(kg)</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Compact</th><td>Economy</td><td>125</td><td>£1,710</td><td><strong>Battery exhausted</strong></td><td>60:23</td><td>106.25</td><td>0.00</td><td>3/3</td><td>17.00</td><td>48</td></tr>
-    <tr><th scope="row">Compact</th><td>Economy</td><td>200</td><td>£1,755</td><td>Complete</td><td>82:37</td><td>148.85</td><td>21.15</td><td>3</td><td>24.00</td><td>72</td></tr>
-    <tr><th scope="row">Compact</th><td>Economy</td><td>350</td><td>£1,850</td><td>Complete</td><td>82:39</td><td>149.59</td><td>147.91</td><td>3</td><td>24.00</td><td>72</td></tr>
-    <tr><th scope="row">Compact</th><td>Balanced</td><td>125</td><td>£1,890</td><td><strong>Battery exhausted</strong></td><td>58:48</td><td>106.25</td><td>0.00</td><td>3/3</td><td>16.57</td><td>48</td></tr>
-    <tr><th scope="row">Compact</th><td>Balanced</td><td>200</td><td>£1,935</td><td>Complete</td><td>81:48</td><td>152.88</td><td>17.12</td><td>3</td><td>24.00</td><td>72</td></tr>
-    <tr><th scope="row">Compact</th><td>Balanced</td><td>350</td><td>£2,030</td><td>Complete</td><td>81:49</td><td>153.72</td><td>143.78</td><td>3</td><td>24.00</td><td>72</td></tr>
-    <tr><th scope="row">Compact</th><td>Performance</td><td>125</td><td>£2,140</td><td><strong>Battery exhausted</strong></td><td>58:11</td><td>106.25</td><td>0.00</td><td>3/3</td><td>16.42</td><td>48</td></tr>
-    <tr><th scope="row">Compact</th><td>Performance</td><td>200</td><td>£2,185</td><td>Complete</td><td>81:28</td><td>154.31</td><td>15.69</td><td>3</td><td>24.00</td><td>72</td></tr>
-    <tr><th scope="row">Compact</th><td>Performance</td><td>350</td><td>£2,280</td><td>Complete</td><td>81:29</td><td>155.16</td><td>142.34</td><td>3</td><td>24.00</td><td>72</td></tr>
-    <tr><th scope="row">Utility</th><td>Economy</td><td>125</td><td>£2,080</td><td><strong>Battery exhausted</strong></td><td>52:08</td><td>106.25</td><td>0.00</td><td>2/2</td><td>13.81</td><td>48</td></tr>
-    <tr><th scope="row">Utility</th><td>Economy</td><td>200</td><td>£2,125</td><td>Complete</td><td>72:49</td><td>151.10</td><td>18.90</td><td>2</td><td>20.00</td><td>72</td></tr>
-    <tr><th scope="row">Utility</th><td>Economy</td><td>350</td><td>£2,220</td><td>Complete</td><td>72:52</td><td>151.48</td><td>146.02</td><td>2</td><td>20.00</td><td>72</td></tr>
-    <tr><th scope="row">Utility</th><td>Balanced</td><td>125</td><td>£2,260</td><td><strong>Battery exhausted</strong></td><td>46:52</td><td>106.25</td><td>0.00</td><td>2/2</td><td>12.32</td><td>48</td></tr>
-    <tr><th scope="row">Utility</th><td>Balanced</td><td>200</td><td>£2,305</td><td>Complete</td><td>70:34</td><td>166.85</td><td>3.15</td><td>2</td><td>20.00</td><td>72</td></tr>
-    <tr><th scope="row">Utility</th><td>Balanced</td><td>350</td><td>£2,400</td><td>Complete</td><td>70:35</td><td>167.52</td><td>129.98</td><td>2</td><td>20.00</td><td>72</td></tr>
-    <tr><th scope="row">Utility</th><td>Performance</td><td>125</td><td>£2,510</td><td><strong>Battery exhausted</strong></td><td>46:02</td><td>106.25</td><td>0.00</td><td>2/2</td><td>12.11</td><td>48</td></tr>
-    <tr><th scope="row">Utility</th><td>Performance</td><td>200</td><td>£2,555</td><td>Complete</td><td>70:07</td><td>169.20</td><td>0.80</td><td>2</td><td>20.00</td><td>72</td></tr>
-    <tr><th scope="row">Utility</th><td>Performance</td><td>350</td><td>£2,650</td><td>Complete</td><td>70:08</td><td>169.93</td><td>127.57</td><td>2</td><td>20.00</td><td>72</td></tr>
-    <tr><th scope="row">Large</th><td>Economy</td><td>125</td><td>£2,560</td><td><strong>Battery exhausted</strong></td><td>51:00</td><td>106.25</td><td>0.00</td><td>1/1</td><td>11.69</td><td>60</td></tr>
-    <tr><th scope="row">Large</th><td>Economy</td><td>200</td><td>£2,605</td><td>Complete</td><td>64:48</td><td>140.67</td><td>29.33</td><td>1</td><td>16.00</td><td>72</td></tr>
-    <tr><th scope="row">Large</th><td>Economy</td><td>350</td><td>£2,700</td><td>Complete</td><td>64:52</td><td>140.86</td><td>156.64</td><td>1</td><td>16.00</td><td>72</td></tr>
-    <tr><th scope="row">Large</th><td>Balanced</td><td>125</td><td>£2,740</td><td><strong>Battery exhausted</strong></td><td>38:10</td><td>106.25</td><td>0.00</td><td>1/1</td><td>9.27</td><td>44</td></tr>
-    <tr><th scope="row">Large</th><td>Balanced</td><td>200</td><td>£2,785</td><td><strong>Battery exhausted</strong></td><td>60:07</td><td>170.00</td><td>0.00</td><td>1/1</td><td>15.71</td><td>72</td></tr>
-    <tr><th scope="row">Large</th><td>Balanced</td><td>350</td><td>£2,880</td><td>Complete</td><td>60:52</td><td>172.94</td><td>124.56</td><td>1</td><td>16.00</td><td>72</td></tr>
-    <tr><th scope="row">Large</th><td>Performance</td><td>125</td><td>£2,990</td><td><strong>Battery exhausted</strong></td><td>32:39</td><td>106.25</td><td>0.00</td><td>1/1</td><td>8.25</td><td>36</td></tr>
-    <tr><th scope="row">Large</th><td>Performance</td><td>200</td><td>£3,035</td><td><strong>Battery exhausted</strong></td><td>54:39</td><td>170.00</td><td>0.00</td><td>1/1</td><td>14.13</td><td>72</td></tr>
-    <tr><th scope="row">Large</th><td>Performance</td><td>350</td><td>£3,130</td><td>Complete</td><td>59:11</td><td>187.21</td><td>110.29</td><td>1</td><td>16.00</td><td>72</td></tr>
+    <tr><th scope="row">Compact</th><td>Economy</td><td>125</td><td>£1,710</td><td><strong>Battery exhausted</strong></td><td>60:23</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>3/3</td><td>17.00</td><td>48</td></tr>
+    <tr><th scope="row">Compact</th><td>Economy</td><td>200</td><td>£1,755</td><td>Complete</td><td>82:37</td><td>148.85</td><td><span class="battery-reserve">12%/21.15</span></td><td>3</td><td>24.00</td><td>72</td></tr>
+    <tr><th scope="row">Compact</th><td>Economy</td><td>350</td><td>£1,850</td><td>Complete</td><td>82:39</td><td>149.59</td><td><span class="battery-reserve">50%/147.91</span></td><td>3</td><td>24.00</td><td>72</td></tr>
+    <tr><th scope="row">Compact</th><td>Balanced</td><td>125</td><td>£1,890</td><td><strong>Battery exhausted</strong></td><td>58:48</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>3/3</td><td>16.57</td><td>48</td></tr>
+    <tr><th scope="row">Compact</th><td>Balanced</td><td>200</td><td>£1,935</td><td>Complete</td><td>81:48</td><td>152.88</td><td><span class="battery-reserve">10%/17.12</span></td><td>3</td><td>24.00</td><td>72</td></tr>
+    <tr><th scope="row">Compact</th><td>Balanced</td><td>350</td><td>£2,030</td><td>Complete</td><td>81:49</td><td>153.72</td><td><span class="battery-reserve">48%/143.78</span></td><td>3</td><td>24.00</td><td>72</td></tr>
+    <tr><th scope="row">Compact</th><td>Performance</td><td>125</td><td>£2,140</td><td><strong>Battery exhausted</strong></td><td>58:11</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>3/3</td><td>16.42</td><td>48</td></tr>
+    <tr><th scope="row">Compact</th><td>Performance</td><td>200</td><td>£2,185</td><td>Complete</td><td>81:28</td><td>154.31</td><td><span class="battery-reserve">9%/15.69</span></td><td>3</td><td>24.00</td><td>72</td></tr>
+    <tr><th scope="row">Compact</th><td>Performance</td><td>350</td><td>£2,280</td><td>Complete</td><td>81:29</td><td>155.16</td><td><span class="battery-reserve">48%/142.34</span></td><td>3</td><td>24.00</td><td>72</td></tr>
+    <tr><th scope="row">Utility</th><td>Economy</td><td>125</td><td>£2,080</td><td><strong>Battery exhausted</strong></td><td>52:08</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>2/2</td><td>13.81</td><td>48</td></tr>
+    <tr><th scope="row">Utility</th><td>Economy</td><td>200</td><td>£2,125</td><td>Complete</td><td>72:49</td><td>151.10</td><td><span class="battery-reserve">11%/18.90</span></td><td>2</td><td>20.00</td><td>72</td></tr>
+    <tr><th scope="row">Utility</th><td>Economy</td><td>350</td><td>£2,220</td><td>Complete</td><td>72:52</td><td>151.48</td><td><span class="battery-reserve">49%/146.02</span></td><td>2</td><td>20.00</td><td>72</td></tr>
+    <tr><th scope="row">Utility</th><td>Balanced</td><td>125</td><td>£2,260</td><td><strong>Battery exhausted</strong></td><td>46:52</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>2/2</td><td>12.32</td><td>48</td></tr>
+    <tr><th scope="row">Utility</th><td>Balanced</td><td>200</td><td>£2,305</td><td>Complete</td><td>70:34</td><td>166.85</td><td><span class="battery-reserve">2%/3.15</span></td><td>2</td><td>20.00</td><td>72</td></tr>
+    <tr><th scope="row">Utility</th><td>Balanced</td><td>350</td><td>£2,400</td><td>Complete</td><td>70:35</td><td>167.52</td><td><span class="battery-reserve">44%/129.98</span></td><td>2</td><td>20.00</td><td>72</td></tr>
+    <tr><th scope="row">Utility</th><td>Performance</td><td>125</td><td>£2,510</td><td><strong>Battery exhausted</strong></td><td>46:02</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>2/2</td><td>12.11</td><td>48</td></tr>
+    <tr><th scope="row">Utility</th><td>Performance</td><td>200</td><td>£2,555</td><td>Complete</td><td>70:07</td><td>169.20</td><td><span class="battery-reserve">0%/0.80</span></td><td>2</td><td>20.00</td><td>72</td></tr>
+    <tr><th scope="row">Utility</th><td>Performance</td><td>350</td><td>£2,650</td><td>Complete</td><td>70:08</td><td>169.93</td><td><span class="battery-reserve">43%/127.57</span></td><td>2</td><td>20.00</td><td>72</td></tr>
+    <tr><th scope="row">Large</th><td>Economy</td><td>125</td><td>£2,560</td><td><strong>Battery exhausted</strong></td><td>51:00</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>1/1</td><td>11.69</td><td>60</td></tr>
+    <tr><th scope="row">Large</th><td>Economy</td><td>200</td><td>£2,605</td><td>Complete</td><td>64:48</td><td>140.67</td><td><span class="battery-reserve">17%/29.33</span></td><td>1</td><td>16.00</td><td>72</td></tr>
+    <tr><th scope="row">Large</th><td>Economy</td><td>350</td><td>£2,700</td><td>Complete</td><td>64:52</td><td>140.86</td><td><span class="battery-reserve">53%/156.64</span></td><td>1</td><td>16.00</td><td>72</td></tr>
+    <tr><th scope="row">Large</th><td>Balanced</td><td>125</td><td>£2,740</td><td><strong>Battery exhausted</strong></td><td>38:10</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>1/1</td><td>9.27</td><td>44</td></tr>
+    <tr><th scope="row">Large</th><td>Balanced</td><td>200</td><td>£2,785</td><td><strong>Battery exhausted</strong></td><td>60:07</td><td>170.00</td><td><span class="battery-reserve">0%/0.00</span></td><td>1/1</td><td>15.71</td><td>72</td></tr>
+    <tr><th scope="row">Large</th><td>Balanced</td><td>350</td><td>£2,880</td><td>Complete</td><td>60:52</td><td>172.94</td><td><span class="battery-reserve">42%/124.56</span></td><td>1</td><td>16.00</td><td>72</td></tr>
+    <tr><th scope="row">Large</th><td>Performance</td><td>125</td><td>£2,990</td><td><strong>Battery exhausted</strong></td><td>32:39</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>1/1</td><td>8.25</td><td>36</td></tr>
+    <tr><th scope="row">Large</th><td>Performance</td><td>200</td><td>£3,035</td><td><strong>Battery exhausted</strong></td><td>54:39</td><td>170.00</td><td><span class="battery-reserve">0%/0.00</span></td><td>1/1</td><td>14.13</td><td>72</td></tr>
+    <tr><th scope="row">Large</th><td>Performance</td><td>350</td><td>£3,130</td><td>Complete</td><td>59:11</td><td>187.21</td><td><span class="battery-reserve">37%/110.29</span></td><td>1</td><td>16.00</td><td>72</td></tr>
   </tbody>
 </table>
       </div>
@@ -205,37 +206,37 @@
       <div class="sheet-body stack">
         <div class="city-panel"><p class="section-label">City results · Mentor copy</p><h2 id="c">London</h2></div>
 
-<p class="note"><strong>Complete</strong> includes returning to the depot. <strong>Battery exhausted</strong> gives the readings when the bike stopped, including the actual distance and cargo delivered. Outings for these runs show started/planned. The speed reading is taken 15 seconds after setting off from the first delivery stop. A dash means the reading was unavailable before the run ended.</p>
+<p class="note"><strong>Complete</strong> includes returning to the depot. <strong>Battery exhausted</strong> gives actual readings at the stop (outings started/planned). Reserve is usable battery remaining in % and Wh. City cards round energy used to whole Wh and distance to 0.1 km. The speed reading is taken 15 seconds after setting off from the first delivery stop. A dash means the reading was unavailable before the run ended.</p>
 <table class="data-table lookup">
-  <thead><tr><th scope="col">Chassis</th><th scope="col">Drive</th><th scope="col">Pack<br>(Wh)</th><th scope="col">Price</th><th scope="col">Outcome</th><th scope="col">Time<br>(min:sec)</th><th scope="col">Used<br>(Wh)</th><th scope="col">Reserve<br>(Wh)</th><th scope="col">Outings</th><th scope="col">Distance<br>(km)</th><th scope="col">Delivered<br>(kg)</th><th scope="col">Speed<br>(km/h)</th></tr></thead>
+  <thead><tr><th scope="col">Chassis</th><th scope="col">Drive</th><th scope="col">Pack<br>(Wh)</th><th scope="col">Price</th><th scope="col">Outcome</th><th scope="col">Time<br>(min:sec)</th><th scope="col">Used<br>(Wh)</th><th scope="col">Reserve<br>(% / Wh)</th><th scope="col">Outings</th><th scope="col">Distance<br>(km)</th><th scope="col">Delivered<br>(kg)</th><th scope="col">Speed<br>(km/h)</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Compact</th><td>Economy</td><td>125</td><td>£1,710</td><td>Complete</td><td>68:05</td><td>98.99</td><td>7.26</td><td>2</td><td>12.40</td><td>40</td><td>20.6</td></tr>
-    <tr><th scope="row">Compact</th><td>Economy</td><td>200</td><td>£1,755</td><td>Complete</td><td>68:08</td><td>99.29</td><td>70.71</td><td>2</td><td>12.40</td><td>40</td><td>20.5</td></tr>
-    <tr><th scope="row">Compact</th><td>Economy</td><td>350</td><td>£1,850</td><td>Complete</td><td>68:12</td><td>99.77</td><td>197.73</td><td>2</td><td>12.40</td><td>40</td><td>20.5</td></tr>
-    <tr><th scope="row">Compact</th><td>Balanced</td><td>125</td><td>£1,890</td><td><strong>Battery exhausted</strong></td><td>66:14</td><td>106.25</td><td>0.00</td><td>2/2</td><td>12.31</td><td>40</td><td>23.2</td></tr>
-    <tr><th scope="row">Compact</th><td>Balanced</td><td>200</td><td>£1,935</td><td>Complete</td><td>66:29</td><td>107.09</td><td>62.91</td><td>2</td><td>12.40</td><td>40</td><td>23.1</td></tr>
-    <tr><th scope="row">Compact</th><td>Balanced</td><td>350</td><td>£2,030</td><td>Complete</td><td>66:31</td><td>107.72</td><td>189.78</td><td>2</td><td>12.40</td><td>40</td><td>23.0</td></tr>
-    <tr><th scope="row">Compact</th><td>Performance</td><td>125</td><td>£2,140</td><td><strong>Battery exhausted</strong></td><td>63:46</td><td>106.25</td><td>0.00</td><td>2/2</td><td>11.85</td><td>39.17</td><td>25.0</td></tr>
-    <tr><th scope="row">Compact</th><td>Performance</td><td>200</td><td>£2,185</td><td>Complete</td><td>65:44</td><td>110.31</td><td>59.69</td><td>2</td><td>12.40</td><td>40</td><td>25.0</td></tr>
-    <tr><th scope="row">Compact</th><td>Performance</td><td>350</td><td>£2,280</td><td>Complete</td><td>65:46</td><td>111.00</td><td>186.50</td><td>2</td><td>12.40</td><td>40</td><td>25.0</td></tr>
-    <tr><th scope="row">Utility</th><td>Economy</td><td>125</td><td>£2,080</td><td><strong>Battery exhausted</strong></td><td>64:37</td><td>106.25</td><td>0.00</td><td>1/1</td><td>11.52</td><td>38.33</td><td>18.3</td></tr>
-    <tr><th scope="row">Utility</th><td>Economy</td><td>200</td><td>£2,125</td><td>Complete</td><td>67:40</td><td>111.98</td><td>58.02</td><td>1</td><td>12.20</td><td>40</td><td>18.3</td></tr>
-    <tr><th scope="row">Utility</th><td>Economy</td><td>350</td><td>£2,220</td><td>Complete</td><td>67:45</td><td>112.27</td><td>185.23</td><td>1</td><td>12.20</td><td>40</td><td>18.2</td></tr>
-    <tr><th scope="row">Utility</th><td>Balanced</td><td>125</td><td>£2,260</td><td><strong>Battery exhausted</strong></td><td>52:16</td><td>106.25</td><td>0.00</td><td>1/1</td><td>9.61</td><td>31.67</td><td>20.7</td></tr>
-    <tr><th scope="row">Utility</th><td>Balanced</td><td>200</td><td>£2,305</td><td>Complete</td><td>65:04</td><td>130.40</td><td>39.60</td><td>1</td><td>12.20</td><td>40</td><td>20.6</td></tr>
-    <tr><th scope="row">Utility</th><td>Balanced</td><td>350</td><td>£2,400</td><td>Complete</td><td>65:06</td><td>130.95</td><td>166.55</td><td>1</td><td>12.20</td><td>40</td><td>20.6</td></tr>
-    <tr><th scope="row">Utility</th><td>Performance</td><td>125</td><td>£2,510</td><td><strong>Battery exhausted</strong></td><td>49:45</td><td>106.25</td><td>0.00</td><td>1/1</td><td>9.22</td><td>30.83</td><td>22.5</td></tr>
-    <tr><th scope="row">Utility</th><td>Performance</td><td>200</td><td>£2,555</td><td>Complete</td><td>64:00</td><td>135.87</td><td>34.13</td><td>1</td><td>12.20</td><td>40</td><td>22.4</td></tr>
-    <tr><th scope="row">Utility</th><td>Performance</td><td>350</td><td>£2,650</td><td>Complete</td><td>64:02</td><td>136.50</td><td>161.00</td><td>1</td><td>12.20</td><td>40</td><td>22.4</td></tr>
-    <tr><th scope="row">Large</th><td>Economy</td><td>125</td><td>£2,560</td><td><strong>Battery exhausted</strong></td><td>62:38</td><td>106.25</td><td>0.00</td><td>1/1</td><td>10.68</td><td>35.83</td><td>17.1</td></tr>
-    <tr><th scope="row">Large</th><td>Economy</td><td>200</td><td>£2,605</td><td>Complete</td><td>70:06</td><td>120.32</td><td>49.68</td><td>1</td><td>12.20</td><td>40</td><td>17.0</td></tr>
-    <tr><th scope="row">Large</th><td>Economy</td><td>350</td><td>£2,700</td><td>Complete</td><td>70:11</td><td>120.53</td><td>176.97</td><td>1</td><td>12.20</td><td>40</td><td>17.0</td></tr>
-    <tr><th scope="row">Large</th><td>Balanced</td><td>125</td><td>£2,740</td><td><strong>Battery exhausted</strong></td><td>47:08</td><td>106.25</td><td>0.00</td><td>1/1</td><td>8.38</td><td>27.5</td><td>19.3</td></tr>
-    <tr><th scope="row">Large</th><td>Balanced</td><td>200</td><td>£2,785</td><td>Complete</td><td>66:39</td><td>151.72</td><td>18.28</td><td>1</td><td>12.20</td><td>40</td><td>19.3</td></tr>
-    <tr><th scope="row">Large</th><td>Balanced</td><td>350</td><td>£2,880</td><td>Complete</td><td>66:43</td><td>152.06</td><td>145.44</td><td>1</td><td>12.20</td><td>40</td><td>19.2</td></tr>
-    <tr><th scope="row">Large</th><td>Performance</td><td>125</td><td>£2,990</td><td><strong>Battery exhausted</strong></td><td>41:52</td><td>106.25</td><td>0.00</td><td>1/1</td><td>7.56</td><td>25</td><td>21.0</td></tr>
-    <tr><th scope="row">Large</th><td>Performance</td><td>200</td><td>£3,035</td><td>Complete</td><td>64:57</td><td>165.70</td><td>4.30</td><td>1</td><td>12.20</td><td>40</td><td>20.9</td></tr>
-    <tr><th scope="row">Large</th><td>Performance</td><td>350</td><td>£3,130</td><td>Complete</td><td>64:59</td><td>166.23</td><td>131.27</td><td>1</td><td>12.20</td><td>40</td><td>20.9</td></tr>
+    <tr><th scope="row">Compact</th><td>Economy</td><td>125</td><td>£1,710</td><td>Complete</td><td>68:05</td><td>98.99</td><td><span class="battery-reserve">7%/7.26</span></td><td>2</td><td>12.40</td><td>40</td><td>20.6</td></tr>
+    <tr><th scope="row">Compact</th><td>Economy</td><td>200</td><td>£1,755</td><td>Complete</td><td>68:08</td><td>99.29</td><td><span class="battery-reserve">42%/70.71</span></td><td>2</td><td>12.40</td><td>40</td><td>20.5</td></tr>
+    <tr><th scope="row">Compact</th><td>Economy</td><td>350</td><td>£1,850</td><td>Complete</td><td>68:12</td><td>99.77</td><td><span class="battery-reserve">66%/197.73</span></td><td>2</td><td>12.40</td><td>40</td><td>20.5</td></tr>
+    <tr><th scope="row">Compact</th><td>Balanced</td><td>125</td><td>£1,890</td><td><strong>Battery exhausted</strong></td><td>66:14</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>2/2</td><td>12.31</td><td>40</td><td>23.2</td></tr>
+    <tr><th scope="row">Compact</th><td>Balanced</td><td>200</td><td>£1,935</td><td>Complete</td><td>66:29</td><td>107.09</td><td><span class="battery-reserve">37%/62.91</span></td><td>2</td><td>12.40</td><td>40</td><td>23.1</td></tr>
+    <tr><th scope="row">Compact</th><td>Balanced</td><td>350</td><td>£2,030</td><td>Complete</td><td>66:31</td><td>107.72</td><td><span class="battery-reserve">64%/189.78</span></td><td>2</td><td>12.40</td><td>40</td><td>23.0</td></tr>
+    <tr><th scope="row">Compact</th><td>Performance</td><td>125</td><td>£2,140</td><td><strong>Battery exhausted</strong></td><td>63:46</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>2/2</td><td>11.85</td><td>39.17</td><td>25.0</td></tr>
+    <tr><th scope="row">Compact</th><td>Performance</td><td>200</td><td>£2,185</td><td>Complete</td><td>65:44</td><td>110.31</td><td><span class="battery-reserve">35%/59.69</span></td><td>2</td><td>12.40</td><td>40</td><td>25.0</td></tr>
+    <tr><th scope="row">Compact</th><td>Performance</td><td>350</td><td>£2,280</td><td>Complete</td><td>65:46</td><td>111.00</td><td><span class="battery-reserve">63%/186.50</span></td><td>2</td><td>12.40</td><td>40</td><td>25.0</td></tr>
+    <tr><th scope="row">Utility</th><td>Economy</td><td>125</td><td>£2,080</td><td><strong>Battery exhausted</strong></td><td>64:37</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>1/1</td><td>11.52</td><td>38.33</td><td>18.3</td></tr>
+    <tr><th scope="row">Utility</th><td>Economy</td><td>200</td><td>£2,125</td><td>Complete</td><td>67:40</td><td>111.98</td><td><span class="battery-reserve">34%/58.02</span></td><td>1</td><td>12.20</td><td>40</td><td>18.3</td></tr>
+    <tr><th scope="row">Utility</th><td>Economy</td><td>350</td><td>£2,220</td><td>Complete</td><td>67:45</td><td>112.27</td><td><span class="battery-reserve">62%/185.23</span></td><td>1</td><td>12.20</td><td>40</td><td>18.2</td></tr>
+    <tr><th scope="row">Utility</th><td>Balanced</td><td>125</td><td>£2,260</td><td><strong>Battery exhausted</strong></td><td>52:16</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>1/1</td><td>9.61</td><td>31.67</td><td>20.7</td></tr>
+    <tr><th scope="row">Utility</th><td>Balanced</td><td>200</td><td>£2,305</td><td>Complete</td><td>65:04</td><td>130.40</td><td><span class="battery-reserve">23%/39.60</span></td><td>1</td><td>12.20</td><td>40</td><td>20.6</td></tr>
+    <tr><th scope="row">Utility</th><td>Balanced</td><td>350</td><td>£2,400</td><td>Complete</td><td>65:06</td><td>130.95</td><td><span class="battery-reserve">56%/166.55</span></td><td>1</td><td>12.20</td><td>40</td><td>20.6</td></tr>
+    <tr><th scope="row">Utility</th><td>Performance</td><td>125</td><td>£2,510</td><td><strong>Battery exhausted</strong></td><td>49:45</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>1/1</td><td>9.22</td><td>30.83</td><td>22.5</td></tr>
+    <tr><th scope="row">Utility</th><td>Performance</td><td>200</td><td>£2,555</td><td>Complete</td><td>64:00</td><td>135.87</td><td><span class="battery-reserve">20%/34.13</span></td><td>1</td><td>12.20</td><td>40</td><td>22.4</td></tr>
+    <tr><th scope="row">Utility</th><td>Performance</td><td>350</td><td>£2,650</td><td>Complete</td><td>64:02</td><td>136.50</td><td><span class="battery-reserve">54%/161.00</span></td><td>1</td><td>12.20</td><td>40</td><td>22.4</td></tr>
+    <tr><th scope="row">Large</th><td>Economy</td><td>125</td><td>£2,560</td><td><strong>Battery exhausted</strong></td><td>62:38</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>1/1</td><td>10.68</td><td>35.83</td><td>17.1</td></tr>
+    <tr><th scope="row">Large</th><td>Economy</td><td>200</td><td>£2,605</td><td>Complete</td><td>70:06</td><td>120.32</td><td><span class="battery-reserve">29%/49.68</span></td><td>1</td><td>12.20</td><td>40</td><td>17.0</td></tr>
+    <tr><th scope="row">Large</th><td>Economy</td><td>350</td><td>£2,700</td><td>Complete</td><td>70:11</td><td>120.53</td><td><span class="battery-reserve">59%/176.97</span></td><td>1</td><td>12.20</td><td>40</td><td>17.0</td></tr>
+    <tr><th scope="row">Large</th><td>Balanced</td><td>125</td><td>£2,740</td><td><strong>Battery exhausted</strong></td><td>47:08</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>1/1</td><td>8.38</td><td>27.5</td><td>19.3</td></tr>
+    <tr><th scope="row">Large</th><td>Balanced</td><td>200</td><td>£2,785</td><td>Complete</td><td>66:39</td><td>151.72</td><td><span class="battery-reserve">11%/18.28</span></td><td>1</td><td>12.20</td><td>40</td><td>19.3</td></tr>
+    <tr><th scope="row">Large</th><td>Balanced</td><td>350</td><td>£2,880</td><td>Complete</td><td>66:43</td><td>152.06</td><td><span class="battery-reserve">49%/145.44</span></td><td>1</td><td>12.20</td><td>40</td><td>19.2</td></tr>
+    <tr><th scope="row">Large</th><td>Performance</td><td>125</td><td>£2,990</td><td><strong>Battery exhausted</strong></td><td>41:52</td><td>106.25</td><td><span class="battery-reserve">0%/0.00</span></td><td>1/1</td><td>7.56</td><td>25</td><td>21.0</td></tr>
+    <tr><th scope="row">Large</th><td>Performance</td><td>200</td><td>£3,035</td><td>Complete</td><td>64:57</td><td>165.70</td><td><span class="battery-reserve">3%/4.30</span></td><td>1</td><td>12.20</td><td>40</td><td>20.9</td></tr>
+    <tr><th scope="row">Large</th><td>Performance</td><td>350</td><td>£3,130</td><td>Complete</td><td>64:59</td><td>166.23</td><td><span class="battery-reserve">44%/131.27</span></td><td>1</td><td>12.20</td><td>40</td><td>20.9</td></tr>
   </tbody>
 </table>
       </div>

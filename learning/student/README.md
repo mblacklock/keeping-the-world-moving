@@ -4,7 +4,7 @@ Updated 20 December 2026.
 
 This is the home for current student resources for **Keeping the World Moving**, including the **Can You Deliver?** cargo-bike investigation.
 
-All five student activities (Milton Keynes, Sheffield, Greater Manchester, London and shared fleet) are approved, subject to integrated rehearsal. The approved HTML masters are recorded in commit `2e1d6d5f`.
+All five student activities (Milton Keynes, Sheffield, Greater Manchester, London and shared fleet) are approved and synchronised for post-rehearsal review. The HTML masters incorporate the agreed post-rehearsal route names.
 
 Start with the single-page Milton Keynes introduction. Allow about 13 minutes to build and explore (including the job introduction), 5 minutes to compare the journey-time prediction for 5 km at a constant 25 km/h with simulated whole-job time and 7 minutes to choose a preferred bike for the Milton Keynes job. Record the calculation, comparison and chosen components.
 
@@ -44,7 +44,7 @@ Confirm attendance and city assignments before delivery. Everyone starts in Milt
 3. Share findings in the facilitator-led **one company, one bike** discussion and justify your common bike specification across all four delivery jobs.
 4. Reflect on experimentation, sustainability, making the world better and engineering confidence, with authentic undergraduate mentor examples of the breadth of mechanical engineering.
 
-The facilitator guide is ready for independent review before integrated session rehearsal.
+The facilitator guide is synchronised for post-rehearsal review.
 
 ## Historical drafts for reference
 

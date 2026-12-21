@@ -81,20 +81,20 @@ const citySheets = cities.map((city, index) => {
     c: ['Speed<br>(km/h)', 'The speed reading is taken 15 seconds after setting off from the first delivery stop.']
   }[city];
   const headers = ['Chassis', 'Drive', 'Pack<br>(Wh)', 'Price', 'Outcome', 'Time<br>(min:sec)',
-    'Used<br>(Wh)', 'Reserve<br>(Wh)', 'Outings', 'Distance<br>(km)', 'Delivered<br>(kg)'];
+    'Used<br>(Wh)', 'Reserve<br>(% / Wh)', 'Outings', 'Distance<br>(km)', 'Delivered<br>(kg)'];
   if (reading) headers.push(reading[0]);
   const rows = builds.map(build => {
     const job = build.fleet.jobs[index];
     const cells = [build.frame, build.motor, build.battery, formatPrice(job.price),
       job.complete ? 'Complete' : exhausted, formatJobClock(job.seconds, true), decimal(job.energyWh),
-      decimal(job.reserveWh), job.complete ? job.outings : `${job.outings}/${job.plannedOutings}`,
+      `<span class="battery-reserve">${Math.round(Math.max(0,1-job.energyWh/build.usableWh)*100)}%/${decimal(job.reserveWh)}</span>`, job.complete ? job.outings : `${job.outings}/${job.plannedOutings}`,
       decimal(job.distanceKm), cargo(job.deliveredKg)];
     if (city === 'a') cells.push(build.climbSpeed);
     if (city === 'c') cells.push(build.londonSpeed);
     return cells;
   });
   return sheet(city, JOBS[city].city, 'City results · Mentor copy', `
-<p class="note"><strong>Complete</strong> includes returning to the depot. <strong>Battery exhausted</strong> gives the readings when the bike stopped, including the actual distance and cargo delivered. Outings for these runs show started/planned.${reading ? ` ${reading[1]} A dash means the reading was unavailable before the run ended.` : ''}</p>
+<p class="note"><strong>Complete</strong> includes returning to the depot. <strong>Battery exhausted</strong> gives actual readings at the stop (outings started/planned). Reserve is usable battery remaining in % and Wh. City cards round energy used to whole Wh and distance to 0.1 km.${reading ? ` ${reading[1]} A dash means the reading was unavailable before the run ended.` : ''}</p>
 ${table(headers, rows, 'lookup')}`, index + 2);
 });
 
@@ -121,6 +121,7 @@ const html = `<!doctype html>
     .lookup td, .lookup th { text-align: center; }
     .lookup th:first-child, .lookup td:nth-child(2) { text-align: left; }
     .lookup tr:nth-child(3n + 1) > * { border-top-color: var(--rule); }
+    .battery-reserve { white-space: nowrap; }
     @media print { .lookup th, .lookup td { padding-block: 3px; } }
   </style>
 </head>

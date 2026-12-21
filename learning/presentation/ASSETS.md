@@ -46,7 +46,7 @@ The slide 22 photograph shows wind tunnel preparation of the QueSST preliminary 
 | Asset | Source and treatment |
 |---|---|
 | `milton-keynes.svg` and the three specialist city SVGs | Generated from approved simulator geometry, depot and stop coordinates using the [route-figure generator](../scripts/build-route-figures.mjs). The specialist city maps remain on the current activity sheets. |
-| `milton-keynes-dashboard.png` | Offline simulator screenshot cropped to show component choices, run controls and route. The slide outlines the component choices and Run delivery. |
-| `fleet-review.png` | Offline simulator screenshot cropped to show the build options, all four city outcomes and Save for comparison. The slide outlines Save for comparison. |
+| `milton-keynes-dashboard.png` | Post-rehearsal offline simulator screenshot cropped to show component choices, run controls and route. The slide outlines the component choices and Run delivery. |
+| `fleet-review.png` | Post-rehearsal offline simulator screenshot cropped to show the build options, all four city outcomes and Save for comparison. The slide outlines Save for comparison. |
 
 The presentation uses the project’s text identity and [learning design tokens](../styles/tokens.css).
