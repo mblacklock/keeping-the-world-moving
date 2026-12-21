@@ -54,7 +54,7 @@ test('all 108 mode results match the approved fleet investigation',()=>{
  assert.equal(allComplete,16);
 });
 
-test('fleet review shows a reference and current specification with one row per city',()=>{
+test('fleet review shows a comparison card for each city and both designs',()=>{
  const selection={chassis:'utility',drive:'hill',battery:350};
  const reference=evaluateFleet(selection,fleetCities);
  Object.assign(selection,{chassis:'large',drive:'balanced',battery:200});
@@ -62,10 +62,14 @@ test('fleet review shows a reference and current specification with one row per 
  assert.deepEqual(reference.selection,{chassis:'utility',drive:'hill',battery:350});
  const single=fleetMarkup(current);
  assert.equal((single.match(/data-city=/g)||[]).length,4);
+ assert.equal((single.match(/<td class="fleet-current-cell">/g)||[]).length,24);
+ assert.doesNotMatch(single,/fleet-reference-cell/);
  assert.match(single,/No reference pinned/);
  assert.doesNotMatch(single,/fleet-delta|Time not comparable/);
  const comparison=fleetMarkup(current,reference);
- assert.equal((comparison.match(/data-city=/g)||[]).length,4);
+ assert.deepEqual([...comparison.matchAll(/data-city="([^"]+)"/g)].map(match=>match[1]),fleetCities);
+ assert.equal((comparison.match(/<td class="fleet-reference-cell">/g)||[]).length,24);
+ assert.equal((comparison.match(/<td class="fleet-current-cell">/g)||[]).length,24);
  assert.ok(comparison.indexOf('Reference design')<comparison.indexOf('Current design'));
  assert.match(comparison,/Utility · Performance · 350 Wh/);
  assert.match(comparison,/Large · Balanced · 200 Wh/);
@@ -73,26 +77,30 @@ test('fleet review shows a reference and current specification with one row per 
  assert.match(comparison,/£2,785<\/strong><span class="fleet-delta">\+£135/);
  assert.match(comparison,/3 \/ 4/);
  assert.match(comparison,/4 \/ 4/);
- assert.match(comparison,/Current results · differences vs reference/);
- const manchester=comparison.match(/data-city="b">([\s\S]+?)<\/tr>/)[1];
+ assert.match(comparison,/class="fleet-reference-cell">Reference<\/th><th scope="col" class="fleet-current-cell">Current<\/th>/);
+ const manchester=comparison.match(/data-city="b">([\s\S]+?)<\/article>/)[1];
  assert.match(manchester,/Battery exhausted/);
  assert.match(manchester,/72 \/ 72 kg delivered/);
- assert.match(manchester,/Reference: Job complete/);
+ assert.match(manchester,/<td class="fleet-reference-cell"><div class="fleet-reading"><strong><span class="tag">Complete<\/span>/);
+ assert.match(manchester,/<td class="fleet-reference-cell"><div class="fleet-reading"><strong>70 min 8 sec<\/strong>/);
  assert.match(manchester,/60 min 7 sec/);
- assert.match(manchester,/Time before stop<br>Time not comparable/);
+ assert.match(manchester,/Job time<small>Time not comparable<\/small>/);
+ assert.match(manchester,/60 min 7 sec<\/strong><\/div><small>Time before stop/);
  assert.doesNotMatch(manchester,/[+−]\d+ min/);
+ assert.match(manchester,/<td class="fleet-reference-cell"><div class="fleet-reading"><strong>43%<\/strong>/);
  assert.match(manchester,/<strong>0%<\/strong><span class="fleet-delta">\(−43\)/);
  assert.match(manchester,/<strong>170 Wh<\/strong>/);
+ assert.match(manchester,/<td class="fleet-reference-cell"><div class="fleet-reading"><strong>20\.0 km<\/strong>/);
  assert.match(manchester,/<strong>15\.7 km<\/strong><span class="fleet-delta">−4\.3 km/);
  assert.match(manchester,/<strong>1<\/strong><span class="fleet-delta">−1<\/span>/);
- assert.match(manchester,/Outings started/);
+ assert.match(manchester,/Depot outings started/);
  assert.doesNotMatch(manchester,/Projected demand|Projected shortfall|0\.00 Wh/);
- const reverse=fleetMarkup(reference,current).match(/data-city="b">([\s\S]+?)<\/tr>/)[1];
- assert.match(reverse,/Reference: Battery exhausted · 72 \/ 72 kg delivered/);
+ const reverse=fleetMarkup(reference,current).match(/data-city="b">([\s\S]+?)<\/article>/)[1];
+ assert.match(reverse,/<td class="fleet-reference-cell"><div class="fleet-reading"><strong><span class="tag fleet-exhausted">Battery exhausted<\/span><\/strong><\/div><small>72 \/ 72 kg delivered<\/small>/);
  assert.match(reverse,/Time not comparable/);
  assert.match(reverse,/<strong>43%<\/strong><span class="fleet-delta">\(\+43\)/);
  const londonIncomplete=evaluateFleet({chassis:'compact',drive:'balanced',battery:125},fleetCities);
- const london=fleetMarkup(londonIncomplete).match(/data-city="c">([\s\S]+?)<\/tr>/)[1];
+ const london=fleetMarkup(londonIncomplete).match(/data-city="c">([\s\S]+?)<\/article>/)[1];
  assert.match(london,/Battery exhausted/);
  assert.match(london,/40 \/ 40 kg delivered/);
  assert.match(london,/Time before stop/);
@@ -101,7 +109,8 @@ test('fleet review shows a reference and current specification with one row per 
 test('fleet review uses signed displayed differences and suppresses zero differences',()=>{
  const reference=evaluateFleet({chassis:'compact',drive:'economy',battery:200},fleetCities);
  const current=evaluateFleet({chassis:'compact',drive:'economy',battery:350},fleetCities);
- const manchester=fleetMarkup(current,reference).match(/data-city="b">([\s\S]+?)<\/tr>/)[1];
+ const manchester=fleetMarkup(current,reference).match(/data-city="b">([\s\S]+?)<\/article>/)[1];
+ assert.match(manchester,/<td class="fleet-reference-cell"><div class="fleet-reading"><strong>82 min 37 sec<\/strong>/);
  assert.match(manchester,/<strong>82 min 39 sec<\/strong><span class="fleet-delta">\+2 sec/);
  assert.match(manchester,/<strong>50%<\/strong><span class="fleet-delta">\(\+38\)/);
  assert.match(manchester,/<strong>150 Wh<\/strong><span class="fleet-delta">\+1 Wh/);

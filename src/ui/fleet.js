@@ -20,41 +20,44 @@ function fleetSpec(fleet,label,isReference,priceDifference=''){
  </div>`;
 }
 
-const columns=['Job outcome','Total job time','Battery remaining','Energy consumed','Distance travelled','Depot outings'];
 const cargoDelivered=job=>`${Number(Math.max(0,job.deliveredKg).toFixed(PLAYABLE_CITIES[job.city].cargoDecimals??0))} / ${job.cargoKg.toFixed(0)} kg delivered`;
-const fleetOutcome=job=>job.complete?'Job complete':'Battery exhausted';
+const fleetOutcome=job=>`<span class="tag${job.complete?'':' fleet-exhausted'}">${job.complete?'Complete':'Battery exhausted'}</span>`;
 const fleetBattery=job=>displayedBatteryPercent(job.energyWh,job.energyWh+job.reserveWh);
 const fleetMeasurements=job=>({...job,batteryPercent:fleetBattery(job)});
 
-function fleetCell(label,value,delta='',detail=''){
- return `<td role="cell"><span class="fleet-cell-label" aria-hidden="true">${label}</span><div class="fleet-reading"><strong>${value}</strong>${fleetDelta(delta)}</div>${detail?`<small>${detail}</small>`:''}</td>`;
+function fleetMetric(label,job,reference,value,delta='',detail=()=> ''){
+ function cell(design,isReference){
+  const note=detail(design);
+  return `<td class="${isReference?'fleet-reference-cell':'fleet-current-cell'}"><div class="fleet-reading"><strong>${value(design)}</strong>${isReference?'':fleetDelta(delta)}</div>${note?`<small>${note}</small>`:''}</td>`;
+ }
+ return `<tr><th scope="row">${label}</th>${reference?cell(reference,true):''}${cell(job,false)}</tr>`;
 }
 
-function fleetRow(job,reference){
- const {complete}=job;
+function fleetCityCard(job,reference){
  const difference=measurementDifferences(fleetMeasurements(job),reference&&fleetMeasurements(reference));
- const outcome=`<span class="tag${complete?'':' fleet-exhausted'}">${fleetOutcome(job)}</span>`;
- const referenceOutcome=reference&&(!reference.complete||reference.complete!==complete)
-  ?`<small class="fleet-reference-outcome">Reference: ${fleetOutcome(reference)}${reference.complete?'':` · ${cargoDelivered(reference)}`}</small>`:'';
- const differentOutcomes=reference&&complete!==reference.complete;
- const timeDetail=[complete?'':'Time before stop',differentOutcomes?'Time not comparable':''].filter(Boolean).join('<br>');
- return `<tr role="row" data-city="${job.city}">
-  <th scope="row" role="rowheader">${job.name}</th>
-  <td role="cell"><span class="fleet-cell-label" aria-hidden="true">Job outcome</span>${outcome}${complete?'':`<small>${cargoDelivered(job)}</small>`}${referenceOutcome}</td>
-  ${fleetCell('Total job time',formatJobDuration(job.seconds),differentOutcomes?'':difference.time,timeDetail)}
-  ${fleetCell('Battery remaining',`${fleetBattery(job)}%`,difference.battery?`(${difference.battery})`:'')}
-  ${fleetCell('Energy consumed',`${job.energyWh.toFixed(0)} Wh`,difference.energy)}
-  ${fleetCell('Distance travelled',`${displayedDistance(job.distanceKm)} km`,difference.distance)}
-  ${fleetCell('Depot outings',job.outings,difference.outings,complete?'':'Outings started')}
- </tr>`;
+ const differentOutcomes=reference&&job.complete!==reference.complete;
+ const allStopped=!job.complete&&(!reference||!reference.complete);
+ const timeLabel=allStopped?'Time before stop':differentOutcomes?'Job time<small>Time not comparable</small>':'Job time';
+ const outingsLabel=!job.complete||reference&&!reference.complete?'Depot outings started':'Depot outings';
+ return `<article class="fleet-city-card" data-city="${job.city}">
+  <table class="fleet-city-table${reference?' has-reference':''}" aria-label="${job.name} delivery performance">
+   <thead><tr><th scope="col" class="fleet-city-name">${job.name}</th>${reference?'<th scope="col" class="fleet-reference-cell">Reference</th>':''}<th scope="col" class="fleet-current-cell">Current</th></tr></thead>
+   <tbody>
+    ${fleetMetric('Outcome',job,reference,fleetOutcome,'',design=>design.complete?'':cargoDelivered(design))}
+    ${fleetMetric(timeLabel,job,reference,design=>formatJobDuration(design.seconds),differentOutcomes?'':difference.time,design=>differentOutcomes&&!design.complete?'Time before stop':'')}
+    ${fleetMetric('Battery remaining',job,reference,design=>`${fleetBattery(design)}%`,difference.battery?`(${difference.battery})`:'')}
+    ${fleetMetric('Energy consumed',job,reference,design=>`${design.energyWh.toFixed(0)} Wh`,difference.energy)}
+    ${fleetMetric('Distance travelled',job,reference,design=>`${displayedDistance(design.distanceKm)} km`,difference.distance)}
+    ${fleetMetric(outingsLabel,job,reference,design=>design.outings,difference.outings)}
+   </tbody>
+  </table>
+ </article>`;
 }
 
 export function fleetMarkup(current,reference){
  const priceDifference=reference?signedDifference(Math.round(current.price)-Math.round(reference.price),formatPrice):'';
  return `<div class="fleet-specs">${fleetSpec(reference,'Reference design',true)}${fleetSpec(current,'Current design',false,priceDifference)}</div>
- <table class="fleet-table" role="table" aria-label="Current delivery performance by city${reference?', with differences from reference design':''}">
-  <caption>${reference?'Current results · differences vs reference':'Current results'}</caption>
-  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">City</th>${columns.map(label=>`<th scope="col" role="columnheader">${label}</th>`).join('')}</tr></thead>
-  <tbody role="rowgroup">${current.jobs.map(job=>fleetRow(job,reference?.jobs.find(ref=>ref.city===job.city))).join('')}</tbody>
- </table>`;
+ <div class="fleet-city-grid" aria-label="Delivery performance by city">
+  ${current.jobs.map(job=>fleetCityCard(job,reference?.jobs.find(ref=>ref.city===job.city))).join('')}
+ </div>`;
 }
