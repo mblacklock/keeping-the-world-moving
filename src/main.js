@@ -11,7 +11,7 @@ import { cityResultsMarkup } from './ui/results.js';
 const $=id=>document.getElementById(id);
 let selection={chassis:'compact',drive:'economy',battery:200},previewExperiment,experiment=null,elapsed=0,playing=false,lastFrame=null,recorded=false;
 const cityIds=Object.keys(PLAYABLE_CITIES);
-let route=cityIds[0],currentFleet,savedFleet;
+let route=cityIds[0],currentFleet,referenceFleet;
 const formatCargo=kg=>Number(Math.max(0,kg).toFixed(PLAYABLE_CITIES[route].cargoDecimals??0));
 const cityHistory=Object.fromEntries(cityIds.map(id=>[id,[]]));
 const cityComparisons=Object.fromEntries(cityIds.map(id=>[id,{pinned:null,retrieved:[],historyOpen:false}]));
@@ -47,13 +47,14 @@ function showCity(){
  renderResults();
 }
 function renderFleet(){
- $('fleet-results').innerHTML=fleetMarkup(currentFleet,savedFleet);
- $('fleet-save').textContent=savedFleet?'Replace saved build':'Save for comparison';
- $('fleet-save').disabled=!!savedFleet&&Object.keys(selection).every(key=>savedFleet.selection[key]===selection[key]);
- $('fleet-clear').hidden=!savedFleet;
+ $('fleet-results').innerHTML=fleetMarkup(currentFleet,referenceFleet);
+ $('fleet-save').textContent=referenceFleet?'Replace reference':'Pin as reference';
+ $('fleet-save').disabled=!!referenceFleet&&Object.keys(selection).every(key=>referenceFleet.selection[key]===selection[key]);
+ $('fleet-clear').hidden=!referenceFleet;
 }
 function updateFleet(){
  currentFleet=evaluateFleet(selection,cityIds);
+ renderBuildOverview(currentFleet.price);
  renderFleet();
 }
 function showFleet(){
@@ -72,8 +73,8 @@ $('fleet-toggle').addEventListener('click',()=>{
  if($('fleet-panel').hidden)showFleet();
  else showCity();
 });
-$('fleet-save').addEventListener('click',()=>{savedFleet=currentFleet;renderFleet();$('fleet-clear').focus();});
-$('fleet-clear').addEventListener('click',()=>{savedFleet=null;renderFleet();$('fleet-save').focus();});
+$('fleet-save').addEventListener('click',()=>{referenceFleet=currentFleet;renderFleet();$('fleet-clear').focus();});
+$('fleet-clear').addEventListener('click',()=>{referenceFleet=null;renderFleet();$('fleet-save').focus();});
 $('city').addEventListener('change',()=>{
  const selected=$('city').value;
  if(Object.hasOwn(PLAYABLE_CITIES,selected)&&(selected!==route||!$('fleet-panel').hidden)){
@@ -81,6 +82,10 @@ $('city').addEventListener('change',()=>{
   showCity();
  }
 });
+function renderBuildOverview(price){
+ $('price').textContent=formatPrice(price);
+ $('bike-preview').innerHTML=`<svg viewBox="-85 -95 210 115">${bikeMarkup(selection.chassis)}</svg>`;
+}
 function updateBuild(){
  previewExperiment=runExperiment(selection.chassis,selection.drive,selection.battery,route);
  const r=previewExperiment.result,job=JOBS[route],cfg=config(selection.chassis,selection.drive,selection.battery,JOB_BATTERIES);
@@ -93,9 +98,8 @@ function updateBuild(){
  $('route-brief').innerHTML=job.access
   ?`<span><strong>${r.baseDistanceKm.toFixed(1)} <small>km</small></strong>shortest possible route</span>${terrainBrief}<span><strong>${r.jobKg.toFixed(0)} <small>kg</small></strong>delivery job</span>`
   :`<span><strong>${Number(r.baseDistanceKm.toFixed(1))} <small>km</small></strong>delivery loop</span>${stopsBrief}<span><strong>${r.jobKg.toFixed(0)} <small>kg</small></strong>delivery job</span>`;
- $('price').textContent=formatPrice(cfg.price);
+ renderBuildOverview(cfg.price);
  $('build-summary').textContent=`${r.tripCount} depot trip${r.tripCount===1?"":"s"} · ${r.distanceKm.toFixed(1)} km total${r.extraAccessKm?` (+${r.extraAccessKm.toFixed(1)} km depot travel)`:''} · loads ${r.trips.map(t=>t.loadKg).join(' / ')} kg`;
- $('bike-preview').innerHTML=`<svg viewBox="-85 -95 210 115">${bikeMarkup(selection.chassis)}</svg>`;
 }
 function status(title,detail,state){$('status').textContent=title;$('status-detail').textContent=detail;$('live-state').textContent=state;}
 function render(){

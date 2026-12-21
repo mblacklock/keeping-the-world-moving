@@ -1,30 +1,24 @@
 import {CHASSIS, DRIVES} from '../data/scenario.js';
 import {formatJobDuration} from './duration.js';
 import {formatPrice} from './fleet.js';
+import {displayedBatteryPercent,displayedDistance,signedDifference,measurementDifferences} from './comparison.js';
 
 const runNumber=r=>String(r.number).padStart(2,'0');
 const buildName=r=>`${CHASSIS[r.chassis].name} · ${DRIVES[r.drive].name} · ${r.battery} Wh`;
-const batteryRemaining=r=>Math.round(Math.max(0,1-r.observedEnergyWh/r.usableWh)*100);
-const displayDistance=r=>r.observedDistanceKm.toFixed(1);
+const batteryRemaining=r=>displayedBatteryPercent(r.observedEnergyWh,r.usableWh);
+const displayDistance=r=>displayedDistance(r.observedDistanceKm);
 const outcome=r=>r.finished?'Job complete':'Battery exhausted';
 
-function signedDifference(value,format){
- if(value===0)return '';
- const sign=value>0?'+':'−';
- return sign+format(Math.abs(value));
+function observedMeasurements(r){
+ return {complete:r.finished,seconds:r.observedSeconds,batteryPercent:batteryRemaining(r),
+  distanceKm:r.observedDistanceKm,outings:r.observedTrip,energyWh:r.observedEnergyWh};
 }
 
 function resultDifferences(r,reference){
  if(!reference||r.number===reference.number)return {};
- const seconds=Math.round(r.observedSeconds)-Math.round(reference.observedSeconds);
- const distance=Math.round((Number(displayDistance(r))-Number(displayDistance(reference)))*10);
  return {
   price:signedDifference(Math.round(r.price)-Math.round(reference.price),formatPrice),
-  time:r.finished===reference.finished?signedDifference(seconds,value=>value<60?`${value} sec`:formatJobDuration(value)):'Time not comparable',
-  battery:signedDifference(batteryRemaining(r)-batteryRemaining(reference),String),
-  distance:signedDifference(distance,value=>`${(value/10).toFixed(1)} km`),
-  outings:signedDifference(r.observedTrip-reference.observedTrip,String),
-  energy:signedDifference(Math.round(r.observedEnergyWh)-Math.round(reference.observedEnergyWh),value=>`${value} Wh`)
+  ...measurementDifferences(observedMeasurements(r),observedMeasurements(reference))
  };
 }
 
