@@ -1,15 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {runExperiment,sampleExperiment} from '../src/model/playback.js';
-import {resultCardMarkup} from '../src/ui/results.js';
+import {resultCardMarkup,comparisonResults,cityResultsMarkup} from '../src/ui/results.js';
 
-function manchesterCard(chassis,drive,battery){
+function manchesterResult(chassis,drive,battery,number=1){
  const experiment=runExperiment(chassis,drive,battery,'b');
  const sample=sampleExperiment(experiment,experiment.end);
- const result={...experiment.result,number:1,finished:sample.kind==='complete',
+ return {...experiment.result,number,finished:sample.kind==='complete',
   observedSeconds:sample.seconds,observedEnergyWh:sample.energy,observedDistanceKm:sample.distance,
   observedTrip:sample.trip,deliveredKg:sample.deliveredKg};
- return resultCardMarkup(result,true,kg=>Number(kg.toFixed(0)));
+}
+
+const formatCargo=kg=>Number(kg.toFixed(0));
+function manchesterCard(chassis,drive,battery){
+ return resultCardMarkup(manchesterResult(chassis,drive,battery),true,formatCargo);
 }
 
 test('city result card shows the full build, price and four observed principal metrics',()=>{
@@ -39,4 +43,61 @@ test('city result cards show actual partial outcomes at battery exhaustion',()=>
  assert.match(returning,/Battery exhausted/);
  assert.match(returning,/72 \/ 72 kg delivered/);
  assert.match(returning,/15\.71<small>km/);
+});
+
+test('comparison retains the reference, latest run and retrieved runs without duplicates',()=>{
+ const history=[5,4,3,2,1].map(number=>({number}));
+ const state={pinned:null,retrieved:[]};
+ const shown=()=>comparisonResults(history,state).map(r=>r.number);
+ assert.deepEqual(shown(),[5,4,3]);
+ state.retrieved=[1,2];
+ assert.deepEqual(shown(),[5,1,2]);
+ state.pinned=1;
+ assert.deepEqual(shown(),[1,5,2]);
+ history.unshift({number:6});
+ assert.deepEqual(shown(),[1,6,2]);
+ state.pinned=3;
+ assert.deepEqual(shown(),[3,6,1]);
+ state.pinned=null;
+ assert.deepEqual(shown(),[6,1,2]);
+ assert.equal(history.length,6);
+});
+
+test('history exposes every attempt and the reference card has no self-comparison',()=>{
+ const history=[5,4,3,2,1].map(number=>manchesterResult('compact','economy',200,number));
+ const markup=cityResultsMarkup(history,{pinned:1,retrieved:[3],historyOpen:true},formatCargo);
+ assert.equal((markup.match(/class="result-card/g)||[]).length,3);
+ assert.equal((markup.match(/<li>/g)||[]).length,5);
+ assert.match(markup,/Differences vs run 01 · pp = percentage points/);
+ assert.match(markup,/<details class="result-history" open>/);
+ assert.match(markup,/aria-label="Compare run 02"/);
+ assert.match(markup,/aria-label="Compare run 04"/);
+ const reference=markup.match(/<article class="result-card is-pinned"[\s\S]*?<\/article>/)[0];
+ assert.match(reference,/RUN 01 \/ REFERENCE/);
+ assert.match(reference,/aria-label="Unpin run 01"/);
+ assert.doesNotMatch(reference,/result-delta/);
+});
+
+test('comparison differences are signed and based on the displayed observed values',()=>{
+ const reference=manchesterResult('compact','economy',200,1);
+ const incomplete=manchesterResult('compact','economy',125,2);
+ const failed=resultCardMarkup(incomplete,true,formatCargo,reference);
+ assert.match(failed,/−£45/);
+ assert.match(failed,/−12 pp/);
+ assert.match(failed,/−7\.00 km/);
+ assert.match(failed,/Time not comparable/);
+ assert.doesNotMatch(failed,/[+−]\d+ min \d+ sec/);
+ const reverse=resultCardMarkup(reference,false,formatCargo,incomplete);
+ assert.match(reverse,/\+£45/);
+ assert.match(reverse,/\+12 pp/);
+ assert.match(reverse,/\+7\.00 km/);
+ assert.match(reverse,/Time not comparable/);
+ const sameOutcome=resultCardMarkup({...reference,number:3,observedSeconds:reference.observedSeconds+61},true,formatCargo,reference);
+ assert.match(sameOutcome,/\+1 min 1 sec/);
+ assert.match(sameOutcome,/class="result-delta">£0<\/span>/);
+ assert.match(sameOutcome,/class="result-delta">0 pp<\/span>/);
+ assert.match(sameOutcome,/class="result-delta">0\.00 km<\/span>/);
+ const stoppedAgain=resultCardMarkup({...incomplete,number:4,observedSeconds:incomplete.observedSeconds-65},true,formatCargo,incomplete);
+ assert.match(stoppedAgain,/−1 min 5 sec/);
+ assert.match(stoppedAgain,/Time before stop/);
 });

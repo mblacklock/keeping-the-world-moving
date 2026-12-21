@@ -7,13 +7,14 @@ import { PLAYABLE_CITIES } from './ui/cities.js';
 import { formatJobClock, formatJobDuration } from './ui/duration.js';
 import { evaluateFleet } from './model/fleet.js';
 import { fleetMarkup, formatPrice } from './ui/fleet.js';
-import { resultCardMarkup } from './ui/results.js';
+import { cityResultsMarkup } from './ui/results.js';
 const $=id=>document.getElementById(id);
 let selection={chassis:'compact',drive:'economy',battery:200},previewExperiment,experiment=null,elapsed=0,playing=false,lastFrame=null,recorded=false;
 const cityIds=Object.keys(PLAYABLE_CITIES);
 let route=cityIds[0],currentFleet,savedFleet;
 const formatCargo=kg=>Number(Math.max(0,kg).toFixed(PLAYABLE_CITIES[route].cargoDecimals??0));
 const cityHistory=Object.fromEntries(cityIds.map(id=>[id,[]]));
+const cityComparisons=Object.fromEntries(cityIds.map(id=>[id,{pinned:null,retrieved:[],historyOpen:false}]));
 const groups=[
  {key:'chassis',title:'Chassis',items:CHASSIS,detail:c=>`${c.kg} kg frame · ${c.capacity} kg capacity`,name:c=>c.name},
  {key:'drive',title:'Drive',items:DRIVES,detail:d=>`${d.power} W · ${d.torque} Nm`,name:d=>d.name},
@@ -152,12 +153,29 @@ function renderResults(){
  const history=cityHistory[route],city=JOBS[route].city;
  $('results-heading').textContent=`${city} results`;
  $('export').disabled=history.length===0;
+ $('city-results').scrollTop=0;
  if(!history.length){
   $('results').innerHTML=`<p class="empty">Your ${city} runs will appear here. Change one component, run again and compare.</p>`;
   return;
  }
- $('results').innerHTML=`<div class="comparison">${history.slice(0,2).map((r,i)=>resultCardMarkup(r,i===0,formatCargo)).join('')}${history.length===1?'<div class="compare-prompt"><span aria-hidden="true">↔</span><h3>Compare another build</h3><p>Your next result will sit beside this one.</p></div>':''}</div><p class="results-foot">${history.length} attempt${history.length===1?"":"s"} in CSV · history lasts for this session</p>`;
+ $('results').innerHTML=cityResultsMarkup(history,cityComparisons[route],formatCargo);
 }
+$('results').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-result-action]');
+ if(!button)return;
+ const state=cityComparisons[route],number=Number(button.dataset.run);
+ if(button.dataset.resultAction==='pin'&&state.pinned!==number)state.pinned=number;
+ else {
+  if(button.dataset.resultAction==='pin')state.pinned=null;
+  state.retrieved=[number,...state.retrieved.filter(n=>n!==number)].slice(0,2);
+  if(button.dataset.resultAction==='compare')state.historyOpen=false;
+ }
+ renderResults();
+ $('results').querySelector(`button[data-result-action="pin"][data-run="${number}"]`)?.focus();
+});
+$('results').addEventListener('toggle',event=>{
+ if(event.target.matches('details.result-history')&&event.target.isConnected)cityComparisons[route].historyOpen=event.target.open;
+},true);
 $('export').addEventListener('click',()=>{
  const history=cityHistory[route];
  if(!history.length)return;
