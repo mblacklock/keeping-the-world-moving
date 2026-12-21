@@ -44,7 +44,7 @@ Allow about 3 minutes for discovery and 7 for exploration, then about 8 for unde
 
 | Slide | Time | Cue |
 |---|---:|---|
-| 14. One company, one bike | 2 min | Reveal the fleet decision and distribute one shared sheet. Explain that completion includes returning to the depot. Ask what it would be like to buy, maintain or train staff on several designs. |
+| 14. One company, one bike | 2 min | Reveal the fleet decision and distribute one copy of the shared-fleet sheet for the whole group. Explain that completion includes returning to the depot. Ask what it would be like to buy, maintain or train staff on several designs. |
 | 15. Design together | 10 min | Hear the city reports and agree on a starting specification. Ask which evidence points in different directions. |
 | 16. Does your design work everywhere? | About 10 min | **Hold this slide** while students use Fleet review, or project their live comparison. Let them choose alternatives. Ask what each city gains or gives up and where battery reserve may affect their decision. |
 | 17. Agree on your final design | About 3 min shared with slide 18 | Give the group time to agree on a build that completes all four jobs, justify it with their collective evidence and identify the most important compromise. |

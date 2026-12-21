@@ -25,9 +25,11 @@ The standalone presentation embeds this register under Credits. Keep this regist
 | `work-sport.jpg` | 20 | [Female mechanics repairing a bicycle indoors](https://www.pexels.com/photo/female-mechanics-repairing-a-bicycle-indoors-34185192/) · Speak Media Uganda | [Pexels License][pexels] |
 | `work-transport.jpg` | 20 | [Female Engineer using Laptop Inside a Car](https://www.pexels.com/photo/female-engineer-using-laptop-inside-a-car-3862622/) · ThisIsEngineering | [Pexels License][pexels] |
 | `work-manufacturing.jpg` | 20 | [A Woman Watching a Cutter Machine](https://www.pexels.com/photo/a-woman-watching-a-cutter-machine-9241704/) · Mikhail Nilov | [Pexels License][pexels] |
-| `engineer.jpg` | 21 | [Engineers in Workshop](https://www.pexels.com/photo/engineers-in-workshop-3861960/) · ThisIsEngineering | [Pexels License][pexels] |
+| `engineer.jpg` | Earlier deck | [Engineers in Workshop](https://www.pexels.com/photo/engineers-in-workshop-3861960/) · ThisIsEngineering | [Pexels License][pexels] |
+| `quesst.jpg` | 22 | [Quiet Supersonic Technology (QueSST) wind tunnel testing](https://www3.nasa.gov/specials/60counting/future.html) ([original photograph](https://www3.nasa.gov/specials/60counting/img/quesst.jpg)) · NASA/Chris Giersch | [NASA Images and Media Usage Guidelines][nasa-media] |
 
 [pexels]: https://www.pexels.com/license/
+[nasa-media]: https://www.nasa.gov/nasa-brand-center/images-and-media/
 
 The opening photograph is from Wikimedia Commons at 1,280 px wide. The two DVIDS files are the 1,000 px versions from the source listings. Pexels credits are included for traceability.
 
@@ -36,6 +38,8 @@ The two current slide 4 photographs are the unmodified Wikimedia Commons files. 
 The slide 7 Enmore Gate photograph is the unmodified Wikimedia Commons file, cropped in its display frame to retain the underpass and the approach path.
 
 The slide 11 Sheffield photograph is from Wikimedia Commons, and the Greater Manchester and London photographs are from Pexels. They are fitted to equal 4:3 display frames. The Sheffield image uses the 1,280 px-wide version. The photographs introduce the environments before students use the route maps on their activity sheets.
+
+The slide 22 photograph shows wind tunnel preparation of the QueSST preliminary design model at NASA Langley Research Center. It is the unmodified NASA source file, displayed in the closing slide’s existing photo frame. NASA permits educational and informational use of its original imagery under the linked media guidelines, with acknowledgement of NASA and without implying endorsement.
 
 ## Simulator visuals
 

@@ -47,6 +47,7 @@ src/               Can You Deliver? simulator source
 tests/             Model, geometry, regression and build checks
 scripts/           Serve, test-support, build and result generators
 dist/              Generated simulator distribution files
+release/           Generated self-contained review package and ZIP
 docs/              Project brief, decisions, progress, model notes and numerical audit
   archive/         Historical handover, worksheets and prototypes
 ```
@@ -76,6 +77,20 @@ The small builder supports this project's named local imports and exported decla
 - **Standalone:** share `dist/can-you-deliver.html`. It embeds the JS, CSS, data and SVG for direct browser/offline use.
 
 Both outputs come from the same editable source. Do not maintain distribution files separately. Hosting remains undecided and unpublished. The standalone build has been checked in Chrome as a local file with networking disabled. Verification on an institution-managed machine is still pending.
+
+### Build the sharing package
+
+Run from the repository root:
+
+```powershell
+npm run build:release
+```
+
+This rebuilds the simulator and all learning outputs from their editable sources, then creates `release/Keeping the World Moving/` and `release/Keeping the World Moving.zip`. It uses the installed Chrome, Chromium or Edge for PDF printing, Windows' built-in `tar.exe` for the ZIP (or the `zip` command on other platforms), and the existing Node.js builders. Set `LEARNING_BROWSER` to the browser executable if needed.
+
+The archive contains the launch page, standalone presentation and simulator, student PDFs, facilitator guide in HTML and PDF, and printable contingency pack. The release builder embeds the facilitator guide styles and resolves its resource links to the package layout, including links to the relevant contingency PDF pages. It also prints the release guide with resource labels for paper use, avoiding machine-specific file links in the PDF. Use the HTML guide for clickable resource links. The generated folder and ZIP are ignored by Git.
+
+Extract the complete named folder and open `START HERE.html` in a browser. It links to each resource and explains what to open and print. The package is for review and rehearsal, with integrated session validation still pending.
 
 ## Playable cities
 

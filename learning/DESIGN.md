@@ -16,7 +16,7 @@ The core calculation is mandatory in each specialist city activity. Give student
 
 ## Shared-fleet challenge
 
-Use one A4 sheet per group for a 25-minute, mentor-facilitated discussion. Students bring evidence from the specialist cities, choose an initial build, compare freely in Fleet review and negotiate a common specification that completes all four jobs. Keep writing to short notes and the group decision. Use the city calculations as evidence for the discussion.
+Use one A4 sheet for the whole group for a 25-minute, mentor-facilitated discussion. Students bring evidence from the specialist cities, choose an initial build, compare freely in Fleet review and negotiate a common specification that completes all four jobs. Keep writing to short notes and the group decision. Use the city calculations as evidence for the discussion.
 
 ## Typography and colour
 

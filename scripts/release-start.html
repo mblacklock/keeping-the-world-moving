@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start here · Keeping the World Moving</title>
+  <style>
+    /* LEARNING_TOKENS */
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--scene); color: var(--ink); font: 16px/1.5 var(--font); }
+    main { max-width: 960px; padding: 28px 20px 44px; margin: auto; }
+    header { background: var(--ink); color: var(--paper); border-radius: 12px; padding: 32px; }
+    .stage { color: var(--lime); font-size: .8rem; font-weight: 750; text-transform: uppercase; letter-spacing: .09em; }
+    h1 { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.05; letter-spacing: -.045em; margin: 8px 0 12px; }
+    h2 { font-size: 1.35rem; line-height: 1.2; margin: 0 0 12px; }
+    p { margin: 0 0 12px; }
+    header p:last-child, section p:last-child { margin-bottom: 0; }
+    .subtitle { font-size: 1.2rem; font-weight: 650; }
+    .status { border-left: 4px solid var(--purple); margin: 20px 0; padding: 15px 18px; background: var(--paper); border-radius: 0 var(--radius) var(--radius) 0; }
+    .status strong { display: block; margin-bottom: 4px; }
+    section { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 22px; margin-top: 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+    .button { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); border-radius: var(--radius); padding: 9px 15px; font-weight: 650; text-decoration: none; }
+    .button:hover { background: var(--purple); border-color: var(--purple); }
+    .button.secondary { color: var(--ink); background: var(--scene); border-color: var(--line); }
+    a { color: var(--ink); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+    .resources { margin: 0; padding: 0; list-style: none; }
+    .resources li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+    .resources a { font-weight: 650; }
+    .resources span { color: var(--muted); text-align: right; font-size: .9rem; }
+    .hint { color: var(--muted); font-size: .94rem; }
+    @media (max-width: 540px) {
+      main { padding: 14px 12px 28px; }
+      header, section { padding: 20px; }
+      .resources li { flex-direction: column; gap: 2px; }
+      .resources span { text-align: left; }
+      .actions { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="stage">Levelling Up: Engineering</p>
+      <h1>Keeping the World Moving</h1>
+      <p class="subtitle">Can You Deliver? — The Electric Cargo Bike Challenge</p>
+      <p>A two-hour engineering outreach activity for Year 12 students, ideally six students working in three pairs with an undergraduate near-peer facilitator. Students design, test and improve an electric cargo bike for delivery jobs in four cities, then agree on a shared fleet design.</p>
+    </header>
+
+    <aside class="status">
+      <strong>Ready for review and rehearsal</strong>
+      The resources are prepared for independent review. Integrated session rehearsal is pending. Extract the complete folder before opening files. All resources work offline.
+    </aside>
+
+    <section aria-labelledby="open">
+      <h2 id="open">Presentation and simulator</h2>
+      <p>Open the standalone presentation and simulator in separate browser tabs. Use the arrow keys to navigate the presentation and press F to toggle full screen in either HTML file. Start the simulator in Milton Keynes.</p>
+      <div class="actions">
+        <a class="button" href="Presentation/keeping-the-world-moving.html" target="_blank" rel="noopener">Open presentation</a>
+        <a class="button" href="Simulator/can-you-deliver.html" target="_blank" rel="noopener">Open simulator</a>
+        <a class="button secondary" href="Presentation/keeping-the-world-moving.pdf">Presentation PDF backup</a>
+      </div>
+      <p class="hint">The presentation HTML contains the photograph credits. The widescreen PDF is an optional backup.</p>
+    </section>
+
+    <section aria-labelledby="facilitator">
+      <h2 id="facilitator">Facilitator materials</h2>
+      <p>Review the facilitator guide for the 120-minute running order, mentoring prompts and worked calculations. Print the guide and contingency pack for the facilitator’s reference. The contingency pack provides simulator results for student-selected builds if the simulator is unavailable.</p>
+      <ul class="resources">
+        <li><a href="Facilitator/guide.html">Open facilitator guide</a><span>Interactive reference with resource links</span></li>
+        <li><a href="Facilitator/guide.pdf">Print facilitator guide (PDF)</a><span>Facilitator copy</span></li>
+        <li><a href="Facilitator/contingency-pack.pdf">Print contingency pack (PDF)</a><span>Facilitator copy</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="students">
+      <h2 id="students">Student activities · Print on A4</h2>
+      <p>Everyone starts in Milton Keynes. Then give each pair its assigned specialist city activity. Use one copy of the shared-fleet sheet for the whole group when the fleet challenge is revealed.</p>
+      <ul class="resources">
+        <li><a href="Student%20Activities/milton-keynes.pdf">Milton Keynes</a><span>One per student or working pair</span></li>
+        <li><a href="Student%20Activities/sheffield.pdf">Sheffield</a><span>One per assigned specialist pair</span></li>
+        <li><a href="Student%20Activities/greater-manchester.pdf">Greater Manchester</a><span>One per assigned specialist pair</span></li>
+        <li><a href="Student%20Activities/london.pdf">London</a><span>One per assigned specialist pair</span></li>
+        <li><a href="Student%20Activities/shared-fleet.pdf">One company, one bike</a><span>One copy for the whole group</span></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
