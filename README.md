@@ -105,9 +105,9 @@ On desktop the dashboard shows the build, playback and up to three results toget
 
 ## Fleet review
 
-Choose **Fleet review** in the navigation to open **One company, one bike**. Your selected components carry over. The table immediately shows price per bike, completed jobs and the results for each city. Use **Save for comparison** to retain one build while testing another. The saved build and city results are kept for the browser session.
+Choose **Fleet review** in the navigation to open **One company, one bike**. Your selected components carry over. The build summaries show price per bike and completed jobs, and four city cards display the detailed readings. Use **Pin as reference** to compare actual reference and current values side by side, and **Replace reference** or **Clear reference** to change the comparison. The pinned reference and city results are kept for the browser session.
 
-When a battery runs out, the table shows time before stop, cargo delivered and actual travel alongside planned distance, projected full-job demand and the energy shortfall. A complete job includes returning to the depot. The [current v0.22 fleet results](docs/experiments/fleet-results-v22.md) and [previous investigation](docs/experiments/fleet-investigation.md) explain the trade-offs.
+When a battery runs out, the city card identifies the incomplete job and shows time before stop, cargo delivered and actual travel. Differences in job time appear for comparable outcomes. A complete job includes returning to the depot. The [current v0.22 fleet results](docs/experiments/fleet-results-v22.md) and [previous investigation](docs/experiments/fleet-investigation.md) explain the trade-offs.
 
 ## Current Sheffield experience
 

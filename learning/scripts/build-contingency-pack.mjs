@@ -99,11 +99,11 @@ ${table(headers, rows, 'lookup')}`, index + 2);
 });
 
 const fleet = sheet('fleet', 'One company, one bike', 'Shared-fleet comparison · Mentor copy', `
-<p class="note">Test one build across all four jobs. Each city shows usable reserve (Wh) when the job is complete, or <strong>Battery exhausted</strong>. Use the matching city rows on pages 2–5 for time, energy used, outings, distance and cargo delivered.</p>
+<p class="note">Compare a reference and current build. Each city shows usable battery remaining (% / Wh) for completed jobs, or <strong>Battery exhausted</strong>. Use pages 2–5 for time, energy, distance, outings and cargo delivered. Compare job times only when both jobs finish.</p>
 ${table(['Chassis', 'Drive', 'Pack<br>(Wh)', 'Price per bike', 'Jobs<br>complete', ...cities.map(city => JOBS[city].city)],
-  builds.map(({frame, motor, battery, fleet}) => [
+  builds.map(({frame, motor, battery, fleet, usableWh}) => [
     frame, motor, battery, formatPrice(fleet.price), `${fleet.completed}/${cities.length}`,
-    ...fleet.jobs.map(job => job.complete ? decimal(job.reserveWh) : exhausted)
+    ...fleet.jobs.map(job => job.complete ? `<span class="battery-reserve">${Math.round(Math.max(0,1-job.energyWh/usableWh)*100)}%/${decimal(job.reserveWh)}</span>` : exhausted)
   ]), 'lookup')}`, cities.length + 2);
 
 const html = `<!doctype html>

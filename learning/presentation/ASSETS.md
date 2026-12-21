@@ -47,6 +47,6 @@ The slide 22 photograph shows wind tunnel preparation of the QueSST preliminary 
 |---|---|
 | `milton-keynes.svg` and the three specialist city SVGs | Generated from approved simulator geometry, depot and stop coordinates using the [route-figure generator](../scripts/build-route-figures.mjs). The specialist city maps remain on the current activity sheets. |
 | `milton-keynes-dashboard.png` | Post-rehearsal offline simulator screenshot cropped to show component choices, run controls and route. The slide outlines the component choices and Run delivery. |
-| `fleet-review.png` | Post-rehearsal offline simulator screenshot cropped to show the build options, all four city outcomes and Save for comparison. The slide outlines Save for comparison. |
+| `fleet-review.png` | Approved offline Fleet review screenshot cropped to show the component panel and four city comparison cards. Compact / Economy / 200 Wh is pinned against Large / Economy / 200 Wh. |
 
 The presentation uses the project’s text identity and [learning design tokens](../styles/tokens.css).
